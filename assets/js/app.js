@@ -1,7 +1,7 @@
 import {
   MOTORS, GEARS, TIRES, CHASSIS, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
   RACE_CLASSES, GEAR_FIT, GEAR_COLOR_VARIANTS, GEAR_PERFORMANCE,
-  DEFAULT_CHASSIS_BY_LAYOUT, DEFAULT_MOTOR_BY_LAYOUT,
+  DEFAULT_CHASSIS_BY_LAYOUT, DEFAULT_CHASSIS_BY_CLASS, DEFAULT_MOTOR_BY_LAYOUT,
   PRODUCT_BASE,
 } from './data.js';
 import {
@@ -716,11 +716,15 @@ function readStateFromUrl() {
   if (Number.isFinite(vParam)) state.voltage = clamp(Math.round(vParam * 20) / 20, 2.4, 3.2);
   if (params.get('unit') === 'mph') state.unit = 'mph';
   // A visitor can edit the URL by hand. Never allow a single-shaft / double-shaft
-  // mismatch: derive a chassis for old links, or pick that chassis's default motor.
+  // mismatch. With no explicit chassis, use the class default when it matches the
+  // requested motor; otherwise fall back to that motor layout's default chassis.
   if (!chassisMap.has(chassisParam)) {
-    const chosenMotor = motorMap.get(state.motor);
-    if (chosenMotor) state.chassis = DEFAULT_CHASSIS_BY_LAYOUT[chosenMotor.layout];
-    else state.chassis = DEFAULTS.chassis;
+    const classDefault = DEFAULT_CHASSIS_BY_CLASS[state.raceClass] || DEFAULTS.chassis;
+    const chosenMotor = motorParam ? motorMap.get(motorParam) : null;
+    const compatibleRequestedMotor = chosenMotor && isMotorAllowed(chosenMotor);
+    state.chassis = compatibleRequestedMotor && chosenMotor.layout !== chassisMap.get(classDefault).layout
+      ? DEFAULT_CHASSIS_BY_LAYOUT[chosenMotor.layout]
+      : classDefault;
   }
   normalizeChassisAndMotor();
 }
@@ -892,6 +896,7 @@ setupForm.addEventListener('change', (event) => {
   if (target.name === 'race-class') {
     if (!RACE_CLASSES.includes(target.value)) return;
     state.raceClass = target.value;
+    state.chassis = DEFAULT_CHASSIS_BY_CLASS[state.raceClass] || state.chassis;
     const changes = normalizeChassisAndMotor();
     renderGearChoices();
     renderTireChoices();
@@ -900,6 +905,12 @@ setupForm.addEventListener('change', (event) => {
     updateAndCommit();
     renderLibrary(activeLibraryTab);
     let message = t('toast.classChanged', { 0: t(`class.${state.raceClass}`) });
+    if (!/[.!?。！？]$/.test(message)) message += '.';
+    if (changes.motorChanged) {
+      message += ` ${t('toast.chassisChanged', { 0: activeChassis().name, 1: activeMotor().shortName })}`;
+    } else {
+      message += ` ${t('chassis.announce', { 0: activeChassis().name })}`;
+    }
     if (changes.tireChanged) {
       if (!/[.!?。！？]$/.test(message)) message += '.';
       message += ` ${t('toast.tireForClass', { 0: activeTire().name })}`;

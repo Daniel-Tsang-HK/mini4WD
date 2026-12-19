@@ -239,6 +239,7 @@ export const CHASSIS = [
   { id: "me", code: "ME", layout: "pro", drive: "mid", specs: { length: 156, width: 97, wheelbase: 80, weight: 117, clearance: 2.5 }, summary: "Newer double-shaft PRO chassis balancing rigidity and flex, with six standard rollers and separate front and rear bumper parts." },
 ];
 export const DEFAULT_CHASSIS_BY_LAYOUT = { standard: 'super-xx', pro: 'ma' };
+export const DEFAULT_CHASSIS_BY_CLASS = { open: 'ms', stock: 'fm-a' };
 export const DEFAULT_MOTOR_BY_LAYOUT = { standard: 'hyper-dash-3', pro: 'hyper-dash-pro' };
 export const RACE_CLASSES = ['open', 'stock'];
 
@@ -500,8 +501,8 @@ export const QUICK_SETUPS = [
 
 export const DEFAULTS = {
   raceClass: 'open',
-  chassis: 'super-xx',
-  motor: 'hyper-dash-3',
+  chassis: 'ms',
+  motor: 'hyper-dash-pro',
   gear: '3.5',
   tire: 'super-hard-26',
   voltage: 3.0,
