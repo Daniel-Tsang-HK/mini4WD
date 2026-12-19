@@ -52,7 +52,6 @@
     "Footer navigation": "바닥글 탐색",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "26mm 타이어의 경우: 단단하고 미끄러지지 않는 타이어를 가정할 때 휠 회전당 이동 거리는 π × 26 ≒ 81.7mm입니다.",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "목록에 없는 모터의 경우. RPM은 2.4~3.0V의 전압에 비례하여 조정됩니다. 1,000~60,000rpm.",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "사전 설정된 모터의 경우 RPM은 Tamiya가 게시한 2.4V와 3.0V 수치 사이에 선형적으로 보간됩니다. 보수적인 추정을 위해서는 최저치를 사용하십시오.",
     "Formula 01": "포뮬러 01",
     "Fresh pair of alkalines": "신선한 알칼리성 쌍",
     "Fresh supply, ideal drivetrain": "신선한 공급, 이상적인 구동계",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "아니요. Mini 4WD PRO 모터는 MS, MA, ME 섀시용으로 제작된 이중 샤프트 모터로 앞바퀴와 뒷바퀴를 직접 구동합니다. 표준 Mini 4WD 모터는 단일 샤프트이며 프로펠러 샤프트를 통해 구동됩니다. Tamiya의 제품 페이지에는 두 모터 제품군이 상호 교환 가능하지 않다고 명시되어 있습니다. 각 모터 옆에 있는 레이아웃 배지를 사용하여 확인하세요.",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "반드시 그런 것은 아닙니다. 동일한 모터 RPM 및 기어비에서 직경이 클수록 한 바퀴 회전이 더 많은 지면을 덮기 때문에 계산된 속도가 더 높아집니다. 실제 주행에서는 타이어가 클수록 모터에 더 많은 부하가 걸리고 무게 중심이 높아지며 가속도가 변경됩니다. 모터가 끌어당길 수 있는 긴 직선 주행에서는 도움이 될 수 있습니다. 기술 과정에서 상처를 입을 수 있습니다. Tamiya의 설정 가이드는 간단하게 설명합니다. 직경이 작을수록 가속에 유리하고 직경이 클수록 최고 속도가 향상됩니다.",
     "Official Tamiya pages": "타미야 공식 페이지",
-    "Official range: 2.4–3.0 V": "공식 범위: 2.4~3.0V",
     "One balance.": "하나의 균형.",
     "One click away.": "한 번의 클릭으로 가능합니다.",
     "Open navigation menu": "탐색 메뉴 열기",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "공식 타미야 베이스라인",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "여섯 가지 선택. 하나의 실시간 판독. 빠른 조합으로 시작한 다음 단일 부품을 변경하고 무엇이 움직이는지 확인하세요. 모든 결과는 페이지 URL에 저장되므로 정확한 설정을 공유할 수 있습니다.",
     "Browse the Tamiya parts behind the bench. Press": "Browse the Tamiya parts behind the bench. Press",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "on any permitted card to fit it and jump back to the calculator. For a faster route, hit"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "on any permitted card to fit it and jump back to the calculator. For a faster route, hit",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "정격 2.4~3.0V · 3.2V로 시뮬레이션",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "사전 설정된 모터의 경우 RPM은 Tamiya가 게시한 2.4V와 3.0V 수치 사이에 선형적으로 보간됩니다. 3.0V 이상에서 3.2V까지 동일한 기울기는 이론적 비교를 위해서만 추정되며 공식 Tamiya 등급은 아닙니다. 보수적인 추정을 위해서는 최저치를 사용하십시오."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "{0}용 아님",
     "gear.notFit": "이 섀시에는 적합하지 않음",
     "gear.fitNote": "{0}의 공식 장비 세트입니다. 회색 비율은 이 섀시에 맞지 않습니다.",
-    "motor.photoAlt": "{0}의 공식 타미야 제품 사진"
+    "motor.photoAlt": "{0}의 공식 타미야 제품 사진",
+    "tire.stockOnly": "Stock Class / B-Max는 Tamiya 공식 타이어 세트만 허용합니다. Open Class에서는 맞춤형 직경을 사용할 수 있습니다.",
+    "toast.tireForClass": "스톡 클래스/B-Max로만 제공되는 공식 타이어 세트. {0}로 설정된 타이어.",
+    "voltage.over": "정격 범위 초과 · 추정",
+    "hero.noteOver": "{0} V에서 · 등급 이상으로 추정됨",
+    "warning.overVoltage": "Tamiya가 발표한 3.0V 범위 이상: 이는 이론적 추정입니다. 과전압은 모터를 과열시키거나 손상시킬 수 있습니다. 공식 경주 규칙은 이를 허용하지 않을 수 있습니다.",
+    "worked.noteOver": "{0} V에서 계산기는 동일한 기울기를 사용하여 Tamiya가 게시한 3.0V 끝점 이상으로 {1} rpm을 추정합니다. 이것을 이론적 비교로만 다루십시오. 공식 등급은 아닙니다."
   },
   "data": {
     "motors": {

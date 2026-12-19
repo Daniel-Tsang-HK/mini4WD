@@ -52,7 +52,6 @@
     "Footer navigation": "Navigasi catatan kaki",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "Untuk ban 26 mm: π × 26 ≈ 81,7 mm perjalanan per putaran roda, dengan asumsi ban kaku dan tidak licin.",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Untuk motor yang tidak terdaftar. RPM diskalakan secara proporsional dengan voltase dari 2,4–3,0 V; 1.000–60.000 rpm.",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Untuk motor preset, RPM diinterpolasi secara linier antara angka 2,4 V dan 3,0 V yang diterbitkan Tamiya. Gunakan harga terendah untuk perkiraan konservatif.",
     "Formula 01": "Rumus 01",
     "Fresh pair of alkalines": "Sepasang basa segar",
     "Fresh supply, ideal drivetrain": "Pasokan segar, drivetrain ideal",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "Motor Mini 4WD PRO adalah motor poros ganda yang dibuat untuk sasis MS, MA, dan ME, yang menggerakkan roda depan dan belakang secara langsung. Motor Mini 4WD standar memiliki poros tunggal dan digerakkan melalui poros baling-baling. Halaman produk Tamiya menyatakan bahwa kedua keluarga motor tersebut tidak dapat dipertukarkan. Gunakan lencana tata letak di samping setiap motor untuk memeriksanya.",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Belum tentu. Pada RPM motor dan rasio roda gigi yang sama, diameter yang lebih besar memberikan perhitungan kecepatan yang lebih tinggi karena satu putaran roda mencakup lebih banyak permukaan tanah. Dalam balapan sebenarnya, ban yang lebih besar juga memuat motor lebih banyak, menaikkan pusat gravitasi dan mengubah akselerasi. Ini mungkin membantu di lintasan lurus yang panjang di mana motor dapat menariknya; itu mungkin merugikan pada kursus teknis. Panduan pengaturan Tamiya menjelaskannya secara sederhana: diameter yang lebih kecil mendukung akselerasi, yang lebih besar meningkatkan kecepatan tertinggi.",
     "Official Tamiya pages": "Halaman resmi Tamiya",
-    "Official range: 2.4–3.0 V": "Kisaran resmi: 2,4–3,0 V",
     "One balance.": "Satu keseimbangan.",
     "One click away.": "Satu klik saja.",
     "Open navigation menu": "Buka menu navigasi",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "Garis dasar resmi Tamiya",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Enam pilihan. Satu pembacaan langsung. Mulailah dengan kombinasi cepat, lalu ubah satu bagian dan lihat apa yang bergerak. Setiap hasil disimpan ke URL halaman sehingga Anda dapat membagikan pengaturan yang tepat.",
     "Browse the Tamiya parts behind the bench. Press": "Telusuri bagian Tamiya di belakang bangku cadangan. Tekan",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "pada kartu apa pun yang diizinkan untuk memasangnya dan kembali ke kalkulator. Untuk rute yang lebih cepat, tekan"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "pada kartu apa pun yang diizinkan untuk memasangnya dan kembali ke kalkulator. Untuk rute yang lebih cepat, tekan",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "Nilai 2,4–3,0 V · simulasikan hingga 3,2 V",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Untuk motor preset, RPM diinterpolasi secara linier antara angka 2,4 V dan 3,0 V yang diterbitkan Tamiya. Di atas 3,0 V hingga 3,2 V, kemiringan yang sama diekstrapolasi untuk perbandingan teoretis saja — ini bukan peringkat resmi Tamiya. Gunakan harga terendah untuk perkiraan konservatif."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Kalkulator penyetelan Tamiya & panduan lapangan",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "Bukan untuk {0}",
     "gear.notFit": "Tidak untuk sasis ini",
     "gear.fitNote": "Set perlengkapan resmi untuk {0}. Rasio berwarna abu-abu tidak cocok dengan sasis ini.",
-    "motor.photoAlt": "Foto resmi produk Tamiya {0}"
+    "motor.photoAlt": "Foto resmi produk Tamiya {0}",
+    "tire.stockOnly": "Stock Class / B-Max hanya mengizinkan set ban resmi Tamiya. Diameter khusus tersedia di Kelas Terbuka.",
+    "toast.tireForClass": "Set ban resmi hanya di Stock Class / B-Max. Ban disetel ke {0}.",
+    "voltage.over": "Kisaran nilai di atas · diekstrapolasi",
+    "hero.noteOver": "di {0} V · mengekstrapolasi peringkat di atas",
+    "warning.overVoltage": "Di atas rentang 3,0 V yang diterbitkan Tamiya: ini adalah ekstrapolasi teoretis. Tegangan berlebih dapat menyebabkan panas berlebih atau merusak motor; peraturan balapan resmi mungkin tidak mengizinkannya.",
+    "worked.noteOver": "Pada {0} V, kalkulator mengekstrapolasi rpm {1} di luar titik akhir 3,0 V yang diterbitkan Tamiya menggunakan kemiringan yang sama. Perlakukan ini sebagai perbandingan teoretis saja — ini bukan penilaian resmi."
   },
   "data": {
     "motors": {

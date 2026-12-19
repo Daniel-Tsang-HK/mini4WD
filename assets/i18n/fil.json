@@ -52,7 +52,6 @@
     "Footer navigation": "Pag-navigate sa footer",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "Para sa 26 mm na gulong: π × 26 ≈ 81.7 mm ng paglalakbay sa bawat rebolusyon ng gulong, sa pag-aakalang isang matibay, walang madulas na gulong.",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Para sa isang hindi nakalistang motor. Ang RPM ay pinaliit sa proporsyon sa boltahe mula 2.4–3.0 V; 1,000–60,000 rpm.",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Para sa mga preset na motor, ang RPM ay linearly interpolated sa pagitan ng Tamiya's published 2.4 V at 3.0 V figures. Gamitin ang mababang dulo para sa isang konserbatibong pagtatantya.",
     "Formula 01": "Formula 01",
     "Fresh pair of alkalines": "Sariwang pares ng alkalines",
     "Fresh supply, ideal drivetrain": "Sariwang supply, perpektong drivetrain",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "Hindi. Ang mga Mini 4WD PRO na motor ay mga double-shaft na motor na ginawa para sa MS, MA at ME chassis, na direktang nagtutulak sa harap at likurang mga gulong. Ang mga karaniwang Mini 4WD na motor ay single-shaft at nagtutulak sa propeller shaft. Ang mga pahina ng produkto ng Tamiya ay nagsasaad na ang dalawang pamilya ng motor ay hindi mapapalitan. Gamitin ang layout badge sa tabi ng bawat motor para suriin.",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Hindi naman kailangan. Sa parehong motor RPM at gear ratio, ang mas malaking diameter ay nagbibigay ng mas mataas na kalkuladong bilis dahil ang isang pagliko ng gulong ay sumasakop sa mas maraming lupa. Sa isang tunay na pagtakbo, ang mas malaking gulong ay naglo-load din sa motor nang higit pa, nagpapataas ng sentro ng grabidad at nagbabago ng acceleration. Maaaring makatulong ito sa isang mahabang tuwid kung saan maaaring hilahin ito ng motor; maaaring masakit sa isang teknikal na kurso. Inilalagay ito ng gabay sa pag-setup ng Tamiya nang simple: ang mas maliliit na diameter ay pinapaboran ang acceleration, ang mas malaki ay nagpapalakas ng pinakamataas na bilis.",
     "Official Tamiya pages": "Mga opisyal na pahina ng Tamiya",
-    "Official range: 2.4–3.0 V": "Opisyal na saklaw: 2.4–3.0 V",
     "One balance.": "Isang balanse.",
     "One click away.": "Isang click lang.",
     "Open navigation menu": "Buksan ang menu ng nabigasyon",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "Opisyal na baseline ng Tamiya",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Anim na pagpipilian. Isang live na pagbabasa. Magsimula sa isang mabilis na kumbinasyon, pagkatapos ay baguhin ang isang bahagi at tingnan kung ano ang gumagalaw. Ang bawat resulta ay nai-save sa URL ng pahina upang maibahagi mo ang eksaktong setup.",
     "Browse the Tamiya parts behind the bench. Press": "I-browse ang mga bahagi ng Tamiya sa likod ng bangko. Pindutin",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "sa anumang pinahihintulutang card upang magkasya ito at tumalon pabalik sa calculator. Para sa mas mabilis na ruta, pindutin"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "sa anumang pinahihintulutang card upang magkasya ito at tumalon pabalik sa calculator. Para sa mas mabilis na ruta, pindutin",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "Na-rate na 2.4–3.0 V · gayahin sa 3.2 V",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Para sa mga preset na motor, ang RPM ay linearly interpolated sa pagitan ng na-publish na 2.4 V at 3.0 V na figure ng Tamiya. Sa itaas ng 3.0 V hanggang 3.2 V, ang parehong slope ay extrapolated para sa teoretikal na paghahambing lamang - ito ay hindi isang opisyal na rating ng Tamiya. Gamitin ang mababang dulo para sa isang konserbatibong pagtatantya."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "Hindi para sa {0}",
     "gear.notFit": "Hindi para sa chassis na ito",
     "gear.fitNote": "Mga opisyal na set ng gear para sa {0}. Ang mga gray na ratio ay hindi akma sa chassis na ito.",
-    "motor.photoAlt": "Opisyal na larawan ng produkto ng Tamiya ng {0}"
+    "motor.photoAlt": "Opisyal na larawan ng produkto ng Tamiya ng {0}",
+    "tire.stockOnly": "Pinapayagan ng Stock Class / B-Max ang mga opisyal na set ng gulong ng Tamiya. Available ang custom na diameter sa Open Class.",
+    "toast.tireForClass": "Opisyal na mga set ng gulong lamang sa Stock Class / B-Max. Itinakda ang gulong sa {0}.",
+    "voltage.over": "Mas mataas sa na-rate na hanay · extrapolated",
+    "hero.noteOver": "sa {0} V · extrapolated sa itaas ng rating",
+    "warning.overVoltage": "Sa itaas ng na-publish na 3.0 V range ng Tamiya: ito ay isang teoretikal na extrapolation. Ang sobrang boltahe ay maaaring mag-overheat o makapinsala sa isang motor; Maaaring hindi ito payagan ng mga opisyal na tuntunin sa lahi.",
+    "worked.noteOver": "Sa {0} V, ine-extrapolate ng calculator ang {1} rpm na lampas sa na-publish na 3.0 V na endpoint ng Tamiya gamit ang parehong slope. Tratuhin ito bilang isang teoretikal na paghahambing lamang — hindi ito isang opisyal na rating."
   },
   "data": {
     "motors": {

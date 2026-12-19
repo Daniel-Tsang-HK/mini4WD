@@ -52,7 +52,6 @@
     "Footer navigation": "页脚导航",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "对于 26 毫米轮胎： π × 26 ≈ 车轮每转一圈的行程为 81.7 毫米（假设轮胎为刚性防滑）。",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "对于未列出的电机。 RPM 与电压成比例缩放，范围为 2.4–3.0 V； 1,000–60,000 转/分。",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "对于预设电机，RPM 在Tamiya公布的 2.4 V 和 3.0 V 数字之间线性插值。使用低端进行保守估计。",
     "Formula 01": "方程式01",
     "Fresh pair of alkalines": "新鲜的一对碱性物质",
     "Fresh supply, ideal drivetrain": "供电稳定，理想传动",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "不会。Mini 4WD PRO 电机是专为 MS、MA 和 ME 底盘打造的双轴电机，直接驱动前轮和后轮。标准 Mini 4WD 电机为单轴，通过传动轴驱动。Tamiya的产品页面指出，这两个电机系列不可互换。使用每个电机旁边的布局标志进行检查。",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "不一定。在相同的电机转速和齿轮比下，直径越大，计算出的速度越高，因为车轮一转覆盖的地面越多。在实际运行中，较大的轮胎也会给电机带来更多负载，提高重心并改变加速度。在电机可以拉动的长直道上，它可能会有所帮助；在技​​术赛道上可能反而不利。Tamiya的设置指南很简单：较小的直径有利于加速，较大的直径可以提高最高速度。",
     "Official Tamiya pages": "Tamiya官方页面",
-    "Official range: 2.4–3.0 V": "官方范围：2.4–3.0 V",
     "One balance.": "一种平衡。",
     "One click away.": "一按即用。",
     "Open navigation menu": "打开导航菜单",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "Tamiya 官方基准",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "六种选择。一份实时读数。从快速组合开始，然后更改单个零件，看看会发生什么变化。每个结果都会保存到页面 URL，以便您可以共享确切的设置。",
     "Browse the Tamiya parts behind the bench. Press": "浏览工作台背后的 Tamiya 零件。在合规卡片上按",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "即可装入并跳回计算器。想更快，请按"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "即可装入并跳回计算器。想更快，请按",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "额定 2.4–3.0 V · 可模拟至 3.2 V",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "预设电机的转速在 Tamiya 公布的 2.4 V 至 3.0 V 数据之间线性内插。3.0 V 以上至 3.2 V 则以同一斜率外推，仅作理论比较，并非 Tamiya 官方额定值。保守估算请使用低电压端。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驱车调校计算器与实战指南",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "不适用于 {0}",
     "gear.notFit": "不适用于此底盘",
     "gear.fitNote": "{0} 的官方齿轮组。灰色齿轮比不适用于此底盘。",
-    "motor.photoAlt": "{0} 的 Tamiya 官方产品图片"
+    "motor.photoAlt": "{0} 的 Tamiya 官方产品图片",
+    "tire.stockOnly": "Stock Class / B-Max 只可使用 Tamiya 官方轮胎组；自定义直径仅限 Open Class。",
+    "toast.tireForClass": "Stock Class / B-Max 只可使用官方轮胎组。已将轮胎设为 {0}。",
+    "voltage.over": "超出额定范围 · 外推估算",
+    "hero.noteOver": "在 {0} V · 超出额定值外推",
+    "warning.overVoltage": "已超出 Tamiya 公布的 3.0 V 范围：此为理论外推值。过高电压可能使电机过热或损坏；官方赛事规则亦可能不允许。",
+    "worked.noteOver": "在 {0} V，计算器按同一斜率外推至 {1} rpm，超出 Tamiya 公布的 3.0 V 端点。此数字仅供理论比较，并非官方额定值。"
   },
   "data": {
     "motors": {

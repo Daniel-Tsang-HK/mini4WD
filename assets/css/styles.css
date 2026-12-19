@@ -999,6 +999,7 @@ kbd {
 .tire-option input:checked + .tire-box .tire-size small, .tire-option input:checked + .tire-box .tire-shape { color: var(--ink); }
 .tire-brief { margin: 10px 1px 0; color: var(--ink-soft); font-size: .67rem; font-weight: 500; line-height: 1.58; }
 .tire-brief strong { color: var(--ink); font-weight: 800; }
+.tire-rule-note { margin: 0 0 6px; color: var(--berry); font-size: .68rem; font-weight: 800; line-height: 1.5; }
 
 .voltage-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; margin-bottom: 9px; }
 #voltage-value { font-family: var(--font-display); font-size: 2.25rem; font-weight: 900; line-height: .9; letter-spacing: .015em; font-variant-numeric: tabular-nums; }

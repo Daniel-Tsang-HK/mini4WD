@@ -52,7 +52,6 @@
     "Footer navigation": "Điều hướng chân trang",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "Đối với lốp 26 mm: π × 26 ≈ 81,7 mm hành trình trên mỗi vòng quay bánh xe, giả sử lốp cứng, không trơn trượt.",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Đối với một động cơ chưa được liệt kê. RPM được điều chỉnh theo tỷ lệ điện áp từ 2,4–3,0 V; 1.000–60.000 vòng/phút.",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Đối với các động cơ cài sẵn, RPM được nội suy tuyến tính giữa các số liệu 2,4 V và 3,0 V được Tamiya công bố. Sử dụng mức thấp nhất để ước tính thận trọng.",
     "Formula 01": "Công thức 01",
     "Fresh pair of alkalines": "Cặp kiềm tươi",
     "Fresh supply, ideal drivetrain": "Nguồn cung cấp mới, hệ thống truyền động lý tưởng",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "Không. Động cơ Mini 4WD PRO là động cơ trục đôi được chế tạo cho khung gầm MS, MA và ME, dẫn động trực tiếp đến bánh trước và bánh sau. Động cơ Mini 4WD tiêu chuẩn là loại động cơ một trục và dẫn động qua trục các đăng. Các trang sản phẩm của Tamiya nói rằng hai dòng động cơ này không thể thay thế cho nhau. Sử dụng huy hiệu bố trí bên cạnh mỗi động cơ để kiểm tra.",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Không nhất thiết phải như vậy. Ở cùng tốc độ RPM và tỷ số truyền của động cơ, đường kính lớn hơn sẽ cho tốc độ tính toán cao hơn vì một vòng quay của một bánh xe sẽ bao phủ nhiều mặt đất hơn. Khi chạy thực tế, lốp lớn hơn cũng tải động cơ nhiều hơn, nâng trọng tâm và thay đổi khả năng tăng tốc. Nó có thể hữu ích trên một đoạn đường dài nơi động cơ có thể kéo nó; nó có thể gây tổn thương trong một khóa học kỹ thuật. Hướng dẫn thiết lập của Tamiya nói một cách đơn giản: đường kính nhỏ hơn giúp tăng tốc, đường kính lớn hơn giúp tăng tốc độ tối đa.",
     "Official Tamiya pages": "Trang Tamiya chính thức",
-    "Official range: 2.4–3.0 V": "Phạm vi chính thức: 2,4–3,0 V",
     "One balance.": "Một sự cân bằng.",
     "One click away.": "Chỉ cần một cú nhấp chuột.",
     "Open navigation menu": "Mở menu điều hướng",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "Đường cơ sở chính thức của Tamiya",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Sáu sự lựa chọn. Một bài đọc trực tiếp. Bắt đầu với sự kết hợp nhanh chóng, sau đó thay đổi một phần duy nhất và xem phần nào chuyển động. Mọi kết quả đều được lưu vào URL trang để bạn có thể chia sẻ thiết lập chính xác.",
     "Browse the Tamiya parts behind the bench. Press": "Duyệt qua các bộ phận Tamiya phía sau băng ghế. Nhấn",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "trên bất kỳ thẻ được phép nào để vừa với nó và quay trở lại máy tính. Để có lộ trình nhanh hơn, hãy nhấn"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "trên bất kỳ thẻ được phép nào để vừa với nó và quay trở lại máy tính. Để có lộ trình nhanh hơn, hãy nhấn",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "Định mức 2,4–3,0 V · mô phỏng đến 3,2 V",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Đối với các động cơ cài sẵn, RPM được nội suy tuyến tính giữa các số liệu 2,4 V và 3,0 V đã công bố của Tamiya. Trên 3,0 V đến 3,2 V, độ dốc tương tự chỉ được ngoại suy để so sánh về mặt lý thuyết - đây không phải là xếp hạng chính thức của Tamiya. Sử dụng mức thấp nhất để ước tính thận trọng."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "Không dành cho {0}",
     "gear.notFit": "Không dành cho khung gầm này",
     "gear.fitNote": "Bộ bánh răng chính thức dành cho {0}. Tỷ lệ màu xám không phù hợp với khung này.",
-    "motor.photoAlt": "Ảnh sản phẩm Tamiya chính thức của {0}"
+    "motor.photoAlt": "Ảnh sản phẩm Tamiya chính thức của {0}",
+    "tire.stockOnly": "Stock Class / B-Max chỉ cho phép sử dụng bộ lốp chính thức của Tamiya. Đường kính tùy chỉnh có sẵn trong Open Class.",
+    "toast.tireForClass": "Bộ lốp chính hãng chỉ có ở Stock Class/B-Max. Lốp được đặt thành {0}.",
+    "voltage.over": "Trên phạm vi đánh giá · ngoại suy",
+    "hero.noteOver": "tại {0} V · ngoại suy trên mức xếp hạng",
+    "warning.overVoltage": "Trên phạm vi 3.0 V được công bố của Tamiya: đây là phép ngoại suy lý thuyết. Quá điện áp có thể làm động cơ quá nóng hoặc hư hỏng; quy tắc chủng tộc chính thức có thể không cho phép điều đó.",
+    "worked.noteOver": "Tại {0} V, máy tính sẽ ngoại suy vòng/phút {1} vượt quá điểm cuối 3.0 V đã công bố của Tamiya bằng cách sử dụng cùng một độ dốc. Hãy coi đây chỉ là so sánh lý thuyết - nó không phải là xếp hạng chính thức."
   },
   "data": {
     "motors": {

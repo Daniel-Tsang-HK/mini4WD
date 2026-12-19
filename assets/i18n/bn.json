@@ -52,7 +52,6 @@
     "Footer navigation": "ফুটার নেভিগেশন",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "একটি 26 মিমি টায়ারের জন্য: π × 26 ≈ 81.7 মিমি ভ্রমণ প্রতি চাকা বিপ্লব, একটি অনমনীয়, নো-স্লিপ টায়ার অনুমান করে।",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "একটি তালিকাবিহীন মোটর জন্য. RPM 2.4-3.0 V থেকে ভোল্টেজের অনুপাতে মাপানো হয়; 1,000–60,000 rpm।",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "পূর্বনির্ধারিত মোটরগুলির জন্য, RPM তামিয়ার প্রকাশিত 2.4 V এবং 3.0 V পরিসংখ্যানগুলির মধ্যে রৈখিকভাবে প্রসারিত হয়। একটি রক্ষণশীল অনুমানের জন্য নিম্ন প্রান্ত ব্যবহার করুন.",
     "Formula 01": "সূত্র 01",
     "Fresh pair of alkalines": "ক্ষারীয় তাজা জোড়া",
     "Fresh supply, ideal drivetrain": "তাজা সরবরাহ, আদর্শ ড্রাইভট্রেন",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "নং Mini 4WD PRO মোটর হল MS, MA এবং ME চ্যাসিসের জন্য তৈরি ডাবল-শ্যাফ্ট মোটর, যা সরাসরি সামনের এবং পিছনের চাকা চালায়। স্ট্যান্ডার্ড Mini 4WD মোটরগুলি একক-শ্যাফ্ট এবং প্রোপেলার শ্যাফ্টের মাধ্যমে চালিত হয়। তামিয়ার পণ্যের পাতায় বলা হয়েছে যে দুটি মোটর পরিবার বিনিময়যোগ্য নয়। চেক করতে প্রতিটি মোটরের পাশে লেআউট ব্যাজ ব্যবহার করুন।",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "অগত্যা নয়। একই মোটর RPM এবং গিয়ার অনুপাতে, একটি বৃহত্তর ব্যাস একটি উচ্চ গণনা করা গতি দেয় কারণ একটি চাকা ঘোরানো আরও স্থল জুড়ে। সত্যিকারের দৌড়ে, বড় টায়ারও মোটরকে বেশি লোড করে, মাধ্যাকর্ষণ কেন্দ্র বাড়ায় এবং ত্বরণ পরিবর্তন করে। এটি একটি দীর্ঘ সোজা যেখানে মোটর এটি টানতে পারে সাহায্য করতে পারে; এটি একটি প্রযুক্তিগত কোর্সে আঘাত করতে পারে। তামিয়ার সেটআপ গাইড এটিকে সহজভাবে বলে: ছোট ব্যাস ত্বরণের পক্ষে, বড় ব্যাস সর্বোচ্চ গতি বাড়ায়।",
     "Official Tamiya pages": "অফিসিয়াল তামিয়া পেজ",
-    "Official range: 2.4–3.0 V": "অফিসিয়াল রেঞ্জ: 2.4-3.0 V",
     "One balance.": "এক ব্যালেন্স।",
     "One click away.": "এক ক্লিক দূরে.",
     "Open navigation menu": "নেভিগেশন মেনু খুলুন",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "সরকারী Tamiya বেসলাইন",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "ছয়টি পছন্দ। এক লাইভ পড়া. একটি দ্রুত সংমিশ্রণ দিয়ে শুরু করুন, তারপর একটি একক অংশ পরিবর্তন করুন এবং দেখুন কি চলে। প্রতিটি ফলাফল পৃষ্ঠা URL-এ সংরক্ষিত হয় যাতে আপনি সঠিক সেটআপ শেয়ার করতে পারেন।",
     "Browse the Tamiya parts behind the bench. Press": "বেঞ্চের পিছনে তামিয়া অংশগুলি ব্রাউজ করুন। চাপুন",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "যে কোনো অনুমোদিত কার্ডে ফিট করে ক্যালকুলেটরে ফিরে যান। একটি দ্রুত পথের জন্য, আঘাত করুন"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "যে কোনো অনুমোদিত কার্ডে ফিট করে ক্যালকুলেটরে ফিরে যান। একটি দ্রুত পথের জন্য, আঘাত করুন",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "রেট 2.4–3.0 V · 3.2 V তে অনুকরণ করা হয়েছে",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "পূর্বনির্ধারিত মোটরগুলির জন্য, RPM তামিয়ার প্রকাশিত 2.4 V এবং 3.0 V পরিসংখ্যানগুলির মধ্যে রৈখিকভাবে বিচ্ছুরিত হয়। 3.0 V থেকে 3.2 V পর্যন্ত, একই ঢাল শুধুমাত্র তাত্ত্বিক তুলনার জন্য এক্সট্রাপোলেট করা হয় — এটি একটি অফিসিয়াল তামিয়া রেটিং নয়। একটি রক্ষণশীল অনুমানের জন্য নিম্ন প্রান্ত ব্যবহার করুন."
   },
   "ui": {
     "meta.title": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "{0} এর জন্য নয়",
     "gear.notFit": "এই চ্যাসিসের জন্য নয়",
     "gear.fitNote": "{0} এর জন্য অফিসিয়াল গিয়ার সেট। ধূসর অনুপাত এই চ্যাসিসের সাথে খাপ খায় না।",
-    "motor.photoAlt": "{0} এর অফিসিয়াল তামিয়া পণ্যের ছবি"
+    "motor.photoAlt": "{0} এর অফিসিয়াল তামিয়া পণ্যের ছবি",
+    "tire.stockOnly": "স্টক ক্লাস / বি-ম্যাক্স শুধুমাত্র তামিয়া অফিসিয়াল টায়ার সেটের অনুমতি দেয়। কাস্টম ব্যাস ওপেন ক্লাসে পাওয়া যায়।",
+    "toast.tireForClass": "অফিসিয়াল টায়ার সেট শুধুমাত্র স্টক ক্লাস / বি-ম্যাক্সে। টায়ার {0} এ সেট করা হয়েছে।",
+    "voltage.over": "উপরে রেট করা পরিসীমা · এক্সট্রাপোলেটেড",
+    "hero.noteOver": "{0} V · রেটিং উপরে এক্সট্রাপোলেটেড",
+    "warning.overVoltage": "তামিয়ার প্রকাশিত 3.0 V রেঞ্জের উপরে: এটি একটি তাত্ত্বিক এক্সট্রাপোলেশন। ওভার-ভোল্টেজ একটি মোটরকে অতিরিক্ত গরম বা ক্ষতি করতে পারে; অফিসিয়াল রেস নিয়ম এটি অনুমতি নাও পারে.",
+    "worked.noteOver": "{0} V এ ক্যালকুলেটরটি একই ঢাল ব্যবহার করে তামিয়ার প্রকাশিত 3.0 V শেষ পয়েন্টের বাইরে {1} rpm এক্সট্রাপোলেট করে। এটিকে শুধুমাত্র একটি তাত্ত্বিক তুলনা হিসাবে বিবেচনা করুন - এটি একটি অফিসিয়াল রেটিং নয়৷"
   },
   "data": {
     "motors": {

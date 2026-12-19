@@ -52,7 +52,6 @@
     "Footer navigation": "Footer navigation",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.",
     "Formula 01": "Formula 01",
     "Fresh pair of alkalines": "Fresh pair of alkalines",
     "Fresh supply, ideal drivetrain": "Fresh supply, ideal drivetrain",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.",
     "Official Tamiya pages": "Official Tamiya pages",
-    "Official range: 2.4–3.0 V": "Official range: 2.4–3.0 V",
     "One balance.": "One balance.",
     "One click away.": "One click away.",
     "Open navigation menu": "Open navigation menu",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "Official Tamiya baseline",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.",
     "Browse the Tamiya parts behind the bench. Press": "Browse the Tamiya parts behind the bench. Press",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "on any permitted card to fit it and jump back to the calculator. For a faster route, hit"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "on any permitted card to fit it and jump back to the calculator. For a faster route, hit",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "Rated 2.4–3.0 V · simulate to 3.2 V",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "Not for {0}",
     "gear.notFit": "Not for this chassis",
     "gear.fitNote": "Official gear sets for {0}. Greyed ratios do not fit this chassis.",
-    "motor.photoAlt": "Official Tamiya product photo of {0}"
+    "motor.photoAlt": "Official Tamiya product photo of {0}",
+    "tire.stockOnly": "Stock Class / B-Max allows Tamiya official tire sets only. Custom diameter is available in Open Class.",
+    "toast.tireForClass": "Official tire sets only in Stock Class / B-Max. Tire set to {0}.",
+    "voltage.over": "Above rated range · extrapolated",
+    "hero.noteOver": "at {0} V · extrapolated above rating",
+    "warning.overVoltage": "Above Tamiya’s published 3.0 V range: this is a theoretical extrapolation. Over-voltage can overheat or damage a motor; official race rules may not allow it.",
+    "worked.noteOver": "At {0} V the calculator extrapolates {1} rpm beyond Tamiya’s published 3.0 V endpoint using the same slope. Treat this as a theoretical comparison only — it is not an official rating."
   },
   "data": {
     "motors": {

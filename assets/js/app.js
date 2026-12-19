@@ -133,7 +133,9 @@ function activeTire() {
 function motorRpmAt(motor, voltage) {
   if (motor.custom) return motor.rpm[1] * (voltage / 3.0);
   const t = clamp((voltage - 2.4) / (3.0 - 2.4), 0, 1);
-  return motor.rpm[0] + (motor.rpm[1] - motor.rpm[0]) * t;
+  let rpm = motor.rpm[0] + (motor.rpm[1] - motor.rpm[0]) * t;
+  if (voltage > 3.0) rpm += (motor.rpm[1] - motor.rpm[0]) * ((voltage - 3.0) / 0.6);
+  return rpm;
 }
 
 /** km/h = (motor rpm / gear ratio) × π × tire diameter (mm) × 0.00006 */
@@ -287,7 +289,7 @@ function renderTireChoices() {
       <span class="tire-shape">${esc(t('custom.freeRange'))}</span>
     </span>
   </label>`;
-  $('#tire-options').innerHTML = localizedTires().map(tireOptionHtml).join('') + custom;
+  $('#tire-options').innerHTML = localizedTires().map(tireOptionHtml).join('') + (state.raceClass === 'open' ? custom : '');
 }
 
 function renderRatioBarShell() {
@@ -313,7 +315,15 @@ function normalizeChassisAndMotor() {
     state.gear = defaultGearForChassis(chassis);
     gearChanged = true;
   }
-  return { motorChanged, gearChanged };
+  let tireChanged = false;
+  if (state.tire === 'custom' && state.raceClass !== 'open') {
+    state.tire = DEFAULTS.tire;
+    tireChanged = true;
+  } else if (state.tire !== 'custom' && !tireMap.has(state.tire)) {
+    state.tire = DEFAULTS.tire;
+    tireChanged = true;
+  }
+  return { motorChanged, gearChanged, tireChanged };
 }
 
 /* ────────────────────────────── sync controls from state ────────────────────────────── */
@@ -384,14 +394,16 @@ function renderMotorBrief(motor) {
     ${motor.raceNote ? `<p class="motor-race-note">${esc(t('note.raceRestricted'))}</p>` : ''}`;
 }
 function renderTireBrief(tire) {
+  const stockNote = state.raceClass === 'stock' ? `<p class="tire-rule-note">${esc(t('tire.stockOnly'))}</p>` : '';
   if (tire.custom) {
-    tireBrief.innerHTML = `<strong>${esc(t('custom.tire'))}:</strong> ${esc(t('tire.briefCustom', { 0: trimNum(tire.diameter) }))}`;
+    tireBrief.innerHTML = `${stockNote}<strong>${esc(t('custom.tire'))}:</strong> ${esc(t('tire.briefCustom', { 0: trimNum(tire.diameter) }))}`;
     return;
   }
-  tireBrief.innerHTML = `<strong>${esc(tire.name)} · ${esc(t('value.item', { 0: tire.item }))}:</strong> ${esc(tire.summary)} <span aria-hidden="true">${esc(t('tire.briefNominal', { 0: trimNum(tire.diameter) }))}</span>`;
+  tireBrief.innerHTML = `${stockNote}<strong>${esc(tire.name)} · ${esc(t('value.item', { 0: tire.item }))}:</strong> ${esc(tire.summary)} <span aria-hidden="true">${esc(t('tire.briefNominal', { 0: trimNum(tire.diameter) }))}</span>`;
 }
 
 const voltageCopy = (value) => {
+  if (value > 3.001) return t('voltage.over');
   if (value >= 2.95) return t('voltage.top');
   if (value >= 2.75) return t('voltage.midHigh');
   if (value >= 2.55) return t('voltage.midLow');
@@ -456,9 +468,9 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   const label = unitLabel();
   const displayText = display.toFixed(1);
   const motorRpm24 = motorRpmAt(motor, 2.4);
-  const motorRpm30 = motorRpmAt(motor, 3.0);
+  const motorRpm32 = motorRpmAt(motor, 3.2);
   const lowSpeed = speedForUnit(speedKmh(motorRpm24, gear.ratio, tire.diameter));
-  const highSpeed = speedForUnit(speedKmh(motorRpm30, gear.ratio, tire.diameter));
+  const highSpeed = speedForUnit(speedKmh(motorRpm32, gear.ratio, tire.diameter));
   const canAnimate = animate && hasRendered;
 
   // Headline output
@@ -519,6 +531,7 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   renderTireBrief(tire);
   const warnings = [];
   if (motor.raceNote) warnings.push(t('note.raceRestricted'));
+  if (state.voltage > 3.001) warnings.push(t('warning.overVoltage'));
   const warningEl = $('#result-warning');
   if (warnings.length) {
     warningEl.hidden = false;
@@ -533,7 +546,7 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   syncCustomVisibility();
 
   // Voltage visuals
-  const pct = clamp(((state.voltage - 2.4) / 0.6) * 100, 0, 100);
+  const pct = clamp(((state.voltage - 2.4) / 0.8) * 100, 0, 100);
   voltageInput.style.setProperty('--voltage-pct', `${pct}%`);
   voltageOutput.textContent = `${state.voltage.toFixed(1)} V`;
   voltageNote.textContent = voltageCopy(state.voltage);
@@ -541,7 +554,7 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   // Hero art & quick setups
   animateNumber($('#hero-motor-rpm'), rpm, (value) => fmtInt(value), canAnimate);
   const heroMotorNote = $('#hero-motor-note');
-  if (heroMotorNote) heroMotorNote.textContent = t('hero.note', { 0: state.voltage.toFixed(2) });
+  if (heroMotorNote) heroMotorNote.textContent = t(state.voltage > 3.001 ? 'hero.noteOver' : 'hero.note', { 0: state.voltage.toFixed(2) });
   animateNumber($('#hero-wheel-rpm'), wheelRpm, (value) => fmtInt(value), canAnimate);
   $('#hero-gear-label').textContent = t('hero.gearLabel', { 0: gear.label });
   for (const button of $$('.quick-btn', quickSetups)) {
@@ -567,6 +580,10 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   if (motor.custom) {
     $('#worked-example-note').textContent = t('worked.noteCustom', {
       0: fmtInt(state.customRpm), 1: state.voltage.toFixed(2), 2: fmtInt(rpm),
+    });
+  } else if (state.voltage > 3.001) {
+    $('#worked-example-note').textContent = t('worked.noteOver', {
+      0: state.voltage.toFixed(2), 1: fmtInt(rpm),
     });
   } else if (state.voltage >= 2.999) {
     $('#worked-example-note').textContent = t('worked.noteTop', {
@@ -637,7 +654,7 @@ function readStateFromUrl() {
   }
   const vRaw = params.get('v');
   const vParam = vRaw === null ? NaN : Number(vRaw);
-  if (Number.isFinite(vParam)) state.voltage = clamp(Math.round(vParam * 20) / 20, 2.4, 3.0);
+  if (Number.isFinite(vParam)) state.voltage = clamp(Math.round(vParam * 20) / 20, 2.4, 3.2);
   if (params.get('unit') === 'mph') state.unit = 'mph';
   // A visitor can edit the URL by hand. Never allow a single-shaft / double-shaft
   // mismatch: derive a chassis for old links, or pick that chassis's default motor.
@@ -729,6 +746,10 @@ function applyPreset(kind, id, { scroll = true } = {}) {
     }
     showToast(t('toast.gearLoaded', { 0: gearMap.get(id).label }));
   } else if (kind === 'tire' && (tireMap.has(id) || id === 'custom')) {
+    if (id === 'custom' && state.raceClass !== 'open') {
+      showToast(t('tire.stockOnly'));
+      return;
+    }
     state.tire = id;
     syncControls();
     updateAndCommit();
@@ -786,13 +807,19 @@ setupForm.addEventListener('change', (event) => {
   if (target.name === 'race-class') {
     if (!RACE_CLASSES.includes(target.value)) return;
     state.raceClass = target.value;
-    normalizeChassisAndMotor();
+    const changes = normalizeChassisAndMotor();
     renderGearChoices();
+    renderTireChoices();
     populateMotorSelect();
     syncControls();
     updateAndCommit();
     renderLibrary(activeLibraryTab);
-    showToast(t('toast.classChanged', { 0: t(`class.${state.raceClass}`) }));
+    let message = t('toast.classChanged', { 0: t(`class.${state.raceClass}`) });
+    if (changes.tireChanged) {
+      if (!/[.!?。！？]$/.test(message)) message += '.';
+      message += ` ${t('toast.tireForClass', { 0: activeTire().name })}`;
+    }
+    showToast(message);
     return;
   }
   if (target === chassisSelect) {
@@ -848,6 +875,11 @@ setupForm.addEventListener('change', (event) => {
     return;
   }
   if (target.name === 'tire') {
+    if (target.value === 'custom' && state.raceClass !== 'open') {
+      syncControls();
+      showToast(t('tire.stockOnly'));
+      return;
+    }
     state.tire = target.value;
     syncCustomVisibility();
     if (state.tire === 'custom') validateCustomDiameter();
@@ -883,7 +915,7 @@ customDiameter.addEventListener('blur', () => {
 });
 
 voltageInput.addEventListener('input', () => {
-  const value = clamp(parseFloat(voltageInput.value), 2.4, 3.0);
+  const value = clamp(parseFloat(voltageInput.value), 2.4, 3.2);
   if (!Number.isFinite(value)) return;
   state.voltage = Math.round(value * 20) / 20;
   updateAndCommit();
@@ -1140,6 +1172,10 @@ function openFaq(id) {
 
 function openGuide(guide) {
   if (guide.id === 'guide-custom') {
+    if (state.raceClass !== 'open') {
+      showToast(t('tire.stockOnly'));
+      return;
+    }
     state.tire = 'custom';
     syncControls();
     updateAndCommit();
@@ -1398,6 +1434,7 @@ function runSearch() {
     .filter(({ item }) => {
       if (item.kind === 'motor') return isMotorAllowed(motorMap.get(item.id));
       if (item.kind === 'gear') return isGearFit(item.id);
+      if (item.id === 'guide-custom' && state.raceClass !== 'open') return false;
       return true;
     });
   const limits = { motor: 6, gear: 5, tire: 5, guide: 4 };
@@ -1855,6 +1892,7 @@ async function boot() {
     if (nextLanguage && nextLanguage.code !== currentLocale) {
       setCurrentLanguage(nextLanguage.code, { animate: false, updateUrl: false });
     } else {
+      renderTireChoices();
       renderGearChoices();
       populateMotorSelect();
       syncControls();

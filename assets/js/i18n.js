@@ -121,6 +121,7 @@ export const EN_UI = {
 
   'tire.briefCustom': '{0} mm outer diameter. Tamiya\'s official race rules allow 22–35 mm; double-check your event\'s class and width rule too.',
   'tire.briefNominal': 'Official nominal outer diameter: {0} mm.',
+  'tire.stockOnly': 'Stock Class / B-Max allows Tamiya official tire sets only. Custom diameter is available in Open Class.',
 
   'toast.customMotor': 'Custom motor loaded — enter its RPM at 3.0 V',
   'toast.motorLoaded': '{0} loaded into the bench',
@@ -132,6 +133,7 @@ export const EN_UI = {
   'toast.gearForChassis': 'Gear set to {0} to fit {1}.',
   'toast.gearNotFit': '{0} does not fit {1}.',
   'toast.motorNotPermitted': '{0} is not on Tamiya’s official permitted motor list.',
+  'toast.tireForClass': 'Official tire sets only in Stock Class / B-Max. Tire set to {0}.',
   'toast.chassisChanged': '{0} selected. Motor set to {1}.',
   'toast.chassisForMotor': '{0} selected to match {1}.',
   'toast.reset': 'Default setup restored',
@@ -150,6 +152,7 @@ export const EN_UI = {
   'error.customDiameterRange': 'Keep the outer diameter between 22 and 35 mm.',
 
   'voltage.top': 'Top of rated range',
+  'voltage.over': 'Above rated range · extrapolated',
   'voltage.midHigh': 'Mid-to-high rated voltage',
   'voltage.midLow': 'Mid-to-low rated voltage',
   'voltage.low': 'Bottom of rated range',
@@ -164,6 +167,8 @@ export const EN_UI = {
   'result.ratioAriaSelected': '{0} gear ratio — {1} {2}. Currently selected.',
   'result.announce': '{0} {1} theoretical speed at {2} volts. {3} wheel rpm.',
   'hero.note': 'at {0} V · recommended load',
+  'hero.noteOver': 'at {0} V · extrapolated above rating',
+  'warning.overVoltage': 'Above Tamiya’s published 3.0 V range: this is a theoretical extrapolation. Over-voltage can overheat or damage a motor; official race rules may not allow it.',
   'hero.gearLabel': '{0} gear',
 
   'worked.line': '{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h',
@@ -172,6 +177,7 @@ export const EN_UI = {
   'worked.noteBottom': 'Tamiya\'s official {0} range is {1}–{2} rpm at 2.4–3.0 V (recommended load). This is the conservative 2.4 V end.',
   'worked.noteInterpolated': 'At {0} V, the calculator interpolates {1} rpm between Tamiya\'s official {2} endpoints: {3} rpm at 2.4 V and {4} rpm at 3.0 V.',
   'worked.noteCustom': 'Custom motor: {0} rpm rated at 3.0 V, scaled in proportion to voltage. At {1} V the estimate is {2} rpm.',
+  'worked.noteOver': 'At {0} V the calculator extrapolates {1} rpm beyond Tamiya’s published 3.0 V endpoint using the same slope. Treat this as a theoretical comparison only — it is not an official rating.',
 
   'copy.header': 'Mini 4WD Lab — theoretical setup',
   'copy.class': 'Class: {0}',

@@ -52,7 +52,6 @@
     "Footer navigation": "フッターナビゲーション",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "26 mm タイヤの場合: 剛性があり、滑りのないタイヤを想定すると、ホイール 1 回転あたりの移動量は π × 26 ≈ 81.7 mm となります。",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "リストにないモーターの場合。 RPM は 2.4 ～ 3.0 V の電圧に比例して調整されます。 1,000 ～ 60,000 rpm。",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "プリセットモーターの場合、RPM はTamiyaが公開している 2.4 V と 3.0 V の数値の間で線形補間されます。控えめな見積もりには下限を使用してください。",
     "Formula 01": "フォーミュラ01",
     "Fresh pair of alkalines": "新鮮なアルカリのペア",
     "Fresh supply, ideal drivetrain": "新鮮な供給、理想的なドライブトレイン",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "ミニ四駆PROモーターは、MS・MA・MEシャーシ用に開発されたダブルシャフトモーターで、前輪と後輪をダイレクトに駆動します。一般的なミニ四駆のモーターは一軸でプロペラシャフトを介して駆動します。Tamiyaの製品ページには、2 つのモーター ファミリは互換性がないと記載されています。各モーターの横にあるレイアウト バッジを使用して確認してください。",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "必ずしもそうとは限りません。同じモーター RPM とギア比では、直径が大きいほど、1 つの車輪の回転でより多くの地面をカバーできるため、より高い計算速度が得られます。実際の走行では、タイヤが大きくなるとモーターへの負荷も大きくなり、重心が高くなり加速度が変化します。モーターが牽引する長いストレートでは役立つかもしれません。テクニカルコースでは痛むかもしれません。Tamiyaのセットアップガイドは、それを簡単に説明しています。直径が小さいほど加速に有利であり、直径が大きいほど最高速度が向上します。",
     "Official Tamiya pages": "Tamiya公式ページ",
-    "Official range: 2.4–3.0 V": "公式範囲: 2.4 ～ 3.0 V",
     "One balance.": "ひとつのバランス。",
     "One click away.": "ワンクリックで。",
     "Open navigation menu": "ナビゲーションメニューを開く",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "タミヤ公式基準",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "6 つの選択肢。ライブ読み上げが 1 つあります。まずは簡単な組み合わせから始めて、次に 1 つのパーツを変更して何が動くかを確認してください。すべての結果はページ URL に保存されるため、正確な設定を共有できます。",
     "Browse the Tamiya parts behind the bench. Press": "ベンチの後ろの Tamiya パーツを見る。許可されたカードの",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "ボタンを押してベンチに読み込み、計算機に戻ります。すばやく探すには"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "ボタンを押してベンチに読み込み、計算機に戻ります。すばやく探すには",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "定格 2.4–3.0 V · 3.2 V までシミュレーション可",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "プリセットモーターの回転数は、Tamiya 公表の 2.4 V～3.0 V の数値間を線形補間します。3.0 V 超～3.2 V は同じ傾きで外挿した理論比較用の値で、Tamiya の公式定格ではありません。保守的な見積もりには低電圧側を使用してください。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — タミヤ ミニ四駆チューニング計算機＆フィールドガイド",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "{0} 非対応",
     "gear.notFit": "このシャーシ非対応",
     "gear.fitNote": "{0} の公式ギヤセット。灰色のギヤ比はこのシャーシに適合しません。",
-    "motor.photoAlt": "{0} のタミヤ公式製品画像"
+    "motor.photoAlt": "{0} のタミヤ公式製品画像",
+    "tire.stockOnly": "ストッククラス / B-Max ではタミヤ公式タイヤセットのみ使用できます。カスタム直径はオープンクラスのみです。",
+    "toast.tireForClass": "ストッククラス / B-Max は公式タイヤセットのみです。タイヤを {0} に設定しました。",
+    "voltage.over": "定格範囲超 · 外挿値",
+    "hero.noteOver": "{0} V · 定格超過の外挿値",
+    "warning.overVoltage": "タミヤ公表の 3.0 V 範囲を超えています。これは理論上の外挿値です。過電圧はモーターの過熱や故障の原因になり、公式レース規則で認められない場合があります。",
+    "worked.noteOver": "{0} V では、計算機が 2.4～3.0 V と同じ傾きで Tamiya 公表の 3.0 V 端点を超えて {1} rpm に外挿しています。理論比較用の値であり、公式定格ではありません。"
   },
   "data": {
     "motors": {

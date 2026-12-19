@@ -52,7 +52,6 @@
     "Footer navigation": "การนำทางส่วนท้าย",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "สำหรับยางขนาด 26 มม.: π × 26 data 81.7 มม. ระยะเคลื่อนที่ต่อรอบการหมุนล้อ สมมติว่าเป็นยางแข็งและไม่ลื่น",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "สำหรับมอเตอร์ที่ไม่อยู่ในรายการ RPM ถูกปรับขนาดตามสัดส่วนแรงดันไฟฟ้าตั้งแต่ 2.4–3.0 V; 1,000–60,000 รอบต่อนาที",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "สำหรับมอเตอร์ที่ตั้งไว้ล่วงหน้า RPM จะถูกสอดแทรกเชิงเส้นตรงระหว่างตัวเลข 2.4 V และ 3.0 V ที่เผยแพร่ของ Tamiya ใช้จุดต่ำสุดสำหรับการประมาณการแบบระมัดระวัง",
     "Formula 01": "สูตร 01",
     "Fresh pair of alkalines": "อัลคาไลน์สดคู่",
     "Fresh supply, ideal drivetrain": "อุปทานสดใหม่ ระบบขับเคลื่อนในอุดมคติ",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "ไม่ มอเตอร์ Mini 4WD PRO เป็นมอเตอร์เพลาคู่ที่สร้างขึ้นสำหรับแชสซี MS, MA และ ME ซึ่งขับเคลื่อนล้อหน้าและล้อหลังโดยตรง มอเตอร์มาตรฐาน Mini 4WD เป็นแบบเพลาเดี่ยวและขับเคลื่อนผ่านเพลาใบพัด หน้าผลิตภัณฑ์ของ Tamiya ระบุว่ามอเตอร์ทั้งสองตระกูลไม่สามารถใช้แทนกันได้ ใช้ป้ายเค้าโครงข้างมอเตอร์แต่ละตัวเพื่อตรวจสอบ",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "ไม่จำเป็น. ที่ RPM ของมอเตอร์และอัตราทดเกียร์เท่ากัน เส้นผ่านศูนย์กลางที่ใหญ่กว่าจะให้ความเร็วที่คำนวณได้สูงขึ้น เนื่องจากการเลี้ยวล้อหนึ่งครั้งครอบคลุมพื้นที่มากกว่า ในการวิ่งจริง ยางที่ใหญ่กว่าก็จะรับน้ำหนักมอเตอร์ได้มากขึ้น จุดศูนย์ถ่วงเพิ่มขึ้น และเปลี่ยนการเร่งความเร็ว อาจช่วยได้ในทางตรงยาวซึ่งมอเตอร์สามารถดึงได้ มันอาจจะเจ็บในหลักสูตรทางเทคนิค คู่มือการตั้งค่าของ Tamiya อธิบายง่ายๆ ก็คือ: เส้นผ่านศูนย์กลางที่เล็กกว่าจะช่วยให้เร่งความเร็วได้ ส่วนเส้นผ่านศูนย์กลางที่ใหญ่กว่าจะช่วยเพิ่มความเร็วสูงสุด",
     "Official Tamiya pages": "หน้าอย่างเป็นทางการของทามิย่า",
-    "Official range: 2.4–3.0 V": "ระยะอย่างเป็นทางการ: 2.4–3.0 V",
     "One balance.": "หนึ่งยอด",
     "One click away.": "เพียงคลิกเดียว",
     "Open navigation menu": "เปิดเมนูการนำทาง",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "ข้อมูลพื้นฐานอย่างเป็นทางการของ Tamiya",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "หกทางเลือก การอ่านสดหนึ่งครั้ง เริ่มต้นด้วยการผสมผสานอย่างรวดเร็ว จากนั้นเปลี่ยนชิ้นส่วนเดียวและดูว่ามีอะไรเคลื่อนไหวบ้าง ผลลัพธ์ทุกรายการจะถูกบันทึกลงใน URL ของหน้า เพื่อให้คุณสามารถแชร์การตั้งค่าที่แน่นอนได้",
     "Browse the Tamiya parts behind the bench. Press": "เรียกดูชิ้นส่วน Tamiya ที่อยู่ด้านหลังม้านั่ง กด",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "บนการ์ดที่ได้รับอนุญาตเพื่อใส่ให้พอดีแล้วกระโดดกลับไปที่เครื่องคิดเลข หากต้องการเส้นทางที่เร็วกว่าให้กด"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "บนการ์ดที่ได้รับอนุญาตเพื่อใส่ให้พอดีแล้วกระโดดกลับไปที่เครื่องคิดเลข หากต้องการเส้นทางที่เร็วกว่าให้กด",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "พิกัด 2.4–3.0 V · จำลองเป็น 3.2 V",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. ใช้จุดต่ำสุดสำหรับการประมาณการแบบระมัดระวัง"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — เครื่องคิดเลขปรับแต่ง Tamiya และคู่มือภาคสนาม",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "ไม่ใช่สำหรับ {0}",
     "gear.notFit": "ไม่ใช่สำหรับแชสซีนี้",
     "gear.fitNote": "ชุดเกียร์อย่างเป็นทางการสำหรับ {0}. อัตราส่วนสีเทาไม่เหมาะกับแชสซีนี้",
-    "motor.photoAlt": "ภาพผลิตภัณฑ์ Tamiya อย่างเป็นทางการของ {0}"
+    "motor.photoAlt": "ภาพผลิตภัณฑ์ Tamiya อย่างเป็นทางการของ {0}",
+    "tire.stockOnly": "Stock Class / B-Max อนุญาตให้ใช้ชุดยางอย่างเป็นทางการของ Tamiya เท่านั้น เส้นผ่านศูนย์กลางแบบกำหนดเองมีอยู่ใน Open Class",
+    "toast.tireForClass": "ชุดยางอย่างเป็นทางการเฉพาะใน Stock Class / B-Max ยางตั้งเป็น {0}.",
+    "voltage.over": "สูงกว่าช่วงพิกัด · คาดการณ์",
+    "hero.noteOver": "ที่ {0} V · คาดการณ์ไว้เหนือระดับ",
+    "warning.overVoltage": "เหนือกว่าช่วง 3.0 V ที่เผยแพร่ของ Tamiya: นี่เป็นการคาดการณ์ทางทฤษฎี แรงดันไฟฟ้าเกินอาจทำให้มอเตอร์ร้อนเกินไปหรือเสียหายได้ กฎการแข่งขันอย่างเป็นทางการอาจไม่อนุญาต",
+    "worked.noteOver": "ที่ {0} V เครื่องคิดเลขจะคาดการณ์ {1} rpm เกินกว่าจุดสิ้นสุด 3.0 V ที่ Tamiya เผยแพร่โดยใช้ความชันเดียวกัน ให้ถือว่าเป็นการเปรียบเทียบทางทฤษฎีเท่านั้น ไม่ใช่การจัดอันดับอย่างเป็นทางการ"
   },
   "data": {
     "motors": {

@@ -52,7 +52,6 @@
     "Footer navigation": "फ़ुटर नेविगेशन",
     "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "26 मिमी टायर के लिए: π × 26 ≈ 81.7 मिमी प्रति पहिया क्रांति, एक कठोर, बिना पर्ची वाला टायर मानते हुए।",
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "एक असूचीबद्ध मोटर के लिए. आरपीएम को 2.4-3.0 वी के वोल्टेज के अनुपात में मापा जाता है; 1,000-60,000 आरपीएम।",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "प्रीसेट मोटरों के लिए, आरपीएम को तामिया के प्रकाशित 2.4 वी और 3.0 वी आंकड़ों के बीच रैखिक रूप से प्रक्षेपित किया जाता है। रूढ़िवादी अनुमान के लिए निम्न अंत का उपयोग करें।",
     "Formula 01": "फॉर्मूला 01",
     "Fresh pair of alkalines": "क्षार की ताज़ा जोड़ी",
     "Fresh supply, ideal drivetrain": "ताजा आपूर्ति, आदर्श ड्राइवट्रेन",
@@ -92,7 +91,6 @@
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "नंबर Mini 4WD PRO मोटर MS, MA और ME चेसिस के लिए बनाई गई डबल-शाफ्ट मोटर हैं, जो आगे और पीछे के पहियों को सीधे चलाती हैं। मानक Mini 4WD मोटर एकल-शाफ्ट हैं और प्रोपेलर शाफ्ट के माध्यम से चलती हैं। तामिया के उत्पाद पृष्ठ बताते हैं कि दो मोटर परिवार विनिमेय नहीं हैं। जाँच करने के लिए प्रत्येक मोटर के पास लेआउट बैज का उपयोग करें।",
     "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "जरूरी नहीं. समान मोटर आरपीएम और गियर अनुपात पर, एक बड़ा व्यास उच्च गणना गति देता है क्योंकि एक पहिया मोड़ अधिक जमीन को कवर करता है। वास्तविक दौड़ में, बड़ा टायर मोटर पर अधिक भार डालता है, गुरुत्वाकर्षण का केंद्र बढ़ाता है और त्वरण को बदलता है। यह एक लंबी सीधी रेखा पर मदद कर सकता है जहां मोटर इसे खींच सकती है; इससे तकनीकी पाठ्यक्रम पर असर पड़ सकता है। तामिया की सेटअप गाइड इसे सरलता से कहती है: छोटे व्यास त्वरण को बढ़ावा देते हैं, बड़े व्यास शीर्ष गति को बढ़ावा देते हैं।",
     "Official Tamiya pages": "आधिकारिक तामिया पृष्ठ",
-    "Official range: 2.4–3.0 V": "आधिकारिक सीमा: 2.4-3.0 वी",
     "One balance.": "एक संतुलन.",
     "One click away.": "एक क्लिक दूर.",
     "Open navigation menu": "नेविगेशन मेनू खोलें",
@@ -211,7 +209,9 @@
     "Official Tamiya baseline": "आधिकारिक तामिया बेसलाइन",
     "Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "छह विकल्प. एक लाइव रीडआउट. त्वरित संयोजन से शुरुआत करें, फिर एक भाग बदलें और देखें कि क्या होता है। प्रत्येक परिणाम पृष्ठ URL में सहेजा जाता है ताकि आप सटीक सेटअप साझा कर सकें।",
     "Browse the Tamiya parts behind the bench. Press": "बेंच के पीछे तामिया भागों को ब्राउज़ करें। प्रेस",
-    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "इसे फिट करने के लिए किसी भी अनुमत कार्ड पर वापस जाएं और कैलकुलेटर पर वापस जाएं। तेज़ मार्ग के लिए, हिट करें"
+    "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "इसे फिट करने के लिए किसी भी अनुमत कार्ड पर वापस जाएं और कैलकुलेटर पर वापस जाएं। तेज़ मार्ग के लिए, हिट करें",
+    "Rated 2.4–3.0 V · simulate to 3.2 V": "रेटेड 2.4-3.0 वी · 3.2 वी का अनुकरण करें",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "प्रीसेट मोटरों के लिए, आरपीएम को तामिया के प्रकाशित 2.4 वी और 3.0 वी आंकड़ों के बीच रैखिक रूप से प्रक्षेपित किया जाता है। 3.0 वी से ऊपर 3.2 वी तक, समान ढलान को केवल सैद्धांतिक तुलना के लिए एक्सट्रपलेशन किया जाता है - यह आधिकारिक तामिया रेटिंग नहीं है। रूढ़िवादी अनुमान के लिए निम्न अंत का उपयोग करें।"
   },
   "ui": {
     "meta.title": "Mini 4WD लैब - तामिया ट्यूनिंग कैलकुलेटर और फील्ड गाइड",
@@ -385,7 +385,13 @@
     "library.gearNotFit": "{0} के लिए नहीं",
     "gear.notFit": "इस चेसिस के लिए नहीं",
     "gear.fitNote": "{0} के लिए आधिकारिक गियर सेट। ग्रे रंग का अनुपात इस चेसिस में फिट नहीं बैठता है।",
-    "motor.photoAlt": "{0} की आधिकारिक तामिया उत्पाद तस्वीर"
+    "motor.photoAlt": "{0} की आधिकारिक तामिया उत्पाद तस्वीर",
+    "tire.stockOnly": "स्टॉक क्लास/बी-मैक्स केवल तामिया के आधिकारिक टायर सेट की अनुमति देता है। कस्टम व्यास ओपन क्लास में उपलब्ध है।",
+    "toast.tireForClass": "आधिकारिक टायर सेट केवल स्टॉक क्लास/बी-मैक्स में। टायर को {0} पर सेट किया गया।",
+    "voltage.over": "उपरोक्त रेटेड रेंज · एक्सट्रपोलेटेड",
+    "hero.noteOver": "{0} V पर · रेटिंग से ऊपर एक्सट्रपलेशन किया गया",
+    "warning.overVoltage": "तामिया की प्रकाशित 3.0 वी रेंज के ऊपर: यह एक सैद्धांतिक एक्सट्रपलेशन है। ओवर-वोल्टेज मोटर को ज़्यादा गरम कर सकता है या ख़राब कर सकता है; आधिकारिक दौड़ नियम इसकी अनुमति नहीं दे सकते।",
+    "worked.noteOver": "{0} V पर कैलकुलेटर उसी ढलान का उपयोग करके तामिया के प्रकाशित 3.0 V समापन बिंदु से परे {1} आरपीएम को एक्सट्रपलेशन करता है। इसे केवल सैद्धांतिक तुलना मानें - यह कोई आधिकारिक रेटिंग नहीं है।"
   },
   "data": {
     "motors": {
