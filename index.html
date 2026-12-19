@@ -165,7 +165,7 @@
             <p class="kicker"><span>01</span> The tune bench</p>
             <h2 id="tune-title">Build a setup.<br><em>Watch it spin.</em></h2>
           </div>
-          <p class="section-intro">Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.</p>
+          <p class="section-intro">Six choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.</p>
         </div>
 
         <div class="quick-setups" role="group" aria-label="Starting setups">
@@ -175,10 +175,23 @@
 
         <div class="bench">
           <form class="control-card reveal" id="setup-form" novalidate aria-label="Tamiya Mini 4WD setup calculator">
+            <!-- Competition class -->
+            <div class="control-step class-step">
+              <div class="step-head">
+                <div class="step-title"><span class="step-no">01</span><span id="class-label">Competition class</span></div>
+                <span class="step-hint">Official Tamiya baseline</span>
+              </div>
+              <fieldset class="choice-fieldset" aria-labelledby="class-label">
+                <legend class="visually-hidden">Competition class</legend>
+                <div class="class-grid" id="class-options"></div>
+              </fieldset>
+              <p class="class-brief" id="class-brief"></p>
+            </div>
+
             <!-- Chassis -->
             <div class="control-step chassis-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">01</span><label for="chassis-select">Chassis</label></div>
+                <div class="step-title"><span class="step-no">02</span><label for="chassis-select">Chassis</label></div>
                 <span class="step-hint">Sets the motor shaft type</span>
               </div>
               <div class="select-wrap">
@@ -191,7 +204,7 @@
             <!-- Motor -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">02</span><label for="motor-select">Motor</label></div>
+                <div class="step-title"><span class="step-no">03</span><label for="motor-select">Motor</label></div>
                 <span class="step-hint">Compatible motors only</span>
               </div>
               <div class="select-wrap">
@@ -213,7 +226,7 @@
             <!-- Gears -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">03</span><span id="gear-label">Gear ratio</span></div>
+                <div class="step-title"><span class="step-no">04</span><span id="gear-label">Gear ratio</span></div>
                 <span class="step-hint">Motor turns per wheel turn</span>
               </div>
               <fieldset class="choice-fieldset">
@@ -228,7 +241,7 @@
             <!-- Tires -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">04</span><span id="tire-label">Tire set</span></div>
+                <div class="step-title"><span class="step-no">05</span><span id="tire-label">Tire set</span></div>
                 <span class="step-hint">Outer diameter sets the rollout</span>
               </div>
               <fieldset class="choice-fieldset">
@@ -250,7 +263,7 @@
             <!-- Voltage -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">05</span><label for="voltage">Supply voltage</label></div>
+                <div class="step-title"><span class="step-no">06</span><label for="voltage">Supply voltage</label></div>
                 <span class="step-hint">Official range: 2.4–3.0 V</span>
               </div>
               <div class="voltage-wrap">
@@ -506,7 +519,7 @@
             <p class="kicker"><span>04</span> The parts cabinet</p>
             <h2 id="library-title">Every part.<br><em>One click away.</em></h2>
           </div>
-          <p class="section-intro">Browse the loadable Tamiya parts behind the bench. Press <strong>Use</strong> on any card to fit it and jump back to the calculator. For a faster route, hit <kbd>Ctrl K</kbd> and search by part, item number or characteristic.</p>
+          <p class="section-intro">Browse the Tamiya parts behind the bench. Press <strong>Use</strong> on any permitted card to fit it and jump back to the calculator. For a faster route, hit <kbd>Ctrl K</kbd> and search by part, item number or characteristic.</p>
         </div>
 
         <div class="library-shell reveal">

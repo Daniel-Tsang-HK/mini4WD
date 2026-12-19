@@ -240,6 +240,63 @@ export const CHASSIS = [
 ];
 export const DEFAULT_CHASSIS_BY_LAYOUT = { standard: 'super-xx', pro: 'ma' };
 export const DEFAULT_MOTOR_BY_LAYOUT = { standard: 'hyper-dash-3', pro: 'hyper-dash-pro' };
+export const RACE_CLASSES = ['open', 'stock'];
+
+/* Official baseline checked against Tamiya's English and Japanese regulations
+ * (Stock Class added Dec 2025; latest listed revisions May 2026). Both classes
+ * use the same official motor list and tire dimensions; Stock/B-Max tightens
+ * modifications rather than the parts modelled by this calculator. */
+export const OFFICIAL_MOTOR_NOTE = 'not-permitted';
+
+/* Ratio compatibility from Tamiya's official Gear Ratio Matching List.
+ * Ratios not listed for a chassis are treated as unavailable. */
+export const GEAR_FIT = {
+  'type-1': ['6.4', '11.2'],
+  'type-2': ['4', '4.2', '5'],
+  'type-3': ['6.4', '8.75', '11.2'],
+  'type-4': ['4', '4.2', '5'],
+  'zero': ['3.5', '4', '4.2', '5'],
+  'fm': ['4', '4.2', '5'],
+  'type-5': ['3.5', '4', '4.2', '5'],
+  'super-1': ['3.5', '4', '4.2', '5'],
+  'super-ii': ['3.5', '3.7', '4', '4.2', '5'],
+  'super-fm': ['3.5', '4', '4.2', '5'],
+  'super-tz': ['3.5', '3.7', '4', '4.2', '5'],
+  'super-x': ['3.5', '3.7', '4', '4.2', '5'],
+  'super-xx': ['3.5', '3.7', '4', '4.2', '5'],
+  'vs': ['3.5', '3.7', '4', '4.2', '5'],
+  'super-tz-x': ['3.5', '3.7', '4', '4.2', '5'],
+  'ar': ['3.5', '3.7', '4', '4.2', '5'],
+  'fm-a': ['3.5', '3.7', '4', '4.2', '5'],
+  'vz': ['3.5', '3.7', '4', '4.2', '5'],
+  'ms': ['3.5', '3.7', '4'],
+  'ma': ['3.5', '3.7', '4'],
+  'me': ['3.5', '3.7', '4'],
+};
+
+/* Counter/spur gear colour references from Tamiya's official matching chart.
+ * PRO MS/MA/ME sets use different gear codes and colours for the same ratios. */
+export const GEAR_COLOR_VARIANTS = {
+  '3.5': {
+    standard: [{ code: 'G17', colorName: 'Light blue', color: '#9bcfdf' }, { code: 'G18', colorName: 'Yellow', color: '#f4da3e' }],
+    pro: [{ code: 'G21', colorName: 'Green', color: '#45b86b' }, { code: 'G22', colorName: 'Pink', color: '#f1a4c1' }],
+    special15132: [{ code: '15132', colorName: 'Mustard', color: '#d6b143' }, { code: '15132', colorName: 'Mustard', color: '#d6b143' }],
+    special15187: [{ code: '15187', colorName: 'Light grey', color: '#c9cdcf' }, { code: '15187', colorName: 'Light grey', color: '#c9cdcf' }],
+  },
+  '3.7': {
+    standard: [{ code: 'G24', colorName: 'Green', color: '#45b86b' }, { code: 'G18', colorName: 'Yellow', color: '#f4da3e' }],
+    pro: [{ code: 'G23', colorName: 'Yellow', color: '#f4da3e' }, { code: 'G22', colorName: 'Pink', color: '#f1a4c1' }],
+  },
+  '4': {
+    standard: [{ code: 'G14', colorName: 'Black', color: '#292624' }, { code: 'G11', colorName: 'Light brown', color: '#d4bea4' }],
+    pro: [{ code: 'G19', colorName: 'Blue', color: '#2f7fc3' }, { code: 'G20', colorName: 'Orange', color: '#ed9337' }],
+  },
+  '4.2': { standard: [{ code: 'G9', colorName: 'Red', color: '#d63036' }, { code: 'G11', colorName: 'Light brown', color: '#d4bea4' }] },
+  '5': { standard: [{ code: 'G10', colorName: 'Blue', color: '#2f77be' }, { code: 'G6', colorName: 'Yellow-green', color: '#97c34a' }] },
+  '6.4': { standard: [{ code: 'G5', colorName: 'Grey', color: '#a9acad' }, { code: 'G3', colorName: 'Green', color: '#409f63' }] },
+  '8.75': { standard: [{ code: 'G7', colorName: 'Pink', color: '#e6a2c2' }, { code: 'G6', colorName: 'Yellow-green', color: '#97c34a' }] },
+  '11.2': { standard: [{ code: 'G4', colorName: 'Yellow', color: '#f4da3e' }, { code: 'G3', colorName: 'Green', color: '#409f63' }] },
+};
 
 export const GEARS = [
   {
@@ -293,7 +350,7 @@ export const GEARS = [
     label: '6.4 : 1',
     tag: 'Legacy torque',
     group: 'legacy',
-    gears: '',
+    gears: 'Counter G5 · Spur G3',
     summary: 'An early-chassis ratio. Lower wheel speed and stronger multiplication of motor torque.',
   },
   {
@@ -302,7 +359,7 @@ export const GEARS = [
     label: '8.75 : 1',
     tag: 'Legacy torque',
     group: 'legacy',
-    gears: '',
+    gears: 'Counter G7 · Spur G6',
     summary: 'A very short early-chassis ratio for low-speed, torque-heavy setups.',
   },
   {
@@ -311,7 +368,7 @@ export const GEARS = [
     label: '11.2 : 1',
     tag: 'Legacy torque',
     group: 'legacy',
-    gears: '',
+    gears: 'Counter G4 · Spur G3',
     summary: 'The shortest ratio on the official matching chart. Highest torque multiplication and lowest wheel speed.',
   },
 ];
@@ -423,6 +480,7 @@ export const QUICK_SETUPS = [
 ];
 
 export const DEFAULTS = {
+  raceClass: 'open',
   chassis: 'super-xx',
   motor: 'hyper-dash-3',
   gear: '3.5',

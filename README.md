@@ -9,17 +9,19 @@
 ## What is inside
 
 - **A real Mini 4WD hero** — the comic illustration has been replaced by a full-colour photograph of a tuned Tamiya Mini 4WD racing car with carbon-fibre plates, red fittings and pink tires.
-- **Tune bench** — 15 Tamiya motors (single-shaft standard and double-shaft PRO), 8 gear ratios and 5 official tire sets, plus a custom RPM and a custom 22–35 mm tire diameter. Results update live for motor RPM, wheel RPM, theoretical speed in km/h or mph, and the 2.4–3.0 V voltage window.
-- **Chassis-aware motor filter** — choose from 21 Tamiya chassis in the new Chassis step. MS, MA and ME are PRO double-shaft chassis; the standard single-shaft options include FM-A, AR, Super XX, Super-II, VZ, VS and the earlier chassis families. The motor list is locked to the matching shaft layout, switching chassis automatically pairs a compatible motor, and library, search, quick-setup and shared-URL loads all enforce the same rule. A custom motor follows the selected chassis's shaft type.
+- **Tune bench** — 15 Tamiya motors (single-shaft standard and double-shaft PRO), 8 gear ratios and 5 official tire sets, plus a custom measured 22–35 mm tire diameter. Results update live for motor RPM, wheel RPM, theoretical speed in km/h or mph, and the 2.4–3.0 V voltage window.
+- **Official competition classes** — the first bench step offers **Open Class** and **Stock Class / B-Max**. Motor eligibility follows Tamiya's official list: Ultra-Dash, Plasma-Dash and arbitrary custom RPMs are locked. Stock/B-Max follows the same published motor list and tire dimensions (Tamiya's FAQ confirms Dash motors are allowed); its difference is the tighter modification rules, which are explained in the class brief. Event organisers can still vary local rules.
+- **Chassis-aware motor and gear filter** — choose from 21 Tamiya chassis. MS, MA and ME are PRO double-shaft chassis; the standard single-shaft options include FM-A, AR, Super XX, Super-II, VZ, VS and earlier chassis families. Motors are locked to the matching shaft layout, and the eight gear ratios are filtered against Tamiya's official Gear Ratio Matching List for the selected chassis. Switching chassis automatically repairs an incompatible motor or gear and explains what changed. Library, search, quick-setup and shared-URL loads enforce the same rules.
+- **True Tamiya gear colours and motor photos** — every enabled gear option shows a detailed counter/spur gear pair coloured to the official matching chart (for example G17 light blue + G18 yellow, PRO G21 green + G22 pink). The Parts cabinet shows the real Tamiya product photograph for all 15 motors, alongside official item numbers and specs. Disabled parts are clearly marked.
 - **12 languages with automatic adaptation** — English, 日本語, 繁體中文, 简体中文, 한국어, ไทย, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu, Filipino, हिन्दी and বাংলা. The page follows `navigator.languages` on first visit, remembers the visitor's choice, accepts `?lang=ja`-style shared links, and includes the same globe chooser beside search on desktop and mobile.
-- **Real responsive interface** — layouts are tuned for PC, tablet and phones down to 320 px: a full desktop nav, compact tablet header, mobile menu with its own language button, two-column mobile chooser and a photo hero that reflows without horizontal scrolling.
+- **Real responsive interface** — layouts are tuned for PC, tablet and phones down to 320 px: a full desktop nav, compact tablet header, the same globe language pill beside search on every screen, a two-column mobile chooser and a photo hero that reflows without horizontal scrolling.
 - **Carbon-black accents on a fresh light canvas** — the photo sits in a carbon-dark machined bezel with a moving optical scan; a slow orbital ring sits behind it, the telemetry ticker is a black band with gold type and a travelling glint, and the active ratio row turns into a dark instrument readout. The rest of the page keeps its sun-yellow, tangerine and cream workshop palette.
 - **Interactive motion** — pointer-driven parallax on the hero photo and floating readouts, a click/tap “rev” burst with speed streaks and card wobble, animated number count-up and gauge movement, a light sweep across the result card on each change, a scroll-progress hairline, staggered reveals, hover sheen, a soft result-card pulse, a crossfade when switching language (View Transitions where available) and an animated mobile menu. All motion respects `prefers-reduced-motion`.
 - **Ratio sweep** — one click compares the current motor and tire across every gear ratio on Tamiya's official matching list.
 - **Professional search** — `Ctrl K`, `Cmd K` or `/` opens a keyboard-navigable palette covering motors, gears, tires, item numbers, characteristics and field notes. Search works in the selected language too; try `15542`, `super hard`, `PRO`, `3.5`, `sponge`, `rules`, `ギア比` or `tier`.
-- **Parts cabinet** — a filterable library with official item numbers, specs and a *Use* button that loads the part straight into the bench.
+- **Parts cabinet** — a filterable library with official item numbers, real Tamiya motor photos, specs and a *Use* button that loads a permitted part into the bench. Non-official motors and gears that do not fit the current chassis are visibly locked.
 - **Field notes** — guides to gearing, motor families and chassis compatibility, tire diameter and compounds, plus worked mathematics and assumptions.
-- **Shareable setups** — every change is written into the page URL, including the chassis, motor and language. **Copy setup** copies a human-readable summary and a link to the exact combination.
+- **Shareable setups** — every change is written into the page URL, including the class, chassis, motor, gear and language. **Copy setup** copies a human-readable summary and a link to the exact combination. Edited or legacy URLs with illegal parts are repaired to a compliant configuration on load.
 - **Bright, warm and dependency-free** — the sun-yellow, tangerine, coral and cream design is built with plain HTML, CSS and JavaScript. No framework, no build step, no tracking and no backend. Translation catalogues are bundled as static JSON, so the site never calls a translation service at runtime.
 
 ## How the number is calculated
@@ -34,7 +36,7 @@ speed (km/h) = wheel RPM × π × tire diameter (mm) × 0.00006
 speed (mph)  = speed (km/h) × 0.621371
 ```
 
-Custom motors are scaled proportionally from their rated RPM at 3.0 V.
+Custom-RPM motors are not on Tamiya's official list, so the official-class filter locks that input. The preset calculations above cover the listed motors.
 
 This is a steady-state, rigid-wheel, no-slip estimate using the motor's published RPM at recommended load. It does **not** model acceleration, battery sag, drivetrain losses, motor heat, tire slip or track layout. It is a comparison tool, not a lap-time prediction.
 
@@ -45,11 +47,15 @@ Figures were compiled in December 2026 from official Tamiya material:
 - [Mini 4WD Setup Guide](https://www.tamiya.com/english/mini4wd/setupguide/setupguide.htm) — tuning principles for gearing, motors, tires and setup.
 - [Official Mini 4WD Motor Comparison Guide](https://d7z22c0gz59ng.cloudfront.net/cms/images/stories/mini4eventinfo/guide/motorguide_en.jpg) — RPM, torque and current ranges, standard vs PRO and open-class notes.
 - [Official Mini 4WD Race Regulations](https://www.tamiya.com/english/mini4wd/regulation.htm) — machine, motor and tire rules (English page revised December 2025).
-- [Gear Ratio Matching List](https://d7z22c0gz59ng.cloudfront.net/cms/japan/mini4wd/mini4_regulation/2023_en_gr_table.pdf) — official gear ratios and chassis compatibility.
+- [Stock Class Regulations](https://www.tamiya.com/english/mini4wd/regulation_stockclass.html) and the [Stock Class FAQ](https://tamiya.cn/stock-class-faq/) — stock modification rules; the FAQ confirms Dash motors are allowed. Basic-MAX GP / B-Max uses the same stock-style modification framework.
+- [Official Japanese Race Regulations](https://www.tamiya.com/japan/mini4wd/regulation.html) and the [English regulations](https://www.tamiya.com/english/mini4wd/regulation.htm) — allowed motor list and Official Regulations baseline.
+- [Gear Ratio Matching List](https://d7z22c0gz59ng.cloudfront.net/cms/japan/mini4wd/mini4_regulation/2023_en_gr_table.pdf) and the [official gear matching page](https://tamiya.com/japan/mini4wd/regulation_gear.html) — official gear ratios, chassis compatibility and counter/spur gear colour codes.
 - [Mini 4WD Chassis & Compatible Parts Catalogs](https://tamiya.com/english/cms/mini4wd_chassis_select.html) — chassis families and motor layouts used by the chassis selector (ME, MA, MS are double-shaft PRO; the standard chassis are single-shaft).
 - Individual official product pages for item numbers [15477](https://www.tamiya.com/english/products/15477/index.html), [15484](https://www.tamiya.com/english/products/15484/index.html), [15485](https://www.tamiya.com/english/products/15485/index.html), [15486](https://www.tamiya.com/english/products/15486/index.html) and their siblings; and tire sets [15541](https://www.tamiya.com/english/products/15541/index.html), [15542](https://www.tamiya.com/english/products/15542/index.html), [15534](https://www.tamiya.com/english/products/15534/index.html), [15544](https://www.tamiya.com/english/products/15544/index.html) and [15546](https://www.tamiya.com/english/products/15546/index.html).
 
-Product specifications, names and race rules can change. Some later product pages show revised figures; the app follows the ranges printed in Tamiya's official motor comparison guide. Always check the current official page, the gear-fit chart for your chassis and your event's rules. Tire figures are the nominal outer diameters named in Tamiya's product titles. Actual fitted diameter and legal width depend on wheels, modifications and class. Tire product names, compounds and shapes remain in Tamiya's English product wording; their explanatory notes and all interface copy are localised.
+The rule filter models the parts represented by this calculator: competition class, chassis/motor shaft layout, official motor list, chassis-specific gear ratios and tire diameter. It does not check every scrutineering item (body licensing, width, wheelbase, weight, rollers, mass dampers, modifications or event-specific permits). Always check the current official page, the gear-fit chart for your chassis and your event's rules. Tire figures are the nominal outer diameters named in Tamiya's product titles. Actual fitted diameter and legal width depend on wheels, modifications and class. Tire product names, compounds and shapes remain in Tamiya's English product wording; their explanatory notes and all interface copy are localised.
+
+The 15 motor product photos in `assets/img/motors/` come from Tamiya's official product pages and are used for part identification only; all rights remain with Tamiya. Gear icons are original vector drawings, with counter/spur codes and colours taken from Tamiya's official matching chart.
 
 ### Translation notes
 
@@ -69,7 +75,7 @@ The 12 interface catalogues live in [`assets/i18n`](assets/i18n). Headlines and 
 │   ├── js/i18n.js             Language metadata, browser detection and English UI dictionary
 │   ├── i18n/                  Twelve static locale catalogues (en, ja, zh-Hant, zh-Hans, ko, th, vi, id, ms, fil, hi, bn)
 │   ├── fonts/                 Self-hosted Barlow Condensed, Manrope and DM Mono (OFL)
-│   ├── img/                   Real Mini 4WD hero photo, app icons and 1200×630 social card
+│   ├── img/                   Real Mini 4WD hero photo, official motor product thumbnails, app icons and 1200×630 social card
 │   └── favicon.svg
 ├── site.webmanifest           Installable web-app metadata
 ├── robots.txt · sitemap.xml
