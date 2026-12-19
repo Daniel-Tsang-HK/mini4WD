@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini 4WD Lab — Tamiya tuning calculator & field guide</title>
+  <meta name="description" content="Mix a Tamiya Mini 4WD motor, gear ratio and tire, then see the theoretical speed and wheel RPM instantly. Search the motor, gear and tire library or read the tuning field guide.">
+  <meta name="theme-color" content="#ff8a2a">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mini 4WD Lab — Tune it. Spin it. Compare it.">
+  <meta property="og:description" content="A bright, practical Tamiya Mini 4WD tuning bench: pick a motor, gears and tires, and see the theoretical speed and wheel RPM.">
+  <meta property="og:url" content="https://daniel-tsang-hk.github.io/mini4WD/">
+  <meta property="og:site_name" content="Mini 4WD Lab">
+  <meta property="og:image" content="https://daniel-tsang-hk.github.io/mini4WD/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mini 4WD Lab: Tiny car. Serious physics. A bright orange Mini 4WD car illustrated beside a live tuning readout.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mini 4WD Lab — Tune it. Spin it. Compare it.">
+  <meta name="twitter:description" content="Pick a Tamiya Mini 4WD motor, gear ratio and tire to see theoretical speed and wheel RPM instantly.">
+  <meta name="twitter:image" content="https://daniel-tsang-hk.github.io/mini4WD/assets/img/og-card.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/barlow-condensed-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Mini 4WD Lab — back to top">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#2b1b12"/>
+          <circle cx="24" cy="24" r="16.5" fill="#ff8a2a"/>
+          <circle cx="24" cy="24" r="7.5" fill="#fff8ea"/>
+          <circle cx="24" cy="24" r="3" fill="#2b1b12"/>
+          <path d="M24 3.5v8M44.5 24h-8M24 44.5v-8M3.5 24h8" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">MINI 4WD <em>LAB</em></span>
+          <span class="brand-sub">Tune · calculate · race</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#tune">Tune bench</a>
+        <a href="#the-math">The math</a>
+        <a href="#field-notes">Field notes</a>
+        <a href="#library">Parts cabinet</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-open-search aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search parts and notes" aria-keyshortcuts="Control+K">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <span class="search-trigger-label">Search parts &amp; notes</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="visually-hidden">Open navigation menu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="#tune"><span>01</span> Tune bench</a>
+      <a href="#the-math"><span>02</span> The math</a>
+      <a href="#field-notes"><span>03</span> Field notes</a>
+      <a href="#library"><span>04</span> Parts cabinet</a>
+      <a href="#faq"><span>05</span> Good questions</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <div class="container"><p class="noscript-note"><strong>JavaScript is off.</strong> The tuning bench, search and parts cabinet need JavaScript. You can still read the field guide, formulas and FAQ below.</p></div>
+    </noscript>
+
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Tamiya Mini 4WD · tuning field guide</p>
+          <h1 class="hero-title" id="hero-title">
+            <span>Tiny car.</span>
+            <span>Serious</span>
+            <span class="hero-title-accent">physics<span class="hero-title-dot">.</span></span>
+          </h1>
+          <p class="hero-lede">Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tune">
+              Open the tune bench
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#field-notes">Read the field notes</a>
+          </div>
+          <ul class="hero-facts" aria-label="What is on the bench">
+            <li><strong>15</strong><span>motors</span></li>
+            <li><strong>8</strong><span>gear ratios</span></li>
+            <li><strong>5</strong><span>tire sets</span></li>
+            <li><strong>2.4–3.0</strong><span>volts</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sunburst"></div>
+          <div class="hero-disc"></div>
+          <svg class="hero-track" viewBox="0 0 700 190" preserveAspectRatio="none">
+            <path d="M-30 125 C130 20 250 170 400 92 S640 10 760 80" fill="none" stroke="#2b1b12" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".35"/>
+            <path d="M-20 157 C142 63 270 194 424 124 S632 57 770 119" fill="none" stroke="#fff8ea" stroke-width="4" stroke-dasharray="1 18" stroke-linecap="round" opacity=".9"/>
+          </svg>
+
+          <svg class="hero-car" viewBox="0 0 760 560" role="presentation">
+            <defs>
+              <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd24f"/>
+                <stop offset=".42" stop-color="#ff912b"/>
+                <stop offset="1" stop-color="#ff4d2d"/>
+              </linearGradient>
+              <linearGradient id="carNose" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff7522" stop-opacity="0"/>
+                <stop offset="1" stop-color="#ee3823" stop-opacity=".62"/>
+              </linearGradient>
+              <linearGradient id="carGlass" x1="0" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stop-color="#922e1b"/>
+                <stop offset=".48" stop-color="#5b1c12"/>
+                <stop offset="1" stop-color="#c94227"/>
+              </linearGradient>
+              <linearGradient id="carRim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe987"/>
+                <stop offset="1" stop-color="#ffb332"/>
+              </linearGradient>
+              <linearGradient id="rollerFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe066"/>
+                <stop offset="1" stop-color="#ff8a2a"/>
+              </linearGradient>
+              <g id="wheel-unit">
+                <rect width="136" height="82" rx="24" fill="#2d1c14" stroke="#1d100b" stroke-width="5"/>
+                <path d="M22 15h92M22 67h92" fill="none" stroke="#5a392a" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+                <rect x="26" y="19" width="84" height="44" rx="12" fill="url(#carRim)" stroke="#2d1c14" stroke-width="4"/>
+                <circle cx="68" cy="41" r="11" fill="#2d1c14"/>
+                <circle cx="68" cy="41" r="4.5" fill="#fff3d3"/>
+                <path d="M35 41h18M83 41h18" fill="none" stroke="#2d1c14" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g id="roller-unit">
+                <circle r="23" fill="url(#rollerFill)" stroke="#321c12" stroke-width="4"/>
+                <circle r="11" fill="#ff6a2b" stroke="#321c12" stroke-width="3"/>
+                <circle r="3.4" fill="#fff3d3"/>
+              </g>
+            </defs>
+
+            <g class="hero-car__group" transform="rotate(-7 380 280)">
+              <!-- Speed lines -->
+              <path d="M21 207h77M8 241h105M41 280h64M12 324h88M33 358h74" fill="none" stroke="#fff8ea" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+              <path d="M53 223h55M38 260h78M36 341h62" fill="none" stroke="#ff6a2b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+              <!-- Roller stays -->
+              <rect x="62" y="143" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
+              <rect x="62" y="379" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
+              <rect x="608" y="143" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
+              <rect x="608" y="379" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
+
+              <!-- Chassis plate -->
+              <rect x="108" y="184" width="544" height="192" rx="70" fill="#ffe08a" stroke="#321c12" stroke-width="5"/>
+              <rect x="123" y="199" width="514" height="162" rx="56" fill="none" stroke="#d99a2a" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+
+              <!-- Side pods -->
+              <rect x="252" y="185" width="256" height="27" rx="13.5" fill="#ffd34c" stroke="#321c12" stroke-width="4"/>
+              <rect x="252" y="348" width="256" height="27" rx="13.5" fill="#ffd34c" stroke="#321c12" stroke-width="4"/>
+              <path d="M274 198.5h212M274 361.5h212" fill="none" stroke="#fff8ea" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+
+              <!-- Wheels -->
+              <use href="#wheel-unit" x="118" y="117"/>
+              <use href="#wheel-unit" x="472" y="117"/>
+              <use href="#wheel-unit" x="118" y="365"/>
+              <use href="#wheel-unit" x="472" y="365"/>
+
+              <!-- Rollers -->
+              <use href="#roller-unit" x="82" y="162"/>
+              <use href="#roller-unit" x="82" y="398"/>
+              <use href="#roller-unit" x="678" y="162"/>
+              <use href="#roller-unit" x="678" y="398"/>
+
+              <!-- Body shell -->
+              <path d="M168 222 C245 192 319 181 386 196 C455 190 524 207 607 243 C623 249 632 260 632 280 C632 300 623 311 607 317 C524 353 455 370 386 364 C319 379 245 368 168 338 C147 330 136 307 136 280 C136 253 147 230 168 222Z" fill="url(#carBody)" stroke="#321c12" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M168 338 C245 368 319 379 386 364 C455 370 524 353 607 317 C623 311 632 300 632 280 L632 300 C630 311 621 318 607 323 C524 359 455 377 386 372 C319 388 245 375 168 346 C152 339 142 324 138 306 C144 324 154 333 168 338Z" fill="#a82c18" opacity=".38"/>
+              <path d="M596 247 C613 254 623 264 626 280 C623 296 613 306 596 313 C524 345 455 362 386 357 L386 364 C455 370 524 353 607 317 C623 311 632 300 632 280 C632 260 623 249 607 243Z" fill="url(#carNose)"/>
+
+              <!-- Cream twin stripe -->
+              <path d="M178 246 C265 221 337 216 394 228 C452 221 523 238 600 266" fill="none" stroke="#fff8ea" stroke-width="11" stroke-linecap="round"/>
+              <path d="M178 314 C265 339 337 344 394 332 C452 339 523 322 600 294" fill="none" stroke="#fff8ea" stroke-width="11" stroke-linecap="round"/>
+              <path d="M187 247 C270 227 334 223 386 233" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+
+              <!-- Glossy canopy -->
+              <path d="M293 239 C325 226 376 226 409 239 C430 247 442 262 442 280 C442 298 430 313 409 321 C376 334 325 334 293 321 C270 313 257 298 257 280 C257 262 270 247 293 239Z" fill="url(#carGlass)" stroke="#321c12" stroke-width="5"/>
+              <path d="M292 249 C321 238 357 234 389 242" fill="none" stroke="#ffbc87" stroke-width="6" stroke-linecap="round" opacity=".78"/>
+              <path d="M276 300 C286 311 302 318 323 323" fill="none" stroke="#ff8259" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+              <path d="M386 243 C394 256 399 267 402 280 C399 293 394 304 386 317" fill="none" stroke="#2b140e" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+              <circle cx="355" cy="280" r="3.5" fill="#ffd87a" opacity=".7"/>
+
+              <!-- Race number -->
+              <circle cx="545" cy="280" r="37" fill="#fff8ea" stroke="#321c12" stroke-width="5"/>
+              <circle cx="545" cy="280" r="30" fill="none" stroke="#ffbc55" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+              <text x="545" y="285" text-anchor="middle" font-family="'Barlow Condensed', Impact, sans-serif" font-weight="900" font-style="italic" font-size="53" fill="#2b1b12">04</text>
+
+              <!-- Small livery details -->
+              <rect x="180" y="275" width="28" height="10" rx="5" fill="#fff8ea"/>
+              <rect x="172" y="290" width="43" height="5" rx="2.5" fill="#fff8ea" opacity=".78"/>
+              <path d="M607 261 C613 268 615 274 614 280 C615 286 613 292 607 299" fill="none" stroke="#ffe68c" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+
+              <!-- Fasteners -->
+              <g fill="#fff8ea" stroke="#321c12" stroke-width="2.2">
+                <circle cx="135" cy="221" r="4.5"/><circle cx="135" cy="339" r="4.5"/>
+                <circle cx="624" cy="245" r="4.5"/><circle cx="624" cy="315" r="4.5"/>
+                <circle cx="385" cy="209" r="4"/><circle cx="385" cy="351" r="4"/>
+              </g>
+            </g>
+
+            <!-- Sparkles -->
+            <g fill="#fff8ea">
+              <path d="M109 92c3 18 9 24 26 27-17 3-23 9-26 27-3-18-9-24-26-27 17-3 23-9 26-27Z"/>
+              <path d="M665 103c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17Z" fill="#ffd34c"/>
+              <path d="M703 421c2 10 6 14 15 15-9 2-13 6-15 16-2-10-6-14-15-16 9-1 13-5 15-15Z" fill="#ff6a2b"/>
+            </g>
+          </svg>
+
+          <div class="spec-card spec-card-motor">
+            <span class="spec-card-label">Motor RPM</span>
+            <strong id="hero-motor-rpm">21,200</strong>
+            <small id="hero-motor-note">at 3.0 V · at recommended load</small>
+          </div>
+          <div class="spec-card spec-card-wheel">
+            <span class="spec-card-label">Wheel RPM</span>
+            <strong id="hero-wheel-rpm">6,057</strong>
+            <small id="hero-gear-label">3.5 : 1 gear</small>
+          </div>
+          <div class="hero-sticker"><span>M4</span><small>BENCH TESTED</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Motor RPM</span><i>✦</i><span>Gear ratio</span><i>✦</i><span>Tire diameter</span><i>✦</i><span>Wheel RPM</span><i>✦</i><span>Theoretical speed</span><i>✦</i><span>Compare the combination</span><i>✦</i>
+        <span>Motor RPM</span><i>✦</i><span>Gear ratio</span><i>✦</i><span>Tire diameter</span><i>✦</i><span>Wheel RPM</span><i>✦</i><span>Theoretical speed</span><i>✦</i><span>Compare the combination</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ───────────────────────── TUNE BENCH ───────────────────────── -->
+    <section class="section tune-section" id="tune" aria-labelledby="tune-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>01</span> The tune bench</p>
+            <h2 id="tune-title">Build a setup.<br><em>Watch it spin.</em></h2>
+          </div>
+          <p class="section-intro">Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.</p>
+        </div>
+
+        <div class="quick-setups" role="group" aria-label="Starting setups">
+          <span class="quick-label">Try a setup</span>
+          <div class="quick-list" id="quick-setups"></div>
+        </div>
+
+        <div class="bench">
+          <form class="control-card reveal" id="setup-form" novalidate aria-label="Tamiya Mini 4WD setup calculator">
+            <!-- Motor -->
+            <div class="control-step">
+              <div class="step-head">
+                <div class="step-title"><span class="step-no">01</span><label for="motor-select">Motor</label></div>
+                <span class="step-hint">Single or double shaft</span>
+              </div>
+              <div class="select-wrap">
+                <select id="motor-select" name="motor" aria-describedby="motor-brief"></select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+              <div class="motor-brief" id="motor-brief"></div>
+              <div class="custom-fields" id="custom-motor-fields" hidden>
+                <label class="field-label" for="custom-rpm">Rated RPM at 3.0 V</label>
+                <div class="field-row">
+                  <input class="number-input" id="custom-rpm" name="custom-rpm" type="number" inputmode="numeric" min="1000" max="60000" step="100" value="18000" aria-describedby="custom-rpm-hint custom-rpm-error">
+                  <span class="field-unit">rpm</span>
+                </div>
+                <p class="field-hint" id="custom-rpm-hint">For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.</p>
+                <p class="field-error" id="custom-rpm-error" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- Gears -->
+            <div class="control-step">
+              <div class="step-head">
+                <div class="step-title"><span class="step-no">02</span><span id="gear-label">Gear ratio</span></div>
+                <span class="step-hint">Motor turns per wheel turn</span>
+              </div>
+              <fieldset class="choice-fieldset">
+                <legend class="visually-hidden">Gear ratio</legend>
+                <div class="gear-grid" id="gear-options-modern"></div>
+                <p class="sub-label">Legacy &amp; early chassis</p>
+                <div class="gear-grid gear-grid-legacy" id="gear-options-legacy"></div>
+              </fieldset>
+              <p class="choice-note" id="gear-note">Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.</p>
+            </div>
+
+            <!-- Tires -->
+            <div class="control-step">
+              <div class="step-head">
+                <div class="step-title"><span class="step-no">03</span><span id="tire-label">Tire set</span></div>
+                <span class="step-hint">Outer diameter sets the rollout</span>
+              </div>
+              <fieldset class="choice-fieldset">
+                <legend class="visually-hidden">Tire set</legend>
+                <div class="tire-grid" id="tire-options"></div>
+              </fieldset>
+              <div class="tire-brief" id="tire-brief"></div>
+              <div class="custom-fields" id="custom-tire-fields" hidden>
+                <label class="field-label" for="custom-diameter">Tire outer diameter</label>
+                <div class="field-row">
+                  <input class="number-input" id="custom-diameter" name="custom-diameter" type="number" inputmode="decimal" min="22" max="35" step="0.5" value="28" aria-describedby="custom-diameter-hint custom-diameter-error">
+                  <span class="field-unit">mm</span>
+                </div>
+                <p class="field-hint" id="custom-diameter-hint">Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.</p>
+                <p class="field-error" id="custom-diameter-error" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- Voltage -->
+            <div class="control-step">
+              <div class="step-head">
+                <div class="step-title"><span class="step-no">04</span><label for="voltage">Supply voltage</label></div>
+                <span class="step-hint">Official range: 2.4–3.0 V</span>
+              </div>
+              <div class="voltage-wrap">
+                <div class="voltage-readout"><output id="voltage-value" for="voltage">3.0 V</output><span id="voltage-note">Fresh pair of alkalines</span></div>
+                <div class="range-wrap">
+                  <input type="range" id="voltage" name="voltage" min="2.4" max="3.0" step="0.05" value="3.0" aria-describedby="voltage-help">
+                  <div class="range-labels" aria-hidden="true"><span>2.4 V</span><span>2.7 V</span><span>3.0 V</span></div>
+                </div>
+                <p class="field-hint" id="voltage-help">For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.</p>
+              </div>
+            </div>
+
+            <div class="control-footer">
+              <button class="link-btn" id="reset-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 6.6M4 5v5h5"/></svg>
+                Reset to default setup
+              </button>
+              <span class="control-footer-note">Everything recalculates live.</span>
+            </div>
+          </form>
+
+          <!-- RESULT -->
+          <section class="result-card reveal" id="result-panel" aria-labelledby="result-title">
+            <div class="result-topline">
+              <div class="live-label"><span class="live-dot" aria-hidden="true"></span><span id="result-title">Theoretical output</span></div>
+              <div class="unit-toggle" role="group" aria-label="Speed unit">
+                <button type="button" data-unit="kmh" aria-pressed="true">km/h</button>
+                <button type="button" data-unit="mph" aria-pressed="false">mph</button>
+              </div>
+            </div>
+
+            <div class="speed-readout" aria-live="off">
+              <div class="speed-number"><span id="speed-value">29.7</span><span class="speed-unit" id="speed-unit-label">km/h</span></div>
+              <p class="speed-caption">Ideal top speed · no-slip rolling · constant supply</p>
+              <p class="speed-subline" id="result-subline">Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V</p>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric">
+                <span class="metric-label">Motor speed</span>
+                <strong><span id="motor-rpm-output">21,200</span><small>rpm</small></strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Wheel speed</span>
+                <strong><span id="wheel-rpm-output">6,057</span><small>rpm</small></strong>
+              </div>
+            </div>
+
+            <div class="range-panel">
+              <div class="range-head"><span>Voltage window</span><strong id="result-window">20.4 – 25.4 km/h</strong></div>
+              <div class="result-range" role="img" aria-label="Speed range across 2.4 to 3.0 volts">
+                <span class="range-window" id="result-range"></span>
+                <span class="range-marker" id="result-marker"></span>
+              </div>
+              <div class="range-foot"><span>2.4 V</span><span id="result-range-note">Dashed marker shows your voltage</span><span>3.0 V</span></div>
+            </div>
+
+            <div class="result-warning" id="result-warning" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.2v.2"/></svg>
+              <p id="result-warning-text"></p>
+            </div>
+
+            <div class="sweep">
+              <div class="sweep-head">
+                <div><h3>Ratio sweep</h3><p>Same motor, tire &amp; voltage. Change only the gearing.</p></div>
+                <span class="sweep-unit" id="sweep-unit">km/h</span>
+              </div>
+              <div class="ratio-bars" id="ratio-bars" role="group" aria-label="Theoretical speed for every gear ratio. Select one to fit it."></div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-copy" id="copy-setup" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                <span>Copy setup</span>
+              </button>
+              <p>Copies the setup <em>and</em> its share link.</p>
+            </div>
+          </section>
+        </div>
+
+        <p class="bench-disclaimer reveal"><span aria-hidden="true">ⓘ</span> A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track. <a href="#the-math">See the full method</a>.</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── THE MATH ───────────────────────── -->
+    <section class="section math-section" id="the-math" aria-labelledby="math-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>02</span> The math</p>
+            <h2 id="math-title">The whole calculation,<br><em>on one line.</em></h2>
+          </div>
+          <p class="section-intro">No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.</p>
+        </div>
+
+        <div class="formula-card reveal" id="formula">
+          <div class="formula-top">
+            <span class="formula-tag">Formula 01</span>
+            <span class="formula-note">works in km/h when diameter is in mm</span>
+          </div>
+          <div class="formula-line" role="img" aria-label="Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.">
+            <span class="formula-row">
+              <span class="token token-motor">Motor RPM</span>
+              <span class="op">÷</span>
+              <span class="token token-gear">Gear ratio</span>
+            </span>
+            <span class="formula-row">
+              <span class="op">×</span>
+              <span class="token token-tire">π × Tire Ø <small>(mm)</small></span>
+              <span class="op">×</span>
+              <span class="token token-kmh">0.00006</span>
+            </span>
+            <span class="formula-row">
+              <span class="op equals">=</span>
+              <span class="token token-result">km/h</span>
+            </span>
+          </div>
+          <div class="formula-steps">
+            <article>
+              <span class="step-badge">A</span>
+              <h3>Motor turns become wheel turns</h3>
+              <p><code>wheel RPM = motor RPM ÷ gear ratio</code></p>
+              <p>A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.</p>
+            </article>
+            <article>
+              <span class="step-badge">B</span>
+              <h3>Each turn covers a circumference</h3>
+              <p><code>circumference = π × diameter</code></p>
+              <p>For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.</p>
+            </article>
+            <article>
+              <span class="step-badge">C</span>
+              <h3>Convert minutes &amp; millimetres</h3>
+              <p><code>km/h = RPM × mm × π × 60 ÷ 1,000,000</code></p>
+              <p>The tidy combined constant is <strong>0.00006</strong>. For mph, multiply the km/h answer by 0.621371.</p>
+            </article>
+          </div>
+          <div class="worked-example">
+            <div class="worked-label"><span class="live-dot" aria-hidden="true"></span> Live from your bench</div>
+            <p class="worked-line" id="worked-example-line">21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h</p>
+            <p class="worked-note" id="worked-example-note">Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.</p>
+          </div>
+        </div>
+
+        <div class="assumption-grid reveal" id="caveats">
+          <article class="assumption-card">
+            <div class="assumption-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><path d="M18 18V8M18 18l8 5"/></svg>
+            </div>
+            <h3>Steady state, not acceleration</h3>
+            <p>The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.</p>
+          </article>
+          <article class="assumption-card assumption-card-warm">
+            <div class="assumption-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36"><path d="M6 24c5-12 19-12 24 0M8 28h20M12 14l4 5M24 14l-4 5"/><circle cx="18" cy="24" r="3"/></svg>
+            </div>
+            <h3>No-slip, rigid tire</h3>
+            <p>Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.</p>
+          </article>
+          <article class="assumption-card assumption-card-coral">
+            <div class="assumption-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36"><path d="M19 4 8 20h8l-1 12 13-18h-9l0-10Z"/></svg>
+            </div>
+            <h3>Fresh supply, ideal drivetrain</h3>
+            <p>The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── FIELD NOTES ───────────────────────── -->
+    <section class="section notes-section" id="field-notes" aria-labelledby="notes-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>03</span> Field notes</p>
+            <h2 id="notes-title">Three parts.<br><em>One balance.</em></h2>
+          </div>
+          <p class="section-intro">The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.</p>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note-card note-card-gears reveal" id="note-gears">
+            <div class="note-index">01</div>
+            <div class="note-art note-art-gears" aria-hidden="true">
+              <svg viewBox="0 0 260 140">
+                <circle cx="78" cy="76" r="43" fill="none" stroke="#2b1b12" stroke-width="15" stroke-dasharray="10 11"/>
+                <circle cx="78" cy="76" r="36" fill="#ffe08a" stroke="#2b1b12" stroke-width="4"/>
+                <circle cx="78" cy="76" r="11" fill="#ff6b2b" stroke="#2b1b12" stroke-width="4"/>
+                <circle cx="163" cy="63" r="37" fill="none" stroke="#2b1b12" stroke-width="15" stroke-dasharray="10 10"/>
+                <circle cx="163" cy="63" r="30" fill="#ffb23c" stroke="#2b1b12" stroke-width="4"/>
+                <circle cx="163" cy="63" r="9" fill="#fff8ea" stroke="#2b1b12" stroke-width="4"/>
+                <path d="M111 70c8-6 13-9 21-10" fill="none" stroke="#2b1b12" stroke-width="4" stroke-linecap="round"/>
+                <path d="M252 22l-10 11M245 14l-10 11M252 100l-17 2" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="note-tag">Gearing</p>
+            <h3>Short gears pull. Tall gears fly — if the motor can pull them.</h3>
+            <p>A <strong>3.5:1</strong> gear asks the motor for 3.5 turns per wheel turn; <strong>5:1</strong> asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.</p>
+            <p>The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.</p>
+            <div class="note-foot"><span>Read with</span><a href="#tune" data-load-guide="gear">Gear ratio tiles</a><span>·</span><a href="#faq" data-open-faq="faq-big-tire">Bigger tires?</a></div>
+          </article>
+
+          <article class="note-card note-card-motors reveal" id="note-motor">
+            <div class="note-index">02</div>
+            <div class="note-art note-art-motor" aria-hidden="true">
+              <svg viewBox="0 0 260 140">
+                <rect x="48" y="36" width="145" height="72" rx="28" fill="#fff3d3" stroke="#2b1b12" stroke-width="5"/>
+                <rect x="74" y="52" width="103" height="38" rx="8" fill="#ff8a2a" stroke="#2b1b12" stroke-width="4"/>
+                <path d="M84 64h78M84 77h56" fill="none" stroke="#2b1b12" stroke-width="4" stroke-linecap="round"/>
+                <rect x="193" y="47" width="23" height="49" rx="7" fill="#ff5a36" stroke="#2b1b12" stroke-width="5"/>
+                <path d="M30 72h18M17 72h5" fill="none" stroke="#2b1b12" stroke-width="8" stroke-linecap="round"/>
+                <path d="M62 27c4-8 9-12 16-15M201 29c6-9 13-14 22-16M217 108c8 5 15 7 24 6" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>
+                <path d="M43 118h152" fill="none" stroke="#2b1b12" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 12"/>
+              </svg>
+            </div>
+            <p class="note-tag">Motors</p>
+            <h3>Match the motor to the chassis first. Then match it to the course.</h3>
+            <p><strong>Standard</strong> Mini 4WD motors have one shaft and drive through the prop shaft. <strong>PRO</strong> motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.</p>
+            <p>Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.</p>
+            <div class="note-foot"><span>Read with</span><a href="#tune" data-load-guide="motor">Motor selector</a><span>·</span><a href="#library" data-lib-tab="motors">Parts cabinet</a></div>
+          </article>
+
+          <article class="note-card note-card-tires reveal" id="note-tires">
+            <div class="note-index">03</div>
+            <div class="note-art note-art-tires" aria-hidden="true">
+              <svg viewBox="0 0 260 140">
+                <circle cx="76" cy="70" r="42" fill="#2b1b12"/>
+                <circle cx="76" cy="70" r="26" fill="#ffd34c" stroke="#2b1b12" stroke-width="4"/>
+                <circle cx="76" cy="70" r="8" fill="#fff8ea" stroke="#2b1b12" stroke-width="3"/>
+                <path d="M43 35l8 9M111 37l-8 9M42 103l9-9M111 103l-9-9" fill="none" stroke="#ff8a2a" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="173" cy="70" r="42" fill="none" stroke="#2b1b12" stroke-width="13"/>
+                <circle cx="173" cy="70" r="46" fill="none" stroke="#ff5a36" stroke-width="7" stroke-linecap="round" stroke-dasharray="15 28"/>
+                <path d="M124 62c10-4 17-4 29 0M192 78c15 1 24 5 34 14" fill="none" stroke="#2b1b12" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9"/>
+                <path d="m122 26 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1 5-11Z" fill="#ffd34c" stroke="#2b1b12" stroke-width="3"/>
+              </svg>
+            </div>
+            <p class="note-tag">Tires</p>
+            <h3>Diameter sets the gearing. Compound sets the grip.</h3>
+            <p>A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.</p>
+            <p>Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires <strong>22–35 mm</strong> in diameter and <strong>8–26 mm</strong> wide, so check both the size and your event's class before a race.</p>
+            <div class="note-foot"><span>Read with</span><a href="#tune" data-load-guide="tire">Tire tiles</a><span>·</span><a href="#faq" data-open-faq="faq-rules">Race rules</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── LIBRARY ───────────────────────── -->
+    <section class="section library-section" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>04</span> The parts cabinet</p>
+            <h2 id="library-title">Every part.<br><em>One click away.</em></h2>
+          </div>
+          <p class="section-intro">Browse the loadable Tamiya parts behind the bench. Press <strong>Use</strong> on any card to fit it and jump back to the calculator. For a faster route, hit <kbd>Ctrl K</kbd> and search by part, item number or characteristic.</p>
+        </div>
+
+        <div class="library-shell reveal">
+          <div class="library-toolbar">
+            <div class="lib-tabs" role="tablist" aria-label="Parts cabinet categories">
+              <button class="lib-tab" id="tab-motors" type="button" role="tab" aria-selected="true" aria-controls="library-grid" data-tab="motors">Motors <span class="tab-count">15</span></button>
+              <button class="lib-tab" id="tab-gears" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="gears" tabindex="-1">Gear ratios <span class="tab-count">8</span></button>
+              <button class="lib-tab" id="tab-tires" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="tires" tabindex="-1">Tires <span class="tab-count">5</span></button>
+            </div>
+            <p class="library-hint" id="library-hint">Single-shaft and double-shaft motors, grouped by family.</p>
+          </div>
+          <div class="library-grid" id="library-grid" role="tabpanel" aria-labelledby="tab-motors" tabindex="0"></div>
+        </div>
+
+        <div class="library-foot reveal">
+          <p><strong>A note on figures.</strong> Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.</p>
+          <a class="text-link" href="#sources">See all sources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── FAQ ───────────────────────── -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <p class="kicker"><span>05</span> Good questions</p>
+          <h2 id="faq-title">Before you<br><em>twist the key.</em></h2>
+          <p>Short answers to the questions that decide whether the number on the bench means anything on the track.</p>
+          <a class="btn btn-ghost btn-small" href="#tune">Back to the tune bench</a>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" id="faq-speed">
+            <summary><span class="faq-no">01</span><span>Is the speed shown a real-world prediction?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.</p></div>
+          </details>
+          <details class="faq-item" id="faq-pro">
+            <summary><span class="faq-no">02</span><span>Can I use a PRO motor in a standard Mini 4WD chassis?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.</p></div>
+          </details>
+          <details class="faq-item" id="faq-voltage">
+            <summary><span class="faq-no">03</span><span>Why does the motor RPM change with voltage?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.</p></div>
+          </details>
+          <details class="faq-item" id="faq-rules">
+            <summary><span class="faq-no">04</span><span>Which motors and tires are allowed in official races?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.</p></div>
+          </details>
+          <details class="faq-item" id="faq-big-tire">
+            <summary><span class="faq-no">05</span><span>Do bigger tires always make the car faster?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.</p></div>
+          </details>
+          <details class="faq-item" id="faq-custom">
+            <summary><span class="faq-no">06</span><span>The motor or tire isn't listed. What can I do?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── SOURCES ───────────────────────── -->
+    <section class="section sources-section" id="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <div class="sources-card reveal">
+          <div class="sources-head">
+            <div>
+              <p class="kicker"><span>06</span> Sources &amp; data notes</p>
+              <h2 id="sources-title">Standing on Tamiya's<br><em>published numbers.</em></h2>
+            </div>
+            <p>Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.</p>
+          </div>
+          <div class="sources-list" id="sources-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Mini 4WD Lab — back to top">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#2b1b12"/>
+            <circle cx="24" cy="24" r="16.5" fill="#ff8a2a"/>
+            <circle cx="24" cy="24" r="7.5" fill="#fff8ea"/>
+            <circle cx="24" cy="24" r="3" fill="#2b1b12"/>
+            <path d="M24 3.5v8M44.5 24h-8M24 44.5v-8M3.5 24h8" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-copy"><span class="brand-name">MINI 4WD <em>LAB</em></span><span class="brand-sub">Tune · calculate · race</span></span>
+        </a>
+        <p>A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <a href="#tune">Tune bench</a>
+        <a href="#the-math">The math</a>
+        <a href="#field-notes">Field notes</a>
+        <a href="#library">Parts cabinet</a>
+        <a href="#faq">Good questions</a>
+      </nav>
+      <div class="footer-links">
+        <h3>Official Tamiya pages</h3>
+        <a href="https://www.tamiya.com/english/mini4wd/setupguide/setupguide.htm" target="_blank" rel="noopener noreferrer">Mini 4WD Setup Guide ↗</a>
+        <a href="https://www.tamiya.com/english/mini4wd/regulation.htm" target="_blank" rel="noopener noreferrer">Race Regulations ↗</a>
+        <a href="https://d7z22c0gz59ng.cloudfront.net/cms/japan/mini4wd/mini4_regulation/2023_en_gr_table.pdf" target="_blank" rel="noopener noreferrer">Gear Ratio Matching List ↗</a>
+        <a href="https://www.tamiya.com/english/mini4wd/m4item/m4item.htm" target="_blank" rel="noopener noreferrer">Tamiya Mini 4WD ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="footer-year">2026</span> Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.</p>
+      <p class="footer-motto"><span aria-hidden="true">✦</span> Small car. Serious physics.</p>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────── SEARCH DIALOG ───────────────────────── -->
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-shell">
+      <div class="search-head">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <label class="visually-hidden" id="search-title" for="search-input">Search motors, gears, tires and field notes</label>
+          <input id="search-input" type="text" inputmode="search" enterkeyhint="search" placeholder="Search motors, gears, tires, notes…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list">
+          <kbd class="search-esc">Esc</kbd>
+        </div>
+        <div class="search-meta"><span id="search-count" aria-live="polite">Search the whole workshop</span><span class="search-tip">Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”</span></div>
+      </div>
+      <div class="search-body" id="search-body">
+        <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <div class="search-footer" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to load or open</span>
+        <span><kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+    <span id="toast-text">Setup copied</span>
+  </div>
+  <div class="visually-hidden" id="sr-status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

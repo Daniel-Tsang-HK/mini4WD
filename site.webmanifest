@@ -1,0 +1,15 @@
+{
+  "name": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
+  "short_name": "Mini 4WD Lab",
+  "description": "Pick a Tamiya Mini 4WD motor, gear ratio and tire, then see theoretical speed and wheel RPM.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ea",
+  "theme_color": "#ff8a2a",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

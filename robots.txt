@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daniel-tsang-hk.github.io/mini4WD/sitemap.xml
