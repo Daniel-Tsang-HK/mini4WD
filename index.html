@@ -51,9 +51,9 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#tune">Tune bench</a>
+        <a href="#library">Parts cabinet</a>
         <a href="#the-math">The math</a>
         <a href="#field-notes">Field notes</a>
-        <a href="#library">Parts cabinet</a>
       </nav>
 
       <div class="header-actions">
@@ -75,9 +75,9 @@
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
       <a href="#tune"><span>01</span> Tune bench</a>
-      <a href="#the-math"><span>02</span> The math</a>
-      <a href="#field-notes"><span>03</span> Field notes</a>
-      <a href="#library"><span>04</span> Parts cabinet</a>
+      <a href="#library"><span>02</span> Parts cabinet</a>
+      <a href="#the-math"><span>03</span> The math</a>
+      <a href="#field-notes"><span>04</span> Field notes</a>
       <a href="#faq"><span>05</span> Good questions</a>
     </nav>
   </header>
@@ -212,13 +212,13 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </div>
               <div class="motor-brief" id="motor-brief"></div>
-              <div class="custom-fields" id="custom-motor-fields" hidden>
-                <label class="field-label" for="custom-rpm">Rated RPM at 3.0 V</label>
+              <div class="custom-fields" id="custom-motor-fields">
+                <label class="field-label" for="custom-rpm">Custom motor RPM at 3.0 V</label>
                 <div class="field-row">
                   <input class="number-input" id="custom-rpm" name="custom-rpm" type="number" inputmode="numeric" min="1000" max="60000" step="100" value="18000" aria-describedby="custom-rpm-hint custom-rpm-error">
                   <span class="field-unit">rpm</span>
                 </div>
-                <p class="field-hint" id="custom-rpm-hint">For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.</p>
+                <p class="field-hint" id="custom-rpm-hint">For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.</p>
                 <p class="field-error" id="custom-rpm-error" role="alert"></p>
               </div>
             </div>
@@ -263,7 +263,7 @@
             <!-- Voltage -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">06</span><label for="voltage">Supply voltage</label></div>
+                <div class="step-title"><span class="step-no">06</span><label for="voltage">Battery voltage</label></div>
                 <span class="step-hint">Rated 2.4–3.0 V · simulate to 3.2 V</span>
               </div>
               <div class="voltage-wrap">
@@ -348,12 +348,42 @@
       </div>
     </section>
 
+    <!-- ───────────────────────── LIBRARY ───────────────────────── -->
+    <section class="section library-section" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>02</span> The parts cabinet</p>
+            <h2 id="library-title">Every part.<br><em>One click away.</em></h2>
+          </div>
+          <p class="section-intro">Browse the Tamiya parts behind the bench. Press <strong>Use</strong> on any permitted card to fit it and jump back to the calculator. For a faster route, hit <kbd>Ctrl K</kbd> and search by part, item number or characteristic.</p>
+        </div>
+
+        <div class="library-shell reveal">
+          <div class="library-toolbar">
+            <div class="lib-tabs" role="tablist" aria-label="Parts cabinet categories">
+              <button class="lib-tab" id="tab-motors" type="button" role="tab" aria-selected="true" aria-controls="library-grid" data-tab="motors">Motors <span class="tab-count">15</span></button>
+              <button class="lib-tab" id="tab-gears" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="gears" tabindex="-1">Gear ratios <span class="tab-count">8</span></button>
+              <button class="lib-tab" id="tab-tires" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="tires" tabindex="-1">Tires <span class="tab-count">5</span></button>
+            </div>
+            <p class="library-hint" id="library-hint">Single-shaft and double-shaft motors, grouped by family.</p>
+          </div>
+          <div class="library-grid" id="library-grid" role="tabpanel" aria-labelledby="tab-motors" tabindex="0"></div>
+        </div>
+
+        <div class="library-foot reveal">
+          <p><strong>A note on figures.</strong> Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.</p>
+          <a class="text-link" href="#sources">See all sources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────────────────── THE MATH ───────────────────────── -->
     <section class="section math-section" id="the-math" aria-labelledby="math-title">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="kicker"><span>02</span> The math</p>
+            <p class="kicker"><span>03</span> The math</p>
             <h2 id="math-title">The whole calculation,<br><em>on one line.</em></h2>
           </div>
           <p class="section-intro">No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.</p>
@@ -439,7 +469,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="kicker"><span>03</span> Field notes</p>
+            <p class="kicker"><span>04</span> Field notes</p>
             <h2 id="notes-title">Three parts.<br><em>One balance.</em></h2>
           </div>
           <p class="section-intro">The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.</p>
@@ -507,36 +537,6 @@
             <p>Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires <strong>22–35 mm</strong> in diameter and <strong>8–26 mm</strong> wide, so check both the size and your event's class before a race.</p>
             <div class="note-foot"><span>Read with</span><a href="#tune" data-load-guide="tire">Tire tiles</a><span>·</span><a href="#faq" data-open-faq="faq-rules">Race rules</a></div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────── LIBRARY ───────────────────────── -->
-    <section class="section library-section" id="library" aria-labelledby="library-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="kicker"><span>04</span> The parts cabinet</p>
-            <h2 id="library-title">Every part.<br><em>One click away.</em></h2>
-          </div>
-          <p class="section-intro">Browse the Tamiya parts behind the bench. Press <strong>Use</strong> on any permitted card to fit it and jump back to the calculator. For a faster route, hit <kbd>Ctrl K</kbd> and search by part, item number or characteristic.</p>
-        </div>
-
-        <div class="library-shell reveal">
-          <div class="library-toolbar">
-            <div class="lib-tabs" role="tablist" aria-label="Parts cabinet categories">
-              <button class="lib-tab" id="tab-motors" type="button" role="tab" aria-selected="true" aria-controls="library-grid" data-tab="motors">Motors <span class="tab-count">15</span></button>
-              <button class="lib-tab" id="tab-gears" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="gears" tabindex="-1">Gear ratios <span class="tab-count">8</span></button>
-              <button class="lib-tab" id="tab-tires" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="tires" tabindex="-1">Tires <span class="tab-count">5</span></button>
-            </div>
-            <p class="library-hint" id="library-hint">Single-shaft and double-shaft motors, grouped by family.</p>
-          </div>
-          <div class="library-grid" id="library-grid" role="tabpanel" aria-labelledby="tab-motors" tabindex="0"></div>
-        </div>
-
-        <div class="library-foot reveal">
-          <p><strong>A note on figures.</strong> Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.</p>
-          <a class="text-link" href="#sources">See all sources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
@@ -614,9 +614,9 @@
       <nav class="footer-nav" aria-label="Footer navigation">
         <h3>Explore</h3>
         <a href="#tune">Tune bench</a>
+        <a href="#library">Parts cabinet</a>
         <a href="#the-math">The math</a>
         <a href="#field-notes">Field notes</a>
-        <a href="#library">Parts cabinet</a>
         <a href="#faq">Good questions</a>
       </nav>
       <div class="footer-links">

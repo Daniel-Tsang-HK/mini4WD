@@ -215,8 +215,8 @@ function populateMotorSelect() {
   pro.disabled = chassis.layout !== 'pro';
   const custom = document.createElement('option');
   custom.value = 'custom';
-  custom.textContent = t('option.customMotorNotAllowed');
-  custom.disabled = true;
+  custom.textContent = t('option.customMotor');
+  custom.disabled = false;
   motorSelect.append(standard, pro, custom);
 }
 
@@ -306,7 +306,7 @@ function normalizeChassisAndMotor() {
   const chassis = chassisMap.get(state.chassis);
   const motor = motorMap.get(state.motor);
   let motorChanged = false;
-  if (!motor || motor.layout !== chassis.layout || !isMotorAllowed(motor)) {
+  if (state.motor !== 'custom' && (!motor || motor.layout !== chassis.layout || !isMotorAllowed(motor))) {
     state.motor = DEFAULT_MOTOR_BY_LAYOUT[chassis.layout];
     motorChanged = true;
   }
@@ -346,7 +346,7 @@ function syncControls() {
   }
 }
 function syncCustomVisibility() {
-  customMotorFields.hidden = state.motor !== 'custom';
+  customMotorFields.hidden = false;
   customTireFields.hidden = state.tire !== 'custom';
 }
 
@@ -708,7 +708,14 @@ function applyQuickSetup(id) {
 function applyPreset(kind, id, { scroll = true } = {}) {
   if (kind === 'motor' && (motorMap.has(id) || id === 'custom')) {
     if (id === 'custom') {
-      showToast(t('toast.motorNotPermitted', { 0: t('custom.motor') }));
+      state.motor = 'custom';
+      syncControls();
+      updateAndCommit();
+      if (scroll) {
+        $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+        setTimeout(() => customRpm.focus({ preventScroll: true }), RM.matches ? 0 : 420);
+      }
+      showToast(t('toast.customMotor'));
       return;
     }
     const motor = motorMap.get(id);
@@ -842,7 +849,12 @@ setupForm.addEventListener('change', (event) => {
   }
   if (target === motorSelect) {
     if (target.value === 'custom') {
-      target.value = state.motor;
+      state.motor = 'custom';
+      customRpm.value = String(state.customRpm);
+      customRpm.removeAttribute('aria-invalid');
+      customRpmError.textContent = '';
+      updateAndCommit();
+      announce(t('announce.customMotor'));
       return;
     }
     const chosenMotor = motorMap.get(target.value);
@@ -851,11 +863,10 @@ setupForm.addEventListener('change', (event) => {
       return;
     }
     state.motor = target.value;
-    // Reveal / hide the custom field before reading it.
+    customRpm.value = String(state.customRpm);
+    customRpm.removeAttribute('aria-invalid');
+    customRpmError.textContent = '';
     syncCustomVisibility();
-    if (state.motor === 'custom' && !validateCustomRpm()) {
-      // Keep the last valid RPM for calculation while the user fixes the field.
-    }
     updateAndCommit();
     announce(state.motor === 'custom'
       ? t('announce.customMotor')
@@ -889,11 +900,15 @@ setupForm.addEventListener('change', (event) => {
 });
 
 customRpm.addEventListener('input', () => {
-  if (state.motor !== 'custom') return;
-  if (validateCustomRpm()) updateAndCommit();
+  if (!validateCustomRpm()) return;
+  if (state.motor !== 'custom') {
+    state.motor = 'custom';
+    motorSelect.value = 'custom';
+    syncCustomVisibility();
+  }
+  updateAndCommit();
 });
 customRpm.addEventListener('blur', () => {
-  if (state.motor !== 'custom') return;
   if (!validateCustomRpm()) {
     // If the field was left invalid, restore the last valid state so the next calculation is sound.
     customRpm.value = String(state.customRpm);
@@ -1064,6 +1079,7 @@ function gearCardHtml(gear) {
       <div class="lib-badges"><span class="badge badge-${gear.group === 'modern' ? 'standard' : 'custom'}">${group}</span><span class="badge badge-dash">${esc(gear.tag)}</span></div>
     </div>
     <div class="lib-gear-ratio">${gearNum(gear.ratio)}<small>:1</small></div>
+    <div class="lib-gear-parts">${gearPartsHtml(gear, activeChassis())}</div>
     <span class="lib-teeth">${gear.gears ? esc(gear.gears) : esc(t('library.gearPairFallback'))}</span>
     <p class="lib-summary">${esc(gear.summary)}</p>
     <div class="lib-card-foot">
