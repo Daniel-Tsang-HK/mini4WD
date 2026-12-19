@@ -4,11 +4,11 @@
 
 [**Open the live site →**](https://daniel-tsang-hk.github.io/mini4WD/)
 
-![Mini 4WD Lab — Tiny car. Serious physics. A real Mini 4WD Big Bang Ghost GPA beside the live tuning readout.](assets/img/og-card.png)
+![Mini 4WD Lab — Tiny car. Serious physics. A tuned Mini 4WD racing car beside the live tuning readout.](assets/img/og-card.png)
 
 ## What is inside
 
-- **A real Mini 4WD hero** — the comic illustration has been replaced by a licensed photograph of a Tamiya Mini 4WD *Big Bang Ghost GPA* (VS chassis). Photo credit and licence are shown in the hero and in the sources section.
+- **A real Mini 4WD hero** — the comic illustration has been replaced by a full-colour photograph of a tuned Tamiya Mini 4WD racing car with carbon-fibre plates, red fittings and pink tires.
 - **Tune bench** — 15 Tamiya motors (single-shaft standard and double-shaft PRO), 8 gear ratios and 5 official tire sets, plus a custom RPM and a custom 22–35 mm tire diameter. Results update live for motor RPM, wheel RPM, theoretical speed in km/h or mph, and the 2.4–3.0 V voltage window.
 - **12 languages with automatic adaptation** — English, 日本語, 繁體中文, 简体中文, 한국어, ไทย, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu, Filipino, हिन्दी and বাংলা. The page follows `navigator.languages` on first visit, remembers the visitor's choice, accepts `?lang=ja`-style shared links, and includes a globe chooser in the header (or the mobile menu).
 - **Real responsive interface** — layouts are tuned for PC, tablet and phones down to 320 px: a full desktop nav, compact tablet header, mobile menu with its own language button, two-column mobile chooser and a photo hero that reflows without horizontal scrolling.
@@ -47,15 +47,6 @@ Figures were compiled in December 2026 from official Tamiya material:
 - Individual official product pages for item numbers [15477](https://www.tamiya.com/english/products/15477/index.html), [15484](https://www.tamiya.com/english/products/15484/index.html), [15485](https://www.tamiya.com/english/products/15485/index.html), [15486](https://www.tamiya.com/english/products/15486/index.html) and their siblings; and tire sets [15541](https://www.tamiya.com/english/products/15541/index.html), [15542](https://www.tamiya.com/english/products/15542/index.html), [15534](https://www.tamiya.com/english/products/15534/index.html), [15544](https://www.tamiya.com/english/products/15544/index.html) and [15546](https://www.tamiya.com/english/products/15546/index.html).
 
 Product specifications, names and race rules can change. Some later product pages show revised figures; the app follows the ranges printed in Tamiya's official motor comparison guide. Always check the current official page, the gear-fit chart for your chassis and your event's rules. Tire figures are the nominal outer diameters named in Tamiya's product titles. Actual fitted diameter and legal width depend on wheels, modifications and class. Tire product names, compounds and shapes remain in Tamiya's English product wording; their explanatory notes and all interface copy are localised.
-
-### Hero photograph
-
-The hero image is a cropped and resized photograph of a real **Tamiya Mini 4WD Big Bang Ghost GPA (VS chassis)**:
-
-- **Photographer:** Daniele Napolitano (DnaX), own work
-- **Source:** [Mini 4WD, Big Bang Ghost GPA — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mini_4WD,_Big_Bang_Ghost_GPA.jpg)
-- **Licence:** [Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/)
-- **Changes:** cropped to remove excess border, resized to 1400 × 1000 and supplied as WebP/JPEG. The adapted image remains available under CC BY-SA 3.0.
 
 ### Translation notes
 
@@ -105,4 +96,4 @@ Then open [http://localhost:8000](http://localhost:8000). A local web server is 
 
 Code, layout and original interactive graphics: [MIT](LICENSE). Bundled fonts are distributed under the SIL Open Font License 1.1; licence texts are in [assets/fonts](assets/fonts).
 
-The hero photograph and its cropped/resized version are © Daniele Napolitano and licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); see the attribution above. Tamiya product names and specifications remain the property of Tamiya Inc. and are referenced for informational purposes.
+Tamiya product names and specifications remain the property of Tamiya Inc. and are referenced for informational purposes.

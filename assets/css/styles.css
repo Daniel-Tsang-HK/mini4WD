@@ -429,7 +429,7 @@ kbd {
   z-index: 2;
   width: 94%;
   margin: 33px auto 0;
-  padding: 9px 9px 0;
+  padding: 9px;
   border: 2px solid var(--ink);
   border-radius: 25px;
   background: #fffdf8;
@@ -440,29 +440,6 @@ kbd {
   will-change: transform;
 }
 .hero-art:hover .hero-photo-frame { box-shadow: 10px 10px 0 var(--ink); }
-.hero-photo-kicker {
-  position: absolute;
-  z-index: 5;
-  top: -15px;
-  left: 43%;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px 6px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--orange);
-  box-shadow: 2px 2px 0 var(--ink);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: .56rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: .085em;
-  text-transform: uppercase;
-  transform: rotate(-1.6deg);
-}
-.hero-photo-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--paper-bright); box-shadow: 0 0 0 2px rgba(43, 27, 18, .16); }
 .hero-car-button {
   position: relative;
   display: block;
@@ -529,13 +506,6 @@ kbd {
 .hero-rev-hint svg { flex: none; width: 15px; height: 15px; fill: var(--yellow); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .hero-car-button:hover .hero-rev-hint, .hero-car-button:focus-visible .hero-rev-hint { background: var(--ink); color: var(--paper-bright); transform: translateY(-2px) rotate(-2deg); }
 .hero-car-button:hover .hero-rev-hint svg, .hero-car-button:focus-visible .hero-rev-hint svg { stroke: var(--paper-bright); }
-.hero-photo-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 14px; padding: 9px 7px 10px; line-height: 1.4; }
-.hero-photo-model { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; color: var(--ink); font-family: var(--font-display); font-size: 1.04rem; font-weight: 800; line-height: 1; letter-spacing: .022em; }
-.hero-photo-model small { color: var(--ink-soft); font-family: var(--font-mono); font-size: .46rem; font-weight: 500; line-height: 1.35; letter-spacing: .025em; text-transform: uppercase; }
-.hero-photo-credit { color: var(--ink-soft); font-family: var(--font-mono); font-size: .46rem; font-weight: 500; line-height: 1.55; }
-.hero-photo-credit a { color: var(--ink); font-weight: 500; text-decoration-color: var(--orange); text-underline-offset: 2px; }
-.hero-photo-credit a:hover { color: var(--berry); }
-
 /* Speed streaks + interactive "rev" feedback. */
 .hero-speedlines { position: absolute; z-index: 4; inset: 22% 2% 14%; overflow: hidden; border-radius: 22px; opacity: 0; pointer-events: none; }
 .hero-art.is-revving .hero-speedlines { opacity: 1; }
@@ -600,7 +570,6 @@ kbd {
   will-change: transform;
 }
 .hero-sticker span { font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: 1.95rem; letter-spacing: .01em; }
-.hero-sticker small { font-family: var(--font-mono); font-size: .42rem; font-weight: 500; letter-spacing: .09em; margin-top: 4px; max-width: 62px; line-height: 1.25; }
 
 @keyframes photo-sheen {
   0% { transform: translateX(-64%) rotate(3deg); }
@@ -1589,15 +1558,10 @@ html:lang(vi) .hero-facts span { white-space: normal; line-height: 1.35; }
   .hero-disc { width: 85%; top: 6%; right: 1%; }
   .hero-sunburst { width: 100%; right: 0; top: 0; }
   .hero-track { bottom: -3px; height: 105px; }
-  .hero-photo-frame { width: 92%; margin: 25px auto 0; padding: 7px 7px 0; border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-2deg); }
+  .hero-photo-frame { width: 92%; margin: 25px auto 0; padding: 7px; border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-2deg); }
   .hero-car-button, .hero-car-photo { border-radius: 14px; }
-  .hero-photo-kicker { top: -11px; left: 39%; padding: 5px 10px 4px; font-size: .48rem; }
   .hero-rev-hint { left: 9px; bottom: 9px; min-height: 30px; padding: 0 10px 0 8px; font-size: .47rem; }
   .hero-rev-hint svg { width: 13px; height: 13px; }
-  .hero-photo-caption { padding: 8px 4px 9px; gap: 3px 8px; }
-  .hero-photo-model { font-size: .91rem; gap: 1px 6px; }
-  .hero-photo-model small { font-size: .41rem; }
-  .hero-photo-credit { font-size: .43rem; line-height: 1.55; }
   .hero-speedlines { inset: 21% 1% 13%; border-radius: 16px; }
   .spec-card { min-width: 0; padding: 8px 10px 8px; border-width: 1.75px; border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); }
   .spec-card-label { font-size: .47rem; letter-spacing: .065em; }
@@ -1607,7 +1571,6 @@ html:lang(vi) .hero-facts span { white-space: normal; line-height: 1.35; }
   .spec-card-wheel { right: -1.5%; bottom: 4%; }
   .hero-sticker { top: 0; right: 0; width: 58px; }
   .hero-sticker span { font-size: 1.36rem; }
-  .hero-sticker small { font-size: .32rem; margin-top: 3px; max-width: 46px; }
   .ticker { margin-top: 3px; }
   .ticker-track { gap: 18px; padding-block: 8px; font-size: 1.09rem; }
   .ticker-track i { font-size: .82rem; }
