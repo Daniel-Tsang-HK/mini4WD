@@ -1,0 +1,543 @@
+{
+  "code": "zh-Hant",
+  "native": "繁體中文",
+  "meta": {
+    "title": "Mini 4WD Lab — Tamiya 迷你四驅車調校計算機與實戰指南",
+    "description": "選擇 Tamiya Mini 4WD 的馬達、齒輪比與輪胎，即可即時查看理論速度與車輪轉速。可搜尋馬達、齒輪與輪胎資料庫，或閱讀調校實戰指南。"
+  },
+  "static": {
+    "(mm)": "(毫米)",
+    ". For mph, multiply the km/h answer by 0.621371.": "。對於英里/小時，請將公里/小時答案乘以 0.621371。",
+    "2.4 V": "2.4V",
+    "2.7 V": "2.7V",
+    "20.4 – 25.4 km/h": "20.4 – 25.4 公里/小時",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 馬達轉速 ÷ 3.5 = 6,057 車輪轉速 · 6,057 × π × 26 毫米 × 0.00006 = 29.7 公里/小時",
+    "22–35 mm": "22–35 毫米",
+    "3.0 V": "3.0V",
+    "3.5 : 1 gear": "3.5：1檔",
+    "4WD": "四輪驅動",
+    "8–26 mm": "8–26 毫米",
+    "A": "一個",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "馬達每轉 3.5 圈，3.5:1 齒輪就會轉動輪子一次，因此它的輪子旋轉速度比 5:1 快。",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "直流馬達的速度隨著其兩端電壓的升高而升高。 Tamiya 公佈了每個馬達在建議負載下的 2.4–3.0 V 電壓範圍。對於預設馬達，該計算器在已發布的 2.4 V 和 3.0 V RPM 數字之間進行線性內插。這是小電壓視窗內的簡單近似。自訂馬達根據其 3.0 V 電壓按比例縮放。",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "一個比較工具，而不是單圈時間預測器。它將輪胎視為無打滑滾動的剛性圓，並在建議負載下使用馬達公佈的轉速。真實的汽車會因摩擦、熱量、電池下垂、輪胎變形和賽道而失去速度。",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "較大的外徑在一轉中行駛得更遠，因此在其他條件相同的情況下，它會提高最高速度並降低車輪轉速。它還會增加馬達的負載。較小的輪胎更容易旋轉，這就是為什麼Tamiya建議一些高轉速馬達使用小直徑輪胎。",
+    "A note on figures.": "關於數據的說明。",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "一個溫馨的TamiyaMini 4WD調校小工作坊。旨在比較設定，而不是追求保證。",
+    "B": "乙",
+    "Back to the tune bench": "返回調校工作台",
+    "Before you": "落場之前，",
+    "Bigger tires?": "更大的輪胎？",
+    "Browse the loadable Tamiya parts behind the bench. Press": "瀏覽可載入的 Tamiya 零件。按",
+    "Build a setup.": "調出你的組合。",
+    "C": "C",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "我可以在標準 Mini 4WD 底盤中使用 PRO 馬達嗎？",
+    "Change language": "更改語言",
+    "Choose your language": "選擇您的語言",
+    "Close language chooser": "關閉語言選擇器",
+    "Compare the combination": "比較組合",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "使用Tamiya官方齒輪表確認齒輪比適合您的底盤和齒輪組。",
+    "Convert minutes & millimetres": "轉換分鐘和毫米",
+    "Copies the setup": "複製設定",
+    "Copy setup": "複製設定",
+    "Dashed marker shows your voltage": "虛線標記顯示您的電壓",
+    "Diameter sets the gearing. Compound sets the grip.": "直徑設定齒輪。複合材料設定抓地力。",
+    "Do bigger tires always make the car faster?": "輪胎越大，汽車越快嗎？",
+    "EN": "CN",
+    "Each turn covers a circumference": "每轉一圈覆蓋一個圓週",
+    "English": "英語",
+    "Every part.": "所有零件。",
+    "Everything recalculates live.": "一切都會即時重新計算。",
+    "Explore": "探索",
+    "Field notes": "實戰筆記",
+    "Footer navigation": "頁尾導航",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "對於 26 毫米輪胎： π × 26 ≈ 車輪每轉一圈的行程為 81.7 毫米（假設輪胎為剛性防滑）。",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "對於未列出的馬達。 RPM 與電壓成比例縮放，範圍為 2.4–3.0 V； 1,000–60,000 轉/分。",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "對於預設馬達，RPM 在Tamiya公佈的 2.4 V 和 3.0 V 數字之間線性內插。使用低端進行保守估計。",
+    "Formula 01": "方程式01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "四種選擇。一份即時讀數。從快速組合開始，然後更改單個零件，看看會發生什麼變化。每個結果都會儲存到頁面 URL，以便您可以共享確切的設定。",
+    "Fresh pair of alkalines": "新鮮的一對鹼性物質",
+    "Fresh supply, ideal drivetrain": "供電穩定，理想傳動",
+    "Gear Ratio Matching List ↗": "齒輪比匹配列表 ↗",
+    "Gear ratio": "齒輪比",
+    "Gear ratio tiles": "齒輪比瓷磚",
+    "Gear ratios": "齒輪比",
+    "Gearing": "傳動裝置",
+    "Good questions": "常見問題",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3.5 : 1 · 26 毫米輪胎 · 3.0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "理想最高速度·防滑滾動·持續供給",
+    "Is the speed shown a real-world prediction?": "顯示的速度是現實世界的預測嗎？",
+    "Language": "語言",
+    "Legacy & early chassis": "傳統和早期底盤",
+    "Live from your bench": "你的調校台即時結果",
+    "Match the motor to the chassis first. Then match it to the course.": "首先將馬達與底盤匹配。然後將其與賽道相匹配。",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "測量或標稱外徑。Tamiya官方比賽允許 22-35 毫米。",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab 是一個獨立的粉絲製作專案，不隸屬於Tamiya，也不受其認可。產品名稱和商標屬於其各自所有者。資料於 2026 年 12 月根據Tamiya官方資料編製而成；規格和比賽規則可能會發生變化。",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab 會同步切換標籤、指南、馬達卡片片片和計算結果，並在這部裝置記住你的選擇。",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Mini 4WD Lab·獨立粉絲專案。 Tamiya 和 Mini 4WD 是 Tamiya Inc. 的商標。",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab — Tamiya調校計算器與實戰指南",
+    "Mini 4WD Setup Guide ↗": "Mini 4WD 設定指南 ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Mini 4WD 馬達只有一根軸並透過傳動軸驅動。",
+    "Mobile navigation": "手機導航",
+    "Motor": "馬達",
+    "Motor RPM": "馬達轉速",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "馬達轉速、扭力和電流範圍取自Tamiya官方 Mini 4WD 馬達比較指南（2.4–3.0 V，建議負載）。輪胎直徑來自Tamiya官方產品頁面上的產品名稱。部分產品可能需要對車身或底盤進行改裝；相容性因底盤而異。請務必檢查目前的官方頁面和您的活動規則。",
+    "Motor selector": "馬達選擇器",
+    "Motor speed": "馬達轉速",
+    "Motor turns become wheel turns": "馬達轉動變成車輪轉動",
+    "Motor turns per wheel turn": "車輪每轉一圈馬達轉數",
+    "Motors": "馬達",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "沒有神奇常數，也沒有隱藏的修正係數。三個物理概念，把馬達的旋轉帶到路面：齒輪減速、滾動周長與單位換算。",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "還沒有偏好嗎？我們會自動遵循您的瀏覽器語言，並以英文為備用語言。",
+    "No-slip, rigid tire": "防滑、剛性輪胎",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "不。這是穩態、無滑移滾動的估計。它將馬達公佈的轉速乘以傳動裝置和輪胎週長。真正的汽車也會因傳動系統摩擦、軸承阻力、輪胎打滑和變形、負載下電壓變化、馬達發熱和賽道條件而失去速度。用它來比較同等條件下的設定，而不是作為單圈時間保證。",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "不會。 Mini 4WD PRO 馬達是專為 MS、MA 和 ME 底盤打造的雙軸馬達，直接驅動前輪和後輪。標準 Mini 4WD 馬達為單軸，透過傳動軸驅動。Tamiya的產品頁面指出，這兩個馬達系列不可互換。使用每個馬達旁邊的佈局標誌進行檢查。",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "不一定。在相同的馬達轉速和齒輪比下，直徑越大，計算的速度越高，因為車輪一轉覆蓋的地面越多。在實際運作中，較大的輪胎也會為馬達帶來更多負載，提高重心並改變加速度。在馬達可以拉動的長直道上，它可能會有所幫助；在技術型賽道上可能反而不利。Tamiya的設定指南很簡單：較小的直徑有利於加速，較大的直徑可以提高最高速度。",
+    "Official Tamiya pages": "Tamiya官方頁面",
+    "Official range: 2.4–3.0 V": "官方範圍：2.4–3.0 V",
+    "One balance.": "一種平衡。",
+    "One click away.": "一按即用。",
+    "Open navigation menu": "開啟導覽選單",
+    "Open the tune bench": "打開調校工作台",
+    "Outer diameter sets the rollout": "外徑設定卷展欄",
+    "PRO": "專業版",
+    "Parts cabinet": "零件櫃",
+    "Parts cabinet categories": "零件櫃類別",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "白色背景上真正的黑色、藍色和黃色 Tamiya Mini 4WD Big Bang Ghost GPA 的照片。",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "選擇一個馬達、一個齒輪比和一組輪胎。 Mini 4WD 實驗室將這種組合轉化為清晰的理論最高速度和車輪轉速，然後向您準確展示該數字是如何構建的。",
+    "Primary navigation": "主要導航",
+    "REAL PHOTO": "真實照片",
+    "Race Regulations ↗": "比賽規則 ↗",
+    "Race rules": "比賽規則",
+    "Rated RPM at 3.0 V": "3.0 V 時的額定轉速",
+    "Ratio sweep": "齒輪比對照",
+    "Read the field notes": "閱讀實戰筆記",
+    "Read with": "閱讀與",
+    "Real machine": "真實戰車",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "真正的橡膠在負載下會變形，在速度下會稍微膨脹，並且在發射時會打滑。我們使用規定的標稱外徑作為完美的圓，並忽略輪胎的生長。",
+    "Reset to default setup": "重設為預設設定",
+    "Rev the Mini 4WD — play the speed animation": "Rev the Mini 4WD — 播放速度動畫",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "規則因活動和類別而異。Tamiya的英文版規則（2025 年 12 月修訂）允許套件包含普通馬達以及列出的Tuned 與 Dash 系列馬達，而 PRO 機器僅限於套件標準或 PRO 馬達。輪胎直徑必須為 22-35 毫米，寬度必須為 8-26 毫米。官方馬達指南將 Ultra-Dash 和 Plasma-Dash 標記為不適用於日本的官方比賽。請務必檢查您的賽事的當前規則；本頁是調整輔助工具，而不是規則手冊。",
+    "Same motor, tire & voltage. Change only the gearing.": "相同的馬達、輪胎和電壓。僅更改傳動裝置。",
+    "Search motors, gears, tires and field notes": "搜尋馬達、齒輪、輪胎與實戰筆記",
+    "Search motors, gears, tires, notes…": "搜尋馬達、齒輪、輪胎與筆記…",
+    "Search parts & notes": "搜尋零件與筆記",
+    "Search parts and notes": "搜尋零件與筆記",
+    "Search results": "搜尋結果",
+    "Search the whole workshop": "搜尋整個車間",
+    "See all sources": "檢視所有來源",
+    "See the full method": "看完整方法",
+    "Serious": "硬核",
+    "Setup copied": "設定已複製",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "用幾個簡短答案，判斷調校台上的數字在賽道上是否真正有意義。",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "短齒輪拉動。高大的齒輪會飛——如果馬達可以拉動它們的話。",
+    "Single or double shaft": "單軸或雙軸",
+    "Single-shaft and double-shaft motors, grouped by family.": "單軸和雙軸馬達，按系列分組。",
+    "Skip to content": "跳至內容",
+    "Small car. Serious physics.": "小車。嚴肅的物理。",
+    "Sources & data notes": "來源和資料說明",
+    "Speed range across 2.4 to 3.0 volts": "速度範圍為 2.4 至 3.0 伏",
+    "Speed unit": "速度單位",
+    "Standard": "標準型",
+    "Standing on Tamiya's": "依據 Tamiya 的",
+    "Starting setups": "開始設定",
+    "Steady state, not acceleration": "穩態，非加速",
+    "Supply voltage": "電源電壓",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "將馬達選擇器切換至「自訂馬達」並輸入 3.0 V 的轉速，或為 22 至 35 毫米的任何輪胎選擇「自訂直徑」。其中包括套件標準馬達、舊馬達和測量的輪胎尺寸。對於自訂馬達，計算器假定轉速與電壓成正比；對於預設馬達，它使用Tamiya發布的端點。檢查自訂馬達是否適合您的底盤。",
+    "Tamiya Mini 4WD setup calculator": "Tamiya Mini 4WD 設定計算器",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · 調校實戰指南",
+    "Tamiya Mini 4WD ↗": "Tamiya Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Tamiya 的官方 Hyper-Dash 3 範圍為 17,200–21,200 rpm，電壓為 2.4–3.0 V（建議負載）。本例我們使用 3.0 V 端。",
+    "Tap to rev": "點選轟油",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "計算器會給你一個數字。這些筆記可幫助您選擇值得計算的設定，並提醒您數字無法告訴您關於一圈的資訊。",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "問題在於賽道。如果賽道都是彎道且高低起伏，則具有高傳動裝置的高轉速馬達可能永遠無法達到其最高速度。扭力比可以更快出彎或上坡。理論上最快的組合併不一定是整圈最快的車。",
+    "The math": "計算原理",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "馬達在負載下獲得額定電壓，每個齒輪、軸、軸承和滾子均假設無損耗。電池下垂、熱、油脂阻力和履帶摩擦都會降低實際速度。",
+    "The motor or tire isn't listed. What can I do?": "馬達或輪胎未列出。我能做些什麼？",
+    "The parts cabinet": "零件櫃",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "結果是在沒有打滑的情況下車輪的轉速將帶動汽車行駛的速度。它沒有說明馬達達到該轉速的速度或斜坡剩餘的扭矩有多大。",
+    "The tidy combined constant is": "整潔的組合常數是",
+    "The tune bench": "調校工作台",
+    "The whole calculation,": "整條公式，",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "然後是抓地力。Tamiya的設定指南解釋說，軟胎可以為穩定、較慢的彎道提供更大的抓地力；較硬、抓地力較低的輪胎實際上可以在滾輪引導的 Mini 4WD 中承載更高的轉彎速度。拱形輪胎減少了接地面積。Tamiya官方規則要求輪胎",
+    "Theoretical output": "理論輸出",
+    "Theoretical speed": "理論速度",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "每個齒輪比的理論速度。選擇一個適合它的。",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "理論速度（公里/小時）等於馬達轉速除以齒輪比，乘以 pi，乘以輪胎直徑（毫米），再乘以 0.00006。",
+    "Three parts.": "三個部件。",
+    "Tiny car.": "小小四驅車。",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "提示：嘗試“超級努力”、“PRO”、“3.5”、“海綿”或“規則”",
+    "Tire diameter": "輪胎直徑",
+    "Tire outer diameter": "輪胎外徑",
+    "Tire set": "輪胎組",
+    "Tire tiles": "輪胎瓦片",
+    "Tires": "輪胎",
+    "Try a setup": "嘗試設定",
+    "Tune bench": "調校工作台",
+    "Use": "使用",
+    "Voltage window": "電壓範圍",
+    "Watch it spin.": "看它飛快旋轉。",
+    "What is on the bench": "板凳上有什麼",
+    "Wheel RPM": "車輪轉速",
+    "Wheel speed": "車輪轉速",
+    "Which motors and tires are allowed in official races?": "正式比賽允許使用哪些馬達和輪胎？",
+    "Why does the motor RPM change with voltage?": "為什麼馬達轉速會隨電壓變化？",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "在每個系列中，Tamiya自己的效能圖表講述了這個故事：Torque-Tuned馬達朝向扭矩，Rev-Tuned馬達朝向速度，Atomic-Tuned型號平衡兩者。 Dash 系列馬達將數字推得更高，通常要求更大的電流，並獎勵一輛分類良好的汽車。檢查電流消耗和熱量，並記住官方比賽規則可能會限制允許使用的馬達。",
+    "Workshop language": "工作坊語言",
+    "and": "和",
+    "and search by part, item number or characteristic.": "並依零件、專案編號或特性進行搜尋。",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "要求五個。對於給定的馬達輸出，這使得 5:1 的車輪更強，而 3.5:1 則以該扭力換取更高的車輪速度。Tamiya的指南說得很明白：5:1 提供更好的加速，3.5:1 提供更快的速度。",
+    "at 3.0 V · at recommended load": "3.0 V 時·推薦負載下",
+    "gear asks the motor for 3.5 turns per wheel turn;": "齒輪要求馬達每輪轉 3.5 轉；",
+    "gear ratios": "齒輪比",
+    "in diameter and": "直徑和",
+    "its share link.": "它的分享連結。",
+    "km/h": "公里/小時",
+    "mm": "毫米",
+    "motors": "馬達",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "馬達有兩個軸，僅適用於 MS、MA 和 ME 底盤。它們不可互換。上面的選擇器標記了每個馬達，以便您可以在安裝之前進行檢查。",
+    "mph": "英里/小時",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "在任何卡片上以適合它並跳回計算器。要獲得更快的路線，請點選",
+    "on one line.": "一目瞭然。",
+    "physics": "物理學",
+    "published numbers.": "公開數據。",
+    "rpm": "轉速",
+    "tire sets": "輪胎組",
+    "to close": "關閉",
+    "to load or open": "載入或開啟",
+    "to navigate": "導航",
+    "twist the key.": "先懂物理。",
+    "volts": "伏特",
+    "wide, so check both the size and your event's class before a race.": "寬，因此請在比賽前檢查尺寸和賽事等級。",
+    "works in km/h when diameter is in mm": "當直徑以毫米為單位時，工作單位為公里/小時",
+    "π × Tire Ø": "π × 輪胎直徑"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab — Tamiya 迷你四驅車調校計算機與實戰指南",
+    "meta.description": "選擇 Tamiya Mini 4WD 的馬達、齒輪比與輪胎，即可即時查看理論速度與車輪轉速。可搜尋馬達、齒輪與輪胎資料庫，或閱讀調校實戰指南。",
+    "language.change": "更改語言",
+    "language.changed": "語言改為{0}",
+    "menu.open": "開啟導覽選單",
+    "menu.close": "關閉導航選單",
+    "group.standard": "標準·單軸",
+    "group.pro": "PRO · 雙軸（僅限 MS / MA / ME）",
+    "option.motor": "{0} · {1}–{2} 轉/分",
+    "option.customMotor": "自訂馬達·輸入轉速",
+    "custom.motor": "自訂馬達",
+    "custom.diameter": "自訂直徑",
+    "custom.tireLower": "客製化輪胎",
+    "custom.tire": "客製化輪胎",
+    "custom.freeDiameter": "客製化",
+    "custom.freeTitle": "您自己的外徑",
+    "custom.freeRange": "22–35 mm · 規則範圍",
+    "badge.standardChassis": "標準底盤",
+    "badge.proChassisOnly": "僅限 PRO 機箱",
+    "badge.standardSingle": "標準·單軸",
+    "badge.proDouble": "PRO·雙軸",
+    "title.standardSingle": "標準·單軸",
+    "title.proDouble": "PRO·雙軸",
+    "badge.tunedSeries": "Tuned 系列",
+    "badge.dashSeries": "Dash 系列",
+    "badge.tuned": "Tuned",
+    "badge.dash": "Dash",
+    "badge.openClass": "公開課",
+    "badge.modernRatio": "現代比例",
+    "badge.legacyRatio": "遺產·早期底盤",
+    "badge.smallDiameter": "小直徑",
+    "badge.largeDiameter": "大直徑",
+    "label.rpmAtLoad": "負載轉速",
+    "label.torque": "扭力",
+    "label.currentDraw": "電流消耗",
+    "label.torqueAtLoad": "負載扭矩",
+    "value.item": "專案{0}",
+    "value.itemArrow": "專案 {0} ↗",
+    "motor.proDetailed": "雙軸 PRO 馬達：僅適用於 MS、MA 和 ME 底盤，不適用於標準單軸底盤。",
+    "note.raceRestricted": "不適用於日本Tamiya官方比賽。比賽前檢查您的賽事規則。",
+    "warning.pro": "PRO 馬達：雙軸設計僅適用於 Mini 4WD PRO（MS、MA、ME）底盤。請勿將其安裝到標準單軸底盤上。",
+    "tire.briefCustom": "{0} 毫米外徑。Tamiya官方比賽規則允許 22-35 毫米；也要仔細檢查您的賽事的組別和寬度規則。",
+    "tire.briefNominal": "官方標稱外徑：{0} 毫米。",
+    "toast.customMotor": "載入自訂馬達 — 輸入 3.0 V 時的 RPM",
+    "toast.motorLoaded": "{0} 已載入到工作台中",
+    "toast.gearLoaded": "已載入 {0} 齒輪比",
+    "toast.customTire": "已裝入客製化輪胎 — 輸入其外徑",
+    "toast.tireLoaded": "{0} · {1} 毫米載入",
+    "toast.quickApplied": "已套用 {0} 設定",
+    "toast.reset": "恢復預設設定",
+    "toast.copied": "設定已複製 - 帶有共享連結",
+    "toast.copyFailed": "複製失敗 — 從頁面中選擇設定文字",
+    "announce.customMotor": "選擇自訂馬達。輸入 3.0 伏特的額定轉速。",
+    "announce.motorSelected": "已選擇{0}。 {1}",
+    "announce.proChassis": "僅限 PRO 底盤。",
+    "announce.standardChassis": "標準機箱。",
+    "announce.opening": "開幕{0}",
+    "announce.loaded": "已載入{0}",
+    "error.customRpmRequired": "輸入 1,000 到 60,000 rpm 之間的數字。",
+    "error.customRpmRange": "將額定轉速保持在 1,000 至 60,000 之間。",
+    "error.customDiameterRequired": "輸入 22 至 35 毫米的輪胎直徑。",
+    "error.customDiameterRange": "保持外徑在 22 至 35 毫米之間。",
+    "voltage.top": "額定範圍頂部",
+    "voltage.midHigh": "中高額定電壓",
+    "voltage.midLow": "中低額定電壓",
+    "voltage.low": "額定範圍的底部",
+    "unit.spoken.kmh": "公里每小時",
+    "unit.spoken.mph": "英里每小時",
+    "result.subline": "{0} · {1} · {2} 毫米輪胎 · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "電壓視窗：{0} 至 {1} {2}。目前估計值：{3} {2}，{4} 伏特。",
+    "result.ratioAria": "{0} 齒輪比 — {1} {2}。選擇這個比例。",
+    "result.ratioAriaSelected": "{0} 齒輪比 — {1} {2}。目前已選定。",
+    "result.announce": "{2} 伏時的 {0} {1} 理論速度。 {3} 車輪轉速。",
+    "hero.note": "在 {0} V · 推薦負載",
+    "hero.gearLabel": "{0} 齒輪",
+    "worked.line": "{0} 馬達轉速 ÷ {1} = {2} 車輪轉速 · {2} × π × {3} mm × 0.00006 = {4} km/h",
+    "worked.lineWithMph": "{0} 馬達轉速 ÷ {1} = {2} 車輪轉速 · {2} × π × {3} mm × 0.00006 = {4} 公里/小時 · {5} 英哩/小時",
+    "worked.noteTop": "Tamiya 的官方 {0} 範圍為 {1}–{2} rpm，電壓為 2.4–3.0 V（建議負載）。這是已發布範圍的 3.0 V 端。",
+    "worked.noteBottom": "Tamiya 的官方 {0} 範圍為 {1}–{2} rpm，電壓為 2.4–3.0 V（建議負載）。這是保守的 2.4 V 端。",
+    "worked.noteInterpolated": "在 {0} V 時，計算器在 Tamiya 的官方 {2} 端點之間插入 {1} rpm：2.4 V 時的 {3} rpm 和 3.0 V 時的 {4} rpm。",
+    "worked.noteCustom": "客製化馬達：{0} rpm 額定電壓為 3.0 V，與電壓成正比。在 {1} V 時，估計為 {2} rpm。",
+    "copy.header": "Mini 4WD 實驗室 — 理論設定",
+    "copy.motor": "馬達：{0}",
+    "copy.motorPreset": "{0}（Tamiya{1}；{2}）",
+    "copy.motorCustom": "自訂馬達·3.0 V 時 {0} rpm",
+    "copy.gear": "齒輪比：{0}",
+    "copy.tires": "輪胎：{0}",
+    "copy.tirePreset": "{0} 毫米 {1}（Tamiya {2}）",
+    "copy.tireCustom": "自訂直徑·{0} mm",
+    "copy.supply": "電源供應器：{0} V",
+    "copy.speed": "理論速度：{0} {1}",
+    "copy.wheelExtra": "· {0} 車輪轉速",
+    "copy.mphExtra": "（{0} 公里/小時）",
+    "copy.formula": "公式：馬達轉速÷齒輪比×π×輪胎直徑（mm）×0.00006",
+    "library.hints.motors": "單軸和雙軸馬達，按系列分組。",
+    "library.hints.gears": "Tamiya官方搭配表中的八個比例。組裝因底盤和齒輪組而異。",
+    "library.hints.tires": "五個Tamiya輪胎組，透過其官方外徑進行識別。測量您自己的自訂。",
+    "library.useMotor": "使用該馬達",
+    "library.useRatio": "使用這個比例",
+    "library.useTires": "使用這些輪胎",
+    "library.checkChassis": "檢查底盤配合狀況",
+    "library.ariaUseMotor": "在調校工作台中使用 {0}",
+    "library.ariaUseRatio": "在調校臺中使用 {0} 齒輪比",
+    "library.ariaUseTire": "在調校工作台上使用 {0} 毫米 {1}",
+    "library.ariaItem": "Tamiya.com 上的商品 {0}",
+    "library.gearPairFallback": "在官方圖表上確認齒輪配對",
+    "library.rpmRated": "轉速·額定範圍",
+    "library.outerDia": "外徑毫米",
+    "library.legacySubtitle": "舊速比·確認齒輪配對",
+    "search.countZero": "「{0}」有 0 個結果",
+    "search.countOne": "「{0}」有 1 個結果",
+    "search.countMany": "「{1}」有 {0} 個結果",
+    "search.emptyCount": "{0} 馬達 · {1} 齒輪比 · {2} 輪胎 · 實戰指南",
+    "search.emptyTitle": "今天你在調什麼？",
+    "search.emptyCopy": "搜尋馬達、齒輪比、輪胎或調校主題。每個零件都可以直接裝載到工作台上。",
+    "search.noResultsTitle": "與“{0}”不符。",
+    "search.noResultsCopy": "嘗試較短的術語、專案編號或這些研討會最喜歡的內容之一。",
+    "search.suggestionsAria": "建議的搜尋",
+    "search.suggestion.hyper": "超級衝刺 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "超難",
+    "search.suggestion.pro": "PRO 馬達",
+    "search.suggestion.rules": "比賽規則",
+    "search.suggestion.motor": "馬達",
+    "search.suggestion.gear": "齒輪",
+    "search.suggestion.tire": "輪胎",
+    "search.suggestion.formula": "公式",
+    "search.suggestion.custom": "客製化",
+    "search.group.motor": "馬達",
+    "search.group.gear": "齒輪比",
+    "search.group.tire": "輪胎組",
+    "search.group.guide": "實戰筆記和解釋",
+    "search.meta.loadMotor": "負載馬達",
+    "search.meta.loadRatio": "負載率",
+    "search.meta.loadTire": "負載輪胎",
+    "search.meta.openGuide": "開啟指南",
+    "search.meta.read": "閱讀",
+    "search.meta.modern": "現代",
+    "search.meta.legacy": "遺產",
+    "search.title.gear": "{0} 齒輪比",
+    "search.title.tire": "{0} 毫米 {1}",
+    "search.guideCustom.title": "使用未列出的馬達或輪胎",
+    "search.guideCustom.subtitle": "工作台提示 · 自訂值",
+    "search.subtitle.motor": "{0} · {1}–{2} 轉/分 · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "Tamiya官方來源 ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "扭力引導輸送，適用於曲折的路線、斜坡和大量轉彎。"
+      },
+      "atomic-tuned-2": {
+        "summary": "適合混合賽道和調校新手的平衡調校馬達。"
+      },
+      "rev-tuned-2": {
+        "summary": "轉速快樂的調校發動機，適合長直道的快速路線。Tamiya推薦的小直徑輪胎。"
+      },
+      "light-dash": {
+        "summary": "Atomic-Tuned 和 Hyper-Dash 3 之間的中間立場，具有高效率的電流消耗。"
+      },
+      "hyper-dash-3": {
+        "summary": "Tamiya表示，他是一位高效能的全能選手，擅長各種球場。"
+      },
+      "power-dash": {
+        "summary": "高扭矩，適用於具有足夠坡度的技術賽道和賽道路段。"
+      },
+      "sprint-dash": {
+        "summary": "專為長直道和最高速度而設計的高轉速馬達。Tamiya推薦的小直徑輪胎。"
+      },
+      "ultra-dash": {
+        "summary": "專為經驗豐富的調校師和時間挑戰而設計的全力超高速馬達。高電流消耗。"
+      },
+      "plasma-dash": {
+        "summary": "高轉速和強扭矩，帶有散熱器端罩。Tamiya將其標記為高階賽車手。"
+      },
+      "torque-tuned-2-pro": {
+        "summary": "用於 PRO 底盤的雙軸力矩馬達，用於轉彎和斜坡技術型賽道。"
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "PRO 底盤中混合路線的速度和扭力雙軸平衡。"
+      },
+      "rev-tuned-2-pro": {
+        "summary": "雙軸轉速馬達，適用於具有大量直道的高速 PRO 賽道。Tamiya推薦的小直徑輪胎。"
+      },
+      "light-dash-pro": {
+        "summary": "Torque-Tuned 2 PRO 和 Hyper-Dash PRO 之間的中點；充分利用鹼性電池。"
+      },
+      "hyper-dash-pro": {
+        "summary": "平衡的高效能 PRO 馬達，適用於一系列賽道的高階設定。"
+      },
+      "mach-dash-pro": {
+        "summary": "高轉速、高效能 PRO 馬達，適合快速行駛。需要高階設定知識；Tamiya推薦的小直徑輪胎。"
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "快速全能",
+        "summary": "邁向速度的平衡一步，仍然為馬達留有拉動的空間。",
+        "gears": "計數器 G14 · 支線 G11"
+      },
+      "5": {
+        "tag": "加速",
+        "summary": "車輪每轉一圈，馬達轉數更多：在給定的馬達輸出下，車輪扭力更大，但最高速度更低。",
+        "gears": "計數器 G10 · 支線 G6"
+      },
+      "3.5": {
+        "tag": "最高時速",
+        "summary": "現代系列中最快的車輪速度：車輪每轉一圈，馬達轉數更少。",
+        "gears": "計數器 G17 · 支線 G18"
+      },
+      "3.7": {
+        "tag": "速度",
+        "summary": "齒輪比比 4:1 稍高，向最高速度邁出一小步。",
+        "gears": "計數器 G24 · 支線 G18"
+      },
+      "4.2": {
+        "tag": "平衡",
+        "summary": "一個普通的起點和一個有用的中間齒輪，用於混合賽道佈局。",
+        "gears": "計數器 G9 · 支線 G11"
+      },
+      "6.4": {
+        "tag": "傳統扭矩",
+        "summary": "早期的底盤比率。輪速更低，馬達扭力倍增更強。"
+      },
+      "8.75": {
+        "tag": "傳統扭矩",
+        "summary": "早期底盤齒輪比非常短，適合低速、大扭矩設定。"
+      },
+      "11.2": {
+        "tag": "傳統扭矩",
+        "summary": "官方搭配圖上最短的比例。最高的扭力倍增和最低的輪速。"
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "小直徑、低摩擦的窄輪胎可實現快速啟動和較低的重心。"
+      },
+      "super-hard-26": {
+        "summary": "比套件標準橡膠更硬，轉彎速度的抓地力較低，跳躍後的彈跳較小。"
+      },
+      "low-friction-26": {
+        "summary": "抓地力甚至比超硬輪胎還要小。Tamiya建議僅將它們安裝在前面、一側或僅安裝在後面以調整平衡。"
+      },
+      "low-friction-31": {
+        "summary": "大直徑輪胎可實現最大速度潛力。其低摩擦複合材料有助於提高過彎速度。"
+      },
+      "low-friction-arched-31": {
+        "summary": "大直徑拱形輪胎，接地面積有限。可用於前部或後部調整轉彎和著陸。"
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "平衡的俱樂部",
+        "hint": "混合賽道"
+      },
+      "technical": {
+        "name": "科技",
+        "hint": "曲折且上坡"
+      },
+      "straights": {
+        "name": "長直道",
+        "hint": "牧師主導"
+      },
+      "speed-run": {
+        "name": "最高速度執行",
+        "hint": "公開課演示"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "齒輪比和速度",
+        "subtitle": "實戰指南·傳動裝置",
+        "blurb": "為什麼 3.5:1 的車輪旋轉速度比 5:1 快 - 以及為什麼最短的比率並不總是在賽道上最快的方式。"
+      },
+      "guide-motors": {
+        "title": "選擇馬達",
+        "subtitle": "實戰指南·馬達",
+        "blurb": "調整還是衝刺？單軸還是 PRO？如何將馬達與您的底盤和球場形狀相匹配。"
+      },
+      "guide-tires": {
+        "title": "輪胎直徑、複合材料和抓地力",
+        "subtitle": "實戰指南·輪胎",
+        "blurb": "小還是大？軟的、硬的還是低摩擦的？輪胎直徑發生了哪些變化，化合物發生了哪些變化，以及哪些仍保持理論值。"
+      },
+      "guide-math": {
+        "title": "速度公式，一步一步",
+        "subtitle": "解釋者 · 數學",
+        "blurb": "從馬達轉速到車輪轉速再到以公里/小時為單位的單一數字 - 並顯示單位取消。"
+      },
+      "guide-voltage": {
+        "title": "電壓、轉速範圍和電流消耗",
+        "subtitle": "解說·力量",
+        "blurb": "為什麼馬達有一個範圍而不是一個轉速，以及為什麼電池選擇、電流消耗和熱量很重要。"
+      },
+      "guide-pro": {
+        "title": "標準馬達與專業馬達",
+        "subtitle": "解說器·相容性",
+        "blurb": "PRO 馬達為雙軸，僅適用於 Mini 4WD PRO 底盤。標準馬達為單軸並使用傳動軸。"
+      },
+      "guide-rules": {
+        "title": "跑步前要檢查的比賽規則",
+        "subtitle": "講解員·規則",
+        "blurb": "Tamiya官方規則涵蓋馬達、輪胎尺寸、底盤型別和特定賽事等級。比賽前檢查一下。"
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya·Mini 4WD 設定指南",
+        "note": "齒輪、馬達與輪胎調校原理"
+      },
+      {
+        "label": "Tamiya·官方 Mini 4WD 馬達比較指南",
+        "note": "轉速、扭力與電流範圍；標準與 PRO"
+      },
+      {
+        "label": "Tamiya·Mini 4WD 官方比賽規則",
+        "note": "2025 年 12 月修訂 · 車體與馬達規則"
+      },
+      {
+        "label": "Tamiya·齒輪比匹配表",
+        "note": "官方齒輪比和底盤相容性表"
+      }
+    ]
+  }
+}

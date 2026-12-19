@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://daniel-tsang-hk.github.io/mini4WD/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mini 4WD Lab: Tiny car. Serious physics. A bright orange Mini 4WD car illustrated beside a live tuning readout.">
+  <meta property="og:image:alt" content="Mini 4WD Lab: Tiny car. Serious physics. A real photograph of a Tamiya Mini 4WD Big Bang Ghost GPA beside a live tuning readout.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mini 4WD Lab — Tune it. Spin it. Compare it.">
   <meta name="twitter:description" content="Pick a Tamiya Mini 4WD motor, gear ratio and tire to see theoretical speed and wheel RPM instantly.">
@@ -25,6 +25,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/barlow-condensed-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-mini4wd.webp" as="image" type="image/webp" fetchpriority="high">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
@@ -32,8 +33,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
+    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Mini 4WD Lab — back to top">
+      <a class="brand" href="#top" aria-label="Mini 4WD Lab — back to top" data-i18n-skip>
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="22" fill="#2b1b12"/>
           <circle cx="24" cy="24" r="16.5" fill="#ff8a2a"/>
@@ -55,6 +57,11 @@
       </nav>
 
       <div class="header-actions">
+        <button class="language-trigger header-language" type="button" data-open-language aria-haspopup="dialog" aria-controls="language-dialog" aria-label="Change language">
+          <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></svg>
+          <span id="language-current">EN</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <button class="search-trigger" type="button" data-open-search aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search parts and notes" aria-keyshortcuts="Control+K">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
           <span class="search-trigger-label">Search parts &amp; notes</span>
@@ -72,6 +79,11 @@
       <a href="#field-notes"><span>03</span> Field notes</a>
       <a href="#library"><span>04</span> Parts cabinet</a>
       <a href="#faq"><span>05</span> Good questions</a>
+      <button class="mobile-language-btn" type="button" data-open-language>
+        <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></svg>
+        <span class="mobile-language-copy"><small>Language</small><strong id="language-current-mobile">English</strong></span>
+        <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -106,139 +118,44 @@
           </ul>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="hero-sunburst"></div>
-          <div class="hero-disc"></div>
-          <svg class="hero-track" viewBox="0 0 700 190" preserveAspectRatio="none">
+        <div class="hero-art" id="hero-art">
+          <div class="hero-sunburst" aria-hidden="true"></div>
+          <div class="hero-disc" aria-hidden="true"></div>
+          <svg class="hero-track" viewBox="0 0 700 190" preserveAspectRatio="none" aria-hidden="true">
             <path d="M-30 125 C130 20 250 170 400 92 S640 10 760 80" fill="none" stroke="#2b1b12" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".35"/>
             <path d="M-20 157 C142 63 270 194 424 124 S632 57 770 119" fill="none" stroke="#fff8ea" stroke-width="4" stroke-dasharray="1 18" stroke-linecap="round" opacity=".9"/>
           </svg>
+          <div class="hero-speedlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-          <svg class="hero-car" viewBox="0 0 760 560" role="presentation">
-            <defs>
-              <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffd24f"/>
-                <stop offset=".42" stop-color="#ff912b"/>
-                <stop offset="1" stop-color="#ff4d2d"/>
-              </linearGradient>
-              <linearGradient id="carNose" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#ff7522" stop-opacity="0"/>
-                <stop offset="1" stop-color="#ee3823" stop-opacity=".62"/>
-              </linearGradient>
-              <linearGradient id="carGlass" x1="0" y1="0" x2="0.9" y2="1">
-                <stop offset="0" stop-color="#922e1b"/>
-                <stop offset=".48" stop-color="#5b1c12"/>
-                <stop offset="1" stop-color="#c94227"/>
-              </linearGradient>
-              <linearGradient id="carRim" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffe987"/>
-                <stop offset="1" stop-color="#ffb332"/>
-              </linearGradient>
-              <linearGradient id="rollerFill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffe066"/>
-                <stop offset="1" stop-color="#ff8a2a"/>
-              </linearGradient>
-              <g id="wheel-unit">
-                <rect width="136" height="82" rx="24" fill="#2d1c14" stroke="#1d100b" stroke-width="5"/>
-                <path d="M22 15h92M22 67h92" fill="none" stroke="#5a392a" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-                <rect x="26" y="19" width="84" height="44" rx="12" fill="url(#carRim)" stroke="#2d1c14" stroke-width="4"/>
-                <circle cx="68" cy="41" r="11" fill="#2d1c14"/>
-                <circle cx="68" cy="41" r="4.5" fill="#fff3d3"/>
-                <path d="M35 41h18M83 41h18" fill="none" stroke="#2d1c14" stroke-width="4" stroke-linecap="round"/>
-              </g>
-              <g id="roller-unit">
-                <circle r="23" fill="url(#rollerFill)" stroke="#321c12" stroke-width="4"/>
-                <circle r="11" fill="#ff6a2b" stroke="#321c12" stroke-width="3"/>
-                <circle r="3.4" fill="#fff3d3"/>
-              </g>
-            </defs>
+          <figure class="hero-photo-frame" id="hero-photo-frame">
+            <span class="hero-photo-kicker" aria-hidden="true">Real machine</span>
+            <button class="hero-car-button" id="hero-rev" type="button" aria-label="Rev the Mini 4WD — play the speed animation">
+              <span class="hero-rev-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z"/></svg>
+                Tap to rev
+              </span>
+              <picture>
+                <source srcset="assets/img/hero-mini4wd.webp" type="image/webp">
+                <img class="hero-car-photo" src="assets/img/hero-mini4wd.jpg" width="1400" height="1000" alt="Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background." fetchpriority="high" decoding="async">
+              </picture>
+            </button>
+            <figcaption class="hero-photo-caption" data-i18n-skip>
+              <span class="hero-photo-model">Big Bang Ghost GPA <small>VS chassis · Super Mini 4WD</small></span>
+              <span class="hero-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/User:DnaX" target="_blank" rel="noopener noreferrer">Daniele Napolitano</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Mini_4WD,_Big_Bang_Ghost_GPA.jpg" target="_blank" rel="noopener noreferrer">source</a></span>
+            </figcaption>
+          </figure>
 
-            <g class="hero-car__group" transform="rotate(-7 380 280)">
-              <!-- Speed lines -->
-              <path d="M21 207h77M8 241h105M41 280h64M12 324h88M33 358h74" fill="none" stroke="#fff8ea" stroke-width="7" stroke-linecap="round" opacity=".92"/>
-              <path d="M53 223h55M38 260h78M36 341h62" fill="none" stroke="#ff6a2b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-
-              <!-- Roller stays -->
-              <rect x="62" y="143" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
-              <rect x="62" y="379" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
-              <rect x="608" y="143" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
-              <rect x="608" y="379" width="90" height="38" rx="19" fill="#ffd45c" stroke="#321c12" stroke-width="5"/>
-
-              <!-- Chassis plate -->
-              <rect x="108" y="184" width="544" height="192" rx="70" fill="#ffe08a" stroke="#321c12" stroke-width="5"/>
-              <rect x="123" y="199" width="514" height="162" rx="56" fill="none" stroke="#d99a2a" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
-
-              <!-- Side pods -->
-              <rect x="252" y="185" width="256" height="27" rx="13.5" fill="#ffd34c" stroke="#321c12" stroke-width="4"/>
-              <rect x="252" y="348" width="256" height="27" rx="13.5" fill="#ffd34c" stroke="#321c12" stroke-width="4"/>
-              <path d="M274 198.5h212M274 361.5h212" fill="none" stroke="#fff8ea" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
-
-              <!-- Wheels -->
-              <use href="#wheel-unit" x="118" y="117"/>
-              <use href="#wheel-unit" x="472" y="117"/>
-              <use href="#wheel-unit" x="118" y="365"/>
-              <use href="#wheel-unit" x="472" y="365"/>
-
-              <!-- Rollers -->
-              <use href="#roller-unit" x="82" y="162"/>
-              <use href="#roller-unit" x="82" y="398"/>
-              <use href="#roller-unit" x="678" y="162"/>
-              <use href="#roller-unit" x="678" y="398"/>
-
-              <!-- Body shell -->
-              <path d="M168 222 C245 192 319 181 386 196 C455 190 524 207 607 243 C623 249 632 260 632 280 C632 300 623 311 607 317 C524 353 455 370 386 364 C319 379 245 368 168 338 C147 330 136 307 136 280 C136 253 147 230 168 222Z" fill="url(#carBody)" stroke="#321c12" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M168 338 C245 368 319 379 386 364 C455 370 524 353 607 317 C623 311 632 300 632 280 L632 300 C630 311 621 318 607 323 C524 359 455 377 386 372 C319 388 245 375 168 346 C152 339 142 324 138 306 C144 324 154 333 168 338Z" fill="#a82c18" opacity=".38"/>
-              <path d="M596 247 C613 254 623 264 626 280 C623 296 613 306 596 313 C524 345 455 362 386 357 L386 364 C455 370 524 353 607 317 C623 311 632 300 632 280 C632 260 623 249 607 243Z" fill="url(#carNose)"/>
-
-              <!-- Cream twin stripe -->
-              <path d="M178 246 C265 221 337 216 394 228 C452 221 523 238 600 266" fill="none" stroke="#fff8ea" stroke-width="11" stroke-linecap="round"/>
-              <path d="M178 314 C265 339 337 344 394 332 C452 339 523 322 600 294" fill="none" stroke="#fff8ea" stroke-width="11" stroke-linecap="round"/>
-              <path d="M187 247 C270 227 334 223 386 233" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-
-              <!-- Glossy canopy -->
-              <path d="M293 239 C325 226 376 226 409 239 C430 247 442 262 442 280 C442 298 430 313 409 321 C376 334 325 334 293 321 C270 313 257 298 257 280 C257 262 270 247 293 239Z" fill="url(#carGlass)" stroke="#321c12" stroke-width="5"/>
-              <path d="M292 249 C321 238 357 234 389 242" fill="none" stroke="#ffbc87" stroke-width="6" stroke-linecap="round" opacity=".78"/>
-              <path d="M276 300 C286 311 302 318 323 323" fill="none" stroke="#ff8259" stroke-width="5" stroke-linecap="round" opacity=".65"/>
-              <path d="M386 243 C394 256 399 267 402 280 C399 293 394 304 386 317" fill="none" stroke="#2b140e" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-              <circle cx="355" cy="280" r="3.5" fill="#ffd87a" opacity=".7"/>
-
-              <!-- Race number -->
-              <circle cx="545" cy="280" r="37" fill="#fff8ea" stroke="#321c12" stroke-width="5"/>
-              <circle cx="545" cy="280" r="30" fill="none" stroke="#ffbc55" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
-              <text x="545" y="285" text-anchor="middle" font-family="'Barlow Condensed', Impact, sans-serif" font-weight="900" font-style="italic" font-size="53" fill="#2b1b12">04</text>
-
-              <!-- Small livery details -->
-              <rect x="180" y="275" width="28" height="10" rx="5" fill="#fff8ea"/>
-              <rect x="172" y="290" width="43" height="5" rx="2.5" fill="#fff8ea" opacity=".78"/>
-              <path d="M607 261 C613 268 615 274 614 280 C615 286 613 292 607 299" fill="none" stroke="#ffe68c" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-
-              <!-- Fasteners -->
-              <g fill="#fff8ea" stroke="#321c12" stroke-width="2.2">
-                <circle cx="135" cy="221" r="4.5"/><circle cx="135" cy="339" r="4.5"/>
-                <circle cx="624" cy="245" r="4.5"/><circle cx="624" cy="315" r="4.5"/>
-                <circle cx="385" cy="209" r="4"/><circle cx="385" cy="351" r="4"/>
-              </g>
-            </g>
-
-            <!-- Sparkles -->
-            <g fill="#fff8ea">
-              <path d="M109 92c3 18 9 24 26 27-17 3-23 9-26 27-3-18-9-24-26-27 17-3 23-9 26-27Z"/>
-              <path d="M665 103c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17Z" fill="#ffd34c"/>
-              <path d="M703 421c2 10 6 14 15 15-9 2-13 6-15 16-2-10-6-14-15-16 9-1 13-5 15-15Z" fill="#ff6a2b"/>
-            </g>
-          </svg>
-
-          <div class="spec-card spec-card-motor">
+          <div class="spec-card spec-card-motor" aria-hidden="true">
             <span class="spec-card-label">Motor RPM</span>
             <strong id="hero-motor-rpm">21,200</strong>
             <small id="hero-motor-note">at 3.0 V · at recommended load</small>
           </div>
-          <div class="spec-card spec-card-wheel">
+          <div class="spec-card spec-card-wheel" aria-hidden="true">
             <span class="spec-card-label">Wheel RPM</span>
             <strong id="hero-wheel-rpm">6,057</strong>
             <small id="hero-gear-label">3.5 : 1 gear</small>
           </div>
-          <div class="hero-sticker"><span>M4</span><small>BENCH TESTED</small></div>
+          <div class="hero-sticker" aria-hidden="true"><span data-i18n-skip>4WD</span><small>REAL PHOTO</small></div>
         </div>
       </div>
     </section>
@@ -357,8 +274,8 @@
             <div class="result-topline">
               <div class="live-label"><span class="live-dot" aria-hidden="true"></span><span id="result-title">Theoretical output</span></div>
               <div class="unit-toggle" role="group" aria-label="Speed unit">
-                <button type="button" data-unit="kmh" aria-pressed="true">km/h</button>
-                <button type="button" data-unit="mph" aria-pressed="false">mph</button>
+                <button type="button" data-unit="kmh" aria-pressed="true" data-i18n-skip>km/h</button>
+                <button type="button" data-unit="mph" aria-pressed="false" data-i18n-skip>mph</button>
               </div>
             </div>
 
@@ -445,7 +362,7 @@
             </span>
             <span class="formula-row">
               <span class="op equals">=</span>
-              <span class="token token-result">km/h</span>
+              <span class="token token-result" data-i18n-skip>km/h</span>
             </span>
           </div>
           <div class="formula-steps">
@@ -666,7 +583,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Mini 4WD Lab — back to top">
+        <a class="brand" href="#top" aria-label="Mini 4WD Lab — back to top" data-i18n-skip>
           <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
             <circle cx="24" cy="24" r="22" fill="#2b1b12"/>
             <circle cx="24" cy="24" r="16.5" fill="#ff8a2a"/>
@@ -720,6 +637,23 @@
         <span><kbd>↵</kbd> to load or open</span>
         <span><kbd>Esc</kbd> to close</span>
       </div>
+    </div>
+  </dialog>
+
+
+  <!-- ───────────────────────── LANGUAGE DIALOG ───────────────────────── -->
+  <dialog class="language-dialog" id="language-dialog" aria-labelledby="language-dialog-title">
+    <div class="language-shell">
+      <div class="language-head">
+        <div>
+          <p class="language-kicker">Workshop language</p>
+          <h2 id="language-dialog-title">Choose your language</h2>
+          <p class="language-lede">Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.</p>
+        </div>
+        <button class="language-close" id="language-close" type="button" aria-label="Close language chooser">×</button>
+      </div>
+      <div class="language-options" id="language-options"></div>
+      <p class="language-foot">No preference yet? We follow your browser language automatically, with English as the fallback.</p>
     </div>
   </dialog>
 

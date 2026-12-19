@@ -1,0 +1,543 @@
+{
+  "code": "en",
+  "native": "English",
+  "meta": {
+    "title": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
+    "description": "Mix a Tamiya Mini 4WD motor, gear ratio and tire, then see the theoretical speed and wheel RPM instantly. Search the motor, gear and tire library or read the tuning field guide."
+  },
+  "static": {
+    "(mm)": "(mm)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". For mph, multiply the km/h answer by 0.621371.",
+    "2.4 V": "2.4 V",
+    "2.7 V": "2.7 V",
+    "20.4 – 25.4 km/h": "20.4 – 25.4 km/h",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h",
+    "22–35 mm": "22–35 mm",
+    "3.0 V": "3.0 V",
+    "3.5 : 1 gear": "3.5 : 1 gear",
+    "4WD": "4WD",
+    "8–26 mm": "8–26 mm",
+    "A": "A",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.",
+    "A note on figures.": "A note on figures.",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.",
+    "B": "B",
+    "Back to the tune bench": "Back to the tune bench",
+    "Before you": "Before you",
+    "Bigger tires?": "Bigger tires?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "Browse the loadable Tamiya parts behind the bench. Press",
+    "Build a setup.": "Build a setup.",
+    "C": "C",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "Can I use a PRO motor in a standard Mini 4WD chassis?",
+    "Change language": "Change language",
+    "Choose your language": "Choose your language",
+    "Close language chooser": "Close language chooser",
+    "Compare the combination": "Compare the combination",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.",
+    "Convert minutes & millimetres": "Convert minutes & millimetres",
+    "Copies the setup": "Copies the setup",
+    "Copy setup": "Copy setup",
+    "Dashed marker shows your voltage": "Dashed marker shows your voltage",
+    "Diameter sets the gearing. Compound sets the grip.": "Diameter sets the gearing. Compound sets the grip.",
+    "Do bigger tires always make the car faster?": "Do bigger tires always make the car faster?",
+    "EN": "EN",
+    "Each turn covers a circumference": "Each turn covers a circumference",
+    "English": "English",
+    "Every part.": "Every part.",
+    "Everything recalculates live.": "Everything recalculates live.",
+    "Explore": "Explore",
+    "Field notes": "Field notes",
+    "Footer navigation": "Footer navigation",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.",
+    "Formula 01": "Formula 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.",
+    "Fresh pair of alkalines": "Fresh pair of alkalines",
+    "Fresh supply, ideal drivetrain": "Fresh supply, ideal drivetrain",
+    "Gear Ratio Matching List ↗": "Gear Ratio Matching List ↗",
+    "Gear ratio": "Gear ratio",
+    "Gear ratio tiles": "Gear ratio tiles",
+    "Gear ratios": "Gear ratios",
+    "Gearing": "Gearing",
+    "Good questions": "Good questions",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "Ideal top speed · no-slip rolling · constant supply",
+    "Is the speed shown a real-world prediction?": "Is the speed shown a real-world prediction?",
+    "Language": "Language",
+    "Legacy & early chassis": "Legacy & early chassis",
+    "Live from your bench": "Live from your bench",
+    "Match the motor to the chassis first. Then match it to the course.": "Match the motor to the chassis first. Then match it to the course.",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
+    "Mini 4WD Setup Guide ↗": "Mini 4WD Setup Guide ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Mini 4WD motors have one shaft and drive through the prop shaft.",
+    "Mobile navigation": "Mobile navigation",
+    "Motor": "Motor",
+    "Motor RPM": "Motor RPM",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.",
+    "Motor selector": "Motor selector",
+    "Motor speed": "Motor speed",
+    "Motor turns become wheel turns": "Motor turns become wheel turns",
+    "Motor turns per wheel turn": "Motor turns per wheel turn",
+    "Motors": "Motors",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "No preference yet? We follow your browser language automatically, with English as the fallback.",
+    "No-slip, rigid tire": "No-slip, rigid tire",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.",
+    "Official Tamiya pages": "Official Tamiya pages",
+    "Official range: 2.4–3.0 V": "Official range: 2.4–3.0 V",
+    "One balance.": "One balance.",
+    "One click away.": "One click away.",
+    "Open navigation menu": "Open navigation menu",
+    "Open the tune bench": "Open the tune bench",
+    "Outer diameter sets the rollout": "Outer diameter sets the rollout",
+    "PRO": "PRO",
+    "Parts cabinet": "Parts cabinet",
+    "Parts cabinet categories": "Parts cabinet categories",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.",
+    "Primary navigation": "Primary navigation",
+    "REAL PHOTO": "REAL PHOTO",
+    "Race Regulations ↗": "Race Regulations ↗",
+    "Race rules": "Race rules",
+    "Rated RPM at 3.0 V": "Rated RPM at 3.0 V",
+    "Ratio sweep": "Ratio sweep",
+    "Read the field notes": "Read the field notes",
+    "Read with": "Read with",
+    "Real machine": "Real machine",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.",
+    "Reset to default setup": "Reset to default setup",
+    "Rev the Mini 4WD — play the speed animation": "Rev the Mini 4WD — play the speed animation",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.",
+    "Same motor, tire & voltage. Change only the gearing.": "Same motor, tire & voltage. Change only the gearing.",
+    "Search motors, gears, tires and field notes": "Search motors, gears, tires and field notes",
+    "Search motors, gears, tires, notes…": "Search motors, gears, tires, notes…",
+    "Search parts & notes": "Search parts & notes",
+    "Search parts and notes": "Search parts and notes",
+    "Search results": "Search results",
+    "Search the whole workshop": "Search the whole workshop",
+    "See all sources": "See all sources",
+    "See the full method": "See the full method",
+    "Serious": "Serious",
+    "Setup copied": "Setup copied",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Short answers to the questions that decide whether the number on the bench means anything on the track.",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "Short gears pull. Tall gears fly — if the motor can pull them.",
+    "Single or double shaft": "Single or double shaft",
+    "Single-shaft and double-shaft motors, grouped by family.": "Single-shaft and double-shaft motors, grouped by family.",
+    "Skip to content": "Skip to content",
+    "Small car. Serious physics.": "Small car. Serious physics.",
+    "Sources & data notes": "Sources & data notes",
+    "Speed range across 2.4 to 3.0 volts": "Speed range across 2.4 to 3.0 volts",
+    "Speed unit": "Speed unit",
+    "Standard": "Standard",
+    "Standing on Tamiya's": "Standing on Tamiya's",
+    "Starting setups": "Starting setups",
+    "Steady state, not acceleration": "Steady state, not acceleration",
+    "Supply voltage": "Supply voltage",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.",
+    "Tamiya Mini 4WD setup calculator": "Tamiya Mini 4WD setup calculator",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · tuning field guide",
+    "Tamiya Mini 4WD ↗": "Tamiya Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.",
+    "Tap to rev": "Tap to rev",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.",
+    "The math": "The math",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.",
+    "The motor or tire isn't listed. What can I do?": "The motor or tire isn't listed. What can I do?",
+    "The parts cabinet": "The parts cabinet",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.",
+    "The tidy combined constant is": "The tidy combined constant is",
+    "The tune bench": "The tune bench",
+    "The whole calculation,": "The whole calculation,",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires",
+    "Theoretical output": "Theoretical output",
+    "Theoretical speed": "Theoretical speed",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "Theoretical speed for every gear ratio. Select one to fit it.",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.",
+    "Three parts.": "Three parts.",
+    "Tiny car.": "Tiny car.",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”",
+    "Tire diameter": "Tire diameter",
+    "Tire outer diameter": "Tire outer diameter",
+    "Tire set": "Tire set",
+    "Tire tiles": "Tire tiles",
+    "Tires": "Tires",
+    "Try a setup": "Try a setup",
+    "Tune bench": "Tune bench",
+    "Use": "Use",
+    "Voltage window": "Voltage window",
+    "Watch it spin.": "Watch it spin.",
+    "What is on the bench": "What is on the bench",
+    "Wheel RPM": "Wheel RPM",
+    "Wheel speed": "Wheel speed",
+    "Which motors and tires are allowed in official races?": "Which motors and tires are allowed in official races?",
+    "Why does the motor RPM change with voltage?": "Why does the motor RPM change with voltage?",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.",
+    "Workshop language": "Workshop language",
+    "and": "and",
+    "and search by part, item number or characteristic.": "and search by part, item number or characteristic.",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.",
+    "at 3.0 V · at recommended load": "at 3.0 V · at recommended load",
+    "gear asks the motor for 3.5 turns per wheel turn;": "gear asks the motor for 3.5 turns per wheel turn;",
+    "gear ratios": "gear ratios",
+    "in diameter and": "in diameter and",
+    "its share link.": "its share link.",
+    "km/h": "km/h",
+    "mm": "mm",
+    "motors": "motors",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.",
+    "mph": "mph",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "on any card to fit it and jump back to the calculator. For a faster route, hit",
+    "on one line.": "on one line.",
+    "physics": "physics",
+    "published numbers.": "published numbers.",
+    "rpm": "rpm",
+    "tire sets": "tire sets",
+    "to close": "to close",
+    "to load or open": "to load or open",
+    "to navigate": "to navigate",
+    "twist the key.": "twist the key.",
+    "volts": "volts",
+    "wide, so check both the size and your event's class before a race.": "wide, so check both the size and your event's class before a race.",
+    "works in km/h when diameter is in mm": "works in km/h when diameter is in mm",
+    "π × Tire Ø": "π × Tire Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
+    "meta.description": "Mix a Tamiya Mini 4WD motor, gear ratio and tire, then see the theoretical speed and wheel RPM instantly. Search the motor, gear and tire library or read the tuning field guide.",
+    "language.change": "Change language",
+    "language.changed": "Language changed to {0}",
+    "menu.open": "Open navigation menu",
+    "menu.close": "Close navigation menu",
+    "group.standard": "Standard · single shaft",
+    "group.pro": "PRO · double shaft (MS / MA / ME only)",
+    "option.motor": "{0} · {1}–{2} rpm",
+    "option.customMotor": "Custom motor · enter an RPM",
+    "custom.motor": "Custom motor",
+    "custom.diameter": "Custom diameter",
+    "custom.tireLower": "custom tire",
+    "custom.tire": "Custom tire",
+    "custom.freeDiameter": "Custom",
+    "custom.freeTitle": "Your own outer diameter",
+    "custom.freeRange": "22–35 mm · rules range",
+    "badge.standardChassis": "Standard chassis",
+    "badge.proChassisOnly": "PRO chassis only",
+    "badge.standardSingle": "Standard · single shaft",
+    "badge.proDouble": "PRO · double shaft",
+    "title.standardSingle": "standard · single shaft",
+    "title.proDouble": "PRO · double shaft",
+    "badge.tunedSeries": "Tuned series",
+    "badge.dashSeries": "Dash series",
+    "badge.tuned": "Tuned",
+    "badge.dash": "Dash",
+    "badge.openClass": "Open class",
+    "badge.modernRatio": "Modern ratio",
+    "badge.legacyRatio": "Legacy · early chassis",
+    "badge.smallDiameter": "Small diameter",
+    "badge.largeDiameter": "Large diameter",
+    "label.rpmAtLoad": "RPM at load",
+    "label.torque": "Torque",
+    "label.currentDraw": "Current draw",
+    "label.torqueAtLoad": "Torque at load",
+    "value.item": "Item {0}",
+    "value.itemArrow": "Item {0} ↗",
+    "motor.proDetailed": "Double-shaft PRO motor: fits MS, MA and ME chassis only — not a standard single-shaft chassis.",
+    "note.raceRestricted": "Not for use in official Tamiya races in Japan. Check your event rules before racing.",
+    "warning.pro": "PRO motor: double-shaft design fits Mini 4WD PRO (MS, MA, ME) chassis only. Do not fit it to a standard single-shaft chassis.",
+    "tire.briefCustom": "{0} mm outer diameter. Tamiya's official race rules allow 22–35 mm; double-check your event's class and width rule too.",
+    "tire.briefNominal": "Official nominal outer diameter: {0} mm.",
+    "toast.customMotor": "Custom motor loaded — enter its RPM at 3.0 V",
+    "toast.motorLoaded": "{0} loaded into the bench",
+    "toast.gearLoaded": "{0} gear ratio loaded",
+    "toast.customTire": "Custom tire loaded — enter its outer diameter",
+    "toast.tireLoaded": "{0} · {1} mm loaded",
+    "toast.quickApplied": "{0} setup applied",
+    "toast.reset": "Default setup restored",
+    "toast.copied": "Setup copied — with a share link",
+    "toast.copyFailed": "Copy failed — select the setup text from the page",
+    "announce.customMotor": "Custom motor selected. Enter its rated RPM at 3.0 volts.",
+    "announce.motorSelected": "{0} selected. {1}",
+    "announce.proChassis": "PRO chassis only.",
+    "announce.standardChassis": "Standard chassis.",
+    "announce.opening": "Opening {0}",
+    "announce.loaded": "Loaded {0}",
+    "error.customRpmRequired": "Enter a number from 1,000 to 60,000 rpm.",
+    "error.customRpmRange": "Keep the rated RPM between 1,000 and 60,000.",
+    "error.customDiameterRequired": "Enter a tire diameter from 22 to 35 mm.",
+    "error.customDiameterRange": "Keep the outer diameter between 22 and 35 mm.",
+    "voltage.top": "Top of rated range",
+    "voltage.midHigh": "Mid-to-high rated voltage",
+    "voltage.midLow": "Mid-to-low rated voltage",
+    "voltage.low": "Bottom of rated range",
+    "unit.spoken.kmh": "kilometres per hour",
+    "unit.spoken.mph": "miles per hour",
+    "result.subline": "{0} · {1} · {2} mm tire · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "Voltage window: {0} to {1} {2}. Current estimate: {3} {2} at {4} volts.",
+    "result.ratioAria": "{0} gear ratio — {1} {2}. Select this ratio.",
+    "result.ratioAriaSelected": "{0} gear ratio — {1} {2}. Currently selected.",
+    "result.announce": "{0} {1} theoretical speed at {2} volts. {3} wheel rpm.",
+    "hero.note": "at {0} V · recommended load",
+    "hero.gearLabel": "{0} gear",
+    "worked.line": "{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h",
+    "worked.lineWithMph": "{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
+    "worked.noteTop": "Tamiya's official {0} range is {1}–{2} rpm at 2.4–3.0 V (recommended load). This is the 3.0 V end of the published range.",
+    "worked.noteBottom": "Tamiya's official {0} range is {1}–{2} rpm at 2.4–3.0 V (recommended load). This is the conservative 2.4 V end.",
+    "worked.noteInterpolated": "At {0} V, the calculator interpolates {1} rpm between Tamiya's official {2} endpoints: {3} rpm at 2.4 V and {4} rpm at 3.0 V.",
+    "worked.noteCustom": "Custom motor: {0} rpm rated at 3.0 V, scaled in proportion to voltage. At {1} V the estimate is {2} rpm.",
+    "copy.header": "Mini 4WD Lab — theoretical setup",
+    "copy.motor": "Motor: {0}",
+    "copy.motorPreset": "{0} (Tamiya {1}; {2})",
+    "copy.motorCustom": "Custom motor · {0} rpm at 3.0 V",
+    "copy.gear": "Gear ratio: {0}",
+    "copy.tires": "Tires: {0}",
+    "copy.tirePreset": "{0} mm {1} (Tamiya {2})",
+    "copy.tireCustom": "Custom diameter · {0} mm",
+    "copy.supply": "Supply: {0} V",
+    "copy.speed": "Theoretical speed: {0} {1}",
+    "copy.wheelExtra": " · {0} wheel rpm",
+    "copy.mphExtra": " ({0} km/h)",
+    "copy.formula": "Formula: motor rpm ÷ gear ratio × π × tire diameter (mm) × 0.00006",
+    "library.hints.motors": "Single-shaft and double-shaft motors, grouped by family.",
+    "library.hints.gears": "Eight ratios from Tamiya's official matching list. Fitting varies by chassis and gear set.",
+    "library.hints.tires": "Five Tamiya tire sets, identified by their official outer diameter. Measure your own for custom.",
+    "library.useMotor": "Use this motor",
+    "library.useRatio": "Use this ratio",
+    "library.useTires": "Use these tires",
+    "library.checkChassis": "Check chassis fit",
+    "library.ariaUseMotor": "Use {0} in the tune bench",
+    "library.ariaUseRatio": "Use {0} gear ratio in the tune bench",
+    "library.ariaUseTire": "Use {0} millimetre {1} in the tune bench",
+    "library.ariaItem": "Item {0} on Tamiya.com",
+    "library.gearPairFallback": "Confirm gear pairing on the official chart",
+    "library.rpmRated": "rpm · rated range",
+    "library.outerDia": "mm outer dia.",
+    "library.legacySubtitle": "Legacy ratio · confirm gear pairing",
+    "search.countZero": "0 results for “{0}”",
+    "search.countOne": "1 result for “{0}”",
+    "search.countMany": "{0} results for “{1}”",
+    "search.emptyCount": "{0} motors · {1} ratios · {2} tires · field guide",
+    "search.emptyTitle": "What are you tuning today?",
+    "search.emptyCopy": "Search a motor, gear ratio, tire or tuning topic. Every part can be loaded straight into the bench.",
+    "search.noResultsTitle": "No match for “{0}”.",
+    "search.noResultsCopy": "Try a shorter term, an item number, or one of these workshop favourites.",
+    "search.suggestionsAria": "Suggested searches",
+    "search.suggestion.hyper": "Hyper-Dash 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "Super hard",
+    "search.suggestion.pro": "PRO motors",
+    "search.suggestion.rules": "Race rules",
+    "search.suggestion.motor": "motor",
+    "search.suggestion.gear": "gear",
+    "search.suggestion.tire": "tire",
+    "search.suggestion.formula": "formula",
+    "search.suggestion.custom": "custom",
+    "search.group.motor": "Motors",
+    "search.group.gear": "Gear ratios",
+    "search.group.tire": "Tire sets",
+    "search.group.guide": "Field notes & explainers",
+    "search.meta.loadMotor": "Load motor",
+    "search.meta.loadRatio": "Load ratio",
+    "search.meta.loadTire": "Load tire",
+    "search.meta.openGuide": "Open guide",
+    "search.meta.read": "Read",
+    "search.meta.modern": "Modern",
+    "search.meta.legacy": "Legacy",
+    "search.title.gear": "{0} gear ratio",
+    "search.title.tire": "{0} mm {1}",
+    "search.guideCustom.title": "Using an unlisted motor or tire",
+    "search.guideCustom.subtitle": "Bench tip · Custom values",
+    "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "Official Tamiya source ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "Torque-led delivery for twisty courses, slopes and lots of turns."
+      },
+      "atomic-tuned-2": {
+        "summary": "A balanced tuned motor for mixed courses and newcomers to tuning."
+      },
+      "rev-tuned-2": {
+        "summary": "A rev-happy tuned motor for fast courses with long straights. Small-diameter tires recommended by Tamiya."
+      },
+      "light-dash": {
+        "summary": "The middle ground between the Atomic-Tuned and Hyper-Dash 3, with efficient current draw."
+      },
+      "hyper-dash-3": {
+        "summary": "A high-performance all-rounder that Tamiya says is at home on a wide variety of courses."
+      },
+      "power-dash": {
+        "summary": "High torque for technical circuits and course sections with plenty of slope."
+      },
+      "sprint-dash": {
+        "summary": "A high-rev motor built for long straights and top-end speed. Small-diameter tires recommended by Tamiya."
+      },
+      "ultra-dash": {
+        "summary": "An all-out super-high-speed motor for experienced tuners and time attack. High current draw."
+      },
+      "plasma-dash": {
+        "summary": "High revs and strong torque, with a heat-sink end bell. Tamiya flags it for advanced racers."
+      },
+      "torque-tuned-2-pro": {
+        "summary": "Double-shaft torque motor for PRO chassis on technical courses with turns and slopes."
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "Double-shaft balance of speed and torque for mixed courses in a PRO chassis."
+      },
+      "rev-tuned-2-pro": {
+        "summary": "Double-shaft rev motor for high-speed PRO courses with lots of straights. Small-diameter tires recommended by Tamiya."
+      },
+      "light-dash-pro": {
+        "summary": "Midpoint between the Torque-Tuned 2 PRO and Hyper-Dash PRO; makes the most of alkaline batteries."
+      },
+      "hyper-dash-pro": {
+        "summary": "A balanced, high-performance PRO motor for advanced setups on a range of courses."
+      },
+      "mach-dash-pro": {
+        "summary": "High-rev, high-performance PRO motor for fast courses. Requires advanced setup knowledge; small-diameter tires recommended by Tamiya."
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "Fast all-round",
+        "summary": "A balanced step toward speed that still leaves room for the motor to pull.",
+        "gears": "Counter G14 · Spur G11"
+      },
+      "5": {
+        "tag": "Acceleration",
+        "summary": "More motor turns per wheel revolution: more wheel torque at a given motor output, but lower top speed.",
+        "gears": "Counter G10 · Spur G6"
+      },
+      "3.5": {
+        "tag": "Top speed",
+        "summary": "The quickest wheel speed in the modern set: fewer motor turns for every wheel revolution.",
+        "gears": "Counter G17 · Spur G18"
+      },
+      "3.7": {
+        "tag": "Speed",
+        "summary": "Slightly taller gearing than 4:1, with a small step toward top speed.",
+        "gears": "Counter G24 · Spur G18"
+      },
+      "4.2": {
+        "tag": "Balanced",
+        "summary": "A common stock starting point and a useful middle gear for mixed course layouts.",
+        "gears": "Counter G9 · Spur G11"
+      },
+      "6.4": {
+        "tag": "Legacy torque",
+        "summary": "An early-chassis ratio. Lower wheel speed and stronger multiplication of motor torque."
+      },
+      "8.75": {
+        "tag": "Legacy torque",
+        "summary": "A very short early-chassis ratio for low-speed, torque-heavy setups."
+      },
+      "11.2": {
+        "tag": "Legacy torque",
+        "summary": "The shortest ratio on the official matching chart. Highest torque multiplication and lowest wheel speed."
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "Small-diameter, low-friction narrow tire for sharp spool-up and a lower center of gravity."
+      },
+      "super-hard-26": {
+        "summary": "Harder than kit-standard rubber, with lower grip for corner speed and less bounce after jumps."
+      },
+      "low-friction-26": {
+        "summary": "Less grip than even super-hard tires. Tamiya suggests fitting them front-only, on one side, or rear-only to tune balance."
+      },
+      "low-friction-31": {
+        "summary": "Large-diameter tire for maximum speed potential. Its low-friction compound helps carry speed through corners."
+      },
+      "low-friction-arched-31": {
+        "summary": "Large-diameter arched tire with a limited contact patch. Can be used front or rear to tune cornering and landings."
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "Balanced club",
+        "hint": "Mixed course"
+      },
+      "technical": {
+        "name": "Technical",
+        "hint": "Twisty & uphill"
+      },
+      "straights": {
+        "name": "Long straights",
+        "hint": "Rev-led"
+      },
+      "speed-run": {
+        "name": "Top-speed run",
+        "hint": "Open-class demo"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "Gear ratios & speed",
+        "subtitle": "Field guide · Gearing",
+        "blurb": "Why 3.5:1 spins the wheels faster than 5:1 — and why the shortest ratio is not always the quickest way round a track."
+      },
+      "guide-motors": {
+        "title": "Choosing a motor",
+        "subtitle": "Field guide · Motors",
+        "blurb": "Tuned or Dash? Single-shaft or PRO? How to match a motor to your chassis and the shape of the course."
+      },
+      "guide-tires": {
+        "title": "Tire diameter, compound & grip",
+        "subtitle": "Field guide · Tires",
+        "blurb": "Small or large? Soft, hard or low-friction? What tire diameter changes, what compound changes, and what stays theoretical."
+      },
+      "guide-math": {
+        "title": "The speed formula, step by step",
+        "subtitle": "Explainer · The math",
+        "blurb": "From motor RPM to wheel RPM to a single number in km/h — with the units cancellation shown."
+      },
+      "guide-voltage": {
+        "title": "Voltage, RPM ranges & current draw",
+        "subtitle": "Explainer · Power",
+        "blurb": "Why a motor has a range instead of one RPM, and why battery choice, current draw and heat matter."
+      },
+      "guide-pro": {
+        "title": "Standard vs PRO motors",
+        "subtitle": "Explainer · Compatibility",
+        "blurb": "PRO motors are double-shaft and fit only Mini 4WD PRO chassis. Standard motors are single-shaft and use the prop shaft."
+      },
+      "guide-rules": {
+        "title": "Race rules to check before you run",
+        "subtitle": "Explainer · Rules",
+        "blurb": "Official Tamiya rules cover motors, tire dimensions, chassis types and event-specific classes. Check before you race."
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya · Mini 4WD Setup Guide",
+        "note": "Gearing, motor and tire tuning principles"
+      },
+      {
+        "label": "Tamiya · Official Mini 4WD Motor Comparison Guide",
+        "note": "RPM, torque and current ranges; standard vs PRO"
+      },
+      {
+        "label": "Tamiya · Official Mini 4WD Race Regulations",
+        "note": "Revised December 2025 · machine and motor rules"
+      },
+      {
+        "label": "Tamiya · Gear Ratio Matching List",
+        "note": "Official gear ratio and chassis compatibility chart"
+      }
+    ]
+  }
+}

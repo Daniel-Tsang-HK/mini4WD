@@ -1,7 +1,11 @@
 import {
-  MOTORS, GEARS, TIRES, QUICK_SETUPS, DEFAULTS, GUIDES, FAQS, SOURCES,
+  MOTORS, GEARS, TIRES, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
   PRODUCT_BASE,
 } from './data.js';
+import {
+  LANGUAGES, EN_UI, DEFAULT_LOCALE, languageByCode, mapLanguageTag,
+  detectBrowserLanguage, formatString,
+} from './i18n.js';
 
 /* ────────────────────────────── helpers ────────────────────────────── */
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -11,6 +15,10 @@ const gearMap = new Map(GEARS.map((g) => [g.id, g]));
 const tireMap = new Map(TIRES.map((t) => [t.id, t]));
 const KMH_PER_MPH = 1.609344;
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+let currentLanguage = languageByCode(DEFAULT_LOCALE);
+let currentLocale = currentLanguage.code;
+let localeData = { static: {}, ui: {}, data: {} };
+const localeCache = new Map();
 
 const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
 const fmtRange = (range) => `${range[0].toFixed(1)}–${range[1].toFixed(1)}`;
@@ -22,6 +30,44 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 
 const productUrl = (item) => `${PRODUCT_BASE}${item}/index.html`;
 
+/** Translate a UI key, falling back to English if a catalogue is incomplete. */
+function t(key, vars) {
+  const has = localeData.ui && Object.prototype.hasOwnProperty.call(localeData.ui, key);
+  return formatString(has ? localeData.ui[key] : (EN_UI[key] ?? key), vars);
+}
+
+function localMotor(motor) {
+  if (!motor) return motor;
+  if (motor.custom) return { ...motor, name: t('custom.motor'), shortName: t('custom.motor') };
+  const tr = localeData.data?.motors?.[motor.id];
+  return tr ? { ...motor, ...tr } : motor;
+}
+function localGear(gear) {
+  const tr = gear && localeData.data?.gears?.[gear.id];
+  return tr ? { ...gear, ...tr } : gear;
+}
+function localTire(tire) {
+  if (!tire) return tire;
+  if (tire.custom) {
+    return { ...tire, name: t('custom.diameter'), shortName: t('custom.tireLower') };
+  }
+  const tr = localeData.data?.tires?.[tire.id];
+  return tr ? { ...tire, ...tr } : tire;
+}
+function localQuick(setup) {
+  const tr = setup && localeData.data?.quickSetups?.[setup.id];
+  return tr ? { ...setup, ...tr } : setup;
+}
+function localGuide(guide) {
+  const tr = guide && localeData.data?.guides?.[guide.id];
+  return tr ? { ...guide, ...tr } : guide;
+}
+const localizedMotors = () => MOTORS.map(localMotor);
+const localizedGears = () => GEARS.map(localGear);
+const localizedTires = () => TIRES.map(localTire);
+const localizedQuickSetups = () => QUICK_SETUPS.map(localQuick);
+const localizedGuides = () => GUIDES.map(localGuide);
+
 /* ────────────────────────────── state & math ────────────────────────────── */
 const state = { ...DEFAULTS };
 
@@ -32,24 +78,24 @@ function activeMotor() {
     return {
       id: 'custom',
       custom: true,
-      name: 'Custom motor',
-      shortName: 'Custom motor',
+      name: t('custom.motor'),
+      shortName: t('custom.motor'),
       rpm: [state.customRpm * 0.8, state.customRpm],
     };
   }
-  return motorMap.get(state.motor) || motorMap.get(DEFAULTS.motor);
+  return localMotor(motorMap.get(state.motor) || motorMap.get(DEFAULTS.motor));
 }
 function activeGear() {
-  return gearMap.get(state.gear) || gearMap.get(DEFAULTS.gear);
+  return localGear(gearMap.get(state.gear) || gearMap.get(DEFAULTS.gear));
 }
 function activeTire() {
   if (state.tire === 'custom') {
     return {
-      id: 'custom', custom: true, name: 'Custom diameter',
-      shortName: 'custom tire', diameter: state.customDiameter,
+      id: 'custom', custom: true, name: t('custom.diameter'),
+      shortName: t('custom.tireLower'), diameter: state.customDiameter,
     };
   }
-  return tireMap.get(state.tire) || tireMap.get(DEFAULTS.tire);
+  return localTire(tireMap.get(state.tire) || tireMap.get(DEFAULTS.tire));
 }
 
 /** Published endpoints are used for presets; custom motors scale from their 3.0 V figure. */
@@ -95,24 +141,25 @@ const quickSetups = $('#quick-setups');
 const ratioBars = $('#ratio-bars');
 
 function populateMotorSelect() {
+  motorSelect.innerHTML = '';
   const standard = document.createElement('optgroup');
-  standard.label = 'Standard · single shaft';
+  standard.label = t('group.standard');
   const pro = document.createElement('optgroup');
-  pro.label = 'PRO · double shaft (MS / MA / ME only)';
-  for (const motor of MOTORS) {
+  pro.label = t('group.pro');
+  for (const motor of localizedMotors()) {
     const option = document.createElement('option');
     option.value = motor.id;
-    option.textContent = `${motor.name} · ${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])} rpm`;
+    option.textContent = t('option.motor', { 0: motor.name, 1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]) });
     (motor.layout === 'pro' ? pro : standard).appendChild(option);
   }
   const custom = document.createElement('option');
   custom.value = 'custom';
-  custom.textContent = 'Custom motor · enter an RPM';
+  custom.textContent = t('option.customMotor');
   motorSelect.append(standard, pro, custom);
 }
 
 function renderQuickSetups() {
-  quickSetups.innerHTML = QUICK_SETUPS.map((setup) => (
+  quickSetups.innerHTML = localizedQuickSetups().map((setup) => (
     `<button class="quick-btn" type="button" data-quick="${setup.id}" aria-pressed="false"><span>${esc(setup.name)}</span><i>${esc(setup.hint)}</i></button>`
   )).join('');
 }
@@ -127,8 +174,8 @@ function gearOptionHtml(gear) {
   </label>`;
 }
 function renderGearChoices() {
-  const modern = GEARS.filter((g) => g.group === 'modern');
-  const legacy = GEARS.filter((g) => g.group === 'legacy');
+  const modern = localizedGears().filter((g) => g.group === 'modern');
+  const legacy = localizedGears().filter((g) => g.group === 'legacy');
   $('#gear-options-modern').innerHTML = modern.map(gearOptionHtml).join('');
   $('#gear-options-legacy').innerHTML = legacy.map(gearOptionHtml).join('');
 }
@@ -149,17 +196,17 @@ function renderTireChoices() {
     <input type="radio" name="tire" id="tire-custom" value="custom">
     <span class="tire-box">
       <span class="tire-ring" style="--d:26" aria-hidden="true">+</span>
-      <span class="tire-size">Custom</span>
-      <span class="tire-name">Your own outer diameter</span>
-      <span class="tire-shape">22–35 mm · rules range</span>
+      <span class="tire-size">${esc(t('custom.freeDiameter'))}</span>
+      <span class="tire-name">${esc(t('custom.freeTitle'))}</span>
+      <span class="tire-shape">${esc(t('custom.freeRange'))}</span>
     </span>
   </label>`;
-  $('#tire-options').innerHTML = TIRES.map(tireOptionHtml).join('') + custom;
+  $('#tire-options').innerHTML = localizedTires().map(tireOptionHtml).join('') + custom;
 }
 
 function renderRatioBarShell() {
   const ordered = [...GEARS].sort((a, b) => a.ratio - b.ratio);
-  ratioBars.innerHTML = ordered.map((gear) => `<button type="button" class="ratio-row" data-ratio="${gear.id}" aria-pressed="false" aria-label="${gear.label} gear ratio">
+  ratioBars.innerHTML = ordered.map((gear) => `<button type="button" class="ratio-row" data-ratio="${gear.id}" aria-pressed="false" aria-label="${esc(t('result.ratioAria', { 0: gear.label, 1: '0.0', 2: unitLabel() }))}">
     <span class="ratio-label">${gearNum(gear.ratio)}<small>:1</small></span>
     <span class="ratio-track"><span class="ratio-fill" style="--w:0%"></span></span>
     <span class="ratio-speed">0.0</span>
@@ -196,38 +243,39 @@ function renderMotorBrief(motor) {
     return;
   }
   motorBrief.hidden = false;
-  const layoutLabel = motor.layout === 'pro' ? 'PRO chassis only' : 'Standard chassis';
-  const familyLabel = motor.family === 'tuned' ? 'Tuned series' : 'Dash series';
+  const layoutLabel = motor.layout === 'pro' ? t('badge.proChassisOnly') : t('badge.standardChassis');
+  const familyLabel = motor.family === 'tuned' ? t('badge.tunedSeries') : t('badge.dashSeries');
+  const itemHtml = motor.item === '15186'
+    ? `<span class="badge badge-item">${esc(t('value.item', { 0: motor.item }))}</span>`
+    : `<a class="badge badge-item" href="${productUrl(motor.item)}" target="_blank" rel="noopener noreferrer">${esc(t('value.itemArrow', { 0: motor.item }))}</a>`;
   motorBrief.innerHTML = `<div class="brief-head">
       <span class="brief-name">${esc(motor.shortName)}</span>
-      <span class="badge badge-${motor.layout === 'pro' ? 'pro' : 'standard'}">${layoutLabel}</span>
-      <span class="badge badge-${motor.family}">${familyLabel}</span>
-      ${motor.item === '15186'
-        ? `<span class="badge badge-item">Item ${motor.item}</span>`
-        : `<a class="badge badge-item" href="${productUrl(motor.item)}" target="_blank" rel="noopener noreferrer">Item ${motor.item} ↗</a>`}
+      <span class="badge badge-${motor.layout === 'pro' ? 'pro' : 'standard'}">${esc(layoutLabel)}</span>
+      <span class="badge badge-${motor.family}">${esc(familyLabel)}</span>
+      ${itemHtml}
     </div>
     <p class="brief-copy">${esc(motor.summary)}</p>
     <dl class="spec-strip">
-      <div><dt>RPM at load</dt><dd>${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])}</dd></div>
-      <div><dt>Torque</dt><dd>${fmtRange(motor.torque)} mN·m</dd></div>
-      <div><dt>Current draw</dt><dd>${fmtRange(motor.current)} A</dd></div>
+      <div><dt>${esc(t('label.rpmAtLoad'))}</dt><dd>${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])}</dd></div>
+      <div><dt>${esc(t('label.torque'))}</dt><dd>${fmtRange(motor.torque)} mN·m</dd></div>
+      <div><dt>${esc(t('label.currentDraw'))}</dt><dd>${fmtRange(motor.current)} A</dd></div>
     </dl>
-    ${motor.layout === 'pro' ? '<p class="motor-race-note is-pro">Double-shaft PRO motor: fits MS, MA and ME chassis only — not a standard single-shaft chassis.</p>' : ''}
-    ${motor.raceNote ? `<p class="motor-race-note">${esc(motor.raceNote)} Check your event rules before racing.</p>` : ''}`;
+    ${motor.layout === 'pro' ? `<p class="motor-race-note is-pro">${esc(t('motor.proDetailed'))}</p>` : ''}
+    ${motor.raceNote ? `<p class="motor-race-note">${esc(t('note.raceRestricted'))}</p>` : ''}`;
 }
 function renderTireBrief(tire) {
   if (tire.custom) {
-    tireBrief.innerHTML = `<strong>Custom tire:</strong> ${trimNum(tire.diameter)} mm outer diameter. Tamiya's official race rules allow 22–35 mm; double-check your event's class and width rule too.`;
+    tireBrief.innerHTML = `<strong>${esc(t('custom.tire'))}:</strong> ${esc(t('tire.briefCustom', { 0: trimNum(tire.diameter) }))}`;
     return;
   }
-  tireBrief.innerHTML = `<strong>${esc(tire.name)} · Item ${tire.item}:</strong> ${esc(tire.summary)} <span aria-hidden="true">Official nominal outer diameter: ${trimNum(tire.diameter)} mm.</span>`;
+  tireBrief.innerHTML = `<strong>${esc(tire.name)} · ${esc(t('value.item', { 0: tire.item }))}:</strong> ${esc(tire.summary)} <span aria-hidden="true">${esc(t('tire.briefNominal', { 0: trimNum(tire.diameter) }))}</span>`;
 }
 
 const voltageCopy = (value) => {
-  if (value >= 2.95) return 'Top of rated range';
-  if (value >= 2.75) return 'Mid-to-high rated voltage';
-  if (value >= 2.55) return 'Mid-to-low rated voltage';
-  return 'Bottom of rated range';
+  if (value >= 2.95) return t('voltage.top');
+  if (value >= 2.75) return t('voltage.midHigh');
+  if (value >= 2.55) return t('voltage.midLow');
+  return t('voltage.low');
 };
 
 /* ────────────────────────────── main UI update ────────────────────────────── */
@@ -239,7 +287,50 @@ function announce(message) {
   }, 380);
 }
 
-function updateAll({ shouldAnnounce = true } = {}) {
+let hasRendered = false;
+let resultFeedbackTimer = 0;
+const numberTweens = new WeakMap();
+
+/** Tween a number after an interaction; initial render and reduced motion stay instant. */
+function animateNumber(el, target, formatter, animate = true, duration = 460) {
+  if (!el) return;
+  const existing = numberTweens.get(el);
+  if (existing?.raf) cancelAnimationFrame(existing.raf);
+  const from = Number(el.dataset.numeric);
+  el.dataset.numeric = String(target);
+  if (!animate || !Number.isFinite(from) || RM.matches || Math.abs(target - from) < 0.0001) {
+    el.textContent = formatter(target);
+    numberTweens.delete(el);
+    return;
+  }
+  const startedAt = performance.now();
+  const tween = { raf: 0 };
+  const tick = (now) => {
+    const p = clamp((now - startedAt) / duration, 0, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = formatter(from + (target - from) * eased);
+    if (p < 1) tween.raf = requestAnimationFrame(tick);
+    else {
+      el.textContent = formatter(target);
+      numberTweens.delete(el);
+    }
+  };
+  tween.raf = requestAnimationFrame(tick);
+  numberTweens.set(el, tween);
+}
+function pulseResult(animate = true) {
+  if (!animate || RM.matches) return;
+  const card = $('#result-panel');
+  if (!card) return;
+  card.classList.add('is-updating');
+  window.clearTimeout(resultFeedbackTimer);
+  resultFeedbackTimer = window.setTimeout(() => card.classList.remove('is-updating'), 340);
+}
+function unitSpoken() {
+  return state.unit === 'mph' ? t('unit.spoken.mph') : t('unit.spoken.kmh');
+}
+
+function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   const calc = computeSetup();
   const { motor, gear, tire, rpm, wheelRpm, kmh, display } = calc;
   const label = unitLabel();
@@ -248,28 +339,34 @@ function updateAll({ shouldAnnounce = true } = {}) {
   const motorRpm30 = motorRpmAt(motor, 3.0);
   const lowSpeed = speedForUnit(speedKmh(motorRpm24, gear.ratio, tire.diameter));
   const highSpeed = speedForUnit(speedKmh(motorRpm30, gear.ratio, tire.diameter));
+  const canAnimate = animate && hasRendered;
 
   // Headline output
   const speedReadout = $('.speed-readout');
-  $('#speed-value').textContent = displayText;
+  animateNumber($('#speed-value'), display, (value) => value.toFixed(1), canAnimate);
   $('#speed-unit-label').textContent = label;
   speedReadout.classList.toggle('is-long', displayText.length >= 5);
-  $('#result-subline').textContent = `${motor.custom ? 'Custom motor' : motor.shortName} · ${gear.label} · ${trimNum(tire.diameter)} mm tire · ${state.voltage.toFixed(1)} V`;
-  $('#motor-rpm-output').textContent = fmtInt(rpm);
-  $('#wheel-rpm-output').textContent = fmtInt(wheelRpm);
+  $('#result-subline').textContent = t('result.subline', {
+    0: motor.custom ? t('custom.motor') : motor.shortName,
+    1: gear.label, 2: trimNum(tire.diameter), 3: state.voltage.toFixed(1),
+  });
+  animateNumber($('#motor-rpm-output'), rpm, (value) => fmtInt(value), canAnimate);
+  animateNumber($('#wheel-rpm-output'), wheelRpm, (value) => fmtInt(value), canAnimate);
 
   // Voltage window & marker
-  $('#result-window').textContent = `${lowSpeed.toFixed(1)} – ${highSpeed.toFixed(1)} ${label}`;
+  $('#result-window').textContent = t('result.window', { 0: lowSpeed.toFixed(1), 1: highSpeed.toFixed(1), 2: label });
   const axisMax = Math.max(highSpeed * 1.14, 0.001);
   const rangeEl = $('.result-range');
   rangeEl.style.setProperty('--low', `${(lowSpeed / axisMax) * 100}%`);
   rangeEl.style.setProperty('--width', `${((highSpeed - lowSpeed) / axisMax) * 100}%`);
   rangeEl.style.setProperty('--marker', `${clamp((display / axisMax) * 100, 0, 100)}%`);
-  rangeEl.setAttribute('aria-label', `Voltage window: ${lowSpeed.toFixed(1)} to ${highSpeed.toFixed(1)} ${label}. Current estimate: ${displayText} ${label} at ${state.voltage.toFixed(2)} volts.`);
+  rangeEl.setAttribute('aria-label', t('result.rangeAria', {
+    0: lowSpeed.toFixed(1), 1: highSpeed.toFixed(1), 2: label, 3: displayText, 4: state.voltage.toFixed(2),
+  }));
 
   // Ratio sweep
   $('#sweep-unit').textContent = label;
-  const ordered = [...GEARS].sort((a, b) => a.ratio - b.ratio);
+  const ordered = [...localizedGears()].sort((a, b) => a.ratio - b.ratio);
   const sweeps = ordered.map((g) => {
     const speed = speedForUnit(speedKmh(rpm, g.ratio, tire.diameter));
     return { gear: g, speed };
@@ -280,7 +377,9 @@ function updateAll({ shouldAnnounce = true } = {}) {
     if (!item) continue;
     const selected = item.gear.id === state.gear;
     row.setAttribute('aria-pressed', String(selected));
-    row.setAttribute('aria-label', `${item.gear.label} gear ratio — ${item.speed.toFixed(1)} ${label}. ${selected ? 'Currently selected.' : 'Select this ratio.'}`);
+    row.setAttribute('aria-label', t(selected ? 'result.ratioAriaSelected' : 'result.ratioAria', {
+      0: item.gear.label, 1: item.speed.toFixed(1), 2: label,
+    }));
     const fill = $('.ratio-fill', row);
     if (fill) fill.style.setProperty('--w', `${Math.max(2.5, (item.speed / maxSweep) * 100)}%`);
     const speedEl = $('.ratio-speed', row);
@@ -296,8 +395,8 @@ function updateAll({ shouldAnnounce = true } = {}) {
   renderMotorBrief(motor);
   renderTireBrief(tire);
   const warnings = [];
-  if (motor.layout === 'pro') warnings.push('PRO motor: double-shaft design fits Mini 4WD PRO (MS, MA, ME) chassis only. Do not fit it to a standard single-shaft chassis.');
-  if (motor.raceNote) warnings.push(`${motor.raceNote} Check your event's rules before racing.`);
+  if (motor.layout === 'pro') warnings.push(t('warning.pro'));
+  if (motor.raceNote) warnings.push(t('note.raceRestricted'));
   const warningEl = $('#result-warning');
   if (warnings.length) {
     warningEl.hidden = false;
@@ -318,11 +417,11 @@ function updateAll({ shouldAnnounce = true } = {}) {
   voltageNote.textContent = voltageCopy(state.voltage);
 
   // Hero art & quick setups
-  $('#hero-motor-rpm').textContent = fmtInt(rpm);
+  animateNumber($('#hero-motor-rpm'), rpm, (value) => fmtInt(value), canAnimate);
   const heroMotorNote = $('#hero-motor-note');
-  if (heroMotorNote) heroMotorNote.textContent = `at ${state.voltage.toFixed(2)} V · recommended load`;
-  $('#hero-wheel-rpm').textContent = fmtInt(wheelRpm);
-  $('#hero-gear-label').textContent = `${gear.label} gear`;
+  if (heroMotorNote) heroMotorNote.textContent = t('hero.note', { 0: state.voltage.toFixed(2) });
+  animateNumber($('#hero-wheel-rpm'), wheelRpm, (value) => fmtInt(value), canAnimate);
+  $('#hero-gear-label').textContent = t('hero.gearLabel', { 0: gear.label });
   for (const button of $$('.quick-btn', quickSetups)) {
     const setup = QUICK_SETUPS.find((q) => q.id === button.dataset.quick);
     const active = setup
@@ -335,22 +434,38 @@ function updateAll({ shouldAnnounce = true } = {}) {
 
   // Live worked example in the math section
   const wheelRounded = fmtInt(wheelRpm);
-  let line = `${fmtInt(rpm)} motor rpm ÷ ${gearNum(gear.ratio)} = ${wheelRounded} wheel rpm · ${wheelRounded} × π × ${trimNum(tire.diameter)} mm × 0.00006 = ${kmh.toFixed(1)} km/h`;
-  if (state.unit === 'mph') line += ` · ${(kmh / KMH_PER_MPH).toFixed(1)} mph`;
+  const workedVars = {
+    0: fmtInt(rpm), 1: gearNum(gear.ratio), 2: wheelRounded, 3: trimNum(tire.diameter), 4: kmh.toFixed(1),
+  };
+  const line = state.unit === 'mph'
+    ? t('worked.lineWithMph', { ...workedVars, 5: (kmh / KMH_PER_MPH).toFixed(1) })
+    : t('worked.line', workedVars);
   $('#worked-example-line').textContent = line;
   if (motor.custom) {
-    $('#worked-example-note').textContent = `Custom motor: ${fmtInt(state.customRpm)} rpm rated at 3.0 V, scaled in proportion to voltage. At ${state.voltage.toFixed(2)} V the estimate is ${fmtInt(rpm)} rpm.`;
+    $('#worked-example-note').textContent = t('worked.noteCustom', {
+      0: fmtInt(state.customRpm), 1: state.voltage.toFixed(2), 2: fmtInt(rpm),
+    });
   } else if (state.voltage >= 2.999) {
-    $('#worked-example-note').textContent = `Tamiya's official ${motor.shortName} range is ${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])} rpm at 2.4–3.0 V (recommended load). This is the 3.0 V end of the published range.`;
+    $('#worked-example-note').textContent = t('worked.noteTop', {
+      0: motor.shortName, 1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]),
+    });
   } else if (state.voltage <= 2.401) {
-    $('#worked-example-note').textContent = `Tamiya's official ${motor.shortName} range is ${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])} rpm at 2.4–3.0 V (recommended load). This is the conservative 2.4 V end.`;
+    $('#worked-example-note').textContent = t('worked.noteBottom', {
+      0: motor.shortName, 1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]),
+    });
   } else {
-    $('#worked-example-note').textContent = `At ${state.voltage.toFixed(2)} V, the calculator interpolates ${fmtInt(rpm)} rpm between Tamiya's official ${motor.shortName} endpoints: ${fmtInt(motor.rpm[0])} rpm at 2.4 V and ${fmtInt(motor.rpm[1])} rpm at 3.0 V.`;
+    $('#worked-example-note').textContent = t('worked.noteInterpolated', {
+      0: state.voltage.toFixed(2), 1: fmtInt(rpm), 2: motor.shortName, 3: fmtInt(motor.rpm[0]), 4: fmtInt(motor.rpm[1]),
+    });
   }
 
   if (shouldAnnounce) {
-    announce(`${displayText} ${label === 'mph' ? 'miles per hour' : 'kilometres per hour'} theoretical speed at ${state.voltage.toFixed(2)} volts. ${fmtInt(wheelRpm)} wheel rpm.`);
+    announce(t('result.announce', {
+      0: displayText, 1: unitSpoken(), 2: state.voltage.toFixed(2), 3: fmtInt(wheelRpm),
+    }));
   }
+  if (canAnimate) pulseResult(true);
+  hasRendered = true;
 }
 
 /* ────────────────────────────── URL state ────────────────────────────── */
@@ -361,6 +476,7 @@ function writeStateToUrl() {
   params.set('gear', state.gear);
   params.set('tire', state.tire);
   params.set('v', trimNum(state.voltage));
+  params.set('lang', currentLocale);
   if (state.unit === 'mph') params.set('unit', 'mph');
   if (state.motor === 'custom') params.set('rpm', String(state.customRpm));
   if (state.tire === 'custom') params.set('dia', trimNum(state.customDiameter));
@@ -404,6 +520,7 @@ function shareUrl() {
   params.set('gear', state.gear);
   params.set('tire', state.tire);
   params.set('v', trimNum(state.voltage));
+  params.set('lang', currentLocale);
   if (state.unit === 'mph') params.set('unit', 'mph');
   if (state.motor === 'custom') params.set('rpm', String(state.customRpm));
   if (state.tire === 'custom') params.set('dia', trimNum(state.customDiameter));
@@ -438,7 +555,7 @@ function applyPreset(kind, id, { scroll = true } = {}) {
         $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
         setTimeout(() => customRpm.focus({ preventScroll: true }), RM.matches ? 0 : 420);
       }
-      showToast('Custom motor loaded — enter its RPM at 3.0 V');
+      showToast(t('toast.customMotor'));
       return;
     }
     const motor = motorMap.get(id);
@@ -448,7 +565,7 @@ function applyPreset(kind, id, { scroll = true } = {}) {
       $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
       setTimeout(() => motorSelect.focus({ preventScroll: true }), RM.matches ? 0 : 420);
     }
-    showToast(`${motor.shortName} loaded into the bench`);
+    showToast(t('toast.motorLoaded', { 0: motor.shortName }));
   } else if (kind === 'gear' && gearMap.has(id)) {
     state.gear = id;
     syncControls();
@@ -457,7 +574,7 @@ function applyPreset(kind, id, { scroll = true } = {}) {
       $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
       setTimeout(() => $(`#gear-${id}`).focus({ preventScroll: true }), RM.matches ? 0 : 420);
     }
-    showToast(`${gearMap.get(id).label} gear ratio loaded`);
+    showToast(t('toast.gearLoaded', { 0: gearMap.get(id).label }));
   } else if (kind === 'tire' && (tireMap.has(id) || id === 'custom')) {
     state.tire = id;
     syncControls();
@@ -466,8 +583,11 @@ function applyPreset(kind, id, { scroll = true } = {}) {
       $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
       setTimeout(() => $(`#tire-${id}`).focus({ preventScroll: true }), RM.matches ? 0 : 420);
     }
-    if (id === 'custom') showToast('Custom tire loaded — enter its outer diameter');
-    else showToast(`${tireMap.get(id).name} · ${tireMap.get(id).diameter} mm loaded`);
+    if (id === 'custom') showToast(t('toast.customTire'));
+    else {
+      const tr = localTire(tireMap.get(id));
+      showToast(t('toast.tireLoaded', { 0: tr.name, 1: tr.diameter }));
+    }
   }
 }
 
@@ -476,8 +596,8 @@ function validateCustomRpm() {
   const raw = customRpm.value.trim();
   const value = Number(raw);
   let error = '';
-  if (!raw || !Number.isFinite(value)) error = 'Enter a number from 1,000 to 60,000 rpm.';
-  else if (value < 1000 || value > 60000) error = 'Keep the rated RPM between 1,000 and 60,000.';
+  if (!raw || !Number.isFinite(value)) error = t('error.customRpmRequired');
+  else if (value < 1000 || value > 60000) error = t('error.customRpmRange');
   if (error) {
     customRpm.setAttribute('aria-invalid', 'true');
     customRpmError.textContent = error;
@@ -492,8 +612,8 @@ function validateCustomDiameter() {
   const raw = customDiameter.value.trim();
   const value = Number(raw);
   let error = '';
-  if (!raw || !Number.isFinite(value)) error = 'Enter a tire diameter from 22 to 35 mm.';
-  else if (value < 22 || value > 35) error = 'Keep the outer diameter between 22 and 35 mm.';
+  if (!raw || !Number.isFinite(value)) error = t('error.customDiameterRequired');
+  else if (value < 22 || value > 35) error = t('error.customDiameterRange');
   if (error) {
     customDiameter.setAttribute('aria-invalid', 'true');
     customDiameterError.textContent = error;
@@ -519,8 +639,11 @@ setupForm.addEventListener('change', (event) => {
     }
     updateAndCommit();
     announce(state.motor === 'custom'
-      ? 'Custom motor selected. Enter its rated RPM at 3.0 volts.'
-      : `${activeMotor().shortName} selected. ${activeMotor().layout === 'pro' ? 'PRO chassis only.' : 'Standard chassis.'}`);
+      ? t('announce.customMotor')
+      : t('announce.motorSelected', {
+        0: activeMotor().shortName,
+        1: activeMotor().layout === 'pro' ? t('announce.proChassis') : t('announce.standardChassis'),
+      }));
     return;
   }
   if (target.name === 'gear') {
@@ -574,7 +697,8 @@ quickSetups.addEventListener('click', (event) => {
   const button = event.target.closest('.quick-btn');
   if (!button) return;
   applyQuickSetup(button.dataset.quick);
-  announce(`${QUICK_SETUPS.find((q) => q.id === button.dataset.quick)?.name || 'Quick'} setup applied.`);
+  const applied = localizedQuickSetups().find((q) => q.id === button.dataset.quick);
+  announce(t('toast.quickApplied', { 0: applied?.name || '' }));
 });
 
 ratioBars.addEventListener('click', (event) => {
@@ -597,21 +721,33 @@ $('#reset-btn').addEventListener('click', () => {
   Object.assign(state, DEFAULTS);
   syncControls();
   updateAndCommit();
-  showToast('Default setup restored');
+  showToast(t('toast.reset'));
 });
 
 /* ────────────────────────────── copy setup ────────────────────────────── */
 function setupSummary() {
   const calc = computeSetup();
   const { motor, gear, tire, wheelRpm, kmh, display } = calc;
+  const motorLine = motor.custom
+    ? t('copy.motorCustom', { 0: fmtInt(state.customRpm) })
+    : t('copy.motorPreset', {
+      0: motor.name, 1: motor.item,
+      2: motor.layout === 'pro' ? t('title.proDouble') : t('title.standardSingle'),
+    });
+  const tireLine = tire.custom
+    ? t('copy.tireCustom', { 0: trimNum(tire.diameter) })
+    : t('copy.tirePreset', { 0: tire.diameter, 1: tire.name, 2: tire.item });
+  const speedLine = t('copy.speed', { 0: display.toFixed(1), 1: unitLabel() })
+    + (state.unit === 'mph' ? t('copy.mphExtra', { 0: kmh.toFixed(1) }) : '')
+    + t('copy.wheelExtra', { 0: fmtInt(wheelRpm) });
   const lines = [
-    'Mini 4WD Lab — theoretical setup',
-    `Motor: ${motor.custom ? `Custom motor · ${fmtInt(state.customRpm)} rpm at 3.0 V` : `${motor.name} (Tamiya ${motor.item}; ${motor.layout === 'pro' ? 'PRO · double shaft' : 'standard · single shaft'})`}`,
-    `Gear ratio: ${gear.label}`,
-    `Tires: ${tire.custom ? `Custom diameter · ${trimNum(tire.diameter)} mm` : `${tire.diameter} mm ${tire.name} (Tamiya ${tire.item})`}`,
-    `Supply: ${state.voltage.toFixed(2)} V`,
-    `Theoretical speed: ${display.toFixed(1)} ${unitLabel()}${state.unit === 'mph' ? ` (${kmh.toFixed(1)} km/h)` : ''} · ${fmtInt(wheelRpm)} wheel rpm`,
-    'Formula: motor rpm ÷ gear ratio × π × tire diameter (mm) × 0.00006',
+    t('copy.header'),
+    t('copy.motor', { 0: motorLine }),
+    t('copy.gear', { 0: gear.label }),
+    t('copy.tires', { 0: tireLine }),
+    t('copy.supply', { 0: state.voltage.toFixed(2) }),
+    speedLine,
+    t('copy.formula'),
     shareUrl(),
   ];
   return lines.join('\n');
@@ -650,62 +786,58 @@ function showToast(message) {
 
 $('#copy-setup').addEventListener('click', async () => {
   const ok = await copyText(setupSummary());
-  showToast(ok ? 'Setup copied — with a share link' : 'Copy failed — select the setup text from the page');
+  showToast(ok ? t('toast.copied') : t('toast.copyFailed'));
 });
 
 /* ────────────────────────────── parts cabinet ────────────────────────────── */
 const libraryGrid = $('#library-grid');
 const libraryHint = $('#library-hint');
-const libraryHints = {
-  motors: 'Single-shaft and double-shaft motors, grouped by family.',
-  gears: 'Eight ratios from Tamiya\'s official matching list. Fitting varies by chassis and gear set.',
-  tires: 'Five Tamiya tire sets, identified by their official outer diameter. Measure your own for custom.',
-};
 let activeLibraryTab = 'motors';
 
 function motorCardHtml(motor) {
-  const family = motor.family === 'tuned' ? 'Tuned' : 'Dash';
+  const family = motor.family === 'tuned' ? t('badge.tuned') : t('badge.dash');
+  const itemHtml = motor.item === '15186'
+    ? `<span class="lib-item">${esc(t('value.item', { 0: motor.item }))}</span>`
+    : `<a class="lib-item" href="${productUrl(motor.item)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('library.ariaItem', { 0: motor.item }))}">${esc(t('value.itemArrow', { 0: motor.item }))}</a>`;
   return `<article class="lib-card lib-card-motor">
     <div class="lib-card-head">
       <div class="lib-badges">
-        <span class="badge badge-${motor.layout === 'pro' ? 'pro' : 'standard'}">${motor.layout === 'pro' ? 'PRO · double shaft' : 'Standard · single shaft'}</span>
-        <span class="badge badge-${motor.family}">${family}</span>
-        ${motor.raceNote ? '<span class="badge badge-caution">Open class</span>' : ''}
+        <span class="badge badge-${motor.layout === 'pro' ? 'pro' : 'standard'}">${esc(motor.layout === 'pro' ? t('badge.proDouble') : t('badge.standardSingle'))}</span>
+        <span class="badge badge-${motor.family}">${esc(family)}</span>
+        ${motor.raceNote ? `<span class="badge badge-caution">${esc(t('badge.openClass'))}</span>` : ''}
       </div>
-      ${motor.item === '15186'
-        ? `<span class="lib-item">Item ${motor.item}</span>`
-        : `<a class="lib-item" href="${productUrl(motor.item)}" target="_blank" rel="noopener noreferrer" aria-label="Item ${motor.item} on Tamiya.com">Item ${motor.item} ↗</a>`}
+      ${itemHtml}
     </div>
     <h3>${esc(motor.name)}</h3>
     <p class="lib-summary">${esc(motor.summary)}</p>
-    <div class="lib-rpm"><strong>${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])}</strong><span>rpm · rated range</span></div>
+    <div class="lib-rpm"><strong>${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])}</strong><span>${esc(t('library.rpmRated'))}</span></div>
     <dl class="lib-specs">
-      <div><dt>Torque at load</dt><dd>${fmtRange(motor.torque)} mN·m</dd></div>
-      <div><dt>Current draw</dt><dd>${fmtRange(motor.current)} A</dd></div>
+      <div><dt>${esc(t('label.torqueAtLoad'))}</dt><dd>${fmtRange(motor.torque)} mN·m</dd></div>
+      <div><dt>${esc(t('label.currentDraw'))}</dt><dd>${fmtRange(motor.current)} A</dd></div>
     </dl>
     <div class="lib-card-foot">
-      <button type="button" class="lib-use" data-kind="motor" data-id="${motor.id}" aria-label="Use ${esc(motor.shortName)} in the tune bench">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Use this motor
+      <button type="button" class="lib-use" data-kind="motor" data-id="${motor.id}" aria-label="${esc(t('library.ariaUseMotor', { 0: motor.shortName }))}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> ${esc(t('library.useMotor'))}
       </button>
-      <span class="lib-load-note">${motor.layout === 'pro' ? 'PRO chassis only' : 'Standard chassis'}</span>
+      <span class="lib-load-note">${esc(motor.layout === 'pro' ? t('badge.proChassisOnly') : t('badge.standardChassis'))}</span>
     </div>
   </article>`;
 }
 
 function gearCardHtml(gear) {
-  const group = gear.group === 'modern' ? 'Modern ratio' : 'Legacy · early chassis';
+  const group = gear.group === 'modern' ? t('badge.modernRatio') : t('badge.legacyRatio');
   return `<article class="lib-card lib-card-gear">
     <div class="lib-card-head">
       <div class="lib-badges"><span class="badge badge-${gear.group === 'modern' ? 'standard' : 'custom'}">${group}</span><span class="badge badge-dash">${esc(gear.tag)}</span></div>
     </div>
     <div class="lib-gear-ratio">${gearNum(gear.ratio)}<small>:1</small></div>
-    <span class="lib-teeth">${gear.gears ? esc(gear.gears) : 'Confirm gear pairing on the official chart'}</span>
+    <span class="lib-teeth">${gear.gears ? esc(gear.gears) : esc(t('library.gearPairFallback'))}</span>
     <p class="lib-summary">${esc(gear.summary)}</p>
     <div class="lib-card-foot">
-      <button type="button" class="lib-use" data-kind="gear" data-id="${gear.id}" aria-label="Use ${gear.label} gear ratio in the tune bench">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Use this ratio
+      <button type="button" class="lib-use" data-kind="gear" data-id="${gear.id}" aria-label="${esc(t('library.ariaUseRatio', { 0: gear.label }))}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> ${esc(t('library.useRatio'))}
       </button>
-      <span class="lib-load-note">Check chassis fit</span>
+      <span class="lib-load-note">${esc(t('library.checkChassis'))}</span>
     </div>
   </article>`;
 }
@@ -713,21 +845,21 @@ function gearCardHtml(gear) {
 function tireCardHtml(tire) {
   return `<article class="lib-card lib-card-tire">
     <div class="lib-card-head">
-      <div class="lib-badges"><span class="badge badge-${tire.family === 'large' ? 'pro' : 'standard'}">${tire.family === 'large' ? 'Large diameter' : 'Small diameter'}</span><span class="badge badge-tuned">${esc(tire.compound)}</span></div>
-      <a class="lib-item" href="${productUrl(tire.item)}" target="_blank" rel="noopener noreferrer" aria-label="Item ${tire.item} on Tamiya.com">Item ${tire.item} ↗</a>
+      <div class="lib-badges"><span class="badge badge-${tire.family === 'large' ? 'pro' : 'standard'}">${esc(tire.family === 'large' ? t('badge.largeDiameter') : t('badge.smallDiameter'))}</span><span class="badge badge-tuned">${esc(tire.compound)}</span></div>
+      <a class="lib-item" href="${productUrl(tire.item)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('library.ariaItem', { 0: tire.item }))}">${esc(t('value.itemArrow', { 0: tire.item }))}</a>
     </div>
     <div class="lib-tire-top">
       <span class="lib-tire-ring" style="--d:${tire.diameter}" aria-hidden="true"></span>
       <div>
-        <div class="lib-tire-size">${tire.diameter}<small>mm outer dia.</small></div>
+        <div class="lib-tire-size">${tire.diameter}<small>${esc(t('library.outerDia'))}</small></div>
         <span class="lib-teeth">${esc(tire.shape)} · ${esc(tire.compound)}</span>
       </div>
     </div>
     <h3>${esc(tire.name)}</h3>
     <p class="lib-summary">${esc(tire.summary)}</p>
     <div class="lib-card-foot">
-      <button type="button" class="lib-use" data-kind="tire" data-id="${tire.id}" aria-label="Use ${tire.diameter} millimetre ${esc(tire.name)} in the tune bench">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Use these tires
+      <button type="button" class="lib-use" data-kind="tire" data-id="${tire.id}" aria-label="${esc(t('library.ariaUseTire', { 0: tire.diameter, 1: tire.name }))}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> ${esc(t('library.useTires'))}
       </button>
       <span class="lib-load-note">${tire.diameter} mm</span>
     </div>
@@ -742,10 +874,10 @@ function renderLibrary(tab = activeLibraryTab) {
     button.tabIndex = selected ? 0 : -1;
   }
   libraryGrid.setAttribute('aria-labelledby', `tab-${tab}`);
-  libraryHint.textContent = libraryHints[tab];
-  if (tab === 'motors') libraryGrid.innerHTML = MOTORS.map(motorCardHtml).join('');
-  if (tab === 'gears') libraryGrid.innerHTML = GEARS.map(gearCardHtml).join('');
-  if (tab === 'tires') libraryGrid.innerHTML = TIRES.map(tireCardHtml).join('');
+  libraryHint.textContent = t(`library.hints.${tab}`);
+  if (tab === 'motors') libraryGrid.innerHTML = localizedMotors().map(motorCardHtml).join('');
+  if (tab === 'gears') libraryGrid.innerHTML = localizedGears().map(gearCardHtml).join('');
+  if (tab === 'tires') libraryGrid.innerHTML = localizedTires().map(tireCardHtml).join('');
   libraryGrid.scrollTop = 0;
 }
 
@@ -784,11 +916,12 @@ $('#tab-tires .tab-count').textContent = String(TIRES.length);
 
 /* ────────────────────────────── sources & FAQ helpers ────────────────────────────── */
 function renderSources() {
+  const translated = localeData.data?.sources || [];
   $('#sources-list').innerHTML = SOURCES.map((source, index) => `<a class="source-card" href="${source.url}" target="_blank" rel="noopener noreferrer">
     <span class="source-num">${String(index + 1).padStart(2, '0')}</span>
-    <strong>${esc(source.label)}</strong>
-    <span>${esc(source.note)}</span>
-    <small>Official Tamiya source ↗</small>
+    <strong>${esc(translated[index]?.label || source.label)}</strong>
+    <span>${esc(translated[index]?.note || source.note)}</span>
+    <small>${esc(t('sources.officialTamiya'))}</small>
   </a>`).join('');
 }
 
@@ -811,7 +944,7 @@ function openGuide(guide) {
     updateAndCommit();
     $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => customRpm.focus({ preventScroll: true }), RM.matches ? 0 : 420);
-    showToast('Custom motor loaded — enter its RPM at 3.0 V');
+    showToast(t('toast.customMotor'));
     return;
   }
   if (guide.open) {
@@ -890,58 +1023,64 @@ let searchActive = -1;
 let lastSearchTrigger = null;
 
 function normalized(value) {
-  return String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return String(value).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}.]+/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function buildSearchIndex() {
   const index = [];
-  for (const motor of MOTORS) {
+  for (const motor of localizedMotors()) {
     const haystack = normalized([
       motor.name, motor.shortName, motor.item, motor.layout === 'pro' ? 'pro double shaft' : 'standard single shaft',
       motor.family, motor.summary, motor.raceNote || '', ...(motor.aliases || []), 'motor rpm speed',
+      t('badge.proDouble'), t('badge.standardSingle'), t('badge.proChassisOnly'), t('badge.standardChassis'),
     ].join(' '));
     index.push({
       kind: 'motor', id: motor.id, title: motor.name,
-      subtitle: `${motor.layout === 'pro' ? 'PRO · double shaft' : 'Standard · single shaft'} · ${fmtInt(motor.rpm[0])}–${fmtInt(motor.rpm[1])} rpm · Item ${motor.item}`,
+      subtitle: t('search.subtitle.motor', {
+        0: motor.layout === 'pro' ? t('badge.proDouble') : t('badge.standardSingle'),
+        1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]), 3: t('value.item', { 0: motor.item }),
+      }),
       meta: `${fmtInt(motor.rpm[1])} rpm`, icon: motor.family === 'tuned' ? 'T' : 'D', haystack,
     });
   }
-  for (const gear of GEARS) {
+  for (const gear of localizedGears()) {
+    const title = t('search.title.gear', { 0: gear.label });
     const haystack = normalized([
-      `gear ratio ${gear.label}`, gearNum(gear.ratio), gear.ratio, gear.tag, gear.gears, gear.summary,
+      `gear ratio ${gear.label}`, title, gearNum(gear.ratio), gear.ratio, gear.tag, gear.gears, gear.summary,
       gear.group === 'legacy' ? 'legacy early chassis old' : 'modern current',
     ].join(' '));
     index.push({
-      kind: 'gear', id: gear.id, title: `${gear.label} gear ratio`,
-      subtitle: `${gear.tag} · ${gear.gears || 'Legacy ratio · confirm gear pairing'}`,
-      meta: gear.group === 'modern' ? 'Modern' : 'Legacy', icon: gearNum(gear.ratio), haystack,
+      kind: 'gear', id: gear.id, title,
+      subtitle: t('search.subtitle.gear', { 0: gear.tag, 1: gear.gears || t('library.legacySubtitle') }),
+      meta: gear.group === 'modern' ? t('search.meta.modern') : t('search.meta.legacy'), icon: gearNum(gear.ratio), haystack,
     });
   }
-  for (const tire of TIRES) {
+  for (const tire of localizedTires()) {
     const haystack = normalized([
       tire.name, tire.shortName, tire.item, tire.compound, tire.shape, tire.family, tire.diameter, tire.summary,
       ...(tire.aliases || []), 'tire tyre wheel external diameter mm',
     ].join(' '));
     index.push({
-      kind: 'tire', id: tire.id, title: `${tire.diameter} mm ${tire.name}`,
-      subtitle: `${tire.compound} · ${tire.shape} · Item ${tire.item}`,
+      kind: 'tire', id: tire.id, title: t('search.title.tire', { 0: tire.diameter, 1: tire.name }),
+      subtitle: t('search.subtitle.tire', { 0: tire.compound, 1: tire.shape, 2: t('value.item', { 0: tire.item }) }),
       meta: `${tire.diameter} mm`, icon: String(tire.diameter), haystack,
     });
   }
-  for (const guide of GUIDES) {
+  for (const guide of localizedGuides()) {
     const haystack = normalized([
       guide.title, guide.subtitle, guide.blurb, ...(guide.aliases || []),
     ].join(' '));
     index.push({
       kind: 'guide', id: guide.id, title: guide.title, subtitle: guide.subtitle,
-      meta: 'Read', icon: '→', haystack, guide,
+      meta: t('search.meta.read'), icon: '→', haystack, guide,
     });
   }
+  const customTitle = t('search.guideCustom.title');
   index.push({
-    kind: 'guide', id: 'guide-custom', title: 'Using an unlisted motor or tire',
-    subtitle: 'Bench tip · Custom values',
-    meta: 'Open', icon: '+', haystack: normalized('custom motor custom tire unlisted manual rpm diameter measured older vintage kit standard not listed input'),
-    guide: { id: 'guide-custom', title: 'Using an unlisted motor or tire' },
+    kind: 'guide', id: 'guide-custom', title: customTitle,
+    subtitle: t('search.guideCustom.subtitle'),
+    meta: t('search.meta.openGuide'), icon: '+', haystack: normalized(`custom motor custom tire unlisted manual rpm diameter measured older vintage kit standard not listed input ${customTitle} ${t('search.guideCustom.subtitle')}`),
+    guide: { id: 'guide-custom', title: customTitle },
   });
   return index;
 }
@@ -979,24 +1118,24 @@ function compareSearchEntries(a, b) {
 }
 
 function searchGroup(kind) {
-  return { motor: 'Motors', gear: 'Gear ratios', tire: 'Tire sets', guide: 'Field notes & explainers' }[kind];
+  return t(`search.group.${kind}`);
 }
 function searchMeta(kind) {
-  return { motor: 'Load motor', gear: 'Load ratio', tire: 'Load tire', guide: 'Open guide' }[kind];
+  return t({ motor: 'search.meta.loadMotor', gear: 'search.meta.loadRatio', tire: 'search.meta.loadTire', guide: 'search.meta.openGuide' }[kind]);
 }
 
 function renderSearchEmpty() {
-  searchCount.textContent = `${MOTORS.length} motors · ${GEARS.length} ratios · ${TIRES.length} tires · field guide`;
+  searchCount.textContent = t('search.emptyCount', { 0: MOTORS.length, 1: GEARS.length, 2: TIRES.length });
+  const suggestions = [
+    ['Hyper-Dash 3', 'search.suggestion.hyper'], ['3.5', 'search.suggestion.ratio'],
+    ['super hard', 'search.suggestion.superHard'], ['PRO', 'search.suggestion.pro'], ['rules', 'search.suggestion.rules'],
+  ];
   searchResults.innerHTML = `<div class="search-empty">
     <span class="search-empty-icon" aria-hidden="true">?</span>
-    <strong>What are you tuning today?</strong>
-    <p>Search a motor, gear ratio, tire or tuning topic. Every part can be loaded straight into the bench.</p>
-    <div class="search-suggestions" aria-label="Suggested searches">
-      <button class="search-suggestion" type="button" data-search-query="Hyper-Dash 3">Hyper-Dash 3</button>
-      <button class="search-suggestion" type="button" data-search-query="3.5">3.5 : 1</button>
-      <button class="search-suggestion" type="button" data-search-query="super hard">Super hard</button>
-      <button class="search-suggestion" type="button" data-search-query="PRO">PRO motors</button>
-      <button class="search-suggestion" type="button" data-search-query="rules">Race rules</button>
+    <strong>${esc(t('search.emptyTitle'))}</strong>
+    <p>${esc(t('search.emptyCopy'))}</p>
+    <div class="search-suggestions" aria-label="${esc(t('search.suggestionsAria'))}">
+      ${suggestions.map(([query, key]) => `<button class="search-suggestion" type="button" data-search-query="${esc(query)}">${esc(t(key))}</button>`).join('')}
     </div>
   </div>`;
   searchMatches = [];
@@ -1005,17 +1144,17 @@ function renderSearchEmpty() {
 }
 
 function renderSearchNoResults(query) {
-  searchCount.textContent = `0 results for “${query}”`;
+  searchCount.textContent = t('search.countZero', { 0: query });
+  const suggestions = [
+    ['motor', 'search.suggestion.motor'], ['gear', 'search.suggestion.gear'], ['tire', 'search.suggestion.tire'],
+    ['formula', 'search.suggestion.formula'], ['custom', 'search.suggestion.custom'],
+  ];
   searchResults.innerHTML = `<div class="search-empty">
     <span class="search-empty-icon" aria-hidden="true">×</span>
-    <strong>No match for “${esc(query)}”.</strong>
-    <p>Try a shorter term, an item number, or one of these workshop favourites.</p>
-    <div class="search-suggestions" aria-label="Suggested searches">
-      <button class="search-suggestion" type="button" data-search-query="motor">motor</button>
-      <button class="search-suggestion" type="button" data-search-query="gear">gear</button>
-      <button class="search-suggestion" type="button" data-search-query="tire">tire</button>
-      <button class="search-suggestion" type="button" data-search-query="formula">formula</button>
-      <button class="search-suggestion" type="button" data-search-query="custom">custom</button>
+    <strong>${esc(t('search.noResultsTitle', { 0: query }))}</strong>
+    <p>${esc(t('search.noResultsCopy'))}</p>
+    <div class="search-suggestions" aria-label="${esc(t('search.suggestionsAria'))}">
+      ${suggestions.map(([queryValue, key]) => `<button class="search-suggestion" type="button" data-search-query="${esc(queryValue)}">${esc(t(key))}</button>`).join('')}
     </div>
   </div>`;
   searchMatches = [];
@@ -1086,7 +1225,9 @@ function runSearch() {
       <span class="search-side"><span class="search-meta-pill">${esc(item.meta)}</span><span class="search-enter">↵ ${esc(searchMeta(item.kind))}</span></span>`;
     searchResults.appendChild(button);
   }
-  searchCount.textContent = `${searchMatches.length} ${searchMatches.length === 1 ? 'result' : 'results'} for “${query}”`;
+  searchCount.textContent = searchMatches.length === 1
+    ? t('search.countOne', { 0: query })
+    : t('search.countMany', { 0: searchMatches.length, 1: query });
   setSearchActive(0, { scroll: false });
 }
 
@@ -1103,7 +1244,7 @@ function activateSearchItem(index) {
     applyPreset(item.kind, item.id, { scroll: true });
   }
   // A short, unobtrusive confirmation to assistive tech as well as sighted users.
-  announce(`${wasGuide ? 'Opening' : 'Loaded'} ${capturedTitle}`);
+  announce(t(wasGuide ? 'announce.opening' : 'announce.loaded', { 0: capturedTitle }));
 }
 
 function openSearch(trigger) {
@@ -1175,6 +1316,215 @@ searchDialog.addEventListener('close', () => {
   }
 });
 
+/* ────────────────────────────── language, static text & photo interactions ────────────────────────────── */
+const staticTextBindings = [];
+const staticAttributeBindings = [];
+const STATIC_SKIP = 'script, style, noscript, svg, code, kbd, [data-i18n-skip]';
+
+/** Capture the original English DOM once, before JavaScript renders any choices. */
+function collectStaticLocalizable() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue.trim() || !node.parentElement) return NodeFilter.FILTER_REJECT;
+      if (node.parentElement.closest(STATIC_SKIP)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const match = node.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!match || !match[2]) continue;
+    staticTextBindings.push({ node, source: match[2], lead: match[1], trail: match[3] });
+  }
+  const attrs = ['aria-label', 'placeholder', 'title', 'alt'];
+  for (const element of $$('[aria-label], [placeholder], [title], [alt]')) {
+    if (element.closest('script, style, noscript, svg, [data-i18n-skip]')) continue;
+    for (const attr of attrs) {
+      if (element.hasAttribute(attr)) staticAttributeBindings.push({ element, attr, source: element.getAttribute(attr) });
+    }
+  }
+}
+
+function applyStaticLocalization() {
+  const dict = localeData.static || {};
+  for (const binding of staticTextBindings) {
+    const value = Object.prototype.hasOwnProperty.call(dict, binding.source) ? dict[binding.source] : binding.source;
+    binding.node.nodeValue = binding.lead + value + binding.trail;
+  }
+  for (const binding of staticAttributeBindings) {
+    const value = Object.prototype.hasOwnProperty.call(dict, binding.source) ? dict[binding.source] : binding.source;
+    binding.element.setAttribute(binding.attr, value);
+  }
+}
+
+async function fetchLocaleData(code) {
+  if (localeCache.has(code)) return localeCache.get(code);
+  const url = new URL(`../i18n/${code}.json`, import.meta.url);
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Locale ${code} unavailable (${response.status})`);
+  const data = await response.json();
+  localeCache.set(code, data);
+  return data;
+}
+
+function chooseInitialLocale() {
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get('lang');
+  if (requested) {
+    const resolved = languageByCode(requested) || languageByCode(mapLanguageTag(requested));
+    if (resolved) return resolved.code;
+  }
+  try {
+    const saved = languageByCode(localStorage.getItem('mini4wd-lang'));
+    if (saved) return saved.code;
+  } catch { /* storage may be unavailable in private browsing */ }
+  const tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  return detectBrowserLanguage(tags);
+}
+
+function renderLanguageOptions() {
+  const host = $('#language-options');
+  if (!host) return;
+  host.innerHTML = LANGUAGES.map((lang) => `<button class="language-option" type="button" data-lang="${lang.code}" lang="${lang.bcp47}" aria-pressed="false">
+    <span class="lang-code" aria-hidden="true">${esc(lang.short)}</span>
+    <span class="lang-name">${esc(lang.native)}</span>
+    <span class="lang-check" aria-hidden="true">✓</span>
+  </button>`).join('');
+}
+
+function updateLanguageControls() {
+  $('#language-current').textContent = currentLanguage.short;
+  $('#language-current-mobile').textContent = currentLanguage.native;
+  const headerTrigger = $('.header-language');
+  if (headerTrigger) headerTrigger.setAttribute('aria-label', t('language.change'));
+  for (const button of $$('.language-option')) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === currentLocale));
+  }
+}
+
+/** Re-render every localized surface after localeData/currentLanguage change. */
+function applyLocaleData() {
+  document.documentElement.lang = currentLanguage.bcp47;
+  applyStaticLocalization();
+  document.title = t('meta.title');
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute('content', t('meta.description'));
+
+  populateMotorSelect();
+  renderQuickSetups();
+  renderGearChoices();
+  renderTireChoices();
+  renderRatioBarShell();
+  renderSources();
+  syncControls();
+  searchIndex = buildSearchIndex();
+  renderLibrary(activeLibraryTab);
+  updateAll({ shouldAnnounce: false, animate: false });
+  updateLanguageControls();
+}
+
+async function setCurrentLanguage(code, { persist = false, animate = false, updateUrl = true, announceChange = false } = {}) {
+  let requested = languageByCode(code) || languageByCode(mapLanguageTag(code)) || languageByCode(DEFAULT_LOCALE);
+  let data = null;
+  try {
+    data = await fetchLocaleData(requested.code);
+  } catch (error) {
+    console.warn('Locale load failed; falling back to English.', error);
+    requested = languageByCode(DEFAULT_LOCALE);
+    try { data = await fetchLocaleData(DEFAULT_LOCALE); } catch { data = null; }
+  }
+  currentLanguage = requested;
+  currentLocale = requested.code;
+  localeData = data || { static: {}, ui: {}, data: {} };
+
+  if (animate && typeof document.startViewTransition === 'function' && !RM.matches) {
+    try {
+      const transition = document.startViewTransition(() => applyLocaleData());
+      await transition.updateCallbackDone;
+    } catch (error) {
+      console.warn('Language transition fallback.', error);
+      applyLocaleData();
+    }
+  } else {
+    applyLocaleData();
+  }
+  if (persist) {
+    try { localStorage.setItem('mini4wd-lang', currentLocale); } catch { /* ignore */ }
+  }
+  if (updateUrl) writeStateToUrl();
+  if (announceChange) announce(t('language.changed', { 0: currentLanguage.native }));
+}
+
+const languageDialog = $('#language-dialog');
+const languageOptions = $('#language-options');
+let lastLanguageTrigger = null;
+
+function openLanguageDialog(trigger) {
+  lastLanguageTrigger = trigger || document.activeElement;
+  if (!languageDialog.open) languageDialog.showModal();
+  requestAnimationFrame(() => {
+    const current = $('.language-option[aria-pressed="true"]', languageOptions) || $('.language-option', languageOptions);
+    if (current) current.focus();
+  });
+}
+function closeLanguageDialog() {
+  if (languageDialog.open) languageDialog.close();
+}
+for (const trigger of $$('[data-open-language]')) {
+  trigger.addEventListener('click', () => {
+    setMenu(false);
+    openLanguageDialog(trigger);
+  });
+}
+languageOptions?.addEventListener('click', async (event) => {
+  const button = event.target.closest('.language-option');
+  if (!button) return;
+  const code = button.dataset.lang;
+  closeLanguageDialog();
+  await setCurrentLanguage(code, { persist: true, animate: true, updateUrl: true, announceChange: true });
+});
+$('#language-close')?.addEventListener('click', closeLanguageDialog);
+languageDialog?.addEventListener('click', (event) => {
+  if (event.target === languageDialog) closeLanguageDialog();
+});
+languageDialog?.addEventListener('close', () => {
+  if (lastLanguageTrigger && typeof lastLanguageTrigger.focus === 'function') lastLanguageTrigger.focus({ preventScroll: true });
+});
+
+/* Real-photo hero: pointer parallax and a playful rev burst. */
+function initHeroInteractions() {
+  const art = $('#hero-art');
+  const revButton = $('#hero-rev');
+  if (!art || !revButton) return;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let revTimer = 0;
+  const resetTilt = () => {
+    art.style.setProperty('--tilt-x', '0deg');
+    art.style.setProperty('--tilt-y', '0deg');
+    art.style.setProperty('--shift-x', '0px');
+    art.style.setProperty('--shift-y', '0px');
+  };
+  art.addEventListener('pointermove', (event) => {
+    if (RM.matches || !finePointer.matches || art.classList.contains('is-revving') || event.pointerType === 'touch') return;
+    const rect = art.getBoundingClientRect();
+    const dx = clamp((event.clientX - rect.left) / rect.width - 0.5, -0.5, 0.5);
+    const dy = clamp((event.clientY - rect.top) / rect.height - 0.5, -0.5, 0.5);
+    art.style.setProperty('--tilt-x', `${(-dy * 4).toFixed(2)}deg`);
+    art.style.setProperty('--tilt-y', `${(dx * 5).toFixed(2)}deg`);
+    art.style.setProperty('--shift-x', `${(dx * 10).toFixed(2)}px`);
+    art.style.setProperty('--shift-y', `${(dy * 8).toFixed(2)}px`);
+  });
+  art.addEventListener('pointerleave', resetTilt);
+  revButton.addEventListener('click', () => {
+    if (RM.matches) { resetTilt(); return; }
+    art.classList.remove('is-revving');
+    void art.offsetWidth;
+    art.classList.add('is-revving');
+    window.clearTimeout(revTimer);
+    revTimer = window.setTimeout(() => art.classList.remove('is-revving'), 1120);
+  });
+}
+
 /* ────────────────────────────── mobile menu & chrome ────────────────────────────── */
 const menuToggle = $('#menu-toggle');
 const mobileMenu = $('#mobile-menu');
@@ -1184,7 +1534,7 @@ function setMenu(open) {
   mobileMenu.hidden = !open;
   menuToggle.setAttribute('aria-expanded', String(open));
   const label = $('.visually-hidden', menuToggle);
-  if (label) label.textContent = open ? 'Close navigation menu' : 'Open navigation menu';
+  if (label) label.textContent = open ? t('menu.close') : t('menu.open');
 }
 menuToggle?.addEventListener('click', () => setMenu(mobileMenu.hidden));
 mobileMenu?.addEventListener('click', (event) => {
@@ -1200,7 +1550,7 @@ document.addEventListener('keydown', (event) => {
     menuToggle.focus();
     return;
   }
-  if (searchDialog.open) return;
+  if (searchDialog.open || languageDialog.open) return;
   const editable = event.target instanceof Element
     && (event.target.matches('input, textarea, select, [contenteditable="true"]'));
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -1217,6 +1567,8 @@ document.addEventListener('keydown', (event) => {
 function updateHeader() {
   const header = $('.site-header');
   header.classList.toggle('is-scrolled', window.scrollY > 12);
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  header.style.setProperty('--scroll-progress', clamp(window.scrollY / maxScroll, 0, 1).toFixed(4));
 }
 window.addEventListener('scroll', updateHeader, { passive: true });
 
@@ -1238,29 +1590,40 @@ function initReveal() {
 }
 
 /* ────────────────────────────── boot ────────────────────────────── */
-function boot() {
-  populateMotorSelect();
-  renderQuickSetups();
-  renderGearChoices();
-  renderTireChoices();
-  renderRatioBarShell();
-  renderSources();
-  searchIndex = buildSearchIndex();
+async function boot() {
+  collectStaticLocalizable();
+  renderLanguageOptions();
   readStateFromUrl();
-  syncControls();
-  renderLibrary('motors');
-  updateAll({ shouldAnnounce: false });
+  const wanted = languageByCode(chooseInitialLocale()) || languageByCode(DEFAULT_LOCALE);
+  let data = null;
+  try {
+    data = await fetchLocaleData(wanted.code);
+  } catch (error) {
+    console.warn('Initial locale unavailable; using English.', error);
+    try { data = await fetchLocaleData(DEFAULT_LOCALE); } catch { data = null; }
+  }
+  currentLanguage = data && languageByCode(wanted.code) ? wanted : languageByCode(DEFAULT_LOCALE);
+  currentLocale = currentLanguage.code;
+  localeData = data || { static: {}, ui: {}, data: {} };
+  applyLocaleData();
   writeStateToUrl();
   initReveal();
   updateHeader();
+  initHeroInteractions();
   $('#footer-year').textContent = String(new Date().getFullYear());
   openFaqFromHash();
 
   window.addEventListener('popstate', () => {
     Object.assign(state, DEFAULTS);
     readStateFromUrl();
-    syncControls();
-    updateAll({ shouldAnnounce: false });
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    const nextLanguage = requested ? (languageByCode(requested) || languageByCode(mapLanguageTag(requested))) : null;
+    if (nextLanguage && nextLanguage.code !== currentLocale) {
+      setCurrentLanguage(nextLanguage.code, { animate: false, updateUrl: false });
+    } else {
+      syncControls();
+      updateAll({ shouldAnnounce: false });
+    }
   });
   window.addEventListener('hashchange', openFaqFromHash);
 
@@ -1270,7 +1633,9 @@ function boot() {
       const c = computeSetup();
       return { speedKmh: c.kmh, speedMph: c.kmh / KMH_PER_MPH, motorRpm: c.rpm, wheelRpm: c.wheelRpm, state: { ...state } };
     },
+    language: () => currentLocale,
+    locale: () => currentLanguage,
   };
 }
 
-boot();
+boot().catch((error) => console.error('Mini 4WD Lab failed to start:', error));

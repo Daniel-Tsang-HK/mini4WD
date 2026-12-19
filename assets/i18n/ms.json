@@ -1,0 +1,543 @@
+{
+  "code": "ms",
+  "native": "Bahasa Melayu",
+  "meta": {
+    "title": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
+    "description": "Campurkan motor Tamiya Mini 4WD, nisbah gear dan tayar, kemudian lihat kelajuan teori dan RPM roda serta-merta. Cari perpustakaan motor, gear dan tayar atau baca panduan medan penalaan."
+  },
+  "static": {
+    "(mm)": "(mm)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". Untuk mph, darabkan jawapan km/j dengan 0.621371.",
+    "2.4 V": "2.4 V",
+    "2.7 V": "2.7 V",
+    "20.4 – 25.4 km/h": "20.4 – 25.4 km/j",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 rpm motor ÷ 3.5 = 6,057 rpm roda · 6,057 × π × 26 mm × 0.00006 = 29.7 km/j",
+    "22–35 mm": "22–35 mm",
+    "3.0 V": "3.0 V",
+    "3.5 : 1 gear": "3.5: 1 gear",
+    "4WD": "4WD",
+    "8–26 mm": "8–26 mm",
+    "A": "A",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "Gear 3.5:1 memutar roda sekali untuk setiap 3.5 pusingan motor, jadi ia memutar roda lebih cepat daripada 5:1.",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "Kelajuan motor DC meningkat dengan voltan melintasinya. Tamiya menerbitkan julat 2.4–3.0 V untuk setiap motor, pada beban yang disyorkan. Untuk motor pratetap, kalkulator ini menginterpolasi secara linear antara angka RPM 2.4 V dan 3.0 V yang diterbitkan. Itu adalah anggaran mudah merentasi tingkap voltan kecil. Motor tersuai diskalakan secara berkadar daripada angka 3.0 Vnya.",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "Alat perbandingan, bukan peramal masa pusingan. Ia menganggap tayar sebagai bulatan tegar bergolek tanpa gelincir dan menggunakan RPM terbitan motor pada beban yang disyorkan. Kereta sebenar kehilangan kelajuan akibat geseran, haba, kendur bateri, ubah bentuk tayar dan trek.",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "Diameter luar yang lebih besar bergerak lebih jauh dalam satu revolusi, jadi - semua yang lain sama - ia meningkatkan kelajuan tertinggi dan merendahkan RPM roda. Ia juga memuatkan motor lebih banyak. Tayar yang lebih kecil berputar dengan lebih mudah, itulah sebabnya Tamiya mengesyorkan tayar berdiameter kecil untuk beberapa motor putaran tinggi.",
+    "A note on figures.": "Nota tentang angka.",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "Bengkel kecil yang hangat untuk penalaan Tamiya Mini 4WD. Dibuat untuk membandingkan persediaan, bukan untuk mengejar jaminan.",
+    "B": "B",
+    "Back to the tune bench": "Kembali ke bangku lagu",
+    "Before you": "Sebelum awak",
+    "Bigger tires?": "Tayar lebih besar?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "Semak imbas bahagian Tamiya yang boleh dimuatkan di belakang bangku simpanan. Tekan",
+    "Build a setup.": "Bina persediaan.",
+    "C": "C",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "Bolehkah saya menggunakan motor PRO dalam casis Mini 4WD standard?",
+    "Change language": "Tukar bahasa",
+    "Choose your language": "Pilih bahasa anda",
+    "Close language chooser": "Tutup pemilih bahasa",
+    "Compare the combination": "Bandingkan gabungan",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "Sahkan nisbah sesuai dengan casis dan set gear anda dengan carta gear Tamiya rasmi.",
+    "Convert minutes & millimetres": "Tukar minit & milimeter",
+    "Copies the setup": "Menyalin persediaan",
+    "Copy setup": "Salin persediaan",
+    "Dashed marker shows your voltage": "Penanda putus-putus menunjukkan voltan anda",
+    "Diameter sets the gearing. Compound sets the grip.": "Diameter menetapkan penggearan. Kompaun menetapkan cengkaman.",
+    "Do bigger tires always make the car faster?": "Adakah tayar yang lebih besar sentiasa menjadikan kereta lebih laju?",
+    "EN": "EN",
+    "Each turn covers a circumference": "Setiap pusingan meliputi lilitan",
+    "English": "Inggeris",
+    "Every part.": "Setiap bahagian.",
+    "Everything recalculates live.": "Semuanya dikira semula secara langsung.",
+    "Explore": "Teroka",
+    "Field notes": "Nota lapangan",
+    "Footer navigation": "Navigasi pengaki",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "Untuk tayar 26 mm: π × 26 ≈ 81.7 mm perjalanan setiap putaran roda, dengan mengandaikan tayar yang tegar dan tidak tergelincir.",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Untuk motor yang tidak tersenarai. RPM diskalakan mengikut kadar voltan daripada 2.4–3.0 V; 1,000–60,000 rpm.",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Untuk motor pratetap, RPM diinterpolasi secara linear antara angka 2.4 V dan 3.0 V Tamiya yang diterbitkan. Gunakan hujung rendah untuk anggaran konservatif.",
+    "Formula 01": "Formula 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Empat pilihan. Satu bacaan langsung. Mulakan dengan gabungan cepat, kemudian tukar satu bahagian dan lihat apa yang bergerak. Setiap hasil carian disimpan pada URL halaman supaya anda boleh berkongsi persediaan yang tepat.",
+    "Fresh pair of alkalines": "Sepasang alkali segar",
+    "Fresh supply, ideal drivetrain": "Bekalan segar, pemanduan yang ideal",
+    "Gear Ratio Matching List ↗": "Senarai Padanan Nisbah Gear ↗",
+    "Gear ratio": "Nisbah gear",
+    "Gear ratio tiles": "Jubin nisbah gear",
+    "Gear ratios": "Nisbah gear",
+    "Gearing": "Gearing",
+    "Good questions": "Soalan yang bagus",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3.5 : 1 · Tayar 26 mm · 3.0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "Kelajuan tertinggi yang ideal · bergolek tanpa licin · bekalan berterusan",
+    "Is the speed shown a real-world prediction?": "Adakah kelajuan yang ditunjukkan adalah ramalan dunia sebenar?",
+    "Language": "Bahasa",
+    "Legacy & early chassis": "Legasi & casis awal",
+    "Live from your bench": "Hidup dari bangku simpanan anda",
+    "Match the motor to the chassis first. Then match it to the course.": "Padankan motor dengan casis dahulu. Kemudian padankannya dengan kursus.",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "Diukur atau diameter luar nominal. Perlumbaan rasmi Tamiya membenarkan 22–35 mm.",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab ialah projek buatan peminat bebas dan tidak bergabung dengan atau disokong oleh Tamiya. Nama produk dan tanda dagangan adalah milik pemilik masing-masing. Angka telah disusun pada Disember 2026 daripada bahan rasmi Tamiya di bawah; spesifikasi dan peraturan perlumbaan boleh berubah.",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab menukar label, panduan, kad motor dan keputusannya bersama-sama. Kami akan mengingati pilihan anda pada peranti ini.",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Makmal Mini 4WD · Projek peminat bebas. Tamiya dan Mini 4WD ialah tanda dagangan Tamiya Inc.",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
+    "Mini 4WD Setup Guide ↗": "Panduan Persediaan Mini 4WD ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Motor Mini 4WD mempunyai satu aci dan memandu melalui aci prop.",
+    "Mobile navigation": "Navigasi mudah alih",
+    "Motor": "Motor",
+    "Motor RPM": "RPM motor",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "RPM motor, julat tork dan arus diambil daripada Panduan Perbandingan Motor Mini 4WD rasmi Tamiya (2.4–3.0 V, beban yang disyorkan). Diameter tayar datang daripada nama produk pada halaman produk rasmi Tamiya. Sesetengah produk mungkin memerlukan pengubahsuaian badan atau casis; keserasian berbeza mengikut casis. Sentiasa semak halaman rasmi semasa dan peraturan acara anda.",
+    "Motor selector": "Pemilih motor",
+    "Motor speed": "Kelajuan motor",
+    "Motor turns become wheel turns": "Pusingan motor menjadi pusingan roda",
+    "Motor turns per wheel turn": "Pusingan motor setiap pusingan roda",
+    "Motors": "Motor",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "Tiada pemalar ajaib dan tiada faktor fudge tersembunyi. Tiga idea fizikal membawa putaran motor ke jalan: pengurangan gear, lilitan bergolek dan penukaran unit.",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "Tiada keutamaan lagi? Kami mengikut bahasa penyemak imbas anda secara automatik, dengan bahasa Inggeris sebagai sandaran.",
+    "No-slip, rigid tire": "Tayar tidak licin dan tegar",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "Tidak. Ia adalah anggaran bergolek keadaan mantap, tiada gelincir. Ia mendarabkan RPM terbitan motor dengan penggearan dan lilitan tayar. Kereta sebenar juga kehilangan kelajuan akibat geseran pemanduan, seretan bearing, gelinciran tayar dan ubah bentuk, perubahan voltan di bawah beban, haba motor dan keadaan trek. Gunakannya untuk membandingkan persediaan pada syarat yang sama, bukan sebagai jaminan masa pusingan.",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "Tidak. Motor Mini 4WD PRO ialah motor aci dua yang dibuat untuk casis MS, MA dan ME, yang memacu roda hadapan dan belakang secara terus. Motor Mini 4WD standard ialah aci tunggal dan memandu melalui aci kipas. Halaman produk Tamiya menyatakan bahawa kedua-dua keluarga motor tidak boleh ditukar ganti. Gunakan lencana susun atur di sebelah setiap motor untuk menyemak.",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Tak semestinya. Pada RPM motor dan nisbah gear yang sama, diameter yang lebih besar memberikan kelajuan yang dikira lebih tinggi kerana satu pusingan roda meliputi lebih banyak tanah. Dalam larian sebenar, tayar yang lebih besar juga memuatkan motor lebih banyak, menaikkan pusat graviti dan menukar pecutan. Ia boleh membantu pada laluan lurus yang panjang di mana motor boleh menariknya; ia mungkin menyakitkan pada kursus teknikal. Panduan persediaan Tamiya meletakkannya secara ringkas: diameter yang lebih kecil memihak kepada pecutan, yang lebih besar meningkatkan kelajuan tertinggi.",
+    "Official Tamiya pages": "Halaman rasmi Tamiya",
+    "Official range: 2.4–3.0 V": "Julat rasmi: 2.4–3.0 V",
+    "One balance.": "Satu baki.",
+    "One click away.": "Satu klik sahaja.",
+    "Open navigation menu": "Buka menu navigasi",
+    "Open the tune bench": "Buka bangku lagu",
+    "Outer diameter sets the rollout": "Diameter luar menetapkan pelancaran",
+    "PRO": "PRO",
+    "Parts cabinet": "Kabinet bahagian",
+    "Parts cabinet categories": "Kategori kabinet bahagian",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "Gambar GPA Ghost Big Bang Tamiya Mini 4WD hitam, biru dan kuning sebenar pada latar belakang putih.",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "Pilih motor, nisbah gear dan satu set tayar. Mini 4WD Lab menukar gabungan itu menjadi kelajuan tertinggi teori dan RPM roda yang jelas — kemudian menunjukkan kepada anda dengan tepat cara nombor itu dibina.",
+    "Primary navigation": "Navigasi utama",
+    "REAL PHOTO": "FOTO SEBENAR",
+    "Race Regulations ↗": "Peraturan Perlumbaan ↗",
+    "Race rules": "Peraturan perlumbaan",
+    "Rated RPM at 3.0 V": "RPM berkadar pada 3.0 V",
+    "Ratio sweep": "Sapuan nisbah",
+    "Read the field notes": "Baca nota lapangan",
+    "Read with": "Baca dengan",
+    "Real machine": "Mesin sebenar",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "Getah sebenar berubah bentuk di bawah beban, tumbuh sedikit pada kelajuan dan boleh tergelincir semasa dilancarkan. Kami menggunakan diameter luar nominal yang dinyatakan sebagai bulatan sempurna dan mengabaikan pertumbuhan tayar.",
+    "Reset to default setup": "Tetapkan semula kepada persediaan lalai",
+    "Rev the Mini 4WD — play the speed animation": "Rev the Mini 4WD — mainkan animasi kelajuan",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "Peraturan berbeza mengikut acara dan kelas. Peraturan Bahasa Inggeris Tamiya (disemak Disember 2025) membenarkan motor biasa yang disertakan dengan kit dan motor tala dan dash tersenarai, dengan mesin PRO terhad kepada motor standard kit atau PRO. Tayar mestilah berdiameter 22–35 mm dan lebar 8–26 mm. Panduan motor rasmi menandakan Ultra-Dash dan Plasma-Dash sebagai bukan untuk perlumbaan rasmi di Jepun. Sentiasa semak peraturan semasa acara anda; halaman ini adalah bantuan penalaan, bukan buku peraturan.",
+    "Same motor, tire & voltage. Change only the gearing.": "Motor, tayar & voltan yang sama. Tukar gearing sahaja.",
+    "Search motors, gears, tires and field notes": "Cari motor, gear, tayar dan nota lapangan",
+    "Search motors, gears, tires, notes…": "Cari motor, gear, tayar, nota…",
+    "Search parts & notes": "Cari bahagian & nota",
+    "Search parts and notes": "Cari bahagian dan nota",
+    "Search results": "Hasil carian",
+    "Search the whole workshop": "Cari seluruh bengkel",
+    "See all sources": "Lihat semua sumber",
+    "See the full method": "Lihat kaedah penuh",
+    "Serious": "Serius",
+    "Setup copied": "Persediaan disalin",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Jawapan ringkas kepada soalan yang menentukan sama ada nombor di bangku simpanan bermakna apa-apa di trek.",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "Gear pendek ditarik. Gear tinggi terbang — jika motor boleh menariknya.",
+    "Single or double shaft": "Aci tunggal atau berganda",
+    "Single-shaft and double-shaft motors, grouped by family.": "Motor aci tunggal dan dua aci, dikumpulkan mengikut keluarga.",
+    "Skip to content": "Langkau ke kandungan",
+    "Small car. Serious physics.": "Kereta kecil. Fizik yang serius.",
+    "Sources & data notes": "Sumber & nota data",
+    "Speed range across 2.4 to 3.0 volts": "Julat kelajuan merentasi 2.4 hingga 3.0 volt",
+    "Speed unit": "Unit kelajuan",
+    "Standard": "Standard",
+    "Standing on Tamiya's": "Berdiri di atas Tamiya",
+    "Starting setups": "Memulakan persediaan",
+    "Steady state, not acceleration": "Keadaan mantap, bukan pecutan",
+    "Supply voltage": "Voltan bekalan",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "Tukar pemilih Motor kepada \"Motor tersuai\" dan masukkan RPMnya pada 3.0 V, atau pilih \"Diameter tersuai\" untuk mana-mana tayar dari 22 hingga 35 mm. Itu meliputi motor standard kit, motor lama dan saiz tayar yang diukur. Untuk motor tersuai, kalkulator menganggap skala RPM berkadaran dengan voltan; untuk motor pratetap ia menggunakan titik akhir terbitan Tamiya. Semak sama ada motor tersuai sesuai secara fizikal dengan casis anda.",
+    "Tamiya Mini 4WD setup calculator": "Kalkulator persediaan Tamiya Mini 4WD",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · panduan medan penalaan",
+    "Tamiya Mini 4WD ↗": "Tamiya Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Julat Hyper-Dash 3 rasmi Tamiya ialah 17,200–21,200 rpm pada 2.4–3.0 V (beban yang disyorkan). Kami menggunakan hujung 3.0 V untuk contoh ini.",
+    "Tap to rev": "Ketik untuk pecut",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "Kalkulator memberi anda nombor. Nota ini membantu anda memilih persediaan yang patut dikira — dan mengingatkan anda perkara yang tidak dapat diberitahu oleh nombor itu tentang pusingan.",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "Tangkapan adalah kursus. Motor RPM tinggi dengan penggearan tinggi mungkin tidak akan mencapai kelajuan tertingginya jika trek berada di semua selekoh dan ketinggian berubah. Nisbah torquier boleh keluar dari selekoh atau naik cerun lebih awal. Gabungan teori terpantas bukanlah kereta terpantas secara automatik sepanjang pusingan.",
+    "The math": "matematik",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "Motor mendapat voltan terkadarnya di bawah beban dan setiap gear, aci, galas dan penggelek diandaikan tanpa kerugian. Bateri kendur, haba, seretan gris dan geseran trek semuanya mengurangkan kelajuan sebenar.",
+    "The motor or tire isn't listed. What can I do?": "Motor atau tayar tidak disenaraikan. Apa yang boleh saya buat?",
+    "The parts cabinet": "Kabinet bahagian",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "Hasilnya ialah kelajuan di mana RPM roda itu akan membawa kereta jika tiada apa-apa yang tergelincir. Ia tidak mengatakan tentang berapa cepat motor mencapai RPM itu atau berapa banyak tork yang tinggal untuk cerun.",
+    "The tidy combined constant is": "Pemalar gabungan kemas ialah",
+    "The tune bench": "Bangku lagu",
+    "The whole calculation,": "Keseluruhan pengiraan,",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "Kemudian ada cengkaman. Panduan persediaan Tamiya menerangkan bahawa tayar lembut memberikan lebih cengkaman untuk selekoh yang stabil dan perlahan; tayar genggaman yang lebih keras dan lebih rendah sebenarnya boleh membawa lebih kelajuan selekoh dalam Mini 4WD berpandukan roller. Tayar melengkung mengurangkan tampalan sentuhan. Peraturan rasmi Tamiya memerlukan tayar",
+    "Theoretical output": "Keluaran teori",
+    "Theoretical speed": "Kelajuan teori",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "Kelajuan teori bagi setiap nisbah gear. Pilih satu untuk menyesuaikannya.",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "Kelajuan teori dalam kilometer sejam sama dengan RPM motor dibahagikan dengan nisbah gear, didarab dengan pi, didarab dengan diameter tayar dalam milimeter, didarab dengan 0.00006.",
+    "Three parts.": "Tiga bahagian.",
+    "Tiny car.": "Kereta mini.",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "Petua: cuba \"sangat keras\", \"PRO\", \"3.5\", \"span\" atau \"peraturan\"",
+    "Tire diameter": "Diameter tayar",
+    "Tire outer diameter": "Diameter luar tayar",
+    "Tire set": "Set tayar",
+    "Tire tiles": "Jubin tayar",
+    "Tires": "tayar",
+    "Try a setup": "Cuba persediaan",
+    "Tune bench": "Bangku lagu",
+    "Use": "guna",
+    "Voltage window": "Tingkap voltan",
+    "Watch it spin.": "Tonton ia berputar.",
+    "What is on the bench": "Apa yang ada di bangku simpanan",
+    "Wheel RPM": "RPM roda",
+    "Wheel speed": "Kelajuan roda",
+    "Which motors and tires are allowed in official races?": "Motor dan tayar manakah yang dibenarkan dalam perlumbaan rasmi?",
+    "Why does the motor RPM change with voltage?": "Mengapakah RPM motor berubah dengan voltan?",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "Dalam setiap keluarga, carta prestasi Tamiya sendiri menceritakan kisah: Motor Ditala Tork menuju ke arah tork, motor Ditala Diubah ke arah kelajuan, dan model Ditala Atom mengimbangi keduanya. Motor siri pemuka menolak nombor lebih tinggi, biasanya meminta lebih semasa dan memberi ganjaran kepada kereta yang disusun dengan baik. Semak cabutan dan panas semasa, dan ingat bahawa peraturan perlumbaan rasmi mungkin mengehadkan motor yang dibenarkan.",
+    "Workshop language": "Bahasa bengkel",
+    "and": "dan",
+    "and search by part, item number or characteristic.": "dan cari mengikut bahagian, nombor item atau ciri.",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "meminta lima. Itu menjadikan 5:1 lebih kuat pada roda untuk output motor tertentu, manakala 3.5:1 menukar tork itu untuk kelajuan roda yang lebih tinggi. Panduan Tamiya menyatakannya dengan jelas: 5:1 memberikan pecutan yang lebih baik, 3.5:1 memberikan kelajuan yang lebih besar.",
+    "at 3.0 V · at recommended load": "pada 3.0 V · pada beban yang disyorkan",
+    "gear asks the motor for 3.5 turns per wheel turn;": "gear meminta motor untuk 3.5 pusingan setiap pusingan roda;",
+    "gear ratios": "nisbah gear",
+    "in diameter and": "dalam diameter dan",
+    "its share link.": "pautan kongsinya.",
+    "km/h": "km/j",
+    "mm": "mm",
+    "motors": "motor",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "motor mempunyai dua aci dan hanya muat casis MS, MA dan ME. Mereka tidak boleh ditukar ganti. Pemilih di atas melabelkan setiap motor supaya anda boleh menyemak sebelum anda memuatkannya.",
+    "mph": "mph",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "pada mana-mana kad untuk memuatkannya dan melompat semula ke kalkulator. Untuk laluan yang lebih pantas, tekan",
+    "on one line.": "pada satu baris.",
+    "physics": "fizik",
+    "published numbers.": "nombor yang diterbitkan.",
+    "rpm": "rpm",
+    "tire sets": "set tayar",
+    "to close": "untuk menutup",
+    "to load or open": "untuk memuatkan atau membuka",
+    "to navigate": "untuk mengemudi",
+    "twist the key.": "putar kunci.",
+    "volts": "volt",
+    "wide, so check both the size and your event's class before a race.": "lebar, jadi semak saiz dan kelas acara anda sebelum perlumbaan.",
+    "works in km/h when diameter is in mm": "berfungsi dalam km/j apabila diameter dalam mm",
+    "π × Tire Ø": "π × Tayar Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
+    "meta.description": "Campurkan motor Tamiya Mini 4WD, nisbah gear dan tayar, kemudian lihat kelajuan teori dan RPM roda serta-merta. Cari perpustakaan motor, gear dan tayar atau baca panduan medan penalaan.",
+    "language.change": "Tukar bahasa",
+    "language.changed": "Bahasa ditukar kepada {0}",
+    "menu.open": "Buka menu navigasi",
+    "menu.close": "Tutup menu navigasi",
+    "group.standard": "Standard · aci tunggal",
+    "group.pro": "PRO · aci berganda (MS / MA / ME sahaja)",
+    "option.motor": "{0} · {1}–{2} rpm",
+    "option.customMotor": "Motor tersuai · masukkan RPM",
+    "custom.motor": "Motor tersuai",
+    "custom.diameter": "Diameter tersuai",
+    "custom.tireLower": "tayar tersuai",
+    "custom.tire": "tayar tersuai",
+    "custom.freeDiameter": "Adat",
+    "custom.freeTitle": "Diameter luar anda sendiri",
+    "custom.freeRange": "22–35 mm · julat peraturan",
+    "badge.standardChassis": "casis standard",
+    "badge.proChassisOnly": "casis PRO sahaja",
+    "badge.standardSingle": "Standard · aci tunggal",
+    "badge.proDouble": "PRO · aci berganda",
+    "title.standardSingle": "standard · aci tunggal",
+    "title.proDouble": "PRO · aci berganda",
+    "badge.tunedSeries": "Siri yang ditala",
+    "badge.dashSeries": "Siri sempang",
+    "badge.tuned": "Ditala",
+    "badge.dash": "Dash",
+    "badge.openClass": "Kelas terbuka",
+    "badge.modernRatio": "Nisbah moden",
+    "badge.legacyRatio": "Legasi · casis awal",
+    "badge.smallDiameter": "Diameter kecil",
+    "badge.largeDiameter": "Diameter besar",
+    "label.rpmAtLoad": "RPM pada beban",
+    "label.torque": "Tork",
+    "label.currentDraw": "Cabutan semasa",
+    "label.torqueAtLoad": "Tork pada beban",
+    "value.item": "Item {0}",
+    "value.itemArrow": "Item {0} ↗",
+    "motor.proDetailed": "Motor PRO aci dua: muat untuk casis MS, MA dan ME sahaja — bukan casis aci tunggal standard.",
+    "note.raceRestricted": "Bukan untuk digunakan dalam perlumbaan rasmi Tamiya di Jepun. Semak peraturan acara anda sebelum perlumbaan.",
+    "warning.pro": "Motor PRO: reka bentuk dua aci hanya sesuai dengan casis Mini 4WD PRO (MS, MA, ME). Jangan muatkannya pada casis satu aci standard.",
+    "tire.briefCustom": "{0} mm diameter luar. Peraturan perlumbaan rasmi Tamiya membenarkan 22–35 mm; semak semula kelas dan peraturan lebar acara anda juga.",
+    "tire.briefNominal": "Diameter luar nominal rasmi: {0} mm.",
+    "toast.customMotor": "Motor tersuai dimuatkan — masukkan RPMnya pada 3.0 V",
+    "toast.motorLoaded": "{0} dimuatkan ke bangku simpanan",
+    "toast.gearLoaded": "{0} nisbah gear dimuatkan",
+    "toast.customTire": "Tayar tersuai dimuatkan — masukkan diameter luarnya",
+    "toast.tireLoaded": "{0} · {1} mm dimuatkan",
+    "toast.quickApplied": "Persediaan {0} digunakan",
+    "toast.reset": "Persediaan lalai dipulihkan",
+    "toast.copied": "Persediaan disalin — dengan pautan kongsi",
+    "toast.copyFailed": "Salin gagal — pilih teks persediaan daripada halaman",
+    "announce.customMotor": "Motor tersuai dipilih. Masukkan RPM terkadarnya pada 3.0 volt.",
+    "announce.motorSelected": "{0} dipilih. {1}",
+    "announce.proChassis": "casis PRO sahaja.",
+    "announce.standardChassis": "Casis standard.",
+    "announce.opening": "Membuka {0}",
+    "announce.loaded": "Dimuatkan {0}",
+    "error.customRpmRequired": "Masukkan nombor dari 1,000 hingga 60,000 rpm.",
+    "error.customRpmRange": "Kekalkan RPM yang dinilai antara 1,000 dan 60,000.",
+    "error.customDiameterRequired": "Masukkan diameter tayar dari 22 hingga 35 mm.",
+    "error.customDiameterRange": "Pastikan diameter luar antara 22 dan 35 mm.",
+    "voltage.top": "Bahagian atas julat dinilai",
+    "voltage.midHigh": "Voltan berkadar pertengahan hingga tinggi",
+    "voltage.midLow": "Voltan terkadar pertengahan hingga rendah",
+    "voltage.low": "Bahagian bawah julat undian",
+    "unit.spoken.kmh": "kilometer sejam",
+    "unit.spoken.mph": "batu sejam",
+    "result.subline": "{0} · {1} · {2} mm tayar · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "Tetingkap voltan: {0} hingga {1} {2}. Anggaran semasa: {3} {2} pada {4} volt.",
+    "result.ratioAria": "{0} nisbah gear — {1} {2}. Pilih nisbah ini.",
+    "result.ratioAriaSelected": "{0} nisbah gear — {1} {2}. Dipilih pada masa ini.",
+    "result.announce": "{0} {1} kelajuan teori pada {2} volt. {3} rpm roda.",
+    "hero.note": "pada {0} V · beban yang disyorkan",
+    "hero.gearLabel": "{0} gear",
+    "worked.line": "{0} rpm motor ÷ {1} = {2} rpm roda · {2} × π × {3} mm × 0.00006 = {4} km/j",
+    "worked.lineWithMph": "{0} rpm motor ÷ {1} = {2} rpm roda · {2} × π × {3} mm × 0.00006 = {4} km/j · {5} mph",
+    "worked.noteTop": "Julat {0} rasmi Tamiya ialah {1}–{2} rpm pada 2.4–3.0 V (beban yang disyorkan). Ini ialah hujung 3.0 V daripada julat yang diterbitkan.",
+    "worked.noteBottom": "Julat {0} rasmi Tamiya ialah {1}–{2} rpm pada 2.4–3.0 V (beban yang disyorkan). Ini adalah hujung 2.4 V konservatif.",
+    "worked.noteInterpolated": "Pada {0} V, kalkulator menginterpolasi {1} rpm antara titik akhir {2} rasmi Tamiya: {3} rpm pada 2.4 V dan {4} rpm pada 3.0 V.",
+    "worked.noteCustom": "Motor tersuai: {0} rpm dinilai pada 3.0 V, diskalakan mengikut kadar voltan. Pada {1} V anggaran ialah {2} rpm.",
+    "copy.header": "Makmal Mini 4WD — persediaan teori",
+    "copy.motor": "Motor: {0}",
+    "copy.motorPreset": "{0} (Tamiya {1}; {2})",
+    "copy.motorCustom": "Motor tersuai · {0} rpm pada 3.0 V",
+    "copy.gear": "Nisbah gear: {0}",
+    "copy.tires": "Tayar: {0}",
+    "copy.tirePreset": "{0} mm {1} (Tamiya {2})",
+    "copy.tireCustom": "Diameter tersuai · {0} mm",
+    "copy.supply": "Bekalan: {0} V",
+    "copy.speed": "Kelajuan teori: {0} {1}",
+    "copy.wheelExtra": "· {0} rpm roda",
+    "copy.mphExtra": "({0} km/j)",
+    "copy.formula": "Formula: motor rpm ÷ nisbah gear × π × diameter tayar (mm) × 0.00006",
+    "library.hints.motors": "Motor aci tunggal dan dua aci, dikumpulkan mengikut keluarga.",
+    "library.hints.gears": "Lapan nisbah daripada senarai padanan rasmi Tamiya. Pemasangan berbeza mengikut casis dan set gear.",
+    "library.hints.tires": "Lima set tayar Tamiya, dikenal pasti dengan diameter luar rasminya. Ukur sendiri untuk tersuai.",
+    "library.useMotor": "Guna motor ni",
+    "library.useRatio": "Gunakan nisbah ini",
+    "library.useTires": "Gunakan tayar ini",
+    "library.checkChassis": "Periksa kesesuaian casis",
+    "library.ariaUseMotor": "Gunakan {0} dalam bangku lagu",
+    "library.ariaUseRatio": "Gunakan {0} nisbah gear dalam bangku lagu",
+    "library.ariaUseTire": "Gunakan {0} milimeter {1} dalam bangku lagu",
+    "library.ariaItem": "Item {0} di Tamiya.com",
+    "library.gearPairFallback": "Sahkan gandingan gear pada carta rasmi",
+    "library.rpmRated": "rpm · julat terkadar",
+    "library.outerDia": "mm dia luar.",
+    "library.legacySubtitle": "Nisbah warisan · mengesahkan pemadanan gear",
+    "search.countZero": "0 hasil untuk “{0}”",
+    "search.countOne": "1 hasil untuk “{0}”",
+    "search.countMany": "{0} hasil untuk “{1}”",
+    "search.emptyCount": "{0} motor · {1} nisbah · {2} tayar · panduan medan",
+    "search.emptyTitle": "Apa yang anda buat hari ini?",
+    "search.emptyCopy": "Cari motor, nisbah gear, tayar atau topik penalaan. Setiap bahagian boleh dimuatkan terus ke bangku simpanan.",
+    "search.noResultsTitle": "Tiada padanan untuk “{0}”.",
+    "search.noResultsCopy": "Cuba istilah yang lebih pendek, nombor item, atau salah satu kegemaran bengkel ini.",
+    "search.suggestionsAria": "Cadangan carian",
+    "search.suggestion.hyper": "Hyper-Dash 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "Super keras",
+    "search.suggestion.pro": "motor PRO",
+    "search.suggestion.rules": "Peraturan perlumbaan",
+    "search.suggestion.motor": "motor",
+    "search.suggestion.gear": "gear",
+    "search.suggestion.tire": "tayar",
+    "search.suggestion.formula": "formula",
+    "search.suggestion.custom": "adat",
+    "search.group.motor": "Motor",
+    "search.group.gear": "Nisbah gear",
+    "search.group.tire": "Set tayar",
+    "search.group.guide": "Nota lapangan & penerangan",
+    "search.meta.loadMotor": "Muatkan motor",
+    "search.meta.loadRatio": "Nisbah beban",
+    "search.meta.loadTire": "Muatkan tayar",
+    "search.meta.openGuide": "Buka panduan",
+    "search.meta.read": "Baca",
+    "search.meta.modern": "moden",
+    "search.meta.legacy": "Legasi",
+    "search.title.gear": "{0} nisbah gear",
+    "search.title.tire": "{0} mm {1}",
+    "search.guideCustom.title": "Menggunakan motor atau tayar yang tidak tersenarai",
+    "search.guideCustom.subtitle": "Petua bangku · Nilai tersuai",
+    "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "Sumber rasmi Tamiya ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "Penghantaran dipandu tork untuk laluan berliku-liku, cerun dan banyak pusingan."
+      },
+      "atomic-tuned-2": {
+        "summary": "Motor talaan seimbang untuk kursus campuran dan pendatang baru untuk talaan."
+      },
+      "rev-tuned-2": {
+        "summary": "Motor yang ditala semula untuk laluan pantas dengan laluan lurus yang panjang. Tayar berdiameter kecil disyorkan oleh Tamiya."
+      },
+      "light-dash": {
+        "summary": "Jalan tengah antara Atomic-Tuned dan Hyper-Dash 3, dengan cabutan arus yang cekap."
+      },
+      "hyper-dash-3": {
+        "summary": "Pemain serba boleh berprestasi tinggi yang dikatakan Tamiya ada di rumah dalam pelbagai jenis kursus."
+      },
+      "power-dash": {
+        "summary": "Tork tinggi untuk litar teknikal dan bahagian laluan dengan banyak cerun."
+      },
+      "sprint-dash": {
+        "summary": "Motor putaran tinggi yang dibina untuk laluan lurus panjang dan kelajuan atas. Tayar berdiameter kecil disyorkan oleh Tamiya."
+      },
+      "ultra-dash": {
+        "summary": "Motor berkelajuan super tinggi habis-habisan untuk penala berpengalaman dan serangan masa. Cabutan arus tinggi."
+      },
+      "plasma-dash": {
+        "summary": "Putaran tinggi dan tork yang kuat, dengan loceng hujung sink haba. Tamiya membenderakannya untuk pelumba maju."
+      },
+      "torque-tuned-2-pro": {
+        "summary": "Motor tork dua aci untuk casis PRO pada kursus teknikal dengan selekoh dan cerun."
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "Imbangan dua aci kelajuan dan tork untuk kursus bercampur dalam casis PRO."
+      },
+      "rev-tuned-2-pro": {
+        "summary": "Motor putaran dua aci untuk kursus PRO berkelajuan tinggi dengan banyak jalan lurus. Tayar berdiameter kecil disyorkan oleh Tamiya."
+      },
+      "light-dash-pro": {
+        "summary": "Titik tengah antara PRO 2 Ditala Tork dan PRO Hyper-Dash; memanfaatkan sepenuhnya bateri alkali."
+      },
+      "hyper-dash-pro": {
+        "summary": "Motor PRO yang seimbang dan berprestasi tinggi untuk persediaan lanjutan pada pelbagai kursus."
+      },
+      "mach-dash-pro": {
+        "summary": "Motor PRO bermuatan tinggi, berprestasi tinggi untuk kursus pantas. Memerlukan pengetahuan persediaan lanjutan; tayar berdiameter kecil disyorkan oleh Tamiya."
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "Cepat sepanjang masa",
+        "summary": "Langkah seimbang ke arah kelajuan yang masih memberi ruang untuk motor ditarik.",
+        "gears": "Kaunter G14 · Spur G11"
+      },
+      "5": {
+        "tag": "Pecutan",
+        "summary": "Lebih banyak pusingan motor setiap putaran roda: lebih banyak tork roda pada output motor tertentu, tetapi kelajuan tertinggi yang lebih rendah.",
+        "gears": "Kaunter G10 · Spur G6"
+      },
+      "3.5": {
+        "tag": "Kelajuan tertinggi",
+        "summary": "Kelajuan roda terpantas dalam set moden: lebih sedikit pusingan motor untuk setiap revolusi roda.",
+        "gears": "Kaunter G17 · Spur G18"
+      },
+      "3.7": {
+        "tag": "Kelajuan",
+        "summary": "Gearing yang lebih tinggi sedikit daripada 4:1, dengan langkah kecil ke arah kelajuan tertinggi.",
+        "gears": "Kaunter G24 · Spur G18"
+      },
+      "4.2": {
+        "tag": "Seimbang",
+        "summary": "Titik permulaan saham biasa dan gear tengah yang berguna untuk susun atur kursus bercampur.",
+        "gears": "Kaunter G9 · Spur G11"
+      },
+      "6.4": {
+        "tag": "Tork warisan",
+        "summary": "Nisbah casis awal. Kelajuan roda yang lebih rendah dan pendaraban tork motor yang lebih kuat."
+      },
+      "8.75": {
+        "tag": "Tork warisan",
+        "summary": "Nisbah awal casis yang sangat pendek untuk tetapan berkelajuan rendah, berat tork."
+      },
+      "11.2": {
+        "tag": "Tork warisan",
+        "summary": "Nisbah terpendek pada carta padanan rasmi. Pendaraban tork tertinggi dan kelajuan roda terendah."
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "Tayar sempit berdiameter kecil, geseran rendah untuk gelendong tajam dan pusat graviti yang lebih rendah."
+      },
+      "super-hard-26": {
+        "summary": "Lebih keras daripada getah standard kit, dengan cengkaman yang lebih rendah untuk kelajuan sudut dan kurang lantunan selepas lompatan."
+      },
+      "low-friction-26": {
+        "summary": "Kurang cengkaman berbanding tayar yang sangat keras. Tamiya mencadangkan untuk memasangkannya di hadapan sahaja, pada sebelah atau belakang sahaja untuk menala imbangan."
+      },
+      "low-friction-31": {
+        "summary": "Tayar berdiameter besar untuk potensi kelajuan maksimum. Kompaun geseran rendahnya membantu membawa kelajuan melalui selekoh."
+      },
+      "low-friction-arched-31": {
+        "summary": "Tayar melengkung berdiameter besar dengan tampalan sentuhan terhad. Boleh digunakan depan atau belakang untuk menala selekoh dan pendaratan."
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "Kelab yang seimbang",
+        "hint": "Kursus campuran"
+      },
+      "technical": {
+        "name": "Teknikal",
+        "hint": "Berliku & menanjak"
+      },
+      "straights": {
+        "name": "lurus panjang",
+        "hint": "Diterajui Rev"
+      },
+      "speed-run": {
+        "name": "Larian berkelajuan tinggi",
+        "hint": "Demo kelas terbuka"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "Nisbah gear & kelajuan",
+        "subtitle": "Pemandu lapangan · Gearing",
+        "blurb": "Mengapa 3.5:1 berputar roda lebih cepat daripada 5:1 — dan mengapa nisbah terpendek tidak selalunya cara terpantas mengelilingi trek."
+      },
+      "guide-motors": {
+        "title": "Memilih motor",
+        "subtitle": "Pemandu lapangan · Motors",
+        "blurb": "Ditala atau Dash? Aci tunggal atau PRO? Bagaimana untuk memadankan motor dengan casis anda dan bentuk kursus."
+      },
+      "guide-tires": {
+        "title": "Diameter tayar, kompaun & cengkaman",
+        "subtitle": "Pemandu lapangan · Tayar",
+        "blurb": "Kecil atau besar? Lembut, keras atau geseran rendah? Apakah diameter tayar yang berubah, kompaun apa yang berubah, dan apa yang kekal sebagai teori."
+      },
+      "guide-math": {
+        "title": "Formula kelajuan, langkah demi langkah",
+        "subtitle": "Penjelasan · Matematik",
+        "blurb": "Daripada RPM motor ke RPM roda kepada satu nombor dalam km/j — dengan pembatalan unit ditunjukkan."
+      },
+      "guide-voltage": {
+        "title": "Voltan, julat RPM & cabutan arus",
+        "subtitle": "Penjelasan · Kuasa",
+        "blurb": "Mengapa motor mempunyai julat dan bukannya satu RPM, dan mengapa pilihan bateri, cabutan semasa dan bahan haba."
+      },
+      "guide-pro": {
+        "title": "Motor standard vs PRO",
+        "subtitle": "Penjelasan · Keserasian",
+        "blurb": "Motor PRO adalah dua aci dan hanya muat casis Mini 4WD PRO. Motor standard adalah aci tunggal dan menggunakan aci prop."
+      },
+      "guide-rules": {
+        "title": "Peraturan perlumbaan untuk diperiksa sebelum anda berlari",
+        "subtitle": "Penjelasan · Peraturan",
+        "blurb": "Peraturan rasmi Tamiya meliputi motor, dimensi tayar, jenis casis dan kelas khusus acara. Semak sebelum anda berlumba."
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya · Panduan Persediaan Mini 4WD",
+        "note": "Prinsip penalaan gear, motor dan tayar"
+      },
+      {
+        "label": "Tamiya · Panduan Rasmi Perbandingan Motor Mini 4WD",
+        "note": "RPM, tork dan julat semasa; standard vs PRO"
+      },
+      {
+        "label": "Tamiya · Peraturan Rasmi Perlumbaan Mini 4WD",
+        "note": "Disemak Disember 2025 · peraturan mesin dan motor"
+      },
+      {
+        "label": "Tamiya · Senarai Padanan Nisbah Gear",
+        "note": "Nisbah gear rasmi dan carta keserasian casis"
+      }
+    ]
+  }
+}

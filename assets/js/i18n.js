@@ -1,0 +1,227 @@
+// Locale metadata and the English UI dictionary.
+// The translated catalogues in /assets/i18n are generated from this file, the
+// source data, and the visible English text in index.html. Missing keys always
+// fall back to English so the interface degrades gracefully.
+
+export const DEFAULT_LOCALE = 'en';
+
+export const LANGUAGES = [
+  { code: 'en', bcp47: 'en', native: 'English', english: 'English', short: 'EN', target: 'en' },
+  { code: 'ja', bcp47: 'ja', native: '日本語', english: 'Japanese', short: 'JA', target: 'ja' },
+  { code: 'zh-Hant', bcp47: 'zh-Hant', native: '繁體中文', english: 'Traditional Chinese', short: '繁', target: 'zh-TW' },
+  { code: 'zh-Hans', bcp47: 'zh-Hans', native: '简体中文', english: 'Simplified Chinese', short: '简', target: 'zh-CN' },
+  { code: 'ko', bcp47: 'ko', native: '한국어', english: 'Korean', short: 'KO', target: 'ko' },
+  { code: 'th', bcp47: 'th', native: 'ไทย', english: 'Thai', short: 'TH', target: 'th' },
+  { code: 'vi', bcp47: 'vi', native: 'Tiếng Việt', english: 'Vietnamese', short: 'VI', target: 'vi' },
+  { code: 'id', bcp47: 'id', native: 'Bahasa Indonesia', english: 'Indonesian', short: 'ID', target: 'id' },
+  { code: 'ms', bcp47: 'ms', native: 'Bahasa Melayu', english: 'Malay', short: 'MS', target: 'ms' },
+  { code: 'fil', bcp47: 'fil', native: 'Filipino', english: 'Filipino', short: 'FIL', target: 'tl' },
+  { code: 'hi', bcp47: 'hi', native: 'हिन्दी', english: 'Hindi', short: 'HI', target: 'hi' },
+  { code: 'bn', bcp47: 'bn', native: 'বাংলা', english: 'Bengali', short: 'BN', target: 'bn' },
+];
+
+const TAG_MAP = {
+  en: 'en', ja: 'ja', ko: 'ko', th: 'th', vi: 'vi', id: 'id', in: 'id', ms: 'ms',
+  fil: 'fil', tl: 'fil', hi: 'hi', bn: 'bn',
+};
+
+export function languageByCode(code) {
+  return LANGUAGES.find((lang) => lang.code.toLowerCase() === String(code || '').toLowerCase()) || null;
+}
+
+/** Map a browser/BCP-47 language tag to one of our catalogues. */
+export function mapLanguageTag(tag) {
+  const raw = String(tag || '').trim().toLowerCase().replace(/_/g, '-');
+  if (!raw) return null;
+  if (raw === 'zh' || raw.startsWith('zh-')) {
+    if (/(?:^|-)zh-(?:tw|hk|mo|hant)(?:-|$)/.test(raw) || raw === 'zh-hant') return 'zh-Hant';
+    if (/(?:^|-)zh-(?:cn|sg|hans)(?:-|$)/.test(raw) || raw === 'zh-hans') return 'zh-Hans';
+    return 'zh-Hans';
+  }
+  return TAG_MAP[raw.split('-')[0]] || null;
+}
+
+/** Pick the best supported locale from navigator.languages. */
+export function detectBrowserLanguage(languages) {
+  const list = Array.isArray(languages) ? languages : [languages];
+  for (const tag of list) {
+    const code = mapLanguageTag(tag);
+    if (code) return code;
+  }
+  return DEFAULT_LOCALE;
+}
+
+/** Safe {0}, {1}… substitution; unknown placeholders are left untouched. */
+export function formatString(template, vars) {
+  if (template == null) return '';
+  if (!vars) return String(template);
+  return String(template).replace(/\{(\w+)\}/g, (whole, key) => (
+    Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : whole
+  ));
+}
+
+export const EN_UI = {
+  'meta.title': 'Mini 4WD Lab — Tamiya tuning calculator & field guide',
+  'meta.description': 'Mix a Tamiya Mini 4WD motor, gear ratio and tire, then see the theoretical speed and wheel RPM instantly. Search the motor, gear and tire library or read the tuning field guide.',
+  'language.change': 'Change language',
+  'language.changed': 'Language changed to {0}',
+  'menu.open': 'Open navigation menu',
+  'menu.close': 'Close navigation menu',
+
+  'group.standard': 'Standard · single shaft',
+  'group.pro': 'PRO · double shaft (MS / MA / ME only)',
+  'option.motor': '{0} · {1}–{2} rpm',
+  'option.customMotor': 'Custom motor · enter an RPM',
+  'custom.motor': 'Custom motor',
+  'custom.diameter': 'Custom diameter',
+  'custom.tireLower': 'custom tire',
+  'custom.tire': 'Custom tire',
+  'custom.freeDiameter': 'Custom',
+  'custom.freeTitle': 'Your own outer diameter',
+  'custom.freeRange': '22–35 mm · rules range',
+
+  'badge.standardChassis': 'Standard chassis',
+  'badge.proChassisOnly': 'PRO chassis only',
+  'badge.standardSingle': 'Standard · single shaft',
+  'badge.proDouble': 'PRO · double shaft',
+  'title.standardSingle': 'standard · single shaft',
+  'title.proDouble': 'PRO · double shaft',
+  'badge.tunedSeries': 'Tuned series',
+  'badge.dashSeries': 'Dash series',
+  'badge.tuned': 'Tuned',
+  'badge.dash': 'Dash',
+  'badge.openClass': 'Open class',
+  'badge.modernRatio': 'Modern ratio',
+  'badge.legacyRatio': 'Legacy · early chassis',
+  'badge.smallDiameter': 'Small diameter',
+  'badge.largeDiameter': 'Large diameter',
+
+  'label.rpmAtLoad': 'RPM at load',
+  'label.torque': 'Torque',
+  'label.currentDraw': 'Current draw',
+  'label.torqueAtLoad': 'Torque at load',
+  'value.item': 'Item {0}',
+  'value.itemArrow': 'Item {0} ↗',
+  'motor.proDetailed': 'Double-shaft PRO motor: fits MS, MA and ME chassis only — not a standard single-shaft chassis.',
+  'note.raceRestricted': 'Not for use in official Tamiya races in Japan. Check your event rules before racing.',
+  'warning.pro': 'PRO motor: double-shaft design fits Mini 4WD PRO (MS, MA, ME) chassis only. Do not fit it to a standard single-shaft chassis.',
+
+  'tire.briefCustom': '{0} mm outer diameter. Tamiya\'s official race rules allow 22–35 mm; double-check your event\'s class and width rule too.',
+  'tire.briefNominal': 'Official nominal outer diameter: {0} mm.',
+
+  'toast.customMotor': 'Custom motor loaded — enter its RPM at 3.0 V',
+  'toast.motorLoaded': '{0} loaded into the bench',
+  'toast.gearLoaded': '{0} gear ratio loaded',
+  'toast.customTire': 'Custom tire loaded — enter its outer diameter',
+  'toast.tireLoaded': '{0} · {1} mm loaded',
+  'toast.quickApplied': '{0} setup applied',
+  'toast.reset': 'Default setup restored',
+  'toast.copied': 'Setup copied — with a share link',
+  'toast.copyFailed': 'Copy failed — select the setup text from the page',
+  'announce.customMotor': 'Custom motor selected. Enter its rated RPM at 3.0 volts.',
+  'announce.motorSelected': '{0} selected. {1}',
+  'announce.proChassis': 'PRO chassis only.',
+  'announce.standardChassis': 'Standard chassis.',
+  'announce.opening': 'Opening {0}',
+  'announce.loaded': 'Loaded {0}',
+
+  'error.customRpmRequired': 'Enter a number from 1,000 to 60,000 rpm.',
+  'error.customRpmRange': 'Keep the rated RPM between 1,000 and 60,000.',
+  'error.customDiameterRequired': 'Enter a tire diameter from 22 to 35 mm.',
+  'error.customDiameterRange': 'Keep the outer diameter between 22 and 35 mm.',
+
+  'voltage.top': 'Top of rated range',
+  'voltage.midHigh': 'Mid-to-high rated voltage',
+  'voltage.midLow': 'Mid-to-low rated voltage',
+  'voltage.low': 'Bottom of rated range',
+
+  'unit.spoken.kmh': 'kilometres per hour',
+  'unit.spoken.mph': 'miles per hour',
+
+  'result.subline': '{0} · {1} · {2} mm tire · {3} V',
+  'result.window': '{0} – {1} {2}',
+  'result.rangeAria': 'Voltage window: {0} to {1} {2}. Current estimate: {3} {2} at {4} volts.',
+  'result.ratioAria': '{0} gear ratio — {1} {2}. Select this ratio.',
+  'result.ratioAriaSelected': '{0} gear ratio — {1} {2}. Currently selected.',
+  'result.announce': '{0} {1} theoretical speed at {2} volts. {3} wheel rpm.',
+  'hero.note': 'at {0} V · recommended load',
+  'hero.gearLabel': '{0} gear',
+
+  'worked.line': '{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h',
+  'worked.lineWithMph': '{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph',
+  'worked.noteTop': 'Tamiya\'s official {0} range is {1}–{2} rpm at 2.4–3.0 V (recommended load). This is the 3.0 V end of the published range.',
+  'worked.noteBottom': 'Tamiya\'s official {0} range is {1}–{2} rpm at 2.4–3.0 V (recommended load). This is the conservative 2.4 V end.',
+  'worked.noteInterpolated': 'At {0} V, the calculator interpolates {1} rpm between Tamiya\'s official {2} endpoints: {3} rpm at 2.4 V and {4} rpm at 3.0 V.',
+  'worked.noteCustom': 'Custom motor: {0} rpm rated at 3.0 V, scaled in proportion to voltage. At {1} V the estimate is {2} rpm.',
+
+  'copy.header': 'Mini 4WD Lab — theoretical setup',
+  'copy.motor': 'Motor: {0}',
+  'copy.motorPreset': '{0} (Tamiya {1}; {2})',
+  'copy.motorCustom': 'Custom motor · {0} rpm at 3.0 V',
+  'copy.gear': 'Gear ratio: {0}',
+  'copy.tires': 'Tires: {0}',
+  'copy.tirePreset': '{0} mm {1} (Tamiya {2})',
+  'copy.tireCustom': 'Custom diameter · {0} mm',
+  'copy.supply': 'Supply: {0} V',
+  'copy.speed': 'Theoretical speed: {0} {1}',
+  'copy.wheelExtra': ' · {0} wheel rpm',
+  'copy.mphExtra': ' ({0} km/h)',
+  'copy.formula': 'Formula: motor rpm ÷ gear ratio × π × tire diameter (mm) × 0.00006',
+
+  'library.hints.motors': 'Single-shaft and double-shaft motors, grouped by family.',
+  'library.hints.gears': 'Eight ratios from Tamiya\'s official matching list. Fitting varies by chassis and gear set.',
+  'library.hints.tires': 'Five Tamiya tire sets, identified by their official outer diameter. Measure your own for custom.',
+  'library.useMotor': 'Use this motor',
+  'library.useRatio': 'Use this ratio',
+  'library.useTires': 'Use these tires',
+  'library.checkChassis': 'Check chassis fit',
+  'library.ariaUseMotor': 'Use {0} in the tune bench',
+  'library.ariaUseRatio': 'Use {0} gear ratio in the tune bench',
+  'library.ariaUseTire': 'Use {0} millimetre {1} in the tune bench',
+  'library.ariaItem': 'Item {0} on Tamiya.com',
+  'library.gearPairFallback': 'Confirm gear pairing on the official chart',
+  'library.rpmRated': 'rpm · rated range',
+  'library.outerDia': 'mm outer dia.',
+  'library.legacySubtitle': 'Legacy ratio · confirm gear pairing',
+
+  'search.countZero': '0 results for “{0}”',
+  'search.countOne': '1 result for “{0}”',
+  'search.countMany': '{0} results for “{1}”',
+  'search.emptyCount': '{0} motors · {1} ratios · {2} tires · field guide',
+  'search.emptyTitle': 'What are you tuning today?',
+  'search.emptyCopy': 'Search a motor, gear ratio, tire or tuning topic. Every part can be loaded straight into the bench.',
+  'search.noResultsTitle': 'No match for “{0}”.',
+  'search.noResultsCopy': 'Try a shorter term, an item number, or one of these workshop favourites.',
+  'search.suggestionsAria': 'Suggested searches',
+  'search.suggestion.hyper': 'Hyper-Dash 3',
+  'search.suggestion.ratio': '3.5 : 1',
+  'search.suggestion.superHard': 'Super hard',
+  'search.suggestion.pro': 'PRO motors',
+  'search.suggestion.rules': 'Race rules',
+  'search.suggestion.motor': 'motor',
+  'search.suggestion.gear': 'gear',
+  'search.suggestion.tire': 'tire',
+  'search.suggestion.formula': 'formula',
+  'search.suggestion.custom': 'custom',
+  'search.group.motor': 'Motors',
+  'search.group.gear': 'Gear ratios',
+  'search.group.tire': 'Tire sets',
+  'search.group.guide': 'Field notes & explainers',
+  'search.meta.loadMotor': 'Load motor',
+  'search.meta.loadRatio': 'Load ratio',
+  'search.meta.loadTire': 'Load tire',
+  'search.meta.openGuide': 'Open guide',
+  'search.meta.read': 'Read',
+  'search.meta.modern': 'Modern',
+  'search.meta.legacy': 'Legacy',
+  'search.title.gear': '{0} gear ratio',
+  'search.title.tire': '{0} mm {1}',
+  'search.guideCustom.title': 'Using an unlisted motor or tire',
+  'search.guideCustom.subtitle': 'Bench tip · Custom values',
+  'search.subtitle.motor': '{0} · {1}–{2} rpm · {3}',
+  'search.subtitle.gear': '{0} · {1}',
+  'search.subtitle.tire': '{0} · {1} · {2}',
+
+  'sources.officialTamiya': 'Official Tamiya source ↗',
+
+};

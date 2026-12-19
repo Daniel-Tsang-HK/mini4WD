@@ -1,0 +1,543 @@
+{
+  "code": "fil",
+  "native": "Filipino",
+  "meta": {
+    "title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
+    "description": "Paghaluin ang isang Tamiya Mini 4WD na motor, gear ratio at gulong, pagkatapos ay makita agad ang teoretikal na bilis at RPM ng gulong. Hanapin ang motor, gear at gulong library o basahin ang tuning field guide."
+  },
+  "static": {
+    "(mm)": "(mm)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". Para sa mph, i-multiply ang km/h na sagot sa 0.621371.",
+    "2.4 V": "2.4 V",
+    "2.7 V": "2.7 V",
+    "20.4 – 25.4 km/h": "20.4 – 25.4 km/h",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h",
+    "22–35 mm": "22–35 mm",
+    "3.0 V": "3.0 V",
+    "3.5 : 1 gear": "3.5: 1 gear",
+    "4WD": "4WD",
+    "8–26 mm": "8–26 mm",
+    "A": "A",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "Isang 3.5:1 na gear ang nagpapaikot sa gulong nang isang beses sa bawat 3.5 na pag-ikot ng motor, kaya mas mabilis nitong iikot ang gulong kaysa 5:1.",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "Ang bilis ng isang DC motor ay tumataas kasama ng boltahe sa kabuuan nito. Nag-publish ang Tamiya ng 2.4–3.0 V range para sa bawat motor, sa inirerekomendang pagkarga. Para sa mga preset na motor, ang calculator na ito ay linearly interpolate sa pagitan ng na-publish na 2.4 V at 3.0 V RPM na mga numero. Iyon ay isang simpleng pagtatantya sa isang maliit na window ng boltahe. Ang isang custom na motor ay proporsyonal mula sa 3.0 V figure nito.",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "Isang tool sa paghahambing, hindi isang lap-time predictor. Itinuturing nito ang gulong bilang isang matibay na bilog na gumugulong nang walang madulas at ginagamit ang nai-publish na RPM ng motor sa inirerekomendang pagkarga. Nawawalan ng bilis ang mga tunay na kotse sa friction, init, sag ng baterya, deformation ng gulong at sa track.",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "Ang isang mas malaking panlabas na diameter ay naglalakbay nang mas malayo sa isang rebolusyon, kaya - lahat ng iba ay pantay - pinapataas nito ang pinakamataas na bilis at pinababa ang RPM ng gulong. Pinapakarga din nito ang motor. Mas madaling umiikot ang mas maliit na gulong, kaya naman inirerekomenda ng Tamiya ang mga gulong na maliit ang diameter para sa ilang high-rev na motor.",
+    "A note on figures.": "Isang tala sa mga figure.",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "Isang mainit na maliit na workshop para sa pag-tune ng Tamiya Mini 4WD. Ginawa para sa paghahambing ng mga setup, hindi para sa paghabol ng mga garantiya.",
+    "B": "B",
+    "Back to the tune bench": "Bumalik sa tune bench",
+    "Before you": "bago ka",
+    "Bigger tires?": "Mas malaking gulong?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "I-browse ang mga na-load na bahagi ng Tamiya sa likod ng bangko. Pindutin",
+    "Build a setup.": "Bumuo ng setup.",
+    "C": "C",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "Maaari ba akong gumamit ng PRO motor sa isang karaniwang chassis ng Mini 4WD?",
+    "Change language": "Baguhin ang wika",
+    "Choose your language": "Piliin ang iyong wika",
+    "Close language chooser": "Isara ang tagapili ng wika",
+    "Compare the combination": "Ihambing ang kumbinasyon",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "Kumpirmahin ang ratio na akma sa iyong chassis at gear set gamit ang opisyal na Tamiya gear chart.",
+    "Convert minutes & millimetres": "I-convert ang mga minuto at milimetro",
+    "Copies the setup": "Kinokopya ang setup",
+    "Copy setup": "Kopyahin ang setup",
+    "Dashed marker shows your voltage": "Ipinapakita ng dashed marker ang iyong boltahe",
+    "Diameter sets the gearing. Compound sets the grip.": "Itinatakda ng diameter ang gearing. Itinatakda ng tambalan ang mahigpit na pagkakahawak.",
+    "Do bigger tires always make the car faster?": "Lagi bang pinapabilis ng malalaking gulong ang sasakyan?",
+    "EN": "EN",
+    "Each turn covers a circumference": "Ang bawat pagliko ay sumasaklaw sa isang circumference",
+    "English": "Ingles",
+    "Every part.": "Bawat bahagi.",
+    "Everything recalculates live.": "Lahat ay muling kinakalkula nang live.",
+    "Explore": "Galugarin",
+    "Field notes": "Mga tala sa field",
+    "Footer navigation": "Pag-navigate sa footer",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "Para sa 26 mm na gulong: π × 26 ≈ 81.7 mm ng paglalakbay sa bawat rebolusyon ng gulong, sa pag-aakalang isang matibay, walang madulas na gulong.",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Para sa isang hindi nakalistang motor. Ang RPM ay pinaliit sa proporsyon sa boltahe mula 2.4–3.0 V; 1,000–60,000 rpm.",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Para sa mga preset na motor, ang RPM ay linearly interpolated sa pagitan ng Tamiya's published 2.4 V at 3.0 V figures. Gamitin ang mababang dulo para sa isang konserbatibong pagtatantya.",
+    "Formula 01": "Formula 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Apat na pagpipilian. Isang live na pagbabasa. Magsimula sa isang mabilis na kumbinasyon, pagkatapos ay baguhin ang isang bahagi at tingnan kung ano ang gumagalaw. Ang bawat resulta ay nai-save sa URL ng pahina upang maibahagi mo ang eksaktong setup.",
+    "Fresh pair of alkalines": "Sariwang pares ng alkalines",
+    "Fresh supply, ideal drivetrain": "Sariwang supply, perpektong drivetrain",
+    "Gear Ratio Matching List ↗": "Listahan ng Pagtutugma ng Gear Ratio ↗",
+    "Gear ratio": "ratio ng gear",
+    "Gear ratio tiles": "Mga tile ng gear ratio",
+    "Gear ratios": "Mga ratio ng gear",
+    "Gearing": "Gearing",
+    "Good questions": "Magandang tanong",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3.5 : 1 · 26 mm na gulong · 3.0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "Tamang-tama sa pinakamataas na bilis · walang-slip rolling · pare-pareho ang supply",
+    "Is the speed shown a real-world prediction?": "Ang bilis ba na ipinakita ay isang hula sa totoong mundo?",
+    "Language": "Wika",
+    "Legacy & early chassis": "Legacy at maagang chassis",
+    "Live from your bench": "Live mula sa iyong bangko",
+    "Match the motor to the chassis first. Then match it to the course.": "Itugma muna ang motor sa chassis. Pagkatapos ay itugma ito sa kurso.",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "Sinusukat o nominal na panlabas na diameter. Ang mga opisyal na karera ng Tamiya ay nagbibigay-daan sa 22–35 mm.",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Ang Mini 4WD Lab ay isang independiyenteng proyektong gawa ng tagahanga at hindi kaakibat o ineendorso ng Tamiya. Ang mga pangalan ng produkto at trademark ay nabibilang sa kani-kanilang mga may-ari. Ang mga numero ay pinagsama-sama noong Disyembre 2026 mula sa opisyal na materyal ng Tamiya sa ibaba; maaaring magbago ang mga detalye at mga tuntunin sa lahi.",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Pinagsasama-sama ng Mini 4WD Lab ang mga label, gabay, motor card at mga resulta nito. Tatandaan namin ang iyong pinili sa device na ito.",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Mini 4WD Lab · Malayang fan project. Ang Tamiya at Mini 4WD ay mga trademark ng Tamiya Inc.",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
+    "Mini 4WD Setup Guide ↗": "Gabay sa Pag-setup ng Mini 4WD ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Ang mga motor ng Mini 4WD ay may isang baras at humimok sa prop shaft.",
+    "Mobile navigation": "Mobile nabigasyon",
+    "Motor": "Motor",
+    "Motor RPM": "RPM ng motor",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "Ang Motor RPM, torque at kasalukuyang mga saklaw ay kinuha mula sa opisyal na Mini 4WD Motor Comparison Guide ng Tamiya (2.4–3.0 V, inirerekomendang pagkarga). Ang mga diameter ng gulong ay nagmula sa mga pangalan ng produkto sa mga opisyal na pahina ng produkto ng Tamiya. Ang ilang mga produkto ay maaaring mangailangan ng pagbabago sa katawan o tsasis; nag-iiba ang compatibility ayon sa chassis. Palaging suriin ang kasalukuyang mga opisyal na pahina at ang mga panuntunan ng iyong kaganapan.",
+    "Motor selector": "Tagapili ng motor",
+    "Motor speed": "Bilis ng motor",
+    "Motor turns become wheel turns": "Ang pagliko ng motor ay nagiging pagliko ng gulong",
+    "Motor turns per wheel turn": "Ang pagliko ng motor sa bawat pagliko ng gulong",
+    "Motors": "Mga motor",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "Walang magic constants at walang nakatagong fudge factor. Tatlong pisikal na ideya ang nagdadala sa pag-ikot ng motor sa kalsada: pagbabawas ng gear, rolling circumference at conversion ng unit.",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "Wala pang preference? Awtomatikong sinusunod namin ang wika ng iyong browser, kasama ang Ingles bilang fallback.",
+    "No-slip, rigid tire": "Walang madulas, matibay na gulong",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "Hindi. Ito ay isang steady-state, walang-slip rolling estimate. Pinaparami nito ang nai-publish na RPM ng motor sa gearing at circumference ng gulong. Ang isang tunay na kotse ay nawawalan din ng bilis sa drivetrain friction, bearing drag, gulong slip at deformation, pagbabago ng boltahe sa ilalim ng load, init ng motor at mga kondisyon ng track. Gamitin ito upang paghambingin ang mga setup sa pantay na termino, hindi bilang garantiya sa lap-time.",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "Hindi. Ang mga Mini 4WD PRO na motor ay mga double-shaft na motor na ginawa para sa MS, MA at ME chassis, na direktang nagtutulak sa harap at likurang mga gulong. Ang mga karaniwang Mini 4WD na motor ay single-shaft at nagtutulak sa propeller shaft. Ang mga pahina ng produkto ng Tamiya ay nagsasaad na ang dalawang pamilya ng motor ay hindi mapapalitan. Gamitin ang layout badge sa tabi ng bawat motor para suriin.",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Hindi naman kailangan. Sa parehong motor RPM at gear ratio, ang mas malaking diameter ay nagbibigay ng mas mataas na kalkuladong bilis dahil ang isang pagliko ng gulong ay sumasakop sa mas maraming lupa. Sa isang tunay na pagtakbo, ang mas malaking gulong ay naglo-load din sa motor nang higit pa, nagpapataas ng sentro ng grabidad at nagbabago ng acceleration. Maaaring makatulong ito sa isang mahabang tuwid kung saan maaaring hilahin ito ng motor; maaaring masakit sa isang teknikal na kurso. Inilalagay ito ng gabay sa pag-setup ng Tamiya nang simple: ang mas maliliit na diameter ay pinapaboran ang acceleration, ang mas malaki ay nagpapalakas ng pinakamataas na bilis.",
+    "Official Tamiya pages": "Mga opisyal na pahina ng Tamiya",
+    "Official range: 2.4–3.0 V": "Opisyal na saklaw: 2.4–3.0 V",
+    "One balance.": "Isang balanse.",
+    "One click away.": "Isang click lang.",
+    "Open navigation menu": "Buksan ang menu ng nabigasyon",
+    "Open the tune bench": "Buksan ang tune bench",
+    "Outer diameter sets the rollout": "Ang panlabas na diameter ay nagtatakda ng rollout",
+    "PRO": "PRO",
+    "Parts cabinet": "Gabinete ng mga bahagi",
+    "Parts cabinet categories": "Mga kategorya ng cabinet ng mga bahagi",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "Larawan ng isang tunay na itim, asul at dilaw na Tamiya Mini 4WD Big Bang Ghost GPA sa isang puting background.",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "Pumili ng isang motor, isang gear ratio at isang hanay ng mga gulong. Ginagawa ng Mini 4WD Lab ang kumbinasyong iyon sa isang malinaw, teoretikal na pinakamataas na bilis at RPM ng gulong — pagkatapos ay eksaktong ipinapakita sa iyo kung paano ginawa ang numero.",
+    "Primary navigation": "Pangunahing nabigasyon",
+    "REAL PHOTO": "TUNAY NA LARAWAN",
+    "Race Regulations ↗": "Mga Regulasyon sa Lahi ↗",
+    "Race rules": "Mga panuntunan sa lahi",
+    "Rated RPM at 3.0 V": "Na-rate na RPM sa 3.0 V",
+    "Ratio sweep": "Pagwawalis ng ratio",
+    "Read the field notes": "Basahin ang mga tala sa field",
+    "Read with": "Basahin gamit ang",
+    "Real machine": "Tunay na makina",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "Ang tunay na goma ay nababago sa ilalim ng pagkarga, bahagyang lumalaki sa bilis at maaaring madulas sa paglulunsad. Ginagamit namin ang nakasaad na nominal na panlabas na diameter bilang isang perpektong bilog at binabalewala ang paglaki ng gulong.",
+    "Reset to default setup": "I-reset sa default na setup",
+    "Rev the Mini 4WD — play the speed animation": "Rev the Mini 4WD — i-play ang speed animation",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "Ang mga patakaran ay nag-iiba ayon sa kaganapan at klase. Pinapahintulutan ng mga regulasyon sa English ng Tamiya (binago noong Disyembre 2025) ang kit-included na normal na motor at nakalistang tuned at dash na motor, na may mga PRO machine na limitado sa kit-standard o PRO na mga motor. Ang mga gulong ay dapat na 22–35 mm ang lapad at 8–26 mm ang lapad. Ang opisyal na gabay sa motor ay minarkahan ang Ultra-Dash at Plasma-Dash bilang hindi para sa mga opisyal na karera sa Japan. Palaging suriin ang mga kasalukuyang panuntunan ng iyong kaganapan; ang page na ito ay isang tuning aid, hindi isang rulebook.",
+    "Same motor, tire & voltage. Change only the gearing.": "Parehong motor, gulong at boltahe. Baguhin lamang ang gearing.",
+    "Search motors, gears, tires and field notes": "Maghanap ng mga motor, gear, gulong at tala sa field",
+    "Search motors, gears, tires, notes…": "Maghanap ng mga motor, gear, gulong, tala...",
+    "Search parts & notes": "Maghanap ng mga bahagi at tala",
+    "Search parts and notes": "Maghanap ng mga bahagi at tala",
+    "Search results": "Mga resulta ng paghahanap",
+    "Search the whole workshop": "Hanapin ang buong workshop",
+    "See all sources": "Tingnan ang lahat ng mga mapagkukunan",
+    "See the full method": "Tingnan ang buong pamamaraan",
+    "Serious": "Seryoso",
+    "Setup copied": "Nakopya ang setup",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Mga maikling sagot sa mga tanong na magpapasya kung ang numero sa bench ay may ibig sabihin sa track.",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "Ang mga maikling gear ay humihila. Ang mga matataas na gear ay lumilipad — kung ang motor ay maaaring hilahin ang mga ito.",
+    "Single or double shaft": "Single o double shaft",
+    "Single-shaft and double-shaft motors, grouped by family.": "Single-shaft at double-shaft na mga motor, na nakapangkat ayon sa pamilya.",
+    "Skip to content": "Lumaktaw sa nilalaman",
+    "Small car. Serious physics.": "Maliit na kotse. Seryosong pisika.",
+    "Sources & data notes": "Mga mapagkukunan at tala ng data",
+    "Speed range across 2.4 to 3.0 volts": "Saklaw ng bilis sa 2.4 hanggang 3.0 volts",
+    "Speed unit": "Unit ng bilis",
+    "Standard": "Pamantayan",
+    "Standing on Tamiya's": "Nakatayo sa Tamiya's",
+    "Starting setups": "Pagsisimula ng mga setup",
+    "Steady state, not acceleration": "Steady state, hindi acceleration",
+    "Supply voltage": "Supply boltahe",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "Ilipat ang Selector ng Motor sa \"Custom na motor\" at ilagay ang RPM nito sa 3.0 V, o piliin ang \"Custom diameter\" para sa anumang gulong mula 22 hanggang 35 mm. Sinasaklaw nito ang mga kit-standard na motor, mas lumang mga motor at sinusukat na laki ng gulong. Para sa mga pasadyang motor, ipinapalagay ng calculator ang mga scale ng RPM sa proporsyon sa boltahe; para sa mga preset na motor ginagamit nito ang na-publish na mga endpoint ng Tamiya. Suriin kung akma ang custom na motor sa iyong chassis.",
+    "Tamiya Mini 4WD setup calculator": "Tamiya Mini 4WD setup calculator",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · tuning field guide",
+    "Tamiya Mini 4WD ↗": "Tamiya Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Ang opisyal na hanay ng Hyper-Dash 3 ng Tamiya ay 17,200–21,200 rpm sa 2.4–3.0 V (inirerekomendang pagkarga). Ginagamit namin ang 3.0 V na dulo para sa halimbawang ito.",
+    "Tap to rev": "I-tap para rev",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "Ang calculator ay nagbibigay sa iyo ng isang numero. Tinutulungan ka ng mga talang ito na pumili ng setup na nagkakahalaga ng pagkalkula — at ipaalala sa iyo kung ano ang hindi masasabi sa iyo ng numero tungkol sa isang lap.",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "Ang catch ay ang kurso. Ang isang high-RPM na motor na may matataas na gearing ay maaaring hindi maabot ang pinakamataas na bilis nito kung ang track ay nasa lahat ng sulok at nagbabago ang elevation. Ang isang torquier ratio ay maaaring makalabas sa pagliko o mas maaga sa slope. Ang pinakamabilis na teoretikal na kumbinasyon ay hindi awtomatikong ang pinakamabilis na kotse sa isang buong lap.",
+    "The math": "Ang math",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "Nakukuha ng motor ang rate na boltahe nito sa ilalim ng pagkarga at ang bawat gear, shaft, bearing at roller ay ipinapalagay na walang pagkawala. Ang sag ng baterya, init, grease drag at track friction ay lahat ay nagpapababa ng tunay na bilis.",
+    "The motor or tire isn't listed. What can I do?": "Ang motor o gulong ay hindi nakalista. Ano ang magagawa ko?",
+    "The parts cabinet": "Ang cabinet ng mga bahagi",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "Ang resulta ay ang bilis kung saan dadalhin ng RPM ng gulong iyon ang kotse kung walang madulas. Wala itong sinasabi tungkol sa kung gaano kabilis naabot ng motor ang RPM na iyon o kung gaano karaming torque ang natitira para sa isang slope.",
+    "The tidy combined constant is": "Ang malinis na pinagsamang pare-pareho ay",
+    "The tune bench": "Ang tune bench",
+    "The whole calculation,": "Ang buong kalkulasyon,",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "Tapos may grip. Ipinapaliwanag ng gabay sa pag-setup ng Tamiya na ang malambot na mga gulong ay nagbibigay ng higit na mahigpit na pagkakahawak para sa matatag, mas mabagal na mga sulok; ang mga gulong na mas mahirap at mas mababa ang pagkakahawak ay maaaring magdala ng higit na bilis ng sulok sa isang roller-guided na Mini 4WD. Binabawasan ng mga arched na gulong ang contact patch. Ang mga opisyal na panuntunan ng Tamiya ay nangangailangan ng mga gulong",
+    "Theoretical output": "Teoretikal na output",
+    "Theoretical speed": "Teoretikal na bilis",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "Teoretikal na bilis para sa bawat ratio ng gear. Pumili ng isa upang magkasya ito.",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "Ang teoretikal na bilis sa kilometro bawat oras ay katumbas ng RPM ng motor na hinati sa ratio ng gear, pinarami ng pi, pinarami ng diameter ng gulong sa milimetro, na pinarami ng 0.00006.",
+    "Three parts.": "Tatlong bahagi.",
+    "Tiny car.": "Maliit na kotse.",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "Tip: subukan ang “super hard”, “PRO”, “3.5”, “sponge” o “rules”",
+    "Tire diameter": "Diametro ng gulong",
+    "Tire outer diameter": "Panlabas na diameter ng gulong",
+    "Tire set": "Set ng gulong",
+    "Tire tiles": "Mga tile ng gulong",
+    "Tires": "Mga gulong",
+    "Try a setup": "Subukan ang isang setup",
+    "Tune bench": "Tune bench",
+    "Use": "Gamitin",
+    "Voltage window": "Bintana ng boltahe",
+    "Watch it spin.": "Panoorin itong umiikot.",
+    "What is on the bench": "Ano ang nasa bangko",
+    "Wheel RPM": "RPM ng gulong",
+    "Wheel speed": "Bilis ng gulong",
+    "Which motors and tires are allowed in official races?": "Aling mga motor at gulong ang pinapayagan sa mga opisyal na karera?",
+    "Why does the motor RPM change with voltage?": "Bakit nagbabago ang RPM ng motor sa boltahe?",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "Sa loob ng bawat pamilya, ang sariling performance chart ni Tamiya ay nagsasabi ng kuwento: Ang mga Torque-Tuned na motor ay umuupo patungo sa torque, Rev-Tuned na mga motor patungo sa bilis, at ang mga modelong Atomic-Tuned ay nagbabalanse sa dalawa. Ang mga dash-series na motor ay itinutulak ang mga numero nang mas mataas, karaniwang humihingi ng mas bago, at nagbibigay ng gantimpala sa isang maayos na kotse. Suriin ang kasalukuyang draw at init, at tandaan na ang mga opisyal na panuntunan sa karera ay maaaring limitahan kung aling motor ang pinapayagan.",
+    "Workshop language": "Wika ng workshop",
+    "and": "at",
+    "and search by part, item number or characteristic.": "at maghanap ayon sa bahagi, numero ng item o katangian.",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "humihingi ng lima. Na ginagawang mas malakas ang 5:1 sa gulong para sa isang naibigay na output ng motor, habang ipinagpalit ng 3.5:1 ang torque na iyon para sa mas mataas na bilis ng gulong. Ang gabay ni Tamiya ay malinaw na inilalagay ito: 5:1 ay nagbibigay ng mas mahusay na acceleration, 3.5:1 ay nagbibigay ng mas mataas na bilis.",
+    "at 3.0 V · at recommended load": "sa 3.0 V · sa inirerekomendang pagkarga",
+    "gear asks the motor for 3.5 turns per wheel turn;": "hinihingi ng gear ang motor ng 3.5 na pagliko bawat pagliko ng gulong;",
+    "gear ratios": "mga ratio ng gear",
+    "in diameter and": "sa diameter at",
+    "its share link.": "share link nito.",
+    "km/h": "km/h",
+    "mm": "mm",
+    "motors": "mga motor",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "ang mga motor ay may dalawang shaft at magkasya lamang sa MS, MA at ME chassis. Hindi sila mapapalitan. Ang tagapili sa itaas ay naglalagay ng label sa bawat motor para masuri mo bago ka magkasya dito.",
+    "mph": "mph",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "sa anumang card upang magkasya ito at tumalon pabalik sa calculator. Para sa mas mabilis na ruta, pindutin",
+    "on one line.": "sa isang linya.",
+    "physics": "pisika",
+    "published numbers.": "nai-publish na mga numero.",
+    "rpm": "rpm",
+    "tire sets": "set ng gulong",
+    "to close": "para isara",
+    "to load or open": "upang i-load o buksan",
+    "to navigate": "upang mag-navigate",
+    "twist the key.": "pilipitin ang susi.",
+    "volts": "volts",
+    "wide, so check both the size and your event's class before a race.": "malawak, kaya tingnan ang laki at klase ng iyong kaganapan bago ang isang karera.",
+    "works in km/h when diameter is in mm": "gumagana sa km/h kapag ang diameter ay nasa mm",
+    "π × Tire Ø": "π × Gulong Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
+    "meta.description": "Paghaluin ang isang Tamiya Mini 4WD na motor, gear ratio at gulong, pagkatapos ay makita agad ang teoretikal na bilis at RPM ng gulong. Hanapin ang motor, gear at gulong library o basahin ang tuning field guide.",
+    "language.change": "Baguhin ang wika",
+    "language.changed": "Binago ang wika sa {0}",
+    "menu.open": "Buksan ang menu ng nabigasyon",
+    "menu.close": "Isara ang menu ng nabigasyon",
+    "group.standard": "Standard · solong baras",
+    "group.pro": "PRO · double shaft (MS / MA / ME lang)",
+    "option.motor": "{0} · {1}–{2} rpm",
+    "option.customMotor": "Custom na motor · magpasok ng RPM",
+    "custom.motor": "Custom na motor",
+    "custom.diameter": "Custom na diameter",
+    "custom.tireLower": "custom na gulong",
+    "custom.tire": "Custom na gulong",
+    "custom.freeDiameter": "Custom",
+    "custom.freeTitle": "Ang iyong sariling panlabas na diameter",
+    "custom.freeRange": "22–35 mm · saklaw ng mga panuntunan",
+    "badge.standardChassis": "Karaniwang tsasis",
+    "badge.proChassisOnly": "PRO chassis lang",
+    "badge.standardSingle": "Standard · solong baras",
+    "badge.proDouble": "PRO · dobleng baras",
+    "title.standardSingle": "pamantayan · solong baras",
+    "title.proDouble": "PRO · dobleng baras",
+    "badge.tunedSeries": "Nakatutok na serye",
+    "badge.dashSeries": "Serye ng Dash",
+    "badge.tuned": "Nakatutok",
+    "badge.dash": "Dash",
+    "badge.openClass": "Buksan ang klase",
+    "badge.modernRatio": "Modernong ratio",
+    "badge.legacyRatio": "Legacy · maagang chassis",
+    "badge.smallDiameter": "Maliit na diameter",
+    "badge.largeDiameter": "Malaking diameter",
+    "label.rpmAtLoad": "RPM sa load",
+    "label.torque": "Torque",
+    "label.currentDraw": "Kasalukuyang draw",
+    "label.torqueAtLoad": "Torque sa pagkarga",
+    "value.item": "Item {0}",
+    "value.itemArrow": "Item {0} ↗",
+    "motor.proDetailed": "Double-shaft PRO motor: kasya lang sa MS, MA at ME chassis — hindi karaniwang single-shaft chassis.",
+    "note.raceRestricted": "Hindi para gamitin sa mga opisyal na karera ng Tamiya sa Japan. Suriin ang iyong mga panuntunan sa kaganapan bago ang karera.",
+    "warning.pro": "PRO motor: ang double-shaft na disenyo ay umaangkop sa Mini 4WD PRO (MS, MA, ME) chassis lamang. Huwag ipagkasya ito sa isang karaniwang single-shaft chassis.",
+    "tire.briefCustom": "{0} mm ang panlabas na diameter. Ang mga opisyal na tuntunin sa lahi ng Tamiya ay nagbibigay-daan sa 22–35 mm; i-double check din ang class at width rule ng iyong event.",
+    "tire.briefNominal": "Opisyal na nominal na panlabas na diameter: {0} mm.",
+    "toast.customMotor": "Naka-load ang custom na motor — ilagay ang RPM nito sa 3.0 V",
+    "toast.motorLoaded": "Na-load ang {0} sa bench",
+    "toast.gearLoaded": "Na-load ang {0} gear ratio",
+    "toast.customTire": "Custom na load na gulong — ilagay ang panlabas na diameter nito",
+    "toast.tireLoaded": "{0} · {1} mm ang na-load",
+    "toast.quickApplied": "Inilapat ang setup ng {0}.",
+    "toast.reset": "Na-restore ang default na setup",
+    "toast.copied": "Nakopya ang pag-setup — na may link sa pagbabahagi",
+    "toast.copyFailed": "Nabigo ang pagkopya — piliin ang teksto ng setup mula sa pahina",
+    "announce.customMotor": "Napili ang custom na motor. Ipasok ang rate na RPM nito sa 3.0 volts.",
+    "announce.motorSelected": "{0} ang napili. {1}",
+    "announce.proChassis": "PRO chassis lang.",
+    "announce.standardChassis": "Karaniwang tsasis.",
+    "announce.opening": "Pagbubukas ng {0}",
+    "announce.loaded": "Na-load ang {0}",
+    "error.customRpmRequired": "Maglagay ng numero mula 1,000 hanggang 60,000 rpm.",
+    "error.customRpmRange": "Panatilihin ang na-rate na RPM sa pagitan ng 1,000 at 60,000.",
+    "error.customDiameterRequired": "Maglagay ng diameter ng gulong mula 22 hanggang 35 mm.",
+    "error.customDiameterRange": "Panatilihin ang panlabas na diameter sa pagitan ng 22 at 35 mm.",
+    "voltage.top": "Itaas ng na-rate na hanay",
+    "voltage.midHigh": "Mid-to-high rate na boltahe",
+    "voltage.midLow": "Mid-to-low rate na boltahe",
+    "voltage.low": "Ibaba ng na-rate na hanay",
+    "unit.spoken.kmh": "kilometro bawat oras",
+    "unit.spoken.mph": "milya kada oras",
+    "result.subline": "{0} · {1} · {2} mm na gulong · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "Voltage window: {0} hanggang {1} {2}. Kasalukuyang pagtatantya: {3} {2} sa {4} volts.",
+    "result.ratioAria": "{0} gear ratio — {1} {2}. Piliin ang ratio na ito.",
+    "result.ratioAriaSelected": "{0} gear ratio — {1} {2}. Kasalukuyang napili.",
+    "result.announce": "{0} {1} teoretikal na bilis sa {2} volts. {3} rpm ng gulong.",
+    "hero.note": "sa {0} V · inirerekomendang pagkarga",
+    "hero.gearLabel": "{0} gear",
+    "worked.line": "{0} rpm ng motor ÷ {1} = {2} rpm ng gulong · {2} × π × {3} mm × 0.00006 = {4} km/h",
+    "worked.lineWithMph": "{0} rpm ng motor ÷ {1} = {2} rpm ng gulong · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
+    "worked.noteTop": "Ang opisyal na hanay ng {0} ng Tamiya ay {1}–{2} rpm sa 2.4–3.0 V (inirerekomendang pagkarga). Ito ang 3.0 V na dulo ng nai-publish na hanay.",
+    "worked.noteBottom": "Ang opisyal na hanay ng {0} ng Tamiya ay {1}–{2} rpm sa 2.4–3.0 V (inirerekomendang pagkarga). Ito ang konserbatibong 2.4 V na dulo.",
+    "worked.noteInterpolated": "Sa {0} V, inilalagay ng calculator ang {1} rpm sa pagitan ng opisyal na {2} na mga endpoint ng Tamiya: {3} rpm sa 2.4 V at {4} rpm sa 3.0 V.",
+    "worked.noteCustom": "Custom na motor: {0} rpm na na-rate sa 3.0 V, pinaliit sa proporsyon sa boltahe. Sa {1} V ang pagtatantya ay {2} rpm.",
+    "copy.header": "Mini 4WD Lab — teoretikal na pag-setup",
+    "copy.motor": "Motor: {0}",
+    "copy.motorPreset": "{0} (Tamiya {1}; {2})",
+    "copy.motorCustom": "Custom na motor · {0} rpm sa 3.0 V",
+    "copy.gear": "Gear ratio: {0}",
+    "copy.tires": "Mga gulong: {0}",
+    "copy.tirePreset": "{0} mm {1} (Tamiya {2})",
+    "copy.tireCustom": "Custom na diameter · {0} mm",
+    "copy.supply": "Supply: {0} V",
+    "copy.speed": "Teoretikal na bilis: {0} {1}",
+    "copy.wheelExtra": "· {0} rpm ng gulong",
+    "copy.mphExtra": "({0} km/h)",
+    "copy.formula": "Formula: motor rpm ÷ gear ratio × π × gulong diameter (mm) × 0.00006",
+    "library.hints.motors": "Single-shaft at double-shaft na mga motor, na nakapangkat ayon sa pamilya.",
+    "library.hints.gears": "Walong ratios mula sa opisyal na listahan ng pagtutugma ng Tamiya. Ang pagkakabit ay nag-iiba ayon sa chassis at set ng gear.",
+    "library.hints.tires": "Limang set ng gulong ng Tamiya, na kinilala sa kanilang opisyal na panlabas na diameter. Sukatin ang iyong sarili para sa custom.",
+    "library.useMotor": "Gamitin ang motor na ito",
+    "library.useRatio": "Gamitin ang ratio na ito",
+    "library.useTires": "Gamitin ang mga gulong na ito",
+    "library.checkChassis": "Suriin ang pagkakasya ng chassis",
+    "library.ariaUseMotor": "Gamitin ang {0} sa tune bench",
+    "library.ariaUseRatio": "Gumamit ng {0} gear ratio sa tune bench",
+    "library.ariaUseTire": "Gamitin ang {0} millimeter {1} sa tune bench",
+    "library.ariaItem": "Item {0} sa Tamiya.com",
+    "library.gearPairFallback": "Kumpirmahin ang pagpapares ng gear sa opisyal na tsart",
+    "library.rpmRated": "rpm · na-rate na saklaw",
+    "library.outerDia": "mm panlabas na dia.",
+    "library.legacySubtitle": "Legacy ratio · kumpirmahin ang pagpapares ng gear",
+    "search.countZero": "0 resulta para sa “{0}”",
+    "search.countOne": "1 resulta para sa “{0}”",
+    "search.countMany": "{0} mga resulta para sa “{1}”",
+    "search.emptyCount": "{0} motors · {1} ratios · {2} gulong · field guide",
+    "search.emptyTitle": "Ano ang ini-tune mo ngayon?",
+    "search.emptyCopy": "Maghanap ng motor, gear ratio, gulong o paksa sa pag-tune. Ang bawat bahagi ay maaaring i-load nang diretso sa bangko.",
+    "search.noResultsTitle": "Walang tugma para sa “{0}”.",
+    "search.noResultsCopy": "Subukan ang isang mas maikling termino, isang numero ng item, o isa sa mga paborito ng workshop na ito.",
+    "search.suggestionsAria": "Mga iminungkahing paghahanap",
+    "search.suggestion.hyper": "Hyper-Dash 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "Sobrang hirap",
+    "search.suggestion.pro": "PRO motor",
+    "search.suggestion.rules": "Mga panuntunan sa lahi",
+    "search.suggestion.motor": "motor",
+    "search.suggestion.gear": "gamit",
+    "search.suggestion.tire": "gulong",
+    "search.suggestion.formula": "pormula",
+    "search.suggestion.custom": "kaugalian",
+    "search.group.motor": "Mga motor",
+    "search.group.gear": "Mga ratio ng gear",
+    "search.group.tire": "Mga set ng gulong",
+    "search.group.guide": "Mga tala sa field at nagpapaliwanag",
+    "search.meta.loadMotor": "Magkarga ng motor",
+    "search.meta.loadRatio": "Load ratio",
+    "search.meta.loadTire": "Magkarga ng gulong",
+    "search.meta.openGuide": "Buksan ang gabay",
+    "search.meta.read": "Basahin",
+    "search.meta.modern": "Moderno",
+    "search.meta.legacy": "Legacy",
+    "search.title.gear": "{0} gear ratio",
+    "search.title.tire": "{0} mm {1}",
+    "search.guideCustom.title": "Paggamit ng hindi nakalistang motor o gulong",
+    "search.guideCustom.subtitle": "Bench tip · Mga custom na halaga",
+    "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "Opisyal na pinagmulan ng Tamiya ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "Torque-led delivery para sa mga twisty course, slope at maraming pagliko."
+      },
+      "atomic-tuned-2": {
+        "summary": "Isang balanseng nakatutok na motor para sa mga halo-halong kurso at mga bagong dating sa pag-tune."
+      },
+      "rev-tuned-2": {
+        "summary": "Isang rev-happy tuned motor para sa mabilis na mga kurso na may mahabang tuwid. Mga gulong na may maliit na diameter na inirerekomenda ng Tamiya."
+      },
+      "light-dash": {
+        "summary": "Ang gitnang lupa sa pagitan ng Atomic-Tuned at Hyper-Dash 3, na may mahusay na kasalukuyang draw."
+      },
+      "hyper-dash-3": {
+        "summary": "Isang high-performance all-rounder na sinasabi ni Tamiya na nasa bahay sa iba't ibang klase ng kurso."
+      },
+      "power-dash": {
+        "summary": "Mataas na torque para sa mga teknikal na circuit at mga seksyon ng kurso na may maraming slope."
+      },
+      "sprint-dash": {
+        "summary": "Isang high-rev na motor na binuo para sa mahabang tuwid at top-end na bilis. Mga gulong na may maliit na diameter na inirerekomenda ng Tamiya."
+      },
+      "ultra-dash": {
+        "summary": "Isang all-out na super-high-speed na motor para sa mga bihasang tuner at pag-atake ng oras. Mataas na kasalukuyang draw."
+      },
+      "plasma-dash": {
+        "summary": "Mataas na rev at malakas na torque, na may heat-sink end bell. Bina-flag ito ng Tamiya para sa mga advanced na racer."
+      },
+      "torque-tuned-2-pro": {
+        "summary": "Double-shaft torque motor para sa PRO chassis sa mga teknikal na kurso na may mga liko at slope."
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "Double-shaft na balanse ng bilis at metalikang kuwintas para sa magkahalong kurso sa isang PRO chassis."
+      },
+      "rev-tuned-2-pro": {
+        "summary": "Double-shaft rev motor para sa mga high-speed PRO course na may maraming straight. Mga gulong na may maliit na diameter na inirerekomenda ng Tamiya."
+      },
+      "light-dash-pro": {
+        "summary": "Midpoint sa pagitan ng Torque-Tuned 2 PRO at Hyper-Dash PRO; sinusulit ang mga alkaline na baterya."
+      },
+      "hyper-dash-pro": {
+        "summary": "Isang balanseng, mataas na pagganap na PRO motor para sa mga advanced na setup sa isang hanay ng mga kurso."
+      },
+      "mach-dash-pro": {
+        "summary": "High-rev, high-performance PRO motor para sa mabilis na kurso. Nangangailangan ng advanced na kaalaman sa pag-setup; maliit na diameter na gulong na inirerekomenda ng Tamiya."
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "Mabilis sa buong paligid",
+        "summary": "Isang balanseng hakbang patungo sa bilis na nag-iiwan pa rin ng puwang para hilahin ng motor.",
+        "gears": "Counter G14 · Spur G11"
+      },
+      "5": {
+        "tag": "Pagpapabilis",
+        "summary": "Mas maraming pagliko ng motor sa bawat pag-ikot ng gulong: mas maraming torque ng gulong sa isang partikular na output ng motor, ngunit mas mababa ang pinakamataas na bilis.",
+        "gears": "Counter G10 · Spur G6"
+      },
+      "3.5": {
+        "tag": "Pinakamabilis",
+        "summary": "Ang pinakamabilis na bilis ng gulong sa modernong set: mas kaunting pagliko ng motor para sa bawat rebolusyon ng gulong.",
+        "gears": "Counter G17 · Spur G18"
+      },
+      "3.7": {
+        "tag": "Bilis",
+        "summary": "Bahagyang mas mataas ang gearing kaysa sa 4:1, na may maliit na hakbang patungo sa pinakamataas na bilis.",
+        "gears": "Counter G24 · Spur G18"
+      },
+      "4.2": {
+        "tag": "Balanseng",
+        "summary": "Isang karaniwang panimulang punto ng stock at isang kapaki-pakinabang na middle gear para sa magkahalong mga layout ng kurso.",
+        "gears": "Counter G9 · Spur G11"
+      },
+      "6.4": {
+        "tag": "Legacy na metalikang kuwintas",
+        "summary": "Isang maagang-chassis ratio. Mas mababang bilis ng gulong at mas malakas na multiplikasyon ng metalikang kuwintas ng motor."
+      },
+      "8.75": {
+        "tag": "Legacy na metalikang kuwintas",
+        "summary": "Isang napakaikling early-chassis ratio para sa mababang bilis, mabigat na torque na mga setup."
+      },
+      "11.2": {
+        "tag": "Legacy na metalikang kuwintas",
+        "summary": "Ang pinakamaikling ratio sa opisyal na matching chart. Pinakamataas na torque multiplication at pinakamababang bilis ng gulong."
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "Maliit na diameter, mababang friction na makitid na gulong para sa matalas na spool-up at mas mababang sentro ng grabidad."
+      },
+      "super-hard-26": {
+        "summary": "Mas matigas kaysa sa kit-standard na goma, na may mas mababang grip para sa bilis ng sulok at mas kaunting bounce pagkatapos tumalon."
+      },
+      "low-friction-26": {
+        "summary": "Mas kaunting mahigpit na pagkakahawak kaysa sa kahit na napakatigas na gulong. Iminumungkahi ni Tamiya na ilapat ang mga ito sa harap-lamang, sa isang gilid, o likuran-lamang upang ibagay ang balanse."
+      },
+      "low-friction-31": {
+        "summary": "Malaking diameter na gulong para sa potensyal na maximum na bilis. Ang low-friction compound nito ay tumutulong sa pagdadala ng bilis sa mga sulok."
+      },
+      "low-friction-arched-31": {
+        "summary": "Malaking diameter na arched na gulong na may limitadong contact patch. Maaaring gamitin sa harap o likod upang ibagay ang cornering at landings."
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "Balanseng club",
+        "hint": "Pinaghalong kurso"
+      },
+      "technical": {
+        "name": "Teknikal",
+        "hint": "Twisty at paakyat"
+      },
+      "straights": {
+        "name": "Mahabang tuwid",
+        "hint": "Pinamunuan ni Rev"
+      },
+      "speed-run": {
+        "name": "Pinakamabilis na pagtakbo",
+        "hint": "Open-class na demo"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "Mga ratio ng gear at bilis",
+        "subtitle": "Patnubay sa larangan · Gearing",
+        "blurb": "Bakit ang 3.5:1 ay umiikot ng mga gulong nang mas mabilis kaysa sa 5:1 — at kung bakit ang pinakamaikling ratio ay hindi palaging ang pinakamabilis na paraan sa pag-ikot ng isang track."
+      },
+      "guide-motors": {
+        "title": "Pagpili ng motor",
+        "subtitle": "Patnubay sa larangan · Motors",
+        "blurb": "Nakatutok o Dash? Single-shaft o PRO? Paano itugma ang isang motor sa iyong chassis at ang hugis ng kurso."
+      },
+      "guide-tires": {
+        "title": "Gulong diameter, tambalan at mahigpit na pagkakahawak",
+        "subtitle": "Patnubay sa bukid · Mga gulong",
+        "blurb": "Maliit o malaki? Malambot, matigas o mababa ang alitan? Anong diameter ng gulong ang nagbabago, anong tambalang nagbabago, at kung ano ang nananatiling teoretikal."
+      },
+      "guide-math": {
+        "title": "Ang formula ng bilis, hakbang-hakbang",
+        "subtitle": "Explainer · Ang matematika",
+        "blurb": "Mula sa RPM ng motor hanggang sa RPM ng gulong hanggang sa isang numero sa km/h — na ipinapakita ang pagkansela ng mga unit."
+      },
+      "guide-voltage": {
+        "title": "Boltahe, mga saklaw ng RPM at kasalukuyang draw",
+        "subtitle": "Explainer · Kapangyarihan",
+        "blurb": "Bakit may range ang isang motor sa halip na isang RPM, at bakit mahalaga ang pagpili ng baterya, kasalukuyang draw at init."
+      },
+      "guide-pro": {
+        "title": "Standard vs PRO motors",
+        "subtitle": "Explainer · Pagkakatugma",
+        "blurb": "Ang mga motor na PRO ay double-shaft at kasya lang ang Mini 4WD PRO chassis. Ang mga karaniwang motor ay single-shaft at ginagamit ang prop shaft."
+      },
+      "guide-rules": {
+        "title": "Mga panuntunan sa karera upang suriin bago ka tumakbo",
+        "subtitle": "Explainer · Mga Panuntunan",
+        "blurb": "Sinasaklaw ng mga opisyal na panuntunan ng Tamiya ang mga motor, mga sukat ng gulong, mga uri ng chassis at mga klase na partikular sa kaganapan. Suriin bago ka sumabak."
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya · Gabay sa Pag-setup ng Mini 4WD",
+        "note": "Mga prinsipyo ng pag-tune ng gear, motor at gulong"
+      },
+      {
+        "label": "Tamiya · Opisyal na Gabay sa Paghahambing ng Mini 4WD Motor",
+        "note": "RPM, metalikang kuwintas at kasalukuyang mga saklaw; pamantayan kumpara sa PRO"
+      },
+      {
+        "label": "Tamiya · Opisyal na Mini 4WD Race Regulations",
+        "note": "Binago noong Disyembre 2025 · mga panuntunan sa makina at motor"
+      },
+      {
+        "label": "Tamiya · Listahan ng Pagtutugma ng Gear Ratio",
+        "note": "Opisyal na gear ratio at chassis compatibility chart"
+      }
+    ]
+  }
+}

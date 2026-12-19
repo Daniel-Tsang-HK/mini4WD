@@ -1,0 +1,543 @@
+{
+  "code": "bn",
+  "native": "বাংলা",
+  "meta": {
+    "title": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
+    "description": "একটি Tamiya Mini 4WD মোটর, গিয়ার অনুপাত এবং টায়ার মিশ্রিত করুন, তারপর তাত্ত্বিক গতি এবং চাকার RPM তাত্ক্ষণিকভাবে দেখুন। মোটর, গিয়ার এবং টায়ার লাইব্রেরি অনুসন্ধান করুন বা টিউনিং ফিল্ড গাইড পড়ুন।"
+  },
+  "static": {
+    "(mm)": "(মিমি)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". mph এর জন্য, km/h উত্তরকে 0.621371 দ্বারা গুণ করুন।",
+    "2.4 V": "2.4 ভি",
+    "2.7 V": "2.7 ভি",
+    "20.4 – 25.4 km/h": "20.4 - 25.4 কিমি/ঘন্টা",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 মোটর আরপিএম ÷ 3.5 = 6,057 চাকা আরপিএম · 6,057 × π × 26 মিমি × 0.00006 = 29.7 কিমি/ঘন্টা",
+    "22–35 mm": "22-35 মিমি",
+    "3.0 V": "3.0 ভি",
+    "3.5 : 1 gear": "3.5 : 1 গিয়ার",
+    "4WD": "4WD",
+    "8–26 mm": "8-26 মিমি",
+    "A": "ক",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "একটি 3.5:1 গিয়ার প্রতি 3.5 মোটর ঘোরার জন্য একবার চাকা ঘুরিয়ে দেয়, তাই এটি 5:1 এর চেয়ে দ্রুত চাকা ঘুরিয়ে দেয়।",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "একটি ডিসি মোটরের গতি ভোল্টেজের সাথে বেড়ে যায়। তামিয়া প্রস্তাবিত লোডে প্রতিটি মোটরের জন্য একটি 2.4–3.0 V রেঞ্জ প্রকাশ করে। প্রিসেট মোটরগুলির জন্য, এই ক্যালকুলেটরটি প্রকাশিত 2.4 V এবং 3.0 V RPM পরিসংখ্যানগুলির মধ্যে রৈখিকভাবে ইন্টারপোলেট করে। এটি একটি ছোট ভোল্টেজ উইন্ডো জুড়ে একটি সহজ অনুমান। একটি কাস্টম মোটর তার 3.0 V চিত্র থেকে আনুপাতিকভাবে স্কেল করা হয়।",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "একটি তুলনা টুল, একটি ল্যাপ-টাইম ভবিষ্যদ্বাণীকারী নয়। এটি টায়ারটিকে স্লিপ ছাড়াই ঘূর্ণায়মান একটি শক্ত বৃত্ত হিসাবে বিবেচনা করে এবং প্রস্তাবিত লোডে মোটরের প্রকাশিত RPM ব্যবহার করে। বাস্তব গাড়ি ঘর্ষণ, তাপ, ব্যাটারি স্যাগ, টায়ার বিকৃতি এবং ট্র্যাকের গতি হারায়।",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "একটি বৃহত্তর বাইরের ব্যাস একটি বিপ্লবে আরও দূরে যায়, তাই — অন্য সব সমান — এটি সর্বোচ্চ গতি বাড়ায় এবং চাকার RPM কম করে। এটি মোটরকে আরও লোড করে। একটি ছোট টায়ার আরও সহজে ঘূর্ণায়মান হয়, এই কারণেই তামিয়া কিছু উচ্চ-রেভ মোটরের জন্য ছোট-ব্যাসের টায়ার সুপারিশ করে।",
+    "A note on figures.": "পরিসংখ্যান একটি নোট.",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "Tamiya Mini 4WD টিউনিংয়ের জন্য একটি উষ্ণ ছোট কর্মশালা। সেটআপ তুলনা করার জন্য তৈরি, গ্যারান্টি তাড়া করার জন্য নয়।",
+    "B": "খ",
+    "Back to the tune bench": "সুর বেঞ্চে ফিরে যান",
+    "Before you": "তোমার আগে",
+    "Bigger tires?": "বড় টায়ার?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "বেঞ্চের পিছনে লোডযোগ্য তামিয়া অংশগুলি ব্রাউজ করুন। চাপুন",
+    "Build a setup.": "একটি সেটআপ তৈরি করুন।",
+    "C": "গ",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "আমি কি একটি স্ট্যান্ডার্ড Mini 4WD চ্যাসিসে একটি PRO মোটর ব্যবহার করতে পারি?",
+    "Change language": "ভাষা পরিবর্তন করুন",
+    "Choose your language": "আপনার ভাষা চয়ন করুন",
+    "Close language chooser": "ভাষা চয়নকারী বন্ধ করুন",
+    "Compare the combination": "সমন্বয় তুলনা",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "অফিসিয়াল তামিয়া গিয়ার চার্টের সাথে আপনার চেসিস এবং গিয়ার সেটের সাথে মানানসই অনুপাত নিশ্চিত করুন।",
+    "Convert minutes & millimetres": "মিনিট এবং মিলিমিটার রূপান্তর করুন",
+    "Copies the setup": "সেটআপ কপি করে",
+    "Copy setup": "সেটআপ কপি করুন",
+    "Dashed marker shows your voltage": "ড্যাশযুক্ত মার্কার আপনার ভোল্টেজ দেখায়",
+    "Diameter sets the gearing. Compound sets the grip.": "ব্যাস গিয়ারিং সেট করে। যৌগ গ্রিপ সেট করে।",
+    "Do bigger tires always make the car faster?": "বড় টায়ার কি সবসময় গাড়িকে দ্রুততর করে?",
+    "EN": "EN",
+    "Each turn covers a circumference": "প্রতিটি বাঁক একটি পরিধি জুড়ে",
+    "English": "ইংরেজি",
+    "Every part.": "প্রতিটি অংশ।",
+    "Everything recalculates live.": "সবকিছু লাইভ recalculates.",
+    "Explore": "অন্বেষণ",
+    "Field notes": "ফিল্ড নোট",
+    "Footer navigation": "ফুটার নেভিগেশন",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "একটি 26 মিমি টায়ারের জন্য: π × 26 ≈ 81.7 মিমি ভ্রমণ প্রতি চাকা বিপ্লব, একটি অনমনীয়, নো-স্লিপ টায়ার অনুমান করে।",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "একটি তালিকাবিহীন মোটর জন্য. RPM 2.4-3.0 V থেকে ভোল্টেজের অনুপাতে মাপানো হয়; 1,000–60,000 rpm।",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "পূর্বনির্ধারিত মোটরগুলির জন্য, RPM তামিয়ার প্রকাশিত 2.4 V এবং 3.0 V পরিসংখ্যানগুলির মধ্যে রৈখিকভাবে প্রসারিত হয়। একটি রক্ষণশীল অনুমানের জন্য নিম্ন প্রান্ত ব্যবহার করুন.",
+    "Formula 01": "সূত্র 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "চারটি পছন্দ। এক লাইভ পড়া. একটি দ্রুত সংমিশ্রণ দিয়ে শুরু করুন, তারপর একটি একক অংশ পরিবর্তন করুন এবং দেখুন কি চলে। প্রতিটি ফলাফল পৃষ্ঠা URL-এ সংরক্ষিত হয় যাতে আপনি সঠিক সেটআপ শেয়ার করতে পারেন।",
+    "Fresh pair of alkalines": "ক্ষারীয় তাজা জোড়া",
+    "Fresh supply, ideal drivetrain": "তাজা সরবরাহ, আদর্শ ড্রাইভট্রেন",
+    "Gear Ratio Matching List ↗": "গিয়ার অনুপাত ম্যাচিং তালিকা ↗",
+    "Gear ratio": "গিয়ার অনুপাত",
+    "Gear ratio tiles": "গিয়ার অনুপাত টাইলস",
+    "Gear ratios": "গিয়ার অনুপাত",
+    "Gearing": "গিয়ারিং",
+    "Good questions": "ভাল প্রশ্ন",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "হাইপার-ড্যাশ 3 · 3.5 : 1 · 26 মিমি টায়ার · 3.0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "আদর্শ সর্বোচ্চ গতি · নো-স্লিপ ঘূর্ণায়মান · ধ্রুবক সরবরাহ",
+    "Is the speed shown a real-world prediction?": "গতি একটি বাস্তব বিশ্বের ভবিষ্যদ্বাণী দেখানো হয়?",
+    "Language": "ভাষা",
+    "Legacy & early chassis": "উত্তরাধিকার এবং প্রাথমিক চ্যাসিস",
+    "Live from your bench": "আপনার বেঞ্চ থেকে লাইভ",
+    "Match the motor to the chassis first. Then match it to the course.": "প্রথমে চ্যাসিসের সাথে মোটর মিলান। তারপর কোর্সের সাথে মিলিয়ে নিন।",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "পরিমাপ বা নামমাত্র বাইরের ব্যাস. অফিসিয়াল তামিয়া রেস 22-35 মিমি অনুমতি দেয়।",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD ল্যাব একটি স্বাধীন ফ্যান-নির্মিত প্রকল্প এবং তামিয়ার সাথে অনুমোদিত বা অনুমোদিত নয়। পণ্যের নাম এবং ট্রেডমার্ক তাদের নিজ নিজ মালিকদের অন্তর্গত। 2026 সালের ডিসেম্বরে নীচের অফিসিয়াল তামিয়া উপাদান থেকে পরিসংখ্যান সংকলিত হয়েছিল; স্পেসিফিকেশন এবং জাতি নিয়ম পরিবর্তন হতে পারে.",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD ল্যাব তার লেবেল, গাইড, মোটর কার্ড এবং ফলাফল একসাথে পরিবর্তন করে। আমরা এই ডিভাইসে আপনার পছন্দ মনে রাখব।",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Mini 4WD ল্যাব · স্বাধীন ফ্যান প্রকল্প। Tamiya এবং Mini 4WD হল Tamiya Inc এর ট্রেডমার্ক।",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
+    "Mini 4WD Setup Guide ↗": "Mini 4WD সেটআপ গাইড ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Mini 4WD মোটরগুলির একটি শ্যাফ্ট থাকে এবং প্রপ শ্যাফ্টের মধ্য দিয়ে ড্রাইভ করে।",
+    "Mobile navigation": "মোবাইল নেভিগেশন",
+    "Motor": "মোটর",
+    "Motor RPM": "মোটর RPM",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "মোটর RPM, টর্ক এবং বর্তমান রেঞ্জ তামিয়ার অফিসিয়াল Mini 4WD মোটর তুলনা গাইড (2.4–3.0 V, প্রস্তাবিত লোড) থেকে নেওয়া হয়েছে। টায়ারের ব্যাস তামিয়ার অফিসিয়াল পণ্য পৃষ্ঠাগুলিতে পণ্যের নাম থেকে আসে। কিছু পণ্যের শরীর বা চ্যাসিস পরিবর্তনের প্রয়োজন হতে পারে; সামঞ্জস্য চেসিস দ্বারা পরিবর্তিত হয়। সর্বদা বর্তমান অফিসিয়াল পৃষ্ঠাগুলি এবং আপনার ইভেন্টের নিয়মগুলি পরীক্ষা করুন৷",
+    "Motor selector": "মোটর নির্বাচক",
+    "Motor speed": "মোটর গতি",
+    "Motor turns become wheel turns": "মোটর বাঁক চাকার মোড় হয়ে যায়",
+    "Motor turns per wheel turn": "চাকার মোড় প্রতি মোটর বাঁক",
+    "Motors": "মোটর",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "কোন জাদু ধ্রুবক এবং কোন লুকানো ফাজ ফ্যাক্টর নেই. তিনটি ভৌত ​​ধারণা মোটরের ঘূর্ণনকে রাস্তায় নিয়ে যায়: গিয়ার হ্রাস, একটি ঘূর্ণায়মান পরিধি এবং একটি ইউনিট রূপান্তর।",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "এখনও কোন পছন্দ? ফলব্যাক হিসাবে ইংরেজি সহ আমরা স্বয়ংক্রিয়ভাবে আপনার ব্রাউজারের ভাষা অনুসরণ করি।",
+    "No-slip, rigid tire": "নো-স্লিপ, অনমনীয় টায়ার",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "না। এটি একটি স্থির-স্থিতি, নো-স্লিপ রোলিং অনুমান। এটি মোটরের প্রকাশিত RPM কে গিয়ারিং এবং টায়ারের পরিধি দ্বারা গুণ করে। একটি বাস্তব গাড়ি ড্রাইভট্রেনের ঘর্ষণ, বিয়ারিং ড্র্যাগ, টায়ার স্লিপ এবং বিকৃতি, লোডের অধীনে ভোল্টেজ পরিবর্তন, মোটর তাপ এবং ট্র্যাক অবস্থার জন্য গতি হারায়। ল্যাপ-টাইম গ্যারান্টি হিসাবে নয়, সমান শর্তে সেটআপগুলি তুলনা করতে এটি ব্যবহার করুন।",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "নং Mini 4WD PRO মোটর হল MS, MA এবং ME চ্যাসিসের জন্য তৈরি ডাবল-শ্যাফ্ট মোটর, যা সরাসরি সামনের এবং পিছনের চাকা চালায়। স্ট্যান্ডার্ড Mini 4WD মোটরগুলি একক-শ্যাফ্ট এবং প্রোপেলার শ্যাফ্টের মাধ্যমে চালিত হয়। তামিয়ার পণ্যের পাতায় বলা হয়েছে যে দুটি মোটর পরিবার বিনিময়যোগ্য নয়। চেক করতে প্রতিটি মোটরের পাশে লেআউট ব্যাজ ব্যবহার করুন।",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "অগত্যা নয়। একই মোটর RPM এবং গিয়ার অনুপাতে, একটি বৃহত্তর ব্যাস একটি উচ্চ গণনা করা গতি দেয় কারণ একটি চাকা ঘোরানো আরও স্থল জুড়ে। সত্যিকারের দৌড়ে, বড় টায়ারও মোটরকে বেশি লোড করে, মাধ্যাকর্ষণ কেন্দ্র বাড়ায় এবং ত্বরণ পরিবর্তন করে। এটি একটি দীর্ঘ সোজা যেখানে মোটর এটি টানতে পারে সাহায্য করতে পারে; এটি একটি প্রযুক্তিগত কোর্সে আঘাত করতে পারে। তামিয়ার সেটআপ গাইড এটিকে সহজভাবে বলে: ছোট ব্যাস ত্বরণের পক্ষে, বড় ব্যাস সর্বোচ্চ গতি বাড়ায়।",
+    "Official Tamiya pages": "অফিসিয়াল তামিয়া পেজ",
+    "Official range: 2.4–3.0 V": "অফিসিয়াল রেঞ্জ: 2.4-3.0 V",
+    "One balance.": "এক ব্যালেন্স।",
+    "One click away.": "এক ক্লিক দূরে.",
+    "Open navigation menu": "নেভিগেশন মেনু খুলুন",
+    "Open the tune bench": "সুর বেঞ্চ খুলুন",
+    "Outer diameter sets the rollout": "বাইরের ব্যাস রোলআউট সেট করে",
+    "PRO": "PRO",
+    "Parts cabinet": "যন্ত্রাংশ ক্যাবিনেট",
+    "Parts cabinet categories": "যন্ত্রাংশ ক্যাবিনেটের বিভাগ",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "একটি সাদা ব্যাকগ্রাউন্ডে একটি বাস্তব কালো, নীল এবং হলুদ তামিয়া Mini 4WD বিগ ব্যাং ঘোস্ট জিপিএর ছবি৷",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "একটি মোটর, একটি গিয়ার অনুপাত এবং টায়ারের একটি সেট চয়ন করুন। Mini 4WD ল্যাব সেই সংমিশ্রণটিকে একটি পরিষ্কার, তাত্ত্বিক শীর্ষ গতি এবং চাকার RPM-এ পরিণত করে — তারপরে আপনাকে দেখায় যে সংখ্যাটি কীভাবে তৈরি করা হয়েছিল।",
+    "Primary navigation": "প্রাথমিক নেভিগেশন",
+    "REAL PHOTO": "বাস্তব ছবি",
+    "Race Regulations ↗": "রেস রেগুলেশনস ↗",
+    "Race rules": "রেসের নিয়ম",
+    "Rated RPM at 3.0 V": "RPM 3.0 V এ রেট করা হয়েছে",
+    "Ratio sweep": "অনুপাত ঝাড়ু",
+    "Read the field notes": "ফিল্ড নোট পড়ুন",
+    "Read with": "সঙ্গে পড়ুন",
+    "Real machine": "আসল মেশিন",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "আসল রাবার লোডের নিচে বিকৃত হয়ে যায়, গতিতে সামান্য বৃদ্ধি পায় এবং লঞ্চে পিছলে যেতে পারে। আমরা একটি নিখুঁত বৃত্ত হিসাবে বর্ণিত নামমাত্র বাইরের ব্যাস ব্যবহার করি এবং টায়ারের বৃদ্ধি উপেক্ষা করি।",
+    "Reset to default setup": "ডিফল্ট সেটআপে রিসেট করুন",
+    "Rev the Mini 4WD — play the speed animation": "Mini 4WD রেভ করুন — গতির অ্যানিমেশন চালান",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "নিয়ম ইভেন্ট এবং ক্লাস দ্বারা পরিবর্তিত হয়. তামিয়ার ইংরেজি প্রবিধান (ডিসেম্বর 2025 সংশোধিত) কিট-অন্তর্ভুক্ত সাধারণ মোটর এবং তালিকাভুক্ত টিউন করা এবং ড্যাশ মোটরগুলির অনুমতি দেয়, PRO মেশিনগুলি কিট-স্ট্যান্ডার্ড বা PRO মোটরগুলিতে সীমাবদ্ধ। টায়ার অবশ্যই 22-35 মিমি ব্যাস এবং 8-26 মিমি চওড়া হতে হবে। অফিসিয়াল মোটর গাইড আল্ট্রা-ড্যাশ এবং প্লাজমা-ড্যাশকে জাপানে অফিসিয়াল রেসের জন্য নয় বলে চিহ্নিত করে। সর্বদা আপনার ইভেন্টের বর্তমান নিয়ম পরীক্ষা করুন; এই পৃষ্ঠাটি একটি টিউনিং সহায়তা, একটি নিয়ম বই নয়৷",
+    "Same motor, tire & voltage. Change only the gearing.": "একই মোটর, টায়ার এবং ভোল্টেজ। শুধুমাত্র গিয়ারিং পরিবর্তন করুন।",
+    "Search motors, gears, tires and field notes": "মোটর, গিয়ার, টায়ার এবং ফিল্ড নোট অনুসন্ধান করুন",
+    "Search motors, gears, tires, notes…": "মোটর, গিয়ার, টায়ার, নোট অনুসন্ধান করুন...",
+    "Search parts & notes": "অংশ এবং নোট অনুসন্ধান করুন",
+    "Search parts and notes": "অংশ এবং নোট অনুসন্ধান করুন",
+    "Search results": "অনুসন্ধান ফলাফল",
+    "Search the whole workshop": "পুরো কর্মশালা অনুসন্ধান করুন",
+    "See all sources": "সব সূত্র দেখুন",
+    "See the full method": "সম্পূর্ণ পদ্ধতি দেখুন",
+    "Serious": "সিরিয়াস",
+    "Setup copied": "সেটআপ কপি করা হয়েছে",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "প্রশ্নগুলির সংক্ষিপ্ত উত্তর যা সিদ্ধান্ত নেয় যে বেঞ্চের নম্বরটি ট্র্যাকের উপর কিছু বোঝায় কিনা।",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "ছোট গিয়ার টান. লম্বা গিয়ারগুলি উড়ে যায় - যদি মোটর তাদের টানতে পারে।",
+    "Single or double shaft": "একক বা ডবল খাদ",
+    "Single-shaft and double-shaft motors, grouped by family.": "একক-শ্যাফ্ট এবং ডাবল-শ্যাফ্ট মোটর, পরিবার দ্বারা গোষ্ঠীবদ্ধ।",
+    "Skip to content": "বিষয়বস্তু এড়িয়ে যান",
+    "Small car. Serious physics.": "ছোট গাড়ি। গুরুতর পদার্থবিদ্যা।",
+    "Sources & data notes": "উত্স এবং তথ্য নোট",
+    "Speed range across 2.4 to 3.0 volts": "2.4 থেকে 3.0 ভোল্ট জুড়ে গতি পরিসীমা",
+    "Speed unit": "গতি ইউনিট",
+    "Standard": "স্ট্যান্ডার্ড",
+    "Standing on Tamiya's": "তামিয়ার উপর দাঁড়িয়ে",
+    "Starting setups": "সেটআপ শুরু হচ্ছে",
+    "Steady state, not acceleration": "স্থির অবস্থা, ত্বরণ নয়",
+    "Supply voltage": "সরবরাহ ভোল্টেজ",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "মোটর নির্বাচককে \"কাস্টম মোটর\"-এ স্যুইচ করুন এবং এর RPM 3.0 V এ প্রবেশ করুন, অথবা 22 থেকে 35 মিমি যেকোনো টায়ারের জন্য \"কাস্টম ব্যাস\" বেছে নিন। এটি কিট-স্ট্যান্ডার্ড মোটর, পুরানো মোটর এবং পরিমাপকৃত টায়ারের আকারগুলিকে কভার করে৷ কাস্টম মোটরগুলির জন্য, ক্যালকুলেটর ভোল্টেজের অনুপাতে RPM স্কেল অনুমান করে; প্রিসেট মোটরগুলির জন্য এটি তামিয়ার প্রকাশিত শেষ পয়েন্টগুলি ব্যবহার করে। কাস্টম মোটর শারীরিকভাবে আপনার চ্যাসি ফিট করে দেখুন.",
+    "Tamiya Mini 4WD setup calculator": "Tamiya Mini 4WD সেটআপ ক্যালকুলেটর",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · টিউনিং ফিল্ড গাইড",
+    "Tamiya Mini 4WD ↗": "Tamiya Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "তামিয়ার অফিসিয়াল হাইপার-ড্যাশ 3 রেঞ্জ হল 17,200–21,200 rpm 2.4–3.0 V (প্রস্তাবিত লোড)। আমরা এই উদাহরণের জন্য 3.0 V শেষ ব্যবহার করি।",
+    "Tap to rev": "রিভ করতে আলতো চাপুন",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "ক্যালকুলেটর আপনাকে একটি নম্বর দেয়। এই নোটগুলি আপনাকে গণনা করার মতো একটি সেটআপ চয়ন করতে সহায়তা করে — এবং আপনাকে মনে করিয়ে দেয় যে সংখ্যাটি আপনাকে একটি ল্যাপ সম্পর্কে বলতে পারে না।",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "ক্যাচ কোর্স। লম্বা গিয়ারিং সহ একটি উচ্চ-RPM মোটর কখনই সর্বোচ্চ গতিতে পৌঁছতে পারে না যদি ট্র্যাকের সমস্ত কোণ এবং উচ্চতা পরিবর্তন হয়। একটি torquier অনুপাত বাঁক বা ঢাল থেকে শীঘ্রই আউট পেতে পারেন. দ্রুততম তাত্ত্বিক সংমিশ্রণটি স্বয়ংক্রিয়ভাবে পুরো কোলে দ্রুততম গাড়ি নয়।",
+    "The math": "গণিত",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "মোটর লোডের অধীনে তার রেটযুক্ত ভোল্টেজ পায় এবং প্রতিটি গিয়ার, শ্যাফ্ট, বিয়ারিং এবং রোলার ক্ষতিহীন বলে ধরে নেওয়া হয়। ব্যাটারি স্যাগ, তাপ, গ্রীস টেনে আনা এবং ট্র্যাক ঘর্ষণ সবই বাস্তব গতি কমিয়ে দেয়।",
+    "The motor or tire isn't listed. What can I do?": "মোটর বা টায়ার তালিকাভুক্ত নয়। আমি কি করতে পারি?",
+    "The parts cabinet": "অংশ মন্ত্রিসভা",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "ফলাফল হল যে গতিতে চাকা আরপিএম গাড়িটি বহন করবে যদি কিছুই স্খলিত না হয়। মোটরটি সেই RPM-এ কত দ্রুত পৌঁছায় বা ঢালের জন্য কতটা টর্ক বাকি থাকে সে সম্পর্কে এটি কিছুই বলে না।",
+    "The tidy combined constant is": "পরিপাটি মিলিত ধ্রুবক হয়",
+    "The tune bench": "সুর বেঞ্চ",
+    "The whole calculation,": "পুরো হিসাব,",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "তারপর গ্রিপ আছে। তামিয়ার সেটআপ গাইড ব্যাখ্যা করে যে নরম টায়ার স্থিতিশীল, ধীর কোণগুলির জন্য আরও গ্রিপ দেয়; শক্ত, নিম্ন-গ্রিপ টায়ারগুলি আসলে একটি বেলন-নির্দেশিত Mini 4WD-এ আরও কোণার গতি বহন করতে পারে। খিলানযুক্ত টায়ার যোগাযোগের প্যাচ কমিয়ে দেয়। অফিসিয়াল তামিয়ার নিয়মে টায়ার প্রয়োজন",
+    "Theoretical output": "তাত্ত্বিক আউটপুট",
+    "Theoretical speed": "তাত্ত্বিক গতি",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "প্রতিটি গিয়ার অনুপাতের জন্য তাত্ত্বিক গতি। এটি মানানসই একটি নির্বাচন করুন.",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "কিলোমিটার প্রতি ঘন্টায় তাত্ত্বিক গতি মোটর RPM কে গিয়ার অনুপাত দ্বারা ভাগ করে, পাই দ্বারা গুণিত, মিলিমিটারে টায়ারের ব্যাস দ্বারা গুণিত, 0.00006 দ্বারা গুণিত।",
+    "Three parts.": "তিনটি অংশ।",
+    "Tiny car.": "ছোট্ট গাড়ি।",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "টিপ: \"সুপার হার্ড\", \"প্রো\", \"3.5\", \"স্পঞ্জ\" বা \"নিয়ম\" ব্যবহার করে দেখুন",
+    "Tire diameter": "টায়ারের ব্যাস",
+    "Tire outer diameter": "টায়ারের বাইরের ব্যাস",
+    "Tire set": "টায়ার সেট",
+    "Tire tiles": "টায়ার টাইলস",
+    "Tires": "টায়ার",
+    "Try a setup": "একটি সেটআপ চেষ্টা করুন",
+    "Tune bench": "সুর বেঞ্চ",
+    "Use": "ব্যবহার করুন",
+    "Voltage window": "ভোল্টেজ উইন্ডো",
+    "Watch it spin.": "এটা ঘূর্ণন দেখুন.",
+    "What is on the bench": "বেঞ্চে কি আছে",
+    "Wheel RPM": "চাকা RPM",
+    "Wheel speed": "চাকার গতি",
+    "Which motors and tires are allowed in official races?": "কোন মোটর এবং টায়ার অফিসিয়াল দৌড়ে অনুমোদিত?",
+    "Why does the motor RPM change with voltage?": "ভোল্টেজের সাথে মোটর RPM পরিবর্তন হয় কেন?",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "প্রতিটি পরিবারের মধ্যে, তামিয়ার নিজস্ব পারফরম্যান্স চার্ট গল্পটি বলে: টর্ক-টিউনড মোটর টর্কের দিকে, রেভ-টিউনড মোটর গতির দিকে, এবং পারমাণবিক-টিউনড মডেল দুটির মধ্যে ভারসাম্য বজায় রাখে। ড্যাশ-সিরিজ মোটরগুলি সংখ্যাগুলিকে উচ্চতর করে, সাধারণত আরও কারেন্টের জন্য জিজ্ঞাসা করে এবং একটি ভাল সাজানো গাড়িকে পুরস্কৃত করে। বর্তমান ড্র এবং তাপ পরীক্ষা করুন, এবং মনে রাখবেন যে অফিসিয়াল রেস নিয়ম কোন মোটর অনুমোদিত তা সীমিত করতে পারে।",
+    "Workshop language": "কর্মশালার ভাষা",
+    "and": "এবং",
+    "and search by part, item number or characteristic.": "এবং অংশ, আইটেম নম্বর বা বৈশিষ্ট্য দ্বারা অনুসন্ধান করুন।",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "পাঁচ জন্য জিজ্ঞাসা. এটি একটি প্রদত্ত মোটর আউটপুটের জন্য চাকাকে 5:1 শক্তিশালী করে, যখন 3.5:1 একটি উচ্চ চাকার গতির জন্য টর্ক ট্রেড করে। তামিয়ার গাইড এটাকে স্পষ্টভাবে বলে: 5:1 ভাল ত্বরণ দেয়, 3.5:1 বেশি গতি দেয়।",
+    "at 3.0 V · at recommended load": "3.0 V · প্রস্তাবিত লোডে",
+    "gear asks the motor for 3.5 turns per wheel turn;": "গিয়ার চাকা প্রতি 3.5 টার্নের জন্য মোটরকে জিজ্ঞাসা করে;",
+    "gear ratios": "গিয়ার অনুপাত",
+    "in diameter and": "ব্যাস এবং",
+    "its share link.": "এর শেয়ার লিঙ্ক।",
+    "km/h": "কিমি/ঘণ্টা",
+    "mm": "মিমি",
+    "motors": "মোটর",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "মোটর দুটি শ্যাফ্ট আছে এবং শুধুমাত্র MS, MA এবং ME চ্যাসিস ফিট. তারা বিনিময়যোগ্য নয়। উপরের নির্বাচক প্রতিটি মোটরকে লেবেল করে যাতে আপনি এটিকে ফিট করার আগে পরীক্ষা করতে পারেন।",
+    "mph": "mph",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "যেকোনো কার্ডে ফিট করে ক্যালকুলেটরে ফিরে যান। একটি দ্রুত পথের জন্য, আঘাত করুন",
+    "on one line.": "এক লাইনে",
+    "physics": "পদার্থবিদ্যা",
+    "published numbers.": "প্রকাশিত সংখ্যা।",
+    "rpm": "আরপিএম",
+    "tire sets": "টায়ার সেট",
+    "to close": "বন্ধ করতে",
+    "to load or open": "লোড বা খোলা",
+    "to navigate": "নেভিগেট করতে",
+    "twist the key.": "চাবি মোচড়।",
+    "volts": "ভোল্ট",
+    "wide, so check both the size and your event's class before a race.": "চওড়া, তাই রেসের আগে সাইজ এবং আপনার ইভেন্টের ক্লাস উভয়ই পরীক্ষা করুন।",
+    "works in km/h when diameter is in mm": "ব্যাস মিমি হলে কিমি/ঘন্টায় কাজ করে",
+    "π × Tire Ø": "π × টায়ার Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
+    "meta.description": "একটি Tamiya Mini 4WD মোটর, গিয়ার অনুপাত এবং টায়ার মিশ্রিত করুন, তারপর তাত্ত্বিক গতি এবং চাকার RPM তাত্ক্ষণিকভাবে দেখুন। মোটর, গিয়ার এবং টায়ার লাইব্রেরি অনুসন্ধান করুন বা টিউনিং ফিল্ড গাইড পড়ুন।",
+    "language.change": "ভাষা পরিবর্তন করুন",
+    "language.changed": "ভাষা পরিবর্তন করে {0}",
+    "menu.open": "নেভিগেশন মেনু খুলুন",
+    "menu.close": "নেভিগেশন মেনু বন্ধ করুন",
+    "group.standard": "স্ট্যান্ডার্ড · একক খাদ",
+    "group.pro": "PRO · ডাবল শ্যাফট (শুধুমাত্র MS/MA/ME)",
+    "option.motor": "{0} · {1}–{2} rpm",
+    "option.customMotor": "কাস্টম মোটর · একটি RPM লিখুন",
+    "custom.motor": "কাস্টম মোটর",
+    "custom.diameter": "কাস্টম ব্যাস",
+    "custom.tireLower": "কাস্টম টায়ার",
+    "custom.tire": "কাস্টম টায়ার",
+    "custom.freeDiameter": "কাস্টম",
+    "custom.freeTitle": "আপনার নিজের বাইরের ব্যাস",
+    "custom.freeRange": "22-35 মিমি · নিয়ম পরিসীমা",
+    "badge.standardChassis": "স্ট্যান্ডার্ড চ্যাসিস",
+    "badge.proChassisOnly": "শুধুমাত্র PRO চ্যাসিস",
+    "badge.standardSingle": "স্ট্যান্ডার্ড · একক খাদ",
+    "badge.proDouble": "PRO · ডবল খাদ",
+    "title.standardSingle": "স্ট্যান্ডার্ড · একক খাদ",
+    "title.proDouble": "PRO · ডবল খাদ",
+    "badge.tunedSeries": "টিউন করা সিরিজ",
+    "badge.dashSeries": "ড্যাশ সিরিজ",
+    "badge.tuned": "সুর করা হয়েছে",
+    "badge.dash": "ড্যাশ",
+    "badge.openClass": "খোলা ক্লাস",
+    "badge.modernRatio": "আধুনিক অনুপাত",
+    "badge.legacyRatio": "উত্তরাধিকার · প্রাথমিক চেসিস",
+    "badge.smallDiameter": "ছোট ব্যাস",
+    "badge.largeDiameter": "বড় ব্যাস",
+    "label.rpmAtLoad": "লোড এ RPM",
+    "label.torque": "টর্ক",
+    "label.currentDraw": "বর্তমান ড্র",
+    "label.torqueAtLoad": "লোড এ ঘূর্ণন সঁচারক বল",
+    "value.item": "আইটেম {0}",
+    "value.itemArrow": "আইটেম {0} ↗",
+    "motor.proDetailed": "ডাবল-শ্যাফ্ট PRO মোটর: শুধুমাত্র MS, MA এবং ME চ্যাসিতে ফিট করে — একটি স্ট্যান্ডার্ড একক-শ্যাফ্ট চ্যাসিস নয়।",
+    "note.raceRestricted": "জাপানে অফিসিয়াল তামিয়া রেসে ব্যবহারের জন্য নয়। দৌড়ের আগে আপনার ইভেন্টের নিয়মগুলি পরীক্ষা করুন।",
+    "warning.pro": "PRO মোটর: ডাবল-শ্যাফ্ট ডিজাইন শুধুমাত্র Mini 4WD PRO (MS, MA, ME) চ্যাসিসের সাথে ফিট করে। এটি একটি স্ট্যান্ডার্ড একক-শ্যাফ্ট চ্যাসিসের সাথে মাপসই করবেন না।",
+    "tire.briefCustom": "{0} মিমি বাইরের ব্যাস। তামিয়ার অফিসিয়াল রেস নিয়ম 22-35 মিমি অনুমতি দেয়; আপনার ইভেন্টের ক্লাস এবং প্রস্থের নিয়মও দুবার চেক করুন।",
+    "tire.briefNominal": "অফিসিয়াল নামমাত্র বাইরের ব্যাস: {0} মিমি।",
+    "toast.customMotor": "কাস্টম মোটর লোড হয়েছে — এর RPM 3.0 V এ প্রবেশ করুন",
+    "toast.motorLoaded": "{0} বেঞ্চে লোড করা হয়েছে৷",
+    "toast.gearLoaded": "{0} গিয়ার অনুপাত লোড হয়েছে৷",
+    "toast.customTire": "কাস্টম টায়ার লোড হয়েছে — এর বাইরের ব্যাস লিখুন",
+    "toast.tireLoaded": "{0} · {1} মিমি লোড হয়েছে৷",
+    "toast.quickApplied": "{0} সেটআপ প্রয়োগ করা হয়েছে",
+    "toast.reset": "ডিফল্ট সেটআপ পুনরুদ্ধার করা হয়েছে৷",
+    "toast.copied": "সেটআপ কপি করা হয়েছে — একটি শেয়ার লিঙ্ক সহ",
+    "toast.copyFailed": "অনুলিপি ব্যর্থ হয়েছে — পৃষ্ঠা থেকে সেটআপ পাঠ্য নির্বাচন করুন",
+    "announce.customMotor": "কাস্টম মোটর নির্বাচিত. 3.0 ভোল্টে এর রেট করা RPM লিখুন।",
+    "announce.motorSelected": "{0}টি নির্বাচিত৷ {1}",
+    "announce.proChassis": "শুধুমাত্র PRO চ্যাসিস।",
+    "announce.standardChassis": "স্ট্যান্ডার্ড চ্যাসিস।",
+    "announce.opening": "খোলা হচ্ছে {0}",
+    "announce.loaded": "লোড হয়েছে {0}",
+    "error.customRpmRequired": "1,000 থেকে 60,000 rpm পর্যন্ত একটি সংখ্যা লিখুন।",
+    "error.customRpmRange": "1,000 এবং 60,000 এর মধ্যে রেট করা RPM রাখুন।",
+    "error.customDiameterRequired": "22 থেকে 35 মিমি পর্যন্ত একটি টায়ার ব্যাস লিখুন।",
+    "error.customDiameterRange": "বাইরের ব্যাস 22 এবং 35 মিমি মধ্যে রাখুন।",
+    "voltage.top": "রেট করা পরিসরের শীর্ষে",
+    "voltage.midHigh": "মধ্য থেকে উচ্চ রেটেড ভোল্টেজ",
+    "voltage.midLow": "মধ্য থেকে নিম্ন রেটেড ভোল্টেজ",
+    "voltage.low": "রেট করা পরিসরের নীচে",
+    "unit.spoken.kmh": "ঘন্টায় কিলোমিটার",
+    "unit.spoken.mph": "মাইল প্রতি ঘন্টা",
+    "result.subline": "{0} · {1} · {2} মিমি টায়ার · {3} ভি",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "ভোল্টেজ উইন্ডো: {0} থেকে {1} {2}। বর্তমান অনুমান: {3} {2} এ {4} ভোল্ট।",
+    "result.ratioAria": "{0} গিয়ার অনুপাত — {1} {2}। এই অনুপাত নির্বাচন করুন.",
+    "result.ratioAriaSelected": "{0} গিয়ার অনুপাত — {1} {2}। বর্তমানে নির্বাচিত।",
+    "result.announce": "{0} {1} তাত্ত্বিক গতি {2} ভোল্টে। {3} চাকার আরপিএম।",
+    "hero.note": "{0} V এ · প্রস্তাবিত লোড",
+    "hero.gearLabel": "{0} গিয়ার",
+    "worked.line": "{0} মোটর rpm ÷ {1} = {2} চাকার rpm · {2} × π × {3} মিমি × 0.00006 = {4} কিমি/ঘন্টা",
+    "worked.lineWithMph": "{0} মোটর rpm ÷ {1} = {2} চাকার rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
+    "worked.noteTop": "তামিয়ার অফিসিয়াল {0} রেঞ্জ হল {1}–{2} rpm 2.4–3.0 V (প্রস্তাবিত লোড)। এটি প্রকাশিত পরিসরের 3.0 V শেষ।",
+    "worked.noteBottom": "তামিয়ার অফিসিয়াল {0} রেঞ্জ হল {1}–{2} rpm 2.4–3.0 V (প্রস্তাবিত লোড)। এটি রক্ষণশীল 2.4 V শেষ।",
+    "worked.noteInterpolated": "{0} V তে, ক্যালকুলেটরটি তামিয়ার অফিসিয়াল {2} এন্ডপয়েন্টগুলির মধ্যে {1} rpm ইন্টারপোলেট করে: {3} rpm 2.4 V এ এবং {4} rpm 3.0 V এ।",
+    "worked.noteCustom": "কাস্টম মোটর: {0} rpm 3.0 V এ রেট করা হয়েছে, ভোল্টেজের অনুপাতে স্কেল করা হয়েছে। {1} V এ অনুমান হল {2} rpm।",
+    "copy.header": "Mini 4WD ল্যাব — তাত্ত্বিক সেটআপ",
+    "copy.motor": "মোটর: {0}",
+    "copy.motorPreset": "{0} (তামিয়া {1}; {2})",
+    "copy.motorCustom": "কাস্টম মোটর · {0} rpm 3.0 V এ",
+    "copy.gear": "গিয়ার অনুপাত: {0}",
+    "copy.tires": "টায়ার: {0}",
+    "copy.tirePreset": "{0} মিমি {1} (তামিয়া {2})",
+    "copy.tireCustom": "কাস্টম ব্যাস · {0} মিমি",
+    "copy.supply": "সরবরাহ: {0} V",
+    "copy.speed": "তাত্ত্বিক গতি: {0} {1}",
+    "copy.wheelExtra": "· {0} চাকার আরপিএম",
+    "copy.mphExtra": "({0} কিমি/ঘণ্টা)",
+    "copy.formula": "সূত্র: মোটর rpm ÷ গিয়ার অনুপাত × π × টায়ারের ব্যাস (মিমি) × 0.00006",
+    "library.hints.motors": "একক-শ্যাফ্ট এবং ডাবল-শ্যাফ্ট মোটর, পরিবার দ্বারা গোষ্ঠীবদ্ধ।",
+    "library.hints.gears": "তামিয়ার অফিসিয়াল ম্যাচিং তালিকা থেকে আটটি অনুপাত। চ্যাসিস এবং গিয়ার সেট দ্বারা ফিটিং পরিবর্তিত হয়।",
+    "library.hints.tires": "পাঁচটি তামিয়া টায়ার সেট, তাদের অফিসিয়াল বাইরের ব্যাস দ্বারা চিহ্নিত। কাস্টম জন্য আপনার নিজের পরিমাপ.",
+    "library.useMotor": "এই মোটর ব্যবহার করুন",
+    "library.useRatio": "এই অনুপাত ব্যবহার করুন",
+    "library.useTires": "এই টায়ার ব্যবহার করুন",
+    "library.checkChassis": "চেসিস ফিট চেক করুন",
+    "library.ariaUseMotor": "টিউন বেঞ্চে {0} ব্যবহার করুন",
+    "library.ariaUseRatio": "টিউন বেঞ্চে {0} গিয়ার রেশিও ব্যবহার করুন",
+    "library.ariaUseTire": "টিউন বেঞ্চে {0} মিলিমিটার {1} ব্যবহার করুন",
+    "library.ariaItem": "Tamiya.com-এ আইটেম {0}",
+    "library.gearPairFallback": "অফিসিয়াল চার্টে গিয়ার পেয়ারিং নিশ্চিত করুন",
+    "library.rpmRated": "rpm · রেট করা পরিসীমা",
+    "library.outerDia": "মিমি বাইরের ডায়া।",
+    "library.legacySubtitle": "উত্তরাধিকার অনুপাত · গিয়ার জোড়া নিশ্চিত করুন",
+    "search.countZero": "\"{0}\" এর জন্য 0 ফলাফল",
+    "search.countOne": "\"{0}\" এর জন্য 1টি ফলাফল",
+    "search.countMany": "\"{1}\" এর জন্য {0} ফলাফল",
+    "search.emptyCount": "{0} মোটর · {1} অনুপাত · {2} টায়ার · ফিল্ড গাইড",
+    "search.emptyTitle": "আপনি আজ কি টিউন করছেন?",
+    "search.emptyCopy": "একটি মোটর, গিয়ার অনুপাত, টায়ার বা টিউনিং বিষয় অনুসন্ধান করুন. প্রতিটি অংশ সরাসরি বেঞ্চে লোড করা যেতে পারে।",
+    "search.noResultsTitle": "\"{0}\" এর জন্য কোনো মিল নেই৷",
+    "search.noResultsCopy": "একটি সংক্ষিপ্ত মেয়াদ, একটি আইটেম নম্বর বা এই ওয়ার্কশপের পছন্দের একটি চেষ্টা করুন।",
+    "search.suggestionsAria": "প্রস্তাবিত অনুসন্ধান",
+    "search.suggestion.hyper": "হাইপার-ড্যাশ 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "সুপার হার্ড",
+    "search.suggestion.pro": "PRO মোটর",
+    "search.suggestion.rules": "রেসের নিয়ম",
+    "search.suggestion.motor": "মোটর",
+    "search.suggestion.gear": "গিয়ার",
+    "search.suggestion.tire": "টায়ার",
+    "search.suggestion.formula": "সূত্র",
+    "search.suggestion.custom": "কাস্টম",
+    "search.group.motor": "মোটর",
+    "search.group.gear": "গিয়ার অনুপাত",
+    "search.group.tire": "টায়ার সেট",
+    "search.group.guide": "ক্ষেত্র নোট এবং ব্যাখ্যাকারী",
+    "search.meta.loadMotor": "লোড মোটর",
+    "search.meta.loadRatio": "লোড অনুপাত",
+    "search.meta.loadTire": "টায়ার লোড করুন",
+    "search.meta.openGuide": "গাইড খুলুন",
+    "search.meta.read": "পড়ুন",
+    "search.meta.modern": "আধুনিক",
+    "search.meta.legacy": "উত্তরাধিকার",
+    "search.title.gear": "{0} গিয়ার অনুপাত",
+    "search.title.tire": "{0} মিমি {1}",
+    "search.guideCustom.title": "তালিকাবিহীন মোটর বা টায়ার ব্যবহার করা",
+    "search.guideCustom.subtitle": "বেঞ্চ টিপ · কাস্টম মান",
+    "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "অফিসিয়াল তামিয়া উৎস ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "টুইস্টি কোর্স, ঢাল এবং প্রচুর মোড়ের জন্য টর্ক-নেতৃত্বাধীন ডেলিভারি।"
+      },
+      "atomic-tuned-2": {
+        "summary": "মিশ্র কোর্স এবং টিউনিংয়ে নতুনদের জন্য একটি সুষম টিউন করা মোটর।"
+      },
+      "rev-tuned-2": {
+        "summary": "দীর্ঘ স্ট্রেইট সহ দ্রুত কোর্সের জন্য একটি রিভ-হ্যাপি টিউন করা মোটর। তামিয়ার সুপারিশকৃত ছোট-ব্যাসের টায়ার।"
+      },
+      "light-dash": {
+        "summary": "পারমাণবিক-টিউনড এবং হাইপার-ড্যাশ 3 এর মধ্যবর্তী স্থল, দক্ষ বর্তমান ড্র সহ।"
+      },
+      "hyper-dash-3": {
+        "summary": "একজন উচ্চ-পারফরম্যান্স অলরাউন্ডার যাকে তামিয়া বলেন, তিনি বিভিন্ন ধরনের কোর্সে বাড়িতে আছেন।"
+      },
+      "power-dash": {
+        "summary": "প্রচুর ঢাল সহ প্রযুক্তিগত সার্কিট এবং কোর্স বিভাগের জন্য উচ্চ টর্ক।"
+      },
+      "sprint-dash": {
+        "summary": "লম্বা সোজা এবং টপ-এন্ড গতির জন্য নির্মিত একটি উচ্চ-রেভ মোটর। তামিয়ার সুপারিশকৃত ছোট-ব্যাসের টায়ার।"
+      },
+      "ultra-dash": {
+        "summary": "অভিজ্ঞ টিউনার এবং সময় আক্রমণের জন্য একটি সর্বাত্মক সুপার-হাই-স্পিড মোটর। উচ্চ বর্তমান ড্র."
+      },
+      "plasma-dash": {
+        "summary": "তাপ-সিঙ্কের শেষ ঘণ্টা সহ উচ্চ রেভ এবং শক্তিশালী টর্ক। Tamiya এটি উন্নত রেসারদের জন্য পতাকাঙ্কিত."
+      },
+      "torque-tuned-2-pro": {
+        "summary": "বাঁক এবং ঢাল সহ প্রযুক্তিগত কোর্সে PRO চ্যাসিসের জন্য ডাবল-শ্যাফ্ট টর্ক মোটর।"
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "একটি PRO চ্যাসিসে মিশ্র কোর্সের জন্য গতি এবং টর্কের ডাবল-শ্যাফ্ট ব্যালেন্স।"
+      },
+      "rev-tuned-2-pro": {
+        "summary": "প্রচুর স্ট্রেইট সহ উচ্চ-গতির PRO কোর্সের জন্য ডাবল-শ্যাফ্ট রেভ মোটর। তামিয়ার সুপারিশকৃত ছোট-ব্যাসের টায়ার।"
+      },
+      "light-dash-pro": {
+        "summary": "টর্ক-টিউনড 2 প্রো এবং হাইপার-ড্যাশ প্রো-এর মধ্যে মিডপয়েন্ট; সবচেয়ে বেশি ক্ষারীয় ব্যাটারি তৈরি করে।"
+      },
+      "hyper-dash-pro": {
+        "summary": "একটি ভারসাম্যপূর্ণ, উচ্চ-কর্মক্ষমতা সম্পন্ন PRO মোটর বিভিন্ন কোর্সে উন্নত সেটআপের জন্য।"
+      },
+      "mach-dash-pro": {
+        "summary": "দ্রুত কোর্সের জন্য উচ্চ-রেভ, উচ্চ-কর্মক্ষমতা সম্পন্ন PRO মোটর। উন্নত সেটআপ জ্ঞান প্রয়োজন; তামিয়ার সুপারিশকৃত ছোট-ব্যাসের টায়ার।"
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "দ্রুত অলরাউন্ড",
+        "summary": "গতির দিকে একটি ভারসাম্যপূর্ণ পদক্ষেপ যা মোটর টানার জন্য এখনও জায়গা ছেড়ে দেয়।",
+        "gears": "কাউন্টার G14 · Spur G11"
+      },
+      "5": {
+        "tag": "ত্বরণ",
+        "summary": "চাকা বিপ্লব প্রতি আরো মোটর বাঁক: একটি নির্দিষ্ট মোটর আউটপুটে আরো চাকা টর্ক, কিন্তু কম শীর্ষ গতি।",
+        "gears": "কাউন্টার G10 · Spur G6"
+      },
+      "3.5": {
+        "tag": "সর্বোচ্চ গতি",
+        "summary": "আধুনিক সেটে দ্রুততম চাকার গতি: প্রতিটি চাকার বিপ্লবের জন্য কম মোটর বাঁক।",
+        "gears": "কাউন্টার G17 · Spur G18"
+      },
+      "3.7": {
+        "tag": "গতি",
+        "summary": "4:1 এর থেকে সামান্য লম্বা গিয়ারিং, সর্বোচ্চ গতির দিকে একটি ছোট পদক্ষেপ সহ।",
+        "gears": "কাউন্টার G24 · Spur G18"
+      },
+      "4.2": {
+        "tag": "সুষম",
+        "summary": "একটি সাধারণ স্টক স্টার্টিং পয়েন্ট এবং মিশ্র কোর্স লেআউটের জন্য একটি দরকারী মধ্যম গিয়ার।",
+        "gears": "কাউন্টার G9 · Spur G11"
+      },
+      "6.4": {
+        "tag": "উত্তরাধিকার টর্ক",
+        "summary": "একটি প্রাথমিক-চ্যাসিস অনুপাত। নিম্ন চাকার গতি এবং মোটর টর্কের শক্তিশালী গুণ।"
+      },
+      "8.75": {
+        "tag": "উত্তরাধিকার টর্ক",
+        "summary": "কম-গতি, টর্ক-ভারী সেটআপের জন্য একটি খুব ছোট প্রারম্ভিক-চ্যাসিস অনুপাত।"
+      },
+      "11.2": {
+        "tag": "উত্তরাধিকার টর্ক",
+        "summary": "অফিসিয়াল ম্যাচিং চার্টে সংক্ষিপ্ততম অনুপাত। সর্বোচ্চ টর্ক গুণন এবং সর্বনিম্ন চাকার গতি।"
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "ছোট-ব্যাস, তীক্ষ্ণ স্পুল-আপের জন্য কম ঘর্ষণ সংকীর্ণ টায়ার এবং মাধ্যাকর্ষণ একটি নিম্ন কেন্দ্র।"
+      },
+      "super-hard-26": {
+        "summary": "কিট-স্ট্যান্ডার্ড রাবারের চেয়ে কঠিন, কোণার গতির জন্য কম গ্রিপ এবং লাফানোর পরে কম বাউন্স সহ।"
+      },
+      "low-friction-26": {
+        "summary": "এমনকি সুপার-হার্ড টায়ারের চেয়ে কম গ্রিপ। তামিয়া ভারসাম্য বজায় রাখার জন্য তাদের শুধুমাত্র সামনে, একপাশে বা পিছনের জন্য ফিট করার পরামর্শ দেন।"
+      },
+      "low-friction-31": {
+        "summary": "সর্বোচ্চ গতির সম্ভাবনার জন্য বড়-ব্যাসের টায়ার। এর কম-ঘর্ষণ যৌগ কোণে গতি বহন করতে সাহায্য করে।"
+      },
+      "low-friction-arched-31": {
+        "summary": "একটি সীমিত যোগাযোগ প্যাচ সহ বড় ব্যাসের খিলানযুক্ত টায়ার। কর্ণারিং এবং ল্যান্ডিং টিউন করতে সামনে বা পিছনে ব্যবহার করা যেতে পারে।"
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "ভারসাম্যপূর্ণ ক্লাব",
+        "hint": "মিশ্র কোর্স"
+      },
+      "technical": {
+        "name": "প্রযুক্তিগত",
+        "hint": "টুইস্টি এবং চড়াই"
+      },
+      "straights": {
+        "name": "লম্বা সোজা",
+        "hint": "Rev-নেতৃত্বাধীন"
+      },
+      "speed-run": {
+        "name": "সর্বোচ্চ গতির দৌড়",
+        "hint": "ওপেন-ক্লাস ডেমো"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "গিয়ার অনুপাত এবং গতি",
+        "subtitle": "ফিল্ড গাইড · গিয়ারিং",
+        "blurb": "কেন 3.5:1 চাকা 5:1 এর চেয়ে দ্রুত ঘোরে — এবং কেন সবচেয়ে ছোট অনুপাত সবসময় একটি ট্র্যাকের চারপাশে দ্রুততম উপায় নয়।"
+      },
+      "guide-motors": {
+        "title": "একটি মোটর নির্বাচন",
+        "subtitle": "ফিল্ড গাইড · মোটর",
+        "blurb": "টিউন বা ড্যাশ? একক খাদ বা PRO? আপনার চ্যাসিস এবং কোর্সের আকারের সাথে একটি মোটরকে কীভাবে মেলাবেন।"
+      },
+      "guide-tires": {
+        "title": "টায়ারের ব্যাস, যৌগ এবং গ্রিপ",
+        "subtitle": "ফিল্ড গাইড · টায়ার",
+        "blurb": "ছোট না বড়? নরম, শক্ত বা কম-ঘর্ষণ? কি টায়ারের ব্যাস পরিবর্তিত হয়, কি যৌগ পরিবর্তিত হয় এবং কি তাত্ত্বিক থাকে।"
+      },
+      "guide-math": {
+        "title": "গতির সূত্র, ধাপে ধাপে",
+        "subtitle": "ব্যাখ্যাকারী · গণিত",
+        "blurb": "মোটর RPM থেকে চাকা RPM পর্যন্ত কিমি/ঘন্টায় একটি একক সংখ্যা — ইউনিট বাতিলকরণ দেখানো হয়েছে।"
+      },
+      "guide-voltage": {
+        "title": "ভোল্টেজ, RPM রেঞ্জ এবং বর্তমান ড্র",
+        "subtitle": "ব্যাখ্যাকারী · শক্তি",
+        "blurb": "কেন একটি মোটর একটি RPM এর পরিবর্তে একটি পরিসীমা আছে, এবং কেন ব্যাটারি পছন্দ, বর্তমান ড্র এবং তাপ বিষয়."
+      },
+      "guide-pro": {
+        "title": "স্ট্যান্ডার্ড বনাম প্রো মোটর",
+        "subtitle": "ব্যাখ্যাকারী · সামঞ্জস্য",
+        "blurb": "PRO মোটরগুলি ডাবল-শ্যাফ্ট এবং শুধুমাত্র Mini 4WD PRO চ্যাসিসের সাথে ফিট করে। স্ট্যান্ডার্ড মোটর একক-শ্যাফ্ট এবং প্রপ শ্যাফ্ট ব্যবহার করে।"
+      },
+      "guide-rules": {
+        "title": "দৌড়ানোর আগে রেসের নিয়ম চেক করতে হবে",
+        "subtitle": "ব্যাখ্যাকারী · নিয়ম",
+        "blurb": "অফিসিয়াল তামিয়ার নিয়মগুলি মোটর, টায়ারের মাত্রা, চ্যাসিসের ধরন এবং ইভেন্ট-নির্দিষ্ট ক্লাসগুলিকে কভার করে। রেস করার আগে চেক করুন।"
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya · Mini 4WD সেটআপ গাইড",
+        "note": "গিয়ারিং, মোটর এবং টায়ার টিউনিং নীতি"
+      },
+      {
+        "label": "Tamiya · অফিসিয়াল Mini 4WD মোটর তুলনা গাইড",
+        "note": "RPM, টর্ক এবং বর্তমান রেঞ্জ; স্ট্যান্ডার্ড বনাম PRO"
+      },
+      {
+        "label": "Tamiya · অফিসিয়াল Mini 4WD রেস রেগুলেশন",
+        "note": "সংশোধিত ডিসেম্বর 2025 · মেশিন এবং মোটর নিয়ম"
+      },
+      {
+        "label": "Tamiya · গিয়ার অনুপাত ম্যাচিং তালিকা",
+        "note": "অফিসিয়াল গিয়ার অনুপাত এবং চ্যাসি সামঞ্জস্যের চার্ট"
+      }
+    ]
+  }
+}

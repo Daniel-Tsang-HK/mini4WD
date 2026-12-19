@@ -1,0 +1,543 @@
+{
+  "code": "ko",
+  "native": "한국어",
+  "meta": {
+    "title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
+    "description": "Tamiya Mini 4WD 모터, 기어비 및 타이어를 혼합한 다음 이론적인 속도와 휠 RPM을 즉시 확인하세요. 모터, 기어, 타이어 라이브러리를 검색하거나 튜닝 현장 가이드를 읽어보세요."
+  },
+  "static": {
+    "(mm)": "(mm)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". mph의 경우 km/h 답에 0.621371을 곱합니다.",
+    "2.4 V": "2.4V",
+    "2.7 V": "2.7V",
+    "20.4 – 25.4 km/h": "20.4~25.4km/h",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 모터 rpm ¼ 3.5 = 6,057 휠 rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h",
+    "22–35 mm": "22~35mm",
+    "3.0 V": "3.0V",
+    "3.5 : 1 gear": "3.5 : 1 기어",
+    "4WD": "4WD",
+    "8–26 mm": "8~26mm",
+    "A": "에이",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "3.5:1 기어는 모터가 3.5회전할 때마다 바퀴를 한 번씩 돌리므로 5:1보다 빠르게 바퀴를 회전시킵니다.",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "DC 모터의 속도는 전압에 따라 증가합니다. Tamiya는 권장 부하에서 각 모터에 대해 2.4~3.0V 범위를 게시합니다. 사전 설정된 모터의 경우 이 계산기는 게시된 2.4V와 3.0V RPM 수치 사이를 선형으로 보간합니다. 이는 작은 전압 창에 대한 간단한 근사치입니다. 맞춤형 모터는 3.0V 수치에 비례하여 크기가 조정됩니다.",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "랩타임 예측 도구가 아닌 비교 도구입니다. 타이어를 미끄러짐 없이 구르는 견고한 원으로 취급하고 권장 부하에서 모터에 게시된 RPM을 사용합니다. 실제 자동차는 마찰, 열, 배터리 처짐, 타이어 변형 및 트랙으로 인해 속도가 떨어집니다.",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "더 큰 외경은 한 바퀴 회전할 때 더 멀리 이동하므로, 다른 모든 조건이 동일하면 최고 속도가 올라가고 휠 RPM이 낮아집니다. 또한 모터에 더 많은 부하를 가합니다. 타이어가 작을수록 회전이 더 쉽게 이루어지기 때문에 타미야는 일부 고회전 모터에 작은 직경의 타이어를 권장합니다.",
+    "A note on figures.": "수치에 대한 참고 사항.",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "Tamiya Mini 4WD 튜닝을 위한 따뜻한 작은 워크숍입니다. 보증을 추구하는 것이 아니라 설정을 비교하기 위해 만들어졌습니다.",
+    "B": "비",
+    "Back to the tune bench": "다시 튜닝 벤치로 돌아가서",
+    "Before you": "당신 전에",
+    "Bigger tires?": "더 큰 타이어?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "벤치 뒤에 적재 가능한 Tamiya 부품을 찾아보세요. 언론",
+    "Build a setup.": "세팅을 짜고,",
+    "C": "C",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "표준 Mini 4WD 섀시에 PRO 모터를 사용할 수 있습니까?",
+    "Change language": "언어 변경",
+    "Choose your language": "언어를 선택하세요",
+    "Close language chooser": "언어 선택기 닫기",
+    "Compare the combination": "조합을 비교해보세요",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "공식 Tamiya 기어 차트를 통해 비율이 섀시 및 기어 세트에 맞는지 확인하세요.",
+    "Convert minutes & millimetres": "분과 밀리미터를 변환하세요",
+    "Copies the setup": "설정을 복사합니다.",
+    "Copy setup": "설정 복사",
+    "Dashed marker shows your voltage": "점선 마커는 전압을 보여줍니다.",
+    "Diameter sets the gearing. Compound sets the grip.": "직경은 기어링을 설정합니다. 컴파운드는 그립을 설정합니다.",
+    "Do bigger tires always make the car faster?": "타이어가 클수록 항상 자동차가 더 빨라지나요?",
+    "EN": "KO",
+    "Each turn covers a circumference": "각 회전은 원주를 포함합니다.",
+    "English": "영어",
+    "Every part.": "모든 부분.",
+    "Everything recalculates live.": "모든 것이 실시간으로 다시 계산됩니다.",
+    "Explore": "탐색",
+    "Field notes": "필드 노트",
+    "Footer navigation": "바닥글 탐색",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "26mm 타이어의 경우: 단단하고 미끄러지지 않는 타이어를 가정할 때 휠 회전당 이동 거리는 π × 26 ≒ 81.7mm입니다.",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "목록에 없는 모터의 경우. RPM은 2.4~3.0V의 전압에 비례하여 조정됩니다. 1,000~60,000rpm.",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "사전 설정된 모터의 경우 RPM은 Tamiya가 게시한 2.4V와 3.0V 수치 사이에 선형적으로 보간됩니다. 보수적인 추정을 위해서는 최저치를 사용하십시오.",
+    "Formula 01": "포뮬러 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "네 가지 선택. 하나의 실시간 판독. 빠른 조합으로 시작한 다음 단일 부품을 변경하고 무엇이 움직이는지 확인하세요. 모든 결과는 페이지 URL에 저장되므로 정확한 설정을 공유할 수 있습니다.",
+    "Fresh pair of alkalines": "신선한 알칼리성 쌍",
+    "Fresh supply, ideal drivetrain": "신선한 공급, 이상적인 구동계",
+    "Gear Ratio Matching List ↗": "기어비 매칭 목록 ↗",
+    "Gear ratio": "기어비",
+    "Gear ratio tiles": "기어비 타일",
+    "Gear ratios": "기어비",
+    "Gearing": "기어링",
+    "Good questions": "좋은 질문",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3.5 : 1 · 26mm 타이어 · 3.0V",
+    "Ideal top speed · no-slip rolling · constant supply": "이상적인 최고 속도 · 미끄럼 방지 롤링 · 지속적인 공급",
+    "Is the speed shown a real-world prediction?": "표시된 속도는 실제 예측인가요?",
+    "Language": "언어",
+    "Legacy & early chassis": "레거시 및 초기 섀시",
+    "Live from your bench": "벤치에서 라이브",
+    "Match the motor to the chassis first. Then match it to the course.": "먼저 모터를 섀시에 일치시킵니다. 그럼 코스에 맞춰보세요.",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "측정된 또는 공칭 외경. 공식 타미야 레이스에서는 22~35mm를 허용합니다.",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab은 독립적인 팬 제작 프로젝트이며 Tamiya와 제휴하거나 승인하지 않습니다. 제품 이름과 상표는 해당 소유자의 자산입니다. 수치는 아래의 공식 Tamiya 자료를 바탕으로 2026년 12월에 편집되었습니다. 사양 및 레이스 규칙은 변경될 수 있습니다.",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab은 라벨, 가이드, 모터 카드 및 결과를 함께 전환합니다. 우리는 이 장치에서 귀하의 선택을 기억합니다.",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Mini 4WD 연구소 · 독립 팬 프로젝트. Tamiya 및 Mini 4WD는 Tamiya Inc.의 상표입니다.",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
+    "Mini 4WD Setup Guide ↗": "Mini 4WD 설정 가이드 ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Mini 4WD 모터에는 하나의 샤프트가 있고 프롭 샤프트를 통해 구동됩니다.",
+    "Mobile navigation": "모바일 내비게이션",
+    "Motor": "모터",
+    "Motor RPM": "모터 RPM",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "모터 RPM, 토크 및 전류 범위는 Tamiya의 공식 Mini 4WD 모터 비교 가이드(2.4~3.0V, 권장 부하)에서 가져왔습니다. 타이어 직경은 Tamiya 공식 제품 페이지의 제품명에서 따왔습니다. 일부 제품에는 본체 또는 섀시 수정이 필요할 수 있습니다. 호환성은 섀시에 따라 다릅니다. 항상 최신 공식 페이지와 이벤트 규칙을 확인하세요.",
+    "Motor selector": "모터 선택기",
+    "Motor speed": "모터 속도",
+    "Motor turns become wheel turns": "모터 회전이 바퀴 회전이 됩니다.",
+    "Motor turns per wheel turn": "바퀴 회전당 모터 회전",
+    "Motors": "모터",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "마법 상수도 없고 숨겨진 퍼지 요소도 없습니다. 모터의 회전을 도로로 가져가는 세 가지 물리적 아이디어, 즉 기어 감속, 회전 원주 및 단위 변환이 적용됩니다.",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "아직 선호사항이 없나요? 우리는 귀하의 브라우저 언어를 자동으로 따르고 영어를 대체 언어로 사용합니다.",
+    "No-slip, rigid tire": "미끄럼 방지, 견고한 타이어",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "아니요. 이는 정상 상태의 미끄러짐 없는 롤링 추정치입니다. 이는 모터의 공표된 RPM에 기어링 및 타이어 둘레를 곱합니다. 또한 실제 자동차는 구동계 마찰, 베어링 끌림, 타이어 미끄러짐 및 변형, 부하에 따른 전압 변화, 모터 열 및 트랙 조건으로 인해 속도를 잃습니다. 랩타임 보장이 아닌 동일한 조건으로 설정을 비교하는 데 사용합니다.",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "아니요. Mini 4WD PRO 모터는 MS, MA, ME 섀시용으로 제작된 이중 샤프트 모터로 앞바퀴와 뒷바퀴를 직접 구동합니다. 표준 Mini 4WD 모터는 단일 샤프트이며 프로펠러 샤프트를 통해 구동됩니다. Tamiya의 제품 페이지에는 두 모터 제품군이 상호 교환 가능하지 않다고 명시되어 있습니다. 각 모터 옆에 있는 레이아웃 배지를 사용하여 확인하세요.",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "반드시 그런 것은 아닙니다. 동일한 모터 RPM 및 기어비에서 직경이 클수록 한 바퀴 회전이 더 많은 지면을 덮기 때문에 계산된 속도가 더 높아집니다. 실제 주행에서는 타이어가 클수록 모터에 더 많은 부하가 걸리고 무게 중심이 높아지며 가속도가 변경됩니다. 모터가 끌어당길 수 있는 긴 직선 주행에서는 도움이 될 수 있습니다. 기술 과정에서 상처를 입을 수 있습니다. Tamiya의 설정 가이드는 간단하게 설명합니다. 직경이 작을수록 가속에 유리하고 직경이 클수록 최고 속도가 향상됩니다.",
+    "Official Tamiya pages": "타미야 공식 페이지",
+    "Official range: 2.4–3.0 V": "공식 범위: 2.4~3.0V",
+    "One balance.": "하나의 균형.",
+    "One click away.": "한 번의 클릭으로 가능합니다.",
+    "Open navigation menu": "탐색 메뉴 열기",
+    "Open the tune bench": "곡대를 열어라",
+    "Outer diameter sets the rollout": "외부 직경은 롤아웃을 설정합니다.",
+    "PRO": "프로",
+    "Parts cabinet": "부품 캐비닛",
+    "Parts cabinet categories": "부품 캐비닛 카테고리",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "흰색 배경에 실제 검정색, 파란색, 노란색 Tamiya Mini 4WD Big Bang Ghost GPA의 사진.",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "모터, 기어비, 타이어 세트를 선택하세요. Mini 4WD Lab은 이 조합을 명확하고 이론적인 최고 속도와 휠 RPM으로 변환한 다음 수치가 어떻게 구성되었는지 정확하게 보여줍니다.",
+    "Primary navigation": "기본 탐색",
+    "REAL PHOTO": "실사 사진",
+    "Race Regulations ↗": "경주 규정 ↗",
+    "Race rules": "레이스 규칙",
+    "Rated RPM at 3.0 V": "3.0V에서 정격 RPM",
+    "Ratio sweep": "비율 스윕",
+    "Read the field notes": "필드 노트 읽기",
+    "Read with": "함께 읽기",
+    "Real machine": "실제 미니카",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "실제 고무는 하중이 가해지면 변형되고 속도가 빨라지면 약간 자라며 발사 시 미끄러질 수 있습니다. 우리는 명시된 공칭 외경을 완벽한 원으로 사용하고 타이어 성장을 무시합니다.",
+    "Reset to default setup": "기본 설정으로 재설정",
+    "Rev the Mini 4WD — play the speed animation": "Mini 4WD 개정 — 속도 애니메이션 재생",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "규칙은 이벤트와 클래스에 따라 다릅니다. 타미야의 영어 규정(2025년 12월 개정)은 키트에 포함된 일반 모터와 나열된 튜닝 및 대시 모터를 허용하며, PRO 기계는 키트 표준 또는 PRO 모터로 제한됩니다. 타이어는 직경이 22~35mm, 폭이 8~26mm여야 합니다. 공식 모터 가이드에서는 Ultra-Dash와 Plasma-Dash가 일본 공식 레이스가 아닌 것으로 표시했습니다. 항상 이벤트의 현재 규칙을 확인하세요. 이 페이지는 규칙서가 아닌 튜닝 보조 자료입니다.",
+    "Same motor, tire & voltage. Change only the gearing.": "동일한 모터, 타이어 및 전압. 기어링만 변경하십시오.",
+    "Search motors, gears, tires and field notes": "모터, 기어, 타이어 및 현장 메모 검색",
+    "Search motors, gears, tires, notes…": "모터, 기어, 타이어, 메모 등을 검색하세요.",
+    "Search parts & notes": "부품 및 메모 검색",
+    "Search parts and notes": "부품 및 메모 검색",
+    "Search results": "검색결과",
+    "Search the whole workshop": "전체 워크숍 검색",
+    "See all sources": "모든 소스 보기",
+    "See the full method": "전체 방법 보기",
+    "Serious": "본격적인",
+    "Setup copied": "설정이 복사되었습니다.",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "벤치의 숫자가 트랙에서 어떤 의미를 갖는지 결정하는 질문에 대한 짧은 답변입니다.",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "짧은 기어가 당겨집니다. 모터가 당길 수 있으면 높은 기어가 날아갑니다.",
+    "Single or double shaft": "단일 또는 이중 샤프트",
+    "Single-shaft and double-shaft motors, grouped by family.": "제품군별로 그룹화된 단일 샤프트 및 이중 샤프트 모터.",
+    "Skip to content": "콘텐츠로 건너뛰기",
+    "Small car. Serious physics.": "소형차. 심각한 물리학.",
+    "Sources & data notes": "소스 및 데이터 참고 사항",
+    "Speed range across 2.4 to 3.0 volts": "2.4~3.0V의 속도 범위",
+    "Speed unit": "속도 단위",
+    "Standard": "표준",
+    "Standing on Tamiya's": "타미야 위에 서서",
+    "Starting setups": "설정 시작",
+    "Steady state, not acceleration": "가속이 아닌 정상 상태",
+    "Supply voltage": "공급 전압",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "모터 선택기를 \"맞춤형 모터\"로 전환하고 RPM을 3.0V로 입력하거나 22~35mm 타이어에 대해 \"맞춤형 직경\"을 선택합니다. 여기에는 키트 표준 모터, 구형 모터 및 측정된 타이어 크기가 포함됩니다. 맞춤형 모터의 경우 계산기는 RPM이 전압에 비례한다고 가정합니다. 사전 설정된 모터의 경우 Tamiya가 게시한 끝점을 사용합니다. 맞춤형 모터가 섀시에 물리적으로 맞는지 확인하십시오.",
+    "Tamiya Mini 4WD setup calculator": "타미야 Mini 4WD 설정 계산기",
+    "Tamiya Mini 4WD · tuning field guide": "타미야 Mini 4WD · 튜닝 현장 가이드",
+    "Tamiya Mini 4WD ↗": "타미야 Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Tamiya의 공식 Hyper-Dash 3 범위는 2.4~3.0V(권장 부하)에서 17,200~21,200rpm입니다. 이 예에서는 3.0V 쪽을 사용합니다.",
+    "Tap to rev": "탭해서 회전",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "계산기는 숫자를 알려줍니다. 이 메모는 계산할 가치가 있는 설정을 선택하는 데 도움이 되며, 숫자가 랩에 대해 알 수 없는 것을 상기시켜 줍니다.",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "캐치는 코스입니다. 높은 기어링을 갖춘 높은 RPM 모터는 트랙이 모퉁이를 돌고 높이가 변하는 경우 최고 속도에 도달하지 못할 수 있습니다. 토크 비율은 회전에서 벗어나거나 경사면을 더 빨리 올라갈 수 있습니다. 가장 빠른 이론적 조합은 자동으로 전체 랩에서 가장 빠른 자동차가 아닙니다.",
+    "The math": "수학",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "모터는 부하가 걸린 상태에서 정격 전압을 가지며 모든 기어, 샤프트, 베어링 및 롤러는 무손실로 간주됩니다. 배터리 처짐, 열, 그리스 끌림 및 트랙 마찰은 모두 실제 속도를 감소시킵니다.",
+    "The motor or tire isn't listed. What can I do?": "모터 또는 타이어가 목록에 없습니다. 어떻게 해야 하나요?",
+    "The parts cabinet": "부품 캐비닛",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "결과는 아무것도 미끄러지지 않을 경우 해당 휠 RPM이 자동차를 운반하는 속도입니다. 모터가 해당 RPM에 얼마나 빨리 도달하는지 또는 경사면에 얼마나 많은 토크가 남아 있는지에 대해서는 아무 것도 알려주지 않습니다.",
+    "The tidy combined constant is": "깔끔한 결합 상수는 다음과 같습니다.",
+    "The tune bench": "곡 벤치",
+    "The whole calculation,": "전체적인 계산은,",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "그 다음에는 그립이 있습니다. Tamiya의 설정 가이드에서는 부드러운 타이어가 안정적이고 느린 코너에서 더 많은 접지력을 제공한다고 설명합니다. 더 단단하고 접지력이 낮은 타이어는 실제로 롤러 가이드 Mini 4WD에서 더 많은 코너 속도를 전달할 수 있습니다. 아치형 타이어는 접촉 패치를 줄입니다. 공식 타미야 규정에는 타이어가 필요합니다",
+    "Theoretical output": "이론적인 출력",
+    "Theoretical speed": "이론 속도",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "모든 기어비에 대한 이론적인 속도입니다. 이에 맞는 것을 선택하세요.",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "시간당 킬로미터 단위의 이론적 속도는 모터 RPM을 기어비로 나누고 파이를 곱한 다음 밀리미터 단위의 타이어 직경을 곱하고 0.00006을 곱한 값과 같습니다.",
+    "Three parts.": "세 부분.",
+    "Tiny car.": "작은 차.",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "팁: \"매우 하드\", \"PRO\", \"3.5\", \"스펀지\" 또는 \"규칙\"을 시도해 보세요.",
+    "Tire diameter": "타이어 직경",
+    "Tire outer diameter": "타이어 외경",
+    "Tire set": "타이어 세트",
+    "Tire tiles": "타이어 타일",
+    "Tires": "타이어",
+    "Try a setup": "설정해 보세요",
+    "Tune bench": "튜닝 벤치",
+    "Use": "사용",
+    "Voltage window": "전압 창",
+    "Watch it spin.": "회전을 보세요.",
+    "What is on the bench": "벤치에 무엇이 있습니까?",
+    "Wheel RPM": "휠 RPM",
+    "Wheel speed": "휠 속도",
+    "Which motors and tires are allowed in official races?": "공식 레이스에는 어떤 모터와 타이어가 허용되나요?",
+    "Why does the motor RPM change with voltage?": "모터 RPM이 전압에 따라 변하는 이유는 무엇입니까?",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "각 제품군 내에서 Tamiya의 자체 성능 차트는 토크 조정 모터는 토크를 지향하고, Rev-Tuned 모터는 속도를 지향하며, 원자 조정 모델은 이 둘의 균형을 유지합니다. Dash 시리즈 모터는 숫자를 더 높이고 일반적으로 더 많은 전류를 요구하며 잘 분류된 자동차에 보상을 제공합니다. 전류 소모량과 예선을 확인하고 공식 경주 규칙에 따라 허용되는 모터가 제한될 수 있다는 점을 기억하십시오.",
+    "Workshop language": "워크샵 언어",
+    "and": "그리고",
+    "and search by part, item number or characteristic.": "부품, 품목 번호 또는 특성별로 검색할 수 있습니다.",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "다섯 개를 요구합니다. 이는 주어진 모터 출력에 대해 휠에서 5:1을 더 강하게 만들고, 3.5:1은 더 높은 휠 속도를 위해 해당 토크를 교환합니다. Tamiya의 가이드는 다음과 같이 간단하게 설명합니다. 5:1은 더 나은 가속을 제공하고, 3.5:1은 더 빠른 속도를 제공합니다.",
+    "at 3.0 V · at recommended load": "3.0V · 권장 부하에서",
+    "gear asks the motor for 3.5 turns per wheel turn;": "기어는 모터에 휠 회전당 3.5회전을 요청합니다.",
+    "gear ratios": "기어비",
+    "in diameter and": "직경과",
+    "its share link.": "공유 링크.",
+    "km/h": "km/h",
+    "mm": "mm",
+    "motors": "모터",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "모터에는 두 개의 샤프트가 있으며 MS, MA 및 ME 섀시에만 맞습니다. 그것들은 서로 바꿔 사용할 수 없습니다. 위의 선택기에는 모든 모터에 라벨이 붙어 있으므로 장착하기 전에 확인할 수 있습니다.",
+    "mph": "시속",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "아무 카드에나 맞추고 계산기로 돌아갑니다. 더 빠른 경로를 원하시면",
+    "on one line.": "한 줄에.",
+    "physics": "물리학",
+    "published numbers.": "공개된 숫자.",
+    "rpm": "rpm",
+    "tire sets": "타이어 세트",
+    "to close": "닫다",
+    "to load or open": "로드하거나 열려면",
+    "to navigate": "탐색하다",
+    "twist the key.": "열쇠를 비틀어 보세요.",
+    "volts": "볼트",
+    "wide, so check both the size and your event's class before a race.": "넓으므로 경주 전에 크기와 이벤트 클래스를 모두 확인하십시오.",
+    "works in km/h when diameter is in mm": "직경이 mm일 때 km/h 단위로 작동합니다.",
+    "π × Tire Ø": "π × 타이어 Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
+    "meta.description": "Tamiya Mini 4WD 모터, 기어비 및 타이어를 혼합한 다음 이론적인 속도와 휠 RPM을 즉시 확인하세요. 모터, 기어, 타이어 라이브러리를 검색하거나 튜닝 현장 가이드를 읽어보세요.",
+    "language.change": "언어 변경",
+    "language.changed": "언어가 {0}(으)로 변경되었습니다.",
+    "menu.open": "탐색 메뉴 열기",
+    "menu.close": "탐색 메뉴 닫기",
+    "group.standard": "표준 · 편축",
+    "group.pro": "PRO · 더블 샤프트 (MS / MA / ME 전용)",
+    "option.motor": "{0} · {1}–{2}rpm",
+    "option.customMotor": "맞춤형 모터 · RPM을 입력하세요",
+    "custom.motor": "맞춤형 모터",
+    "custom.diameter": "맞춤형 직경",
+    "custom.tireLower": "맞춤형 타이어",
+    "custom.tire": "맞춤형 타이어",
+    "custom.freeDiameter": "맞춤",
+    "custom.freeTitle": "자신의 외경",
+    "custom.freeRange": "22–35 mm · 규칙 범위",
+    "badge.standardChassis": "표준 섀시",
+    "badge.proChassisOnly": "PRO 섀시만 해당",
+    "badge.standardSingle": "표준 · 편축",
+    "badge.proDouble": "PRO · 더블 샤프트",
+    "title.standardSingle": "표준·단축",
+    "title.proDouble": "PRO · 더블 샤프트",
+    "badge.tunedSeries": "튜닝 시리즈",
+    "badge.dashSeries": "대시 시리즈",
+    "badge.tuned": "조정됨",
+    "badge.dash": "대시",
+    "badge.openClass": "공개수업",
+    "badge.modernRatio": "현대 비율",
+    "badge.legacyRatio": "레거시 · 초기 섀시",
+    "badge.smallDiameter": "작은 직경",
+    "badge.largeDiameter": "큰 직경",
+    "label.rpmAtLoad": "부하시 RPM",
+    "label.torque": "토크",
+    "label.currentDraw": "현재 추첨",
+    "label.torqueAtLoad": "부하시 토크",
+    "value.item": "항목 {0}",
+    "value.itemArrow": "항목 {0} ↗",
+    "motor.proDetailed": "이중 샤프트 PRO 모터: 표준 단일 샤프트 섀시가 아닌 MS, MA 및 ME 섀시에만 적합합니다.",
+    "note.raceRestricted": "일본의 공식 타미야 레이스에는 사용되지 않습니다. 경주하기 전에 이벤트 규칙을 확인하세요.",
+    "warning.pro": "PRO 모터: 이중 샤프트 디자인은 Mini 4WD PRO(MS, MA, ME) 섀시에만 적합합니다. 표준 단일 샤프트 섀시에는 장착하지 마십시오.",
+    "tire.briefCustom": "외부 직경은 {0}mm입니다. Tamiya의 공식 레이스 규칙은 22-35mm를 허용합니다. 이벤트의 클래스와 너비 규칙도 다시 확인하세요.",
+    "tire.briefNominal": "공식 공칭 외경: {0} mm.",
+    "toast.customMotor": "맞춤형 모터 로드 - RPM을 3.0V로 입력",
+    "toast.motorLoaded": "{0}이(가) 벤치에 로드되었습니다.",
+    "toast.gearLoaded": "{0} 기어비 로드됨",
+    "toast.customTire": "맞춤형 타이어 장착 - 외경 입력",
+    "toast.tireLoaded": "{0} · {1}mm 로드됨",
+    "toast.quickApplied": "{0} 설정이 적용되었습니다.",
+    "toast.reset": "기본 설정이 복원되었습니다.",
+    "toast.copied": "설정 복사됨 - 공유 링크 포함",
+    "toast.copyFailed": "복사 실패 - 페이지에서 설정 텍스트를 선택하세요",
+    "announce.customMotor": "맞춤형 모터가 선택되었습니다. 정격 RPM을 3.0V로 입력합니다.",
+    "announce.motorSelected": "{0}을(를) 선택했습니다. {1}",
+    "announce.proChassis": "PRO 섀시 전용.",
+    "announce.standardChassis": "표준 섀시.",
+    "announce.opening": "{0} 개회",
+    "announce.loaded": "{0} 로드됨",
+    "error.customRpmRequired": "1,000~60,000rpm 사이의 숫자를 입력하세요.",
+    "error.customRpmRange": "정격 RPM을 1,000~60,000 사이로 유지하세요.",
+    "error.customDiameterRequired": "타이어 직경을 22~35mm로 입력하세요.",
+    "error.customDiameterRange": "외부 직경을 22~35mm로 유지합니다.",
+    "voltage.top": "정격 범위의 최상위",
+    "voltage.midHigh": "중-고 정격 전압",
+    "voltage.midLow": "중저 정격 전압",
+    "voltage.low": "정격 범위의 하한",
+    "unit.spoken.kmh": "시간당 킬로미터",
+    "unit.spoken.mph": "시간당 마일",
+    "result.subline": "{0} · {1} · {2} mm 타이어 · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "전압 창: {0} ~ {1} {2}. 현재 추정치: {4}볼트에서 {3} {2}.",
+    "result.ratioAria": "{0} 기어비 — {1} {2}. 이 비율을 선택하세요.",
+    "result.ratioAriaSelected": "{0} 기어비 — {1} {2}. 현재 선택되어 있습니다.",
+    "result.announce": "{0} {1} {2}볼트에서의 이론 속도입니다. {3} 휠 rpm.",
+    "hero.note": "{0} V에서 · 권장 부하",
+    "hero.gearLabel": "{0} 기어",
+    "worked.line": "{0} 모터 rpm ¼ {1} = {2} 휠 rpm · {2} × π × {3} mm × 0.00006 = {4} km/h",
+    "worked.lineWithMph": "{0} 모터 rpm ¼ {1} = {2} 휠 rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
+    "worked.noteTop": "Tamiya의 공식 {0} 범위는 2.4~3.0V(권장 부하)에서 {1}~{2}rpm입니다. 이는 공개된 범위의 3.0V 끝입니다.",
+    "worked.noteBottom": "Tamiya의 공식 {0} 범위는 2.4~3.0V(권장 부하)에서 {1}~{2}rpm입니다. 이것은 보수적인 2.4V 쪽입니다.",
+    "worked.noteInterpolated": "{0} V에서 계산기는 Tamiya의 공식 {2} 엔드포인트(2.4V에서 {3}rpm 및 3.0V에서 {4}rpm) 사이에 {1}rpm을 보간합니다.",
+    "worked.noteCustom": "맞춤형 모터: 3.0V 정격의 {0}rpm, 전압에 비례하여 조정됩니다. {1}V에서 추정치는 {2}rpm입니다.",
+    "copy.header": "Mini 4WD 연구실 — 이론적 설정",
+    "copy.motor": "모터: {0}",
+    "copy.motorPreset": "{0} (타미야 {1}; {2})",
+    "copy.motorCustom": "맞춤형 모터 · 3.0V에서 {0}rpm",
+    "copy.gear": "기어비: {0}",
+    "copy.tires": "타이어: {0}",
+    "copy.tirePreset": "{0} mm {1} (타미야 {2})",
+    "copy.tireCustom": "맞춤 직경 · {0}mm",
+    "copy.supply": "공급: {0}V",
+    "copy.speed": "이론적인 속도: {0} {1}",
+    "copy.wheelExtra": "· {0} 휠 rpm",
+    "copy.mphExtra": "({0}km/h)",
+    "copy.formula": "공식: 모터 rpm ¼ 기어비 × π × 타이어 직경(mm) × 0.00006",
+    "library.hints.motors": "제품군별로 그룹화된 단일 샤프트 및 이중 샤프트 모터.",
+    "library.hints.gears": "타미야 공식 매칭 목록의 8개 비율. 피팅은 섀시와 기어 세트에 따라 다릅니다.",
+    "library.hints.tires": "공식 외경으로 식별되는 5개의 Tamiya 타이어 세트. 사용자 정의를 위해 직접 측정하십시오.",
+    "library.useMotor": "이 모터를 사용하세요",
+    "library.useRatio": "이 비율을 사용하세요",
+    "library.useTires": "이 타이어를 사용하세요",
+    "library.checkChassis": "섀시 적합성을 확인하세요.",
+    "library.ariaUseMotor": "곡대에서 {0} 사용",
+    "library.ariaUseRatio": "튜닝 벤치에서 {0} 기어비 사용",
+    "library.ariaUseTire": "튜닝 벤치에서 {0}밀리미터 {1}를 사용하세요.",
+    "library.ariaItem": "Tamiya.com의 항목 {0}",
+    "library.gearPairFallback": "공식 차트에서 기어 페어링 확인",
+    "library.rpmRated": "rpm · 정격 범위",
+    "library.outerDia": "mm 외경",
+    "library.legacySubtitle": "레거시 비율 · 기어 페어링 확인",
+    "search.countZero": "“{0}”에 대한 결과 0개",
+    "search.countOne": "“{0}”에 대한 결과 1개",
+    "search.countMany": "“{1}”에 대한 {0}개의 결과",
+    "search.emptyCount": "{0} 모터 · {1} 비율 · {2} 타이어 · 현장 가이드",
+    "search.emptyTitle": "오늘은 무슨 튜닝을 하시나요?",
+    "search.emptyCopy": "모터, 기어비, 타이어 또는 튜닝 주제를 검색하세요. 모든 부품을 벤치에 바로 로드할 수 있습니다.",
+    "search.noResultsTitle": "“{0}”과(와) 일치하는 항목이 없습니다.",
+    "search.noResultsCopy": "더 짧은 기간, 항목 번호 또는 워크숍에서 가장 좋아하는 항목 중 하나를 사용해 보세요.",
+    "search.suggestionsAria": "추천 검색어",
+    "search.suggestion.hyper": "하이퍼대시 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "슈퍼 하드",
+    "search.suggestion.pro": "PRO 모터",
+    "search.suggestion.rules": "레이스 규칙",
+    "search.suggestion.motor": "모터",
+    "search.suggestion.gear": "기어",
+    "search.suggestion.tire": "타이어",
+    "search.suggestion.formula": "공식",
+    "search.suggestion.custom": "관습",
+    "search.group.motor": "모터",
+    "search.group.gear": "기어비",
+    "search.group.tire": "타이어 세트",
+    "search.group.guide": "필드 노트 및 설명",
+    "search.meta.loadMotor": "모터 부하",
+    "search.meta.loadRatio": "부하율",
+    "search.meta.loadTire": "타이어 로드",
+    "search.meta.openGuide": "가이드 열기",
+    "search.meta.read": "읽기",
+    "search.meta.modern": "현대",
+    "search.meta.legacy": "레거시",
+    "search.title.gear": "{0} 기어비",
+    "search.title.tire": "{0}밀리미터 {1}",
+    "search.guideCustom.title": "목록에 없는 모터나 타이어를 사용하는 경우",
+    "search.guideCustom.subtitle": "벤치 팁 · 맞춤 값",
+    "search.subtitle.motor": "{0} · {1}–{2}rpm · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "타미야 공식 출처 ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "구불구불한 코스, 경사면 및 많은 회전을 위한 토크 주도 전달."
+      },
+      "atomic-tuned-2": {
+        "summary": "혼합 코스와 튜닝 초보자를 위한 균형 잡힌 튜닝 모터입니다."
+      },
+      "rev-tuned-2": {
+        "summary": "긴 직선의 빠른 코스를 위해 회전 속도에 맞춰 조정된 모터입니다. 타미야가 추천하는 소구경 타이어."
+      },
+      "light-dash": {
+        "summary": "효율적인 전류 소모를 갖춘 Atomic-Tuned와 Hyper-Dash 3 사이의 중간 지점입니다."
+      },
+      "hyper-dash-3": {
+        "summary": "타미야가 말하는 고성능 만능 자전거는 다양한 코스에서 활약합니다."
+      },
+      "power-dash": {
+        "summary": "경사가 많은 코스 구간과 테크니컬 서킷을 위한 높은 토크."
+      },
+      "sprint-dash": {
+        "summary": "긴 직선 주행과 최고의 속도를 위해 제작된 고회전 모터입니다. 타미야가 추천하는 소구경 타이어."
+      },
+      "ultra-dash": {
+        "summary": "숙련된 튜너와 타임어택을 위한 전면적인 초고속 모터입니다. 높은 전류 소모."
+      },
+      "plasma-dash": {
+        "summary": "방열판 엔드 벨을 사용하여 높은 회전수와 강력한 토크를 제공합니다. Tamiya는 고급 레이서를 위해 이를 표시합니다."
+      },
+      "torque-tuned-2-pro": {
+        "summary": "회전 및 경사가 있는 기술 코스의 PRO 섀시용 이중 샤프트 토크 모터."
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "PRO 섀시의 혼합 코스를 위한 속도와 토크의 이중 샤프트 균형."
+      },
+      "rev-tuned-2-pro": {
+        "summary": "직선이 많은 고속 PRO 코스를 위한 이중 샤프트 회전 모터. 타미야가 추천하는 소구경 타이어."
+      },
+      "light-dash-pro": {
+        "summary": "Torque-Tuned 2 PRO와 Hyper-Dash PRO 사이의 중간점; 알카라인 배터리를 최대한 활용합니다."
+      },
+      "hyper-dash-pro": {
+        "summary": "다양한 코스의 고급 설정을 위한 균형 잡힌 고성능 PRO 모터입니다."
+      },
+      "mach-dash-pro": {
+        "summary": "빠른 코스를 위한 고회전, 고성능 PRO 모터. 고급 설정 지식이 필요합니다. 타미야가 추천하는 소구경 타이어."
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "빠른 만능",
+        "summary": "모터가 당길 여지가 여전히 남아 있는 속도를 향한 균형 잡힌 단계입니다.",
+        "gears": "카운터 G14 · 스퍼 G11"
+      },
+      "5": {
+        "tag": "가속",
+        "summary": "휠 회전당 더 많은 모터 회전: 주어진 모터 출력에서 휠 토크는 더 높지만 최고 속도는 더 낮습니다.",
+        "gears": "카운터 G10 · 스퍼 G6"
+      },
+      "3.5": {
+        "tag": "최고 속도",
+        "summary": "최신 세트에서 가장 빠른 휠 속도: 휠이 회전할 때마다 모터 회전 수가 줄어듭니다.",
+        "gears": "카운터 G17 · 스퍼 G18"
+      },
+      "3.7": {
+        "tag": "속도",
+        "summary": "4:1보다 기어링이 약간 더 높으며 최고 속도를 향한 작은 단계입니다.",
+        "gears": "카운터 G24 · 스퍼 G18"
+      },
+      "4.2": {
+        "tag": "균형 잡힌",
+        "summary": "공통 스톡 출발점이자 혼합 코스 레이아웃에 유용한 중간 장비입니다.",
+        "gears": "카운터 G9 · 스퍼 G11"
+      },
+      "6.4": {
+        "tag": "레거시 토크",
+        "summary": "초기 섀시 비율. 휠 속도를 낮추고 모터 토크를 더욱 강력하게 증폭시킵니다."
+      },
+      "8.75": {
+        "tag": "레거시 토크",
+        "summary": "저속, 토크가 높은 설정을 위한 매우 짧은 초기 섀시 비율입니다."
+      },
+      "11.2": {
+        "tag": "레거시 토크",
+        "summary": "공식 매칭 차트에서 가장 짧은 비율입니다. 토크 증가는 가장 높고 휠 속도는 가장 낮습니다."
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "날카로운 스풀업과 낮은 무게 중심을 위한 소구경, 저마찰 내로우 타이어입니다."
+      },
+      "super-hard-26": {
+        "summary": "키트 표준 고무보다 단단하며 코너 속도를 위한 그립력이 낮고 점프 후 바운스가 적습니다."
+      },
+      "low-friction-26": {
+        "summary": "초경질 타이어보다 그립력이 떨어집니다. Tamiya는 균형을 조정하기 위해 전면 전용, 한쪽 또는 후면 전용으로 장착할 것을 제안합니다."
+      },
+      "low-friction-31": {
+        "summary": "최대 속도 잠재력을 위한 대구경 타이어. 마찰이 적은 컴파운드는 코너를 통과하는 데 도움이 됩니다."
+      },
+      "low-friction-arched-31": {
+        "summary": "접촉 패치가 제한된 대구경 아치형 타이어. 코너링 및 착륙을 조정하기 위해 전면 또는 후면을 사용할 수 있습니다."
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "밸런스드 클럽",
+        "hint": "혼합 코스"
+      },
+      "technical": {
+        "name": "기술",
+        "hint": "구불구불하고 오르막길"
+      },
+      "straights": {
+        "name": "긴 직선",
+        "hint": "Rev 주도"
+      },
+      "speed-run": {
+        "name": "최고 속도 실행",
+        "hint": "오픈클래스 데모"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "기어비 및 속도",
+        "subtitle": "현장 가이드 · 기어링",
+        "blurb": "3.5:1이 5:1보다 바퀴를 더 빠르게 회전시키는 이유와 가장 짧은 비율이 항상 트랙을 도는 가장 빠른 방법은 아닌 이유도 있습니다."
+      },
+      "guide-motors": {
+        "title": "모터 선택",
+        "subtitle": "현장 가이드 · 모터",
+        "blurb": "튜닝 또는 대시? 단일 샤프트 또는 PRO? 섀시와 코스의 모양에 모터를 맞추는 방법."
+      },
+      "guide-tires": {
+        "title": "타이어 직경, 컴파운드 및 그립",
+        "subtitle": "현장 가이드 · 타이어",
+        "blurb": "작은가, 큰가? 부드러움, 단단함, 저마찰? 어떤 타이어 직경이 변하고, 어떤 화합물이 변하며, 무엇이 이론적으로 유지되는지."
+      },
+      "guide-math": {
+        "title": "단계별 속도 공식",
+        "subtitle": "설명자 · 수학",
+        "blurb": "모터 RPM에서 휠 RPM, km/h 단위의 단일 숫자까지 — 단위 취소가 표시됩니다."
+      },
+      "guide-voltage": {
+        "title": "전압, RPM 범위 및 전류 소모",
+        "subtitle": "설명자 · 힘",
+        "blurb": "모터에 1RPM 대신 범위가 있는 이유와 배터리 선택, 전류 소비 및 열이 중요한 이유."
+      },
+      "guide-pro": {
+        "title": "표준 대 PRO 모터",
+        "subtitle": "설명 · 호환성",
+        "blurb": "PRO 모터는 이중 샤프트이며 Mini 4WD PRO 섀시에만 맞습니다. 표준 모터는 단일 샤프트이며 프로펠러 샤프트를 사용합니다."
+      },
+      "guide-rules": {
+        "title": "달리기 전 확인해야 할 레이스 규칙",
+        "subtitle": "설명 · 규칙",
+        "blurb": "공식 Tamiya 규칙에는 모터, 타이어 치수, 섀시 유형 및 이벤트별 클래스가 포함됩니다. 경주하기 전에 확인하십시오."
+      }
+    },
+    "sources": [
+      {
+        "label": "타미야 · Mini 4WD 설정 가이드",
+        "note": "기어링, 모터 및 타이어 튜닝 원리"
+      },
+      {
+        "label": "타미야 · 공식 Mini 4WD 모터 비교 가이드",
+        "note": "RPM, 토크 및 전류 범위; 표준 대 PRO"
+      },
+      {
+        "label": "타미야 · 공식 Mini 4WD 레이스 규정",
+        "note": "2025년 12월 개정 · 기계 및 모터 규칙"
+      },
+      {
+        "label": "타미야 · 기어비 매칭 목록",
+        "note": "공식 기어비 및 섀시 호환성 차트"
+      }
+    ]
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "code": "vi",
+  "native": "Tiếng Việt",
+  "meta": {
+    "title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
+    "description": "Kết hợp động cơ Tamiya Mini 4WD, tỷ số truyền và lốp, sau đó xem tốc độ lý thuyết và RPM của bánh xe ngay lập tức. Tìm kiếm thư viện động cơ, bánh răng và lốp xe hoặc đọc hướng dẫn trường điều chỉnh."
+  },
+  "static": {
+    "(mm)": "(mm)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". Đối với mph, nhân kết quả km/h với 0,621371.",
+    "2.4 V": "2,4 V",
+    "2.7 V": "2,7 V",
+    "20.4 – 25.4 km/h": "20,4 – 25,4 km/giờ",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21.200 vòng/phút của động cơ ÷ 3,5 = 6.057 vòng/phút của bánh xe · 6.057 × π × 26 mm × 0,00006 = 29,7 km/h",
+    "22–35 mm": "22–35 mm",
+    "3.0 V": "3.0 V",
+    "3.5 : 1 gear": "3,5 : 1 bánh răng",
+    "4WD": "4WD",
+    "8–26 mm": "8–26 mm",
+    "A": "A",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "Bánh răng 3,5:1 quay bánh xe một lần cho mỗi 3,5 vòng quay của động cơ, do đó nó quay bánh xe nhanh hơn 5:1.",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "Tốc độ của động cơ DC tăng lên cùng với điện áp trên nó. Tamiya công bố phạm vi điện áp 2,4–3,0 V cho mỗi động cơ ở mức tải khuyến nghị. Đối với các động cơ cài sẵn, máy tính này sẽ nội suy tuyến tính giữa các số liệu RPM 2,4 V và 3,0 V đã công bố. Đó là một phép tính gần đúng đơn giản trên một cửa sổ điện áp nhỏ. Một động cơ tùy chỉnh được chia tỷ lệ theo tỷ lệ từ hình 3.0 V của nó.",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "Một công cụ so sánh, không phải là công cụ dự đoán thời gian vòng chạy. Nó coi lốp xe như một vòng tròn cứng lăn không trượt và sử dụng RPM do động cơ công bố ở mức tải khuyến nghị. Xe thật bị mất tốc độ do ma sát, nhiệt độ, ắc quy bị chùng, biến dạng lốp và đường đua.",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "Đường kính ngoài lớn hơn sẽ di chuyển xa hơn trong một vòng quay, do đó - tất cả các yếu tố khác đều bằng nhau - nó sẽ tăng tốc độ tối đa và giảm RPM của bánh xe. Nó cũng tải động cơ nhiều hơn. Lốp nhỏ hơn quay dễ dàng hơn, đó là lý do tại sao Tamiya khuyên dùng lốp có đường kính nhỏ cho một số động cơ có vòng tua cao.",
+    "A note on figures.": "Một lưu ý về số liệu.",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "Một buổi workshop nho nhỏ ấm áp dành cho việc độ xe Tamiya Mini 4WD. Được tạo ra để so sánh các thiết lập, không phải để theo đuổi sự đảm bảo.",
+    "B": "B",
+    "Back to the tune bench": "Trở lại băng ghế điều chỉnh",
+    "Before you": "Trước bạn",
+    "Bigger tires?": "Lốp xe lớn hơn?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "Duyệt qua các bộ phận Tamiya có thể tải phía sau băng ghế. Nhấn",
+    "Build a setup.": "Xây dựng một thiết lập.",
+    "C": "C",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "Tôi có thể sử dụng động cơ PRO trong khung Mini 4WD tiêu chuẩn không?",
+    "Change language": "Thay đổi ngôn ngữ",
+    "Choose your language": "Chọn ngôn ngữ của bạn",
+    "Close language chooser": "Đóng bộ chọn ngôn ngữ",
+    "Compare the combination": "So sánh sự kết hợp",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "Xác nhận tỷ lệ phù hợp với khung gầm và bộ bánh răng của bạn với biểu đồ bánh răng Tamiya chính thức.",
+    "Convert minutes & millimetres": "Chuyển đổi phút & milimét",
+    "Copies the setup": "Sao chép thiết lập",
+    "Copy setup": "Sao chép thiết lập",
+    "Dashed marker shows your voltage": "Điểm đánh dấu nét đứt hiển thị điện áp của bạn",
+    "Diameter sets the gearing. Compound sets the grip.": "Đường kính thiết lập bánh răng. Hợp chất thiết lập độ bám.",
+    "Do bigger tires always make the car faster?": "Có phải lốp lớn hơn luôn làm cho xe chạy nhanh hơn?",
+    "EN": "VN",
+    "Each turn covers a circumference": "Mỗi lượt bao phủ một chu vi",
+    "English": "Tiếng Anh",
+    "Every part.": "Mọi phần.",
+    "Everything recalculates live.": "Mọi thứ đều được tính toán lại trực tiếp.",
+    "Explore": "Khám phá",
+    "Field notes": "Ghi chú hiện trường",
+    "Footer navigation": "Điều hướng chân trang",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "Đối với lốp 26 mm: π × 26 ≈ 81,7 mm hành trình trên mỗi vòng quay bánh xe, giả sử lốp cứng, không trơn trượt.",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Đối với một động cơ chưa được liệt kê. RPM được điều chỉnh theo tỷ lệ điện áp từ 2,4–3,0 V; 1.000–60.000 vòng/phút.",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Đối với các động cơ cài sẵn, RPM được nội suy tuyến tính giữa các số liệu 2,4 V và 3,0 V được Tamiya công bố. Sử dụng mức thấp nhất để ước tính thận trọng.",
+    "Formula 01": "Công thức 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Bốn sự lựa chọn. Một bài đọc trực tiếp. Bắt đầu với sự kết hợp nhanh chóng, sau đó thay đổi một phần duy nhất và xem phần nào chuyển động. Mọi kết quả đều được lưu vào URL trang để bạn có thể chia sẻ thiết lập chính xác.",
+    "Fresh pair of alkalines": "Cặp kiềm tươi",
+    "Fresh supply, ideal drivetrain": "Nguồn cung cấp mới, hệ thống truyền động lý tưởng",
+    "Gear Ratio Matching List ↗": "Danh sách kết hợp tỷ số truyền ↗",
+    "Gear ratio": "Tỷ số truyền",
+    "Gear ratio tiles": "Gạch tỷ lệ bánh răng",
+    "Gear ratios": "Tỷ số truyền",
+    "Gearing": "Chuyển số",
+    "Good questions": "Câu hỏi hay",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3,5 : 1 · Lốp 26 mm · 3,0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "Tốc độ tối đa lý tưởng · lăn không trượt · cung cấp liên tục",
+    "Is the speed shown a real-world prediction?": "Tốc độ hiển thị có phải là dự đoán thực tế không?",
+    "Language": "Ngôn ngữ",
+    "Legacy & early chassis": "Khung gầm cũ và đời đầu",
+    "Live from your bench": "Sống từ băng ghế dự bị của bạn",
+    "Match the motor to the chassis first. Then match it to the course.": "Trước tiên hãy ghép động cơ với khung xe. Sau đó kết hợp nó với khóa học.",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "Đường kính ngoài đo được hoặc danh nghĩa. Các cuộc đua Tamiya chính thức cho phép 22–35 mm.",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab là một dự án độc lập do người hâm mộ tạo ra và không được Tamiya liên kết hoặc xác nhận. Tên sản phẩm và nhãn hiệu thuộc về chủ sở hữu tương ứng của họ. Số liệu được tổng hợp vào tháng 12 năm 2026 từ tài liệu chính thức của Tamiya bên dưới; thông số kỹ thuật và quy tắc cuộc đua có thể thay đổi.",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab chuyển đổi nhãn, hướng dẫn, thẻ động cơ và kết quả với nhau. Chúng tôi sẽ ghi nhớ lựa chọn của bạn trên thiết bị này.",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Phòng thí nghiệm Mini 4WD · Dự án quạt độc lập. Tamiya và Mini 4WD là thương hiệu của Tamiya Inc.",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
+    "Mini 4WD Setup Guide ↗": "Hướng dẫn thiết lập Mini 4WD ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "Động cơ Mini 4WD có một trục và truyền động qua trục chống đỡ.",
+    "Mobile navigation": "Điều hướng trên thiết bị di động",
+    "Motor": "Động cơ",
+    "Motor RPM": "RPM động cơ",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "Phạm vi RPM, mô-men xoắn và dòng điện của động cơ được lấy từ Hướng dẫn so sánh động cơ Mini 4WD chính thức của Tamiya (2,4–3,0 V, tải khuyến nghị). Đường kính lốp được lấy từ tên sản phẩm trên các trang sản phẩm chính thức của Tamiya. Một số sản phẩm có thể yêu cầu sửa đổi thân hoặc khung gầm; khả năng tương thích thay đổi tùy theo khung gầm. Luôn kiểm tra các trang chính thức hiện tại và các quy tắc của sự kiện của bạn.",
+    "Motor selector": "Bộ chọn động cơ",
+    "Motor speed": "Tốc độ động cơ",
+    "Motor turns become wheel turns": "Vòng quay của động cơ trở thành vòng quay của bánh xe",
+    "Motor turns per wheel turn": "Động cơ quay mỗi vòng quay của bánh xe",
+    "Motors": "Động cơ",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "Không có hằng số ma thuật và không có yếu tố gian dối ẩn giấu. Ba ý tưởng vật lý đưa chuyển động quay của động cơ sang mặt đường: giảm tốc, chu vi lăn và chuyển đổi đơn vị.",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "Chưa có ưu tiên nào? Chúng tôi tự động theo dõi ngôn ngữ trình duyệt của bạn, với tiếng Anh là ngôn ngữ dự phòng.",
+    "No-slip, rigid tire": "Lốp cứng, chống trơn trượt",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "Không. Đó là ước tính lăn ở trạng thái ổn định, không trượt. Nó nhân số vòng quay được công bố của động cơ với chu vi bánh răng và lốp. Một chiếc ô tô thật cũng bị mất tốc độ do ma sát của hệ thống truyền động, lực cản của ổ trục, trượt lốp và biến dạng, thay đổi điện áp khi có tải, nhiệt động cơ và các điều kiện trên đường đua. Sử dụng nó để so sánh các thiết lập theo các điều kiện ngang nhau chứ không phải để đảm bảo về thời gian vòng chạy.",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "Không. Động cơ Mini 4WD PRO là động cơ trục đôi được chế tạo cho khung gầm MS, MA và ME, dẫn động trực tiếp đến bánh trước và bánh sau. Động cơ Mini 4WD tiêu chuẩn là loại động cơ một trục và dẫn động qua trục các đăng. Các trang sản phẩm của Tamiya nói rằng hai dòng động cơ này không thể thay thế cho nhau. Sử dụng huy hiệu bố trí bên cạnh mỗi động cơ để kiểm tra.",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "Không nhất thiết phải như vậy. Ở cùng tốc độ RPM và tỷ số truyền của động cơ, đường kính lớn hơn sẽ cho tốc độ tính toán cao hơn vì một vòng quay của một bánh xe sẽ bao phủ nhiều mặt đất hơn. Khi chạy thực tế, lốp lớn hơn cũng tải động cơ nhiều hơn, nâng trọng tâm và thay đổi khả năng tăng tốc. Nó có thể hữu ích trên một đoạn đường dài nơi động cơ có thể kéo nó; nó có thể gây tổn thương trong một khóa học kỹ thuật. Hướng dẫn thiết lập của Tamiya nói một cách đơn giản: đường kính nhỏ hơn giúp tăng tốc, đường kính lớn hơn giúp tăng tốc độ tối đa.",
+    "Official Tamiya pages": "Trang Tamiya chính thức",
+    "Official range: 2.4–3.0 V": "Phạm vi chính thức: 2,4–3,0 V",
+    "One balance.": "Một sự cân bằng.",
+    "One click away.": "Chỉ cần một cú nhấp chuột.",
+    "Open navigation menu": "Mở menu điều hướng",
+    "Open the tune bench": "Mở băng ghế điều chỉnh",
+    "Outer diameter sets the rollout": "Đường kính ngoài thiết lập việc triển khai",
+    "PRO": "CHUYÊN NGHIỆP",
+    "Parts cabinet": "Tủ phụ kiện",
+    "Parts cabinet categories": "Danh mục tủ linh kiện",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "Ảnh chụp Tamiya Mini 4WD Big Bang Ghost GPA màu đen, xanh và vàng thật trên nền trắng.",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "Chọn một động cơ, tỷ số truyền và một bộ lốp. Mini 4WD Lab biến sự kết hợp đó thành tốc độ tối đa và RPM của bánh xe rõ ràng, theo lý thuyết - sau đó cho bạn thấy chính xác con số được tạo ra như thế nào.",
+    "Primary navigation": "Điều hướng chính",
+    "REAL PHOTO": "ẢNH THẬT",
+    "Race Regulations ↗": "Quy định cuộc đua ↗",
+    "Race rules": "Luật đua",
+    "Rated RPM at 3.0 V": "RPM định mức ở 3,0 V",
+    "Ratio sweep": "Quét tỷ lệ",
+    "Read the field notes": "Đọc ghi chú hiện trường",
+    "Read with": "Đọc với",
+    "Real machine": "Máy thật",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "Cao su thật biến dạng khi chịu tải, phát triển nhẹ ở tốc độ và có thể trượt khi phóng. Chúng tôi sử dụng đường kính ngoài danh nghĩa đã nêu như một vòng tròn hoàn hảo và bỏ qua sự phát triển của lốp.",
+    "Reset to default setup": "Đặt lại về thiết lập mặc định",
+    "Rev the Mini 4WD — play the speed animation": "Rev the Mini 4WD - phát hoạt ảnh tốc độ",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "Các quy tắc khác nhau tùy theo sự kiện và lớp học. Các quy định bằng tiếng Anh của Tamiya (được sửa đổi vào tháng 12 năm 2025) cho phép động cơ thông thường đi kèm bộ sản phẩm và các động cơ điều chỉnh và bảng điều khiển được liệt kê, với các máy PRO được giới hạn ở động cơ tiêu chuẩn kit hoặc động cơ PRO. Lốp phải có đường kính 22–35 mm và rộng 8–26 mm. Hướng dẫn mô tô chính thức đánh dấu Ultra-Dash và Plasma-Dash là không dành cho các cuộc đua chính thức ở Nhật Bản. Luôn kiểm tra các quy tắc hiện tại của sự kiện của bạn; trang này là một công cụ hỗ trợ điều chỉnh, không phải là một cuốn sách quy tắc.",
+    "Same motor, tire & voltage. Change only the gearing.": "Cùng một động cơ, lốp và điện áp. Chỉ thay đổi hộp số.",
+    "Search motors, gears, tires and field notes": "Tìm kiếm động cơ, bánh răng, lốp xe và ghi chú hiện trường",
+    "Search motors, gears, tires, notes…": "Tìm kiếm động cơ, bánh răng, lốp xe, ghi chú…",
+    "Search parts & notes": "Tìm kiếm phần & ghi chú",
+    "Search parts and notes": "Tìm kiếm các phần và ghi chú",
+    "Search results": "Kết quả tìm kiếm",
+    "Search the whole workshop": "Tìm kiếm toàn bộ xưởng",
+    "See all sources": "Xem tất cả các nguồn",
+    "See the full method": "Xem phương pháp đầy đủ",
+    "Serious": "nghiêm túc",
+    "Setup copied": "Đã sao chép thiết lập",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Câu trả lời ngắn gọn cho các câu hỏi quyết định xem con số trên băng ghế dự bị có ý nghĩa gì trên đường đua hay không.",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "Kéo bánh răng ngắn. Bánh răng cao bay - nếu động cơ có thể kéo chúng.",
+    "Single or double shaft": "Trục đơn hoặc đôi",
+    "Single-shaft and double-shaft motors, grouped by family.": "Động cơ một trục và hai trục, được nhóm theo họ.",
+    "Skip to content": "Chuyển đến nội dung",
+    "Small car. Serious physics.": "Xe nhỏ. Vật lý nghiêm túc.",
+    "Sources & data notes": "Nguồn và ghi chú dữ liệu",
+    "Speed range across 2.4 to 3.0 volts": "Phạm vi tốc độ trên 2,4 đến 3,0 volt",
+    "Speed unit": "Đơn vị tốc độ",
+    "Standard": "Tiêu chuẩn",
+    "Standing on Tamiya's": "Đứng trên Tamiya's",
+    "Starting setups": "Bắt đầu thiết lập",
+    "Steady state, not acceleration": "Trạng thái ổn định, không tăng tốc",
+    "Supply voltage": "điện áp cung cấp",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "Chuyển bộ chọn Động cơ sang “Động cơ tùy chỉnh” và nhập RPM của nó ở mức 3,0 V hoặc chọn “Đường kính tùy chỉnh” cho bất kỳ lốp nào từ 22 đến 35 mm. Điều đó bao gồm các động cơ tiêu chuẩn, động cơ cũ hơn và kích cỡ lốp được đo. Đối với động cơ tùy chỉnh, máy tính giả sử thang đo RPM tỷ lệ với điện áp; đối với động cơ cài sẵn, nó sử dụng điểm cuối đã công bố của Tamiya. Kiểm tra xem động cơ tùy chỉnh có phù hợp với khung xe của bạn không.",
+    "Tamiya Mini 4WD setup calculator": "Máy tính cài đặt Tamiya Mini 4WD",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · hướng dẫn trường điều chỉnh",
+    "Tamiya Mini 4WD ↗": "Tamiya Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Phạm vi Hyper-Dash 3 chính thức của Tamiya là 17.200–21.200 vòng/phút ở 2,4–3,0 V (tải khuyến nghị). Chúng tôi sử dụng đầu 3.0 V cho ví dụ này.",
+    "Tap to rev": "Nhấn để quay vòng",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "Máy tính cung cấp cho bạn một con số. Những ghi chú này giúp bạn chọn thiết lập đáng tính toán — và nhắc nhở bạn những gì con số không thể cho bạn biết về một vòng đua.",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "Việc nắm bắt là tất nhiên. Một động cơ có tốc độ RPM cao với hộp số cao có thể không bao giờ đạt được tốc độ tối đa nếu đường đua chỉ có các góc cua và độ cao thay đổi. Tỷ số mô-men xoắn cao hơn có thể ra khỏi khúc cua hoặc lên dốc sớm hơn. Sự kết hợp nhanh nhất về mặt lý thuyết không tự động là chiếc xe nhanh nhất trong toàn bộ vòng đua.",
+    "The math": "Toán học",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "Động cơ nhận được điện áp định mức khi tải và mọi bánh răng, trục, ổ trục và con lăn được coi là không tổn hao. Độ võng của pin, nhiệt độ, lực kéo dầu mỡ và ma sát trên đường ray đều làm giảm tốc độ thực.",
+    "The motor or tire isn't listed. What can I do?": "Động cơ hoặc lốp xe không được liệt kê. Tôi có thể làm gì?",
+    "The parts cabinet": "Tủ đựng linh kiện",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "Kết quả là tốc độ mà RPM của bánh xe đó sẽ mang theo ô tô nếu không có gì bị trượt. Nó không nói gì về tốc độ động cơ đạt được RPM đó hoặc lượng mô-men xoắn còn lại khi lên dốc.",
+    "The tidy combined constant is": "Hằng số kết hợp gọn gàng là",
+    "The tune bench": "Băng ghế điều chỉnh",
+    "The whole calculation,": "Toàn bộ tính toán",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "Sau đó là sự bám chặt. Hướng dẫn thiết lập của Tamiya giải thích rằng lốp mềm giúp bám đường tốt hơn để vào những góc cua ổn định, chậm hơn; lốp cứng hơn, độ bám thấp hơn thực sự có thể mang lại tốc độ vào cua cao hơn trong Mini 4WD dẫn hướng bằng con lăn. Lốp hình vòm làm giảm miếng vá tiếp xúc. Quy tắc chính thức của Tamiya yêu cầu lốp xe",
+    "Theoretical output": "Đầu ra lý thuyết",
+    "Theoretical speed": "Tốc độ lý thuyết",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "Tốc độ lý thuyết cho mọi tỷ số truyền. Chọn một để phù hợp với nó.",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "Tốc độ lý thuyết tính bằng km/h bằng RPM của động cơ chia cho tỷ số truyền, nhân với số pi, nhân với đường kính lốp tính bằng milimét, nhân với 0,00006.",
+    "Three parts.": "Ba phần.",
+    "Tiny car.": "Xe nhỏ.",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "Mẹo: hãy thử “siêu cứng”, “PRO”, “3.5”, “bọt biển” hoặc “quy tắc”",
+    "Tire diameter": "Đường kính lốp",
+    "Tire outer diameter": "Đường kính ngoài của lốp",
+    "Tire set": "Bộ lốp",
+    "Tire tiles": "Gạch lốp xe",
+    "Tires": "Lốp xe",
+    "Try a setup": "Hãy thử thiết lập",
+    "Tune bench": "băng ghế điều chỉnh",
+    "Use": "sử dụng",
+    "Voltage window": "Cửa sổ điện áp",
+    "Watch it spin.": "Xem nó quay.",
+    "What is on the bench": "Trên băng ghế có gì",
+    "Wheel RPM": "RPM của bánh xe",
+    "Wheel speed": "Tốc độ bánh xe",
+    "Which motors and tires are allowed in official races?": "Những động cơ và lốp nào được phép tham gia các cuộc đua chính thức?",
+    "Why does the motor RPM change with voltage?": "Tại sao RPM của động cơ thay đổi theo điện áp?",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "Trong mỗi dòng sản phẩm, biểu đồ hiệu suất riêng của Tamiya kể câu chuyện: Động cơ được điều chỉnh mô-men xoắn hướng về mô-men xoắn, động cơ được điều chỉnh lại hướng về tốc độ và các mẫu xe được điều chỉnh nguyên tử cân bằng cả hai điều này. Động cơ dòng Dash đẩy con số lên cao hơn, thường yêu cầu dòng điện cao hơn và thưởng cho một chiếc xe được phân loại tốt. Kiểm tra lượng rút và nhiệt hiện tại, đồng thời nhớ rằng các quy tắc chính thức của cuộc đua có thể giới hạn loại động cơ nào được phép sử dụng.",
+    "Workshop language": "Ngôn ngữ hội thảo",
+    "and": "và",
+    "and search by part, item number or characteristic.": "và tìm kiếm theo phần, số mục hoặc đặc điểm.",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "yêu cầu năm. Điều đó làm cho bánh xe mạnh hơn 5:1 đối với một công suất động cơ nhất định, trong khi 3,5:1 đổi mô-men xoắn đó để có tốc độ bánh xe cao hơn. Hướng dẫn của Tamiya nói rõ ràng: 5:1 cho khả năng tăng tốc tốt hơn, 3,5:1 cho tốc độ cao hơn.",
+    "at 3.0 V · at recommended load": "ở 3,0 V · ở mức tải khuyến nghị",
+    "gear asks the motor for 3.5 turns per wheel turn;": "hộp số yêu cầu động cơ quay 3,5 vòng trên mỗi vòng quay của bánh xe;",
+    "gear ratios": "tỷ số truyền",
+    "in diameter and": "đường kính và",
+    "its share link.": "link chia sẻ của nó.",
+    "km/h": "km/giờ",
+    "mm": "mm",
+    "motors": "động cơ",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "động cơ có hai trục và chỉ phù hợp với khung MS, MA và ME. Chúng không thể thay thế cho nhau. Bộ chọn phía trên gắn nhãn cho mọi động cơ để bạn có thể kiểm tra trước khi lắp vào.",
+    "mph": "mph",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "trên bất kỳ thẻ nào để vừa với nó và quay trở lại máy tính. Để có lộ trình nhanh hơn, hãy nhấn",
+    "on one line.": "trên một dòng.",
+    "physics": "vật lý",
+    "published numbers.": "những con số được công bố.",
+    "rpm": "vòng/phút",
+    "tire sets": "bộ lốp",
+    "to close": "đóng cửa",
+    "to load or open": "để tải hoặc mở",
+    "to navigate": "để điều hướng",
+    "twist the key.": "vặn chìa khóa.",
+    "volts": "vôn",
+    "wide, so check both the size and your event's class before a race.": "rộng, vì vậy hãy kiểm tra cả quy mô và hạng sự kiện của bạn trước cuộc đua.",
+    "works in km/h when diameter is in mm": "tính bằng km/h khi đường kính tính bằng mm",
+    "π × Tire Ø": "π × Lốp Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
+    "meta.description": "Kết hợp động cơ Tamiya Mini 4WD, tỷ số truyền và lốp, sau đó xem tốc độ lý thuyết và RPM của bánh xe ngay lập tức. Tìm kiếm thư viện động cơ, bánh răng và lốp xe hoặc đọc hướng dẫn trường điều chỉnh.",
+    "language.change": "Thay đổi ngôn ngữ",
+    "language.changed": "Ngôn ngữ đã thay đổi thành {0}",
+    "menu.open": "Mở menu điều hướng",
+    "menu.close": "Đóng menu điều hướng",
+    "group.standard": "Tiêu chuẩn · trục đơn",
+    "group.pro": "PRO · trục kép (chỉ MS / MA / ME)",
+    "option.motor": "{0} · {1}–{2} vòng/phút",
+    "option.customMotor": "Động cơ tùy chỉnh · nhập RPM",
+    "custom.motor": "Động cơ tùy chỉnh",
+    "custom.diameter": "Đường kính tùy chỉnh",
+    "custom.tireLower": "lốp tùy chỉnh",
+    "custom.tire": "Lốp tùy chỉnh",
+    "custom.freeDiameter": "tùy chỉnh",
+    "custom.freeTitle": "Đường kính ngoài của riêng bạn",
+    "custom.freeRange": "22–35 mm · phạm vi quy tắc",
+    "badge.standardChassis": "Khung xe tiêu chuẩn",
+    "badge.proChassisOnly": "Chỉ khung PRO",
+    "badge.standardSingle": "Tiêu chuẩn · trục đơn",
+    "badge.proDouble": "PRO · trục đôi",
+    "title.standardSingle": "tiêu chuẩn · trục đơn",
+    "title.proDouble": "PRO · trục đôi",
+    "badge.tunedSeries": "loạt điều chỉnh",
+    "badge.dashSeries": "loạt dấu gạch ngang",
+    "badge.tuned": "điều chỉnh",
+    "badge.dash": "dấu gạch ngang",
+    "badge.openClass": "Mở lớp",
+    "badge.modernRatio": "Tỷ lệ hiện đại",
+    "badge.legacyRatio": "Di sản · khung gầm đời đầu",
+    "badge.smallDiameter": "Đường kính nhỏ",
+    "badge.largeDiameter": "Đường kính lớn",
+    "label.rpmAtLoad": "RPM khi tải",
+    "label.torque": "mô-men xoắn",
+    "label.currentDraw": "Trận hòa hiện tại",
+    "label.torqueAtLoad": "Mô-men xoắn khi tải",
+    "value.item": "Mục {0}",
+    "value.itemArrow": "Mục {0} ↗",
+    "motor.proDetailed": "Động cơ PRO trục đôi: chỉ phù hợp với khung gầm MS, MA và ME — không phù hợp với khung gầm một trục tiêu chuẩn.",
+    "note.raceRestricted": "Không được sử dụng trong các cuộc đua Tamiya chính thức ở Nhật Bản. Kiểm tra quy tắc sự kiện của bạn trước khi đua.",
+    "warning.pro": "Động cơ PRO: thiết kế trục kép chỉ phù hợp với khung xe Mini 4WD PRO (MS, MA, ME). Không lắp nó vào khung gầm một trục tiêu chuẩn.",
+    "tire.briefCustom": "Đường kính ngoài {0} mm. Quy tắc đua chính thức của Tamiya cho phép 22–35 mm; hãy kiểm tra kỹ quy tắc về chiều rộng và lớp của sự kiện của bạn.",
+    "tire.briefNominal": "Đường kính ngoài danh nghĩa chính thức: {0} mm.",
+    "toast.customMotor": "Động cơ tùy chỉnh được tải - nhập RPM của nó ở 3,0 V",
+    "toast.motorLoaded": "{0} được đưa vào băng ghế dự bị",
+    "toast.gearLoaded": "{0} tỷ số truyền đã được tải",
+    "toast.customTire": "Lốp được nạp tùy chỉnh - nhập đường kính ngoài của nó",
+    "toast.tireLoaded": "{0} · Đã tải {1} mm",
+    "toast.quickApplied": "Đã áp dụng thiết lập {0}",
+    "toast.reset": "Đã khôi phục cài đặt mặc định",
+    "toast.copied": "Đã sao chép thiết lập — có liên kết chia sẻ",
+    "toast.copyFailed": "Sao chép không thành công — chọn văn bản thiết lập từ trang",
+    "announce.customMotor": "Động cơ tùy chỉnh được chọn. Nhập RPM định mức của nó ở mức 3,0 volt.",
+    "announce.motorSelected": "{0} đã được chọn. {1}",
+    "announce.proChassis": "Chỉ khung PRO.",
+    "announce.standardChassis": "Khung xe tiêu chuẩn.",
+    "announce.opening": "Đang mở {0}",
+    "announce.loaded": "Đã tải {0}",
+    "error.customRpmRequired": "Nhập số từ 1.000 đến 60.000 vòng/phút.",
+    "error.customRpmRange": "Giữ RPM định mức trong khoảng từ 1.000 đến 60.000.",
+    "error.customDiameterRequired": "Nhập đường kính lốp từ 22 đến 35 mm.",
+    "error.customDiameterRange": "Giữ đường kính ngoài trong khoảng từ 22 đến 35 mm.",
+    "voltage.top": "Đầu phạm vi xếp hạng",
+    "voltage.midHigh": "Điện áp định mức từ trung bình đến cao",
+    "voltage.midLow": "Điện áp định mức từ trung bình đến thấp",
+    "voltage.low": "Dưới cùng của phạm vi đánh giá",
+    "unit.spoken.kmh": "kilômét một giờ",
+    "unit.spoken.mph": "dặm một giờ",
+    "result.subline": "{0} · {1} · lốp {2} mm · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "Cửa sổ điện áp: {0} đến {1} {2}. Ước tính hiện tại: {3} {2} ở mức {4} vôn.",
+    "result.ratioAria": "{0} tỷ số truyền — {1} {2}. Chọn tỷ lệ này.",
+    "result.ratioAriaSelected": "{0} tỷ số truyền — {1} {2}. Hiện đã được chọn.",
+    "result.announce": "{0} {1} tốc độ lý thuyết ở mức {2} vôn. {3} vòng/phút của bánh xe.",
+    "hero.note": "ở mức {0} V · tải khuyến nghị",
+    "hero.gearLabel": "thiết bị {0}",
+    "worked.line": "{0} vòng/phút của động cơ ÷ {1} = {2} vòng/phút của bánh xe · {2} × π × {3} mm × 0,00006 = {4} km/h",
+    "worked.lineWithMph": "{0} vòng/phút của động cơ ÷ {1} = {2} vòng/phút của bánh xe · {2} × π × {3} mm × 0,00006 = {4} km/h · {5} mph",
+    "worked.noteTop": "Phạm vi {0} chính thức của Tamiya là {1}–{2} vòng/phút ở 2,4–3,0 V (tải khuyến nghị). Đây là đầu 3.0 V của phạm vi được công bố.",
+    "worked.noteBottom": "Phạm vi {0} chính thức của Tamiya là {1}–{2} vòng/phút ở 2,4–3,0 V (tải khuyến nghị). Đây là đầu 2,4 V bảo thủ.",
+    "worked.noteInterpolated": "Tại {0} V, máy tính sẽ nội suy {1} vòng/phút giữa các điểm cuối {2} chính thức của Tamiya: {3} vòng/phút ở 2,4 V và {4} vòng/phút ở 3,0 V.",
+    "worked.noteCustom": "Động cơ tùy chỉnh: {0} vòng/phút định mức ở 3,0 V, tỷ lệ thuận với điện áp. Tại {1} V ước tính là {2} vòng/phút.",
+    "copy.header": "Phòng thí nghiệm Mini 4WD - thiết lập lý thuyết",
+    "copy.motor": "Động cơ: {0}",
+    "copy.motorPreset": "{0} (Tamiya {1}; {2})",
+    "copy.motorCustom": "Động cơ tùy chỉnh · {0} vòng/phút ở 3,0 V",
+    "copy.gear": "Tỷ số truyền: {0}",
+    "copy.tires": "Lốp: {0}",
+    "copy.tirePreset": "{0} mm {1} (Tamiya {2})",
+    "copy.tireCustom": "Đường kính tùy chỉnh · {0} mm",
+    "copy.supply": "Nguồn cung: {0} V",
+    "copy.speed": "Tốc độ lý thuyết: {0} {1}",
+    "copy.wheelExtra": "· {0} vòng/phút của bánh xe",
+    "copy.mphExtra": "({0} km/h)",
+    "copy.formula": "Công thức: vòng tua động cơ `tỷ số truyền × π × đường kính lốp (mm) × 0,00006",
+    "library.hints.motors": "Động cơ một trục và hai trục, được nhóm theo họ.",
+    "library.hints.gears": "Tám tỷ lệ từ danh sách kết hợp chính thức của Tamiya. Lắp thay đổi tùy theo khung và bộ bánh răng.",
+    "library.hints.tires": "Năm bộ lốp Tamiya, được xác định theo đường kính ngoài chính thức của chúng. Đo lường riêng của bạn cho tùy chỉnh.",
+    "library.useMotor": "Sử dụng động cơ này",
+    "library.useRatio": "Sử dụng tỷ lệ này",
+    "library.useTires": "Sử dụng những chiếc lốp này",
+    "library.checkChassis": "Kiểm tra sự phù hợp của khung gầm",
+    "library.ariaUseMotor": "Sử dụng {0} trong băng ghế điều chỉnh",
+    "library.ariaUseRatio": "Sử dụng tỷ số truyền {0} trong băng ghế điều chỉnh",
+    "library.ariaUseTire": "Sử dụng {0} milimet {1} trong băng ghế điều chỉnh",
+    "library.ariaItem": "Mặt hàng {0} trên Tamiya.com",
+    "library.gearPairFallback": "Xác nhận ghép nối thiết bị trên biểu đồ chính thức",
+    "library.rpmRated": "vòng/phút · phạm vi định mức",
+    "library.outerDia": "đường kính ngoài mm",
+    "library.legacySubtitle": "Tỷ lệ kế thừa · xác nhận ghép nối thiết bị",
+    "search.countZero": "0 kết quả cho “{0}”",
+    "search.countOne": "1 kết quả cho “{0}”",
+    "search.countMany": "{0} kết quả cho “{1}”",
+    "search.emptyCount": "{0} động cơ · {1} tỷ lệ · {2} lốp · hướng dẫn hiện trường",
+    "search.emptyTitle": "Hôm nay bạn điều chỉnh gì?",
+    "search.emptyCopy": "Tìm kiếm chủ đề về động cơ, tỷ số truyền, lốp hoặc điều chỉnh. Mỗi bộ phận có thể được tải thẳng vào băng ghế.",
+    "search.noResultsTitle": "Không phù hợp với “{0}”.",
+    "search.noResultsCopy": "Hãy thử một thuật ngữ ngắn hơn, một số hạng mục hoặc một trong những mục yêu thích của hội thảo này.",
+    "search.suggestionsAria": "Tìm kiếm được đề xuất",
+    "search.suggestion.hyper": "Hyper-Dash 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "Siêu cứng",
+    "search.suggestion.pro": "Động cơ PRO",
+    "search.suggestion.rules": "Luật đua",
+    "search.suggestion.motor": "động cơ",
+    "search.suggestion.gear": "thiết bị",
+    "search.suggestion.tire": "lốp xe",
+    "search.suggestion.formula": "công thức",
+    "search.suggestion.custom": "tùy chỉnh",
+    "search.group.motor": "Động cơ",
+    "search.group.gear": "Tỷ số truyền",
+    "search.group.tire": "Bộ lốp",
+    "search.group.guide": "Ghi chú hiện trường & giải thích",
+    "search.meta.loadMotor": "Động cơ tải",
+    "search.meta.loadRatio": "Tỷ lệ tải",
+    "search.meta.loadTire": "Tải lốp",
+    "search.meta.openGuide": "Mở hướng dẫn",
+    "search.meta.read": "Đọc",
+    "search.meta.modern": "hiện đại",
+    "search.meta.legacy": "Di sản",
+    "search.title.gear": "tỷ số truyền {0}",
+    "search.title.tire": "{0} mm {1}",
+    "search.guideCustom.title": "Sử dụng động cơ hoặc lốp không được công bố",
+    "search.guideCustom.subtitle": "Đầu bàn · Giá trị tùy chỉnh",
+    "search.subtitle.motor": "{0} · {1}–{2} vòng/phút · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "Nguồn Tamiya chính thức ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "Cung cấp mô-men xoắn cho các đường đi ngoằn ngoèo, dốc và nhiều khúc cua."
+      },
+      "atomic-tuned-2": {
+        "summary": "Một động cơ được điều chỉnh cân bằng dành cho các khóa học hỗn hợp và những người mới bắt đầu điều chỉnh."
+      },
+      "rev-tuned-2": {
+        "summary": "Một động cơ được điều chỉnh theo tốc độ cho phép chạy nhanh với đoạn thẳng dài. Lốp có đường kính nhỏ được Tamiya khuyên dùng."
+      },
+      "light-dash": {
+        "summary": "Nền tảng trung gian giữa Atomic-Tuned và Hyper-Dash 3, với khả năng rút dòng điện hiệu quả."
+      },
+      "hyper-dash-3": {
+        "summary": "Một người toàn diện có hiệu suất cao mà Tamiya nói là có thể ở nhà trên nhiều khóa học khác nhau."
+      },
+      "power-dash": {
+        "summary": "Mô-men xoắn cao dành cho các mạch kỹ thuật và các đoạn đường có nhiều độ dốc."
+      },
+      "sprint-dash": {
+        "summary": "Động cơ có vòng tua cao được thiết kế cho những đoạn đường thẳng dài và tốc độ cao nhất. Lốp có đường kính nhỏ được Tamiya khuyên dùng."
+      },
+      "ultra-dash": {
+        "summary": "Một động cơ tốc độ siêu cao toàn diện dành cho những người điều chỉnh có kinh nghiệm và tấn công thời gian. Vẽ hiện tại cao."
+      },
+      "plasma-dash": {
+        "summary": "Vòng tua cao và mô-men xoắn mạnh, có chuông cuối tản nhiệt. Tamiya gắn cờ cho những tay đua tiên tiến."
+      },
+      "torque-tuned-2-pro": {
+        "summary": "Động cơ mô-men xoắn trục đôi dành cho khung PRO trong các khóa học kỹ thuật có đường rẽ và đường dốc."
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "Cân bằng trục kép giữa tốc độ và mô-men xoắn cho các đường hỗn hợp trong khung PRO."
+      },
+      "rev-tuned-2-pro": {
+        "summary": "Động cơ quay trục đôi dành cho các đường đua PRO tốc độ cao với nhiều đoạn thẳng. Lốp có đường kính nhỏ được Tamiya khuyên dùng."
+      },
+      "light-dash-pro": {
+        "summary": "Điểm giữa của Torque-Tuned 2 PRO và Hyper-Dash PRO; tận dụng tối đa pin kiềm."
+      },
+      "hyper-dash-pro": {
+        "summary": "Động cơ PRO cân bằng, hiệu suất cao dành cho các thiết lập nâng cao trên nhiều sân."
+      },
+      "mach-dash-pro": {
+        "summary": "Động cơ PRO có tốc độ cao, hiệu suất cao dành cho các chặng đua nhanh. Yêu cầu kiến ​​thức thiết lập nâng cao; lốp có đường kính nhỏ được Tamiya khuyên dùng."
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "Nhanh chóng toàn diện",
+        "summary": "Một bước cân bằng về tốc độ mà vẫn chừa chỗ cho động cơ kéo.",
+        "gears": "Quầy G14 · Thúc đẩy G11"
+      },
+      "5": {
+        "tag": "Tăng tốc",
+        "summary": "Động cơ quay nhiều hơn trên mỗi vòng quay bánh xe: mô-men xoắn bánh xe nhiều hơn ở một công suất động cơ nhất định nhưng tốc độ tối đa thấp hơn.",
+        "gears": "Quầy G10 · Thúc đẩy G6"
+      },
+      "3.5": {
+        "tag": "Tốc độ tối đa",
+        "summary": "Tốc độ bánh xe nhanh nhất trong dòng sản phẩm hiện đại: động cơ quay ít hơn cho mỗi vòng quay bánh xe.",
+        "gears": "Quầy G17 · Thúc đẩy G18"
+      },
+      "3.7": {
+        "tag": "Tốc độ",
+        "summary": "Chuyển số cao hơn một chút so với tỷ số 4:1, với một bước nhỏ để đạt tới tốc độ tối đa.",
+        "gears": "Quầy G24 · Thúc đẩy G18"
+      },
+      "4.2": {
+        "tag": "Cân bằng",
+        "summary": "Điểm xuất phát chung và thiết bị ở giữa hữu ích cho bố cục đường đua hỗn hợp.",
+        "gears": "Quầy G9 · Thúc đẩy G11"
+      },
+      "6.4": {
+        "tag": "Mô-men xoắn kế thừa",
+        "summary": "Tỷ lệ khung gầm sớm. Tốc độ bánh xe thấp hơn và nhân mô-men xoắn động cơ mạnh hơn."
+      },
+      "8.75": {
+        "tag": "Mô-men xoắn kế thừa",
+        "summary": "Tỷ lệ khung gầm ban đầu rất ngắn dành cho các thiết lập tốc độ thấp, mô-men xoắn nặng."
+      },
+      "11.2": {
+        "tag": "Mô-men xoắn kế thừa",
+        "summary": "Tỷ lệ ngắn nhất trên biểu đồ khớp chính thức. Hệ số nhân mô-men xoắn cao nhất và tốc độ bánh xe thấp nhất."
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "Lốp hẹp có đường kính nhỏ, độ ma sát thấp giúp cuộn bánh sắc nét và trọng tâm thấp hơn."
+      },
+      "super-hard-26": {
+        "summary": "Cứng hơn cao su tiêu chuẩn, có độ bám thấp hơn để tăng tốc độ vào góc và ít nảy hơn sau khi nhảy."
+      },
+      "low-friction-26": {
+        "summary": "Độ bám kém hơn cả lốp siêu cứng. Tamiya đề nghị chỉ lắp chúng ở phía trước, ở một bên hoặc chỉ phía sau để điều chỉnh độ cân bằng."
+      },
+      "low-friction-31": {
+        "summary": "Lốp có đường kính lớn cho tiềm năng tốc độ tối đa. Hợp chất ma sát thấp giúp tăng tốc khi qua các góc cua."
+      },
+      "low-friction-arched-31": {
+        "summary": "Lốp hình vòm có đường kính lớn với miếng vá tiếp xúc hạn chế. Có thể được sử dụng phía trước hoặc phía sau để điều chỉnh việc vào cua và hạ cánh."
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "Câu lạc bộ cân bằng",
+        "hint": "Khóa học hỗn hợp"
+      },
+      "technical": {
+        "name": "kỹ thuật",
+        "hint": "Khúc quanh và dốc lên"
+      },
+      "straights": {
+        "name": "Đoạn thẳng dài",
+        "hint": "Rev-dẫn đầu"
+      },
+      "speed-run": {
+        "name": "Chạy tốc độ cao nhất",
+        "hint": "Bản demo lớp mở"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "Tỷ số truyền và tốc độ",
+        "subtitle": "Hướng dẫn hiện trường · Bánh răng",
+        "blurb": "Tại sao 3,5:1 lại quay bánh xe nhanh hơn 5:1 — và tại sao tỷ lệ ngắn nhất không phải lúc nào cũng là cách nhanh nhất để đi vòng quanh đường đua."
+      },
+      "guide-motors": {
+        "title": "Lựa chọn động cơ",
+        "subtitle": "Hướng dẫn hiện trường · Động cơ",
+        "blurb": "Điều chỉnh hay Dash? Trục đơn hay PRO? Cách kết hợp động cơ với khung xe của bạn và hình dạng của khóa học."
+      },
+      "guide-tires": {
+        "title": "Đường kính lốp, hợp chất và độ bám",
+        "subtitle": "Hướng dẫn hiện trường · Lốp xe",
+        "blurb": "Nhỏ hay lớn? Mềm, cứng hay ma sát thấp? Đường kính lốp thay đổi như thế nào, hợp chất nào thay đổi và điều gì vẫn là lý thuyết."
+      },
+      "guide-math": {
+        "title": "Công thức tốc độ, từng bước",
+        "subtitle": "Người giải thích · Toán học",
+        "blurb": "Từ RPM của động cơ đến RPM của bánh xe đến một số duy nhất tính bằng km/h — với phần hủy đơn vị được hiển thị."
+      },
+      "guide-voltage": {
+        "title": "Điện áp, phạm vi RPM và dòng điện",
+        "subtitle": "Người giải thích · Quyền lực",
+        "blurb": "Tại sao động cơ có phạm vi hoạt động thay vì một vòng/phút và tại sao việc lựa chọn pin, dòng điện và nhiệt lại quan trọng."
+      },
+      "guide-pro": {
+        "title": "Động cơ tiêu chuẩn và PRO",
+        "subtitle": "Người giải thích · Khả năng tương thích",
+        "blurb": "Động cơ PRO có trục kép và chỉ phù hợp với khung gầm Mini 4WD PRO. Động cơ tiêu chuẩn là trục đơn và sử dụng trục chống đỡ."
+      },
+      "guide-rules": {
+        "title": "Quy tắc cuộc đua cần kiểm tra trước khi chạy",
+        "subtitle": "Người giải thích · Quy tắc",
+        "blurb": "Các quy tắc chính thức của Tamiya bao gồm động cơ, kích thước lốp, loại khung gầm và các hạng dành riêng cho sự kiện. Kiểm tra trước khi bạn đua."
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya · Hướng dẫn cài đặt Mini 4WD",
+        "note": "Nguyên lý điều chỉnh hộp số, động cơ và lốp xe"
+      },
+      {
+        "label": "Tamiya · Hướng dẫn so sánh động cơ Mini 4WD chính thức",
+        "note": "Phạm vi RPM, mô-men xoắn và dòng điện; tiêu chuẩn so với PRO"
+      },
+      {
+        "label": "Tamiya · Quy định chính thức của cuộc đua Mini 4WD",
+        "note": "Sửa đổi vào tháng 12 năm 2025 · quy tắc máy và động cơ"
+      },
+      {
+        "label": "Tamiya · Danh sách kết hợp tỷ số truyền",
+        "note": "Tỷ số truyền chính thức và biểu đồ tương thích khung gầm"
+      }
+    ]
+  }
+}

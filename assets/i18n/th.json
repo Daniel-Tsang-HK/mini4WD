@@ -1,0 +1,543 @@
+{
+  "code": "th",
+  "native": "ไทย",
+  "meta": {
+    "title": "Mini 4WD Lab — เครื่องคิดเลขปรับแต่ง Tamiya และคู่มือภาคสนาม",
+    "description": "ผสมมอเตอร์ อัตราทดเกียร์ และยางของ Tamiya Mini 4WD จากนั้นดูความเร็วตามทฤษฎีและ RPM ของล้อได้ทันที ค้นหาคลังเครื่องยนต์ เกียร์ และยาง หรืออ่านคู่มือการปรับแต่งสนาม"
+  },
+  "static": {
+    "(mm)": "(มม.)",
+    ". For mph, multiply the km/h answer by 0.621371.": ". สำหรับไมล์ต่อชั่วโมง ให้คูณคำตอบ กม./ชม. ด้วย 0.621371",
+    "2.4 V": "2.4 วี",
+    "2.7 V": "2.7 โวลต์",
+    "20.4 – 25.4 km/h": "20.4 – 25.4 กม./ชม",
+    "21,200 motor rpm ÷ 3.5 = 6,057 wheel rpm · 6,057 × π × 26 mm × 0.00006 = 29.7 km/h": "21,200 รอบต่อนาทีของมอเตอร์ ÷ 3.5 = 6,057 รอบต่อนาทีของล้อ · 6,057 × π × 26 มม. × 0.00006 = 29.7 กม./ชม.",
+    "22–35 mm": "22–35 มม",
+    "3.0 V": "3.0 โวลต์",
+    "3.5 : 1 gear": "3.5 : 1 เกียร์",
+    "4WD": "4WD",
+    "8–26 mm": "8–26 มม",
+    "A": "ก",
+    "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "เกียร์ 3.5:1 หมุนล้อหนึ่งครั้งสำหรับทุก ๆ การหมุนมอเตอร์ 3.5 รอบ ดังนั้นจึงหมุนล้อเร็วกว่า 5:1",
+    "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "ความเร็วของมอเตอร์กระแสตรงจะเพิ่มขึ้นเมื่อมีแรงดันไฟฟ้าตกคร่อม Tamiya เผยแพร่ช่วง 2.4–3.0 V สำหรับมอเตอร์แต่ละตัว ตามโหลดที่แนะนำ สำหรับมอเตอร์ที่ตั้งไว้ล่วงหน้า เครื่องคิดเลขนี้จะประมาณค่า RPM 2.4 V และ 3.0 V ที่เผยแพร่เป็นเส้นตรง นั่นเป็นการประมาณอย่างง่ายผ่านหน้าต่างแรงดันไฟฟ้าขนาดเล็ก มอเตอร์แบบกำหนดเองได้รับการปรับขนาดตามสัดส่วนจากค่า 3.0 V",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "เครื่องมือเปรียบเทียบ ไม่ใช่เครื่องทำนายเวลารอบ โดยจะถือว่ายางเป็นวงกลมแข็งที่กลิ้งโดยไม่มีการลื่น และใช้ RPM ที่เผยแพร่ของมอเตอร์ตามน้ำหนักที่แนะนำ รถยนต์จริงจะสูญเสียความเร็วเนื่องจากการเสียดสี ความร้อน แบตเตอรี่ลดลง การเสียรูปของยาง และสนามแข่ง",
+    "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "เส้นผ่านศูนย์กลางภายนอกที่ใหญ่ขึ้นจะเดินทางได้ไกลขึ้นในการปฏิวัติครั้งเดียว ดังนั้น อย่างอื่นจะเท่ากัน โดยจะเพิ่มความเร็วสูงสุดและลด RPM ของล้อให้ต่ำลง แถมยังรับน้ำหนักมอเตอร์มากขึ้นอีกด้วย ยางที่เล็กกว่าจะหมุนได้ง่ายกว่า ซึ่งเป็นสาเหตุที่ Tamiya แนะนำยางที่มีเส้นผ่านศูนย์กลางเล็กสำหรับมอเตอร์รอบสูงบางรุ่น",
+    "A note on figures.": "หมายเหตุเกี่ยวกับตัวเลข",
+    "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "เวิร์กช็อปเล็กๆ ที่อบอุ่นสำหรับการปรับแต่ง Tamiya Mini 4WD สร้างขึ้นเพื่อการเปรียบเทียบการตั้งค่า ไม่ใช่เพื่อการรับประกันแบบไล่ตาม",
+    "B": "บี",
+    "Back to the tune bench": "กลับมาที่ม้านั่งแต่งเพลง",
+    "Before you": "ก่อนคุณ",
+    "Bigger tires?": "ยางใหญ่กว่า?",
+    "Browse the loadable Tamiya parts behind the bench. Press": "เดินดูชิ้นส่วน Tamiya ที่ใส่ได้ด้านหลังม้านั่ง กด",
+    "Build a setup.": "สร้างการตั้งค่า",
+    "C": "ค",
+    "Can I use a PRO motor in a standard Mini 4WD chassis?": "ฉันสามารถใช้มอเตอร์ PRO ในแชสซี Mini 4WD มาตรฐานได้หรือไม่",
+    "Change language": "เปลี่ยนภาษา",
+    "Choose your language": "เลือกภาษาของคุณ",
+    "Close language chooser": "ปิดตัวเลือกภาษา",
+    "Compare the combination": "เปรียบเทียบชุดค่าผสม",
+    "Confirm the ratio fits your chassis and gear set with the official Tamiya gear chart.": "ตรวจสอบอัตราส่วนให้เหมาะกับแชสซีและชุดเกียร์ของคุณด้วยผังเกียร์อย่างเป็นทางการของ Tamiya",
+    "Convert minutes & millimetres": "แปลงนาทีและมิลลิเมตร",
+    "Copies the setup": "คัดลอกการตั้งค่า",
+    "Copy setup": "การตั้งค่าการคัดลอก",
+    "Dashed marker shows your voltage": "เครื่องหมายประแสดงแรงดันไฟฟ้าของคุณ",
+    "Diameter sets the gearing. Compound sets the grip.": "เส้นผ่านศูนย์กลางกำหนดเกียร์ สารประกอบตั้งค่าการยึดเกาะ",
+    "Do bigger tires always make the car faster?": "ยางที่ใหญ่กว่าจะทำให้รถเร็วขึ้นเสมอหรือไม่?",
+    "EN": "TH",
+    "Each turn covers a circumference": "แต่ละเทิร์นครอบคลุมเส้นรอบวง",
+    "English": "อังกฤษ",
+    "Every part.": "ทุกส่วน.",
+    "Everything recalculates live.": "ทุกอย่างคำนวณใหม่สด",
+    "Explore": "สำรวจ",
+    "Field notes": "บันทึกภาคสนาม",
+    "Footer navigation": "การนำทางส่วนท้าย",
+    "For a 26 mm tire: π × 26 ≈ 81.7 mm of travel per wheel revolution, assuming a rigid, no-slip tire.": "สำหรับยางขนาด 26 มม.: π × 26 data 81.7 มม. ระยะเคลื่อนที่ต่อรอบการหมุนล้อ สมมติว่าเป็นยางแข็งและไม่ลื่น",
+    "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "สำหรับมอเตอร์ที่ไม่อยู่ในรายการ RPM ถูกปรับขนาดตามสัดส่วนแรงดันไฟฟ้าตั้งแต่ 2.4–3.0 V; 1,000–60,000 รอบต่อนาที",
+    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "สำหรับมอเตอร์ที่ตั้งไว้ล่วงหน้า RPM จะถูกสอดแทรกเชิงเส้นตรงระหว่างตัวเลข 2.4 V และ 3.0 V ที่เผยแพร่ของ Tamiya ใช้จุดต่ำสุดสำหรับการประมาณการแบบระมัดระวัง",
+    "Formula 01": "สูตร 01",
+    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "สี่ทางเลือก การอ่านสดหนึ่งครั้ง เริ่มต้นด้วยการผสมผสานอย่างรวดเร็ว จากนั้นเปลี่ยนชิ้นส่วนเดียวและดูว่ามีอะไรเคลื่อนไหวบ้าง ผลลัพธ์ทุกรายการจะถูกบันทึกลงใน URL ของหน้า เพื่อให้คุณสามารถแชร์การตั้งค่าที่แน่นอนได้",
+    "Fresh pair of alkalines": "อัลคาไลน์สดคู่",
+    "Fresh supply, ideal drivetrain": "อุปทานสดใหม่ ระบบขับเคลื่อนในอุดมคติ",
+    "Gear Ratio Matching List ↗": "รายการการจับคู่อัตราทดเกียร์ ↗",
+    "Gear ratio": "อัตราทดเกียร์",
+    "Gear ratio tiles": "กระเบื้องอัตราทดเกียร์",
+    "Gear ratios": "อัตราทดเกียร์",
+    "Gearing": "การเข้าเกียร์",
+    "Good questions": "คำถามที่ดี",
+    "Hyper-Dash 3 · 3.5 : 1 · 26 mm tire · 3.0 V": "Hyper-Dash 3 · 3.5 : 1 · ยาง 26 มม. · 3.0 V",
+    "Ideal top speed · no-slip rolling · constant supply": "ความเร็วสูงสุดในอุดมคติ · การกลิ้งแบบไม่ลื่น · การจ่ายสม่ำเสมอ",
+    "Is the speed shown a real-world prediction?": "ความเร็วที่แสดงเป็นการทำนายในโลกแห่งความเป็นจริงหรือไม่?",
+    "Language": "ภาษา",
+    "Legacy & early chassis": "แชสซีรุ่นเก่าและรุ่นแรกๆ",
+    "Live from your bench": "ถ่ายทอดสดจากม้านั่งของคุณ",
+    "Match the motor to the chassis first. Then match it to the course.": "จับคู่มอเตอร์กับแชสซีก่อน แล้วจับคู่ให้เข้ากับหลักสูตร",
+    "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "เส้นผ่านศูนย์กลางภายนอกที่วัดหรือระบุ การแข่งขัน Tamiya อย่างเป็นทางการอนุญาต 22–35 มม.",
+    "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab เป็นโปรเจ็กต์ที่สร้างขึ้นโดยแฟนๆ อิสระ และไม่มีส่วนเกี่ยวข้องหรือรับรองโดย Tamiya ชื่อผลิตภัณฑ์และเครื่องหมายการค้าเป็นของเจ้าของที่เกี่ยวข้อง ตัวเลขถูกรวบรวมในเดือนธันวาคม 2026 จากแหล่งข้อมูลอย่างเป็นทางการของ Tamiya ด้านล่าง ข้อมูลจำเพาะและกฎการแข่งขันสามารถเปลี่ยนแปลงได้",
+    "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab สลับฉลาก คำแนะนำ มอเตอร์การ์ด และผลลัพธ์เข้าด้วยกัน เราจะจดจำตัวเลือกของคุณบนอุปกรณ์นี้",
+    "Mini 4WD Lab · Independent fan project. Tamiya and Mini 4WD are trademarks of Tamiya Inc.": "Mini 4WD Lab · โปรเจ็กต์แฟนอิสระ Tamiya และ Mini 4WD เป็นเครื่องหมายการค้าของ Tamiya Inc.",
+    "Mini 4WD Lab — Tamiya tuning calculator & field guide": "Mini 4WD Lab — เครื่องคิดเลขปรับแต่ง Tamiya และคู่มือภาคสนาม",
+    "Mini 4WD Setup Guide ↗": "คู่มือการตั้งค่า Mini 4WD ↗",
+    "Mini 4WD motors have one shaft and drive through the prop shaft.": "มอเตอร์ Mini 4WD มีเพลาเดียวและขับเคลื่อนผ่านเพลาค้ำ",
+    "Mobile navigation": "การนำทางบนมือถือ",
+    "Motor": "มอเตอร์",
+    "Motor RPM": "รอบต่อนาทีของมอเตอร์",
+    "Motor RPM, torque and current ranges are taken from Tamiya's official Mini 4WD Motor Comparison Guide (2.4–3.0 V, recommended load). Tire diameters come from the product names on Tamiya's official product pages. Some products may require body or chassis modification; compatibility varies by chassis. Always check the current official pages and your event's rules.": "รอบต่อนาทีของมอเตอร์ แรงบิด และช่วงกระแสนำมาจากคู่มือเปรียบเทียบมอเตอร์ Mini 4WD อย่างเป็นทางการของ Tamiya (2.4–3.0 V, โหลดที่แนะนำ) เส้นผ่านศูนย์กลางยางมาจากชื่อผลิตภัณฑ์ในหน้าผลิตภัณฑ์อย่างเป็นทางการของ Tamiya ผลิตภัณฑ์บางอย่างอาจต้องมีการดัดแปลงตัวถังหรือแชสซี ความเข้ากันได้แตกต่างกันไปตามแชสซี ตรวจสอบหน้าอย่างเป็นทางการในปัจจุบันและกฎของกิจกรรมของคุณเสมอ",
+    "Motor selector": "ตัวเลือกมอเตอร์",
+    "Motor speed": "ความเร็วมอเตอร์",
+    "Motor turns become wheel turns": "การหมุนของมอเตอร์กลายเป็นการหมุนของล้อ",
+    "Motor turns per wheel turn": "การหมุนของมอเตอร์ต่อการหมุนของล้อ",
+    "Motors": "มอเตอร์",
+    "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "ไม่มีค่าคงที่เวทย์มนตร์และไม่มีปัจจัยเหลวไหลแอบแฝง แนวคิดทางกายภาพสามประการที่ทำให้มอเตอร์หมุนไปตามถนน: การลดเกียร์ เส้นรอบวงการหมุน และการแปลงหน่วย",
+    "No preference yet? We follow your browser language automatically, with English as the fallback.": "ยังไม่มีการตั้งค่า? เราจะติดตามภาษาของเบราว์เซอร์ของคุณโดยอัตโนมัติ โดยมีภาษาอังกฤษเป็นทางเลือก",
+    "No-slip, rigid tire": "ยางไม่ลื่นและแข็ง",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "ไม่ มันเป็นการประมาณการแบบคงที่และไม่มีลื่น โดยจะคูณ RPM ที่เผยแพร่ของมอเตอร์ด้วยเส้นรอบวงของเกียร์และยาง รถจริงยังสูญเสียความเร็วจากแรงเสียดทานของระบบขับเคลื่อน การลากของแบริ่ง การลื่นไถลของยาง และการเสียรูป แรงดันไฟฟ้าที่เปลี่ยนแปลงภายใต้ภาระ ความร้อนของมอเตอร์ และสภาพสนามแข่ง ใช้เพื่อเปรียบเทียบการตั้งค่าในระยะเวลาที่เท่ากัน ไม่ใช่เป็นการรับประกันเวลารอบ",
+    "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "ไม่ มอเตอร์ Mini 4WD PRO เป็นมอเตอร์เพลาคู่ที่สร้างขึ้นสำหรับแชสซี MS, MA และ ME ซึ่งขับเคลื่อนล้อหน้าและล้อหลังโดยตรง มอเตอร์มาตรฐาน Mini 4WD เป็นแบบเพลาเดี่ยวและขับเคลื่อนผ่านเพลาใบพัด หน้าผลิตภัณฑ์ของ Tamiya ระบุว่ามอเตอร์ทั้งสองตระกูลไม่สามารถใช้แทนกันได้ ใช้ป้ายเค้าโครงข้างมอเตอร์แต่ละตัวเพื่อตรวจสอบ",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "ไม่จำเป็น. ที่ RPM ของมอเตอร์และอัตราทดเกียร์เท่ากัน เส้นผ่านศูนย์กลางที่ใหญ่กว่าจะให้ความเร็วที่คำนวณได้สูงขึ้น เนื่องจากการเลี้ยวล้อหนึ่งครั้งครอบคลุมพื้นที่มากกว่า ในการวิ่งจริง ยางที่ใหญ่กว่าก็จะรับน้ำหนักมอเตอร์ได้มากขึ้น จุดศูนย์ถ่วงเพิ่มขึ้น และเปลี่ยนการเร่งความเร็ว อาจช่วยได้ในทางตรงยาวซึ่งมอเตอร์สามารถดึงได้ มันอาจจะเจ็บในหลักสูตรทางเทคนิค คู่มือการตั้งค่าของ Tamiya อธิบายง่ายๆ ก็คือ: เส้นผ่านศูนย์กลางที่เล็กกว่าจะช่วยให้เร่งความเร็วได้ ส่วนเส้นผ่านศูนย์กลางที่ใหญ่กว่าจะช่วยเพิ่มความเร็วสูงสุด",
+    "Official Tamiya pages": "หน้าอย่างเป็นทางการของทามิย่า",
+    "Official range: 2.4–3.0 V": "ระยะอย่างเป็นทางการ: 2.4–3.0 V",
+    "One balance.": "หนึ่งยอด",
+    "One click away.": "เพียงคลิกเดียว",
+    "Open navigation menu": "เปิดเมนูการนำทาง",
+    "Open the tune bench": "เปิดบัลลังก์เพลง",
+    "Outer diameter sets the rollout": "เส้นผ่านศูนย์กลางภายนอกเป็นตัวกำหนดการเปิดตัว",
+    "PRO": "โปร",
+    "Parts cabinet": "ตู้อะไหล่",
+    "Parts cabinet categories": "หมวดหมู่ตู้ชิ้นส่วน",
+    "Photograph of a real black, blue and yellow Tamiya Mini 4WD Big Bang Ghost GPA on a white background.": "รูปถ่ายของ Tamiya Mini 4WD Big Bang Ghost GPA สีดำ น้ำเงิน และเหลืองจริงบนพื้นหลังสีขาว",
+    "Pick a motor, a gear ratio and a set of tires. Mini 4WD Lab turns that combination into a clear, theoretical top speed and wheel RPM — then shows you exactly how the number was built.": "เลือกมอเตอร์ อัตราทดเกียร์ และชุดยาง Mini 4WD Lab เปลี่ยนชุดค่าผสมนั้นให้เป็นความเร็วสูงสุดและ RPM ของวงล้อที่ชัดเจนตามทฤษฎี — จากนั้นจะแสดงให้คุณเห็นว่าตัวเลขถูกสร้างขึ้นอย่างไร",
+    "Primary navigation": "การนำทางหลัก",
+    "REAL PHOTO": "ภาพถ่ายจริง",
+    "Race Regulations ↗": "กฎการแข่งขัน ↗",
+    "Race rules": "กฎการแข่งขัน",
+    "Rated RPM at 3.0 V": "อัตรารอบต่อนาทีที่ 3.0 V",
+    "Ratio sweep": "การกวาดอัตราส่วน",
+    "Read the field notes": "อ่านบันทึกภาคสนาม",
+    "Read with": "อ่านด้วย",
+    "Real machine": "เครื่องจริง",
+    "Real rubber deforms under load, grows slightly at speed and can slip on launch. We use the stated nominal outer diameter as a perfect circle and ignore tire growth.": "ยางจริงจะเสียรูปเมื่อรับน้ำหนัก จะขยายตัวขึ้นเล็กน้อยที่ความเร็ว และสามารถลื่นไถลได้เมื่อออกตัว เราใช้เส้นผ่านศูนย์กลางภายนอกที่ระบุที่ระบุเป็นวงกลมที่สมบูรณ์แบบและไม่สนใจการเติบโตของยาง",
+    "Reset to default setup": "รีเซ็ตเป็นการตั้งค่าเริ่มต้น",
+    "Rev the Mini 4WD — play the speed animation": "Rev the Mini 4WD — เล่นภาพเคลื่อนไหวความเร็ว",
+    "Rules vary by event and class. Tamiya's English regulations (revised December 2025) permit the kit-included normal motor and listed tuned and dash motors, with PRO machines restricted to kit-standard or PRO motors. Tires must be 22–35 mm in diameter and 8–26 mm wide. The official motor guide marks Ultra-Dash and Plasma-Dash as not for official races in Japan. Always check your event's current rules; this page is a tuning aid, not a rulebook.": "กฎจะแตกต่างกันไปตามกิจกรรมและชั้นเรียน กฎระเบียบภาษาอังกฤษของ Tamiya (ปรับปรุงเดือนธันวาคม 2025) อนุญาตให้ใช้มอเตอร์ปกติที่รวมอยู่ในชุดอุปกรณ์ และมอเตอร์ปรับจูนและมอเตอร์ประที่จดทะเบียน โดยเครื่องจักร PRO จะจำกัดไว้เฉพาะมอเตอร์มาตรฐานชุดอุปกรณ์หรือมอเตอร์ PRO ยางต้องมีเส้นผ่านศูนย์กลาง 22–35 มม. และกว้าง 8–26 มม. คู่มือมอเตอร์อย่างเป็นทางการระบุว่า Ultra-Dash และ Plasma-Dash ไม่ใช่สำหรับการแข่งขันอย่างเป็นทางการในญี่ปุ่น ตรวจสอบกฎปัจจุบันของกิจกรรมของคุณเสมอ หน้านี้เป็นเพียงตัวช่วยในการปรับแต่ง ไม่ใช่กฎเกณฑ์",
+    "Same motor, tire & voltage. Change only the gearing.": "มอเตอร์ ยาง และแรงดันไฟฟ้าเดียวกัน เปลี่ยนเฉพาะเกียร์เท่านั้น",
+    "Search motors, gears, tires and field notes": "ค้นหามอเตอร์ เกียร์ ยาง และบันทึกภาคสนาม",
+    "Search motors, gears, tires, notes…": "ค้นหามอเตอร์ เกียร์ ยาง หมายเหตุ...",
+    "Search parts & notes": "ค้นหาชิ้นส่วนและบันทึกย่อ",
+    "Search parts and notes": "ค้นหาชิ้นส่วนและบันทึกย่อ",
+    "Search results": "ผลการค้นหา",
+    "Search the whole workshop": "ค้นหาเวิร์กช็อปทั้งหมด",
+    "See all sources": "ดูแหล่งที่มาทั้งหมด",
+    "See the full method": "ดูวิธีการแบบเต็ม",
+    "Serious": "จริงจัง",
+    "Setup copied": "คัดลอกการตั้งค่าแล้ว",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Short answers to the questions that decide whether the number on the bench means anything on the track.",
+    "Short gears pull. Tall gears fly — if the motor can pull them.": "ดึงเกียร์สั้น. เกียร์สูงจะบินได้ — ถ้ามอเตอร์สามารถดึงมันได้",
+    "Single or double shaft": "เพลาเดี่ยวหรือเพลาคู่",
+    "Single-shaft and double-shaft motors, grouped by family.": "Single-shaft and double-shaft motors, grouped by family.",
+    "Skip to content": "ข้ามไปที่เนื้อหา",
+    "Small car. Serious physics.": "รถเล็ก. ฟิสิกส์ที่จริงจัง",
+    "Sources & data notes": "แหล่งที่มาและบันทึกข้อมูล",
+    "Speed range across 2.4 to 3.0 volts": "ช่วงความเร็ว 2.4 ถึง 3.0 โวลต์",
+    "Speed unit": "หน่วยความเร็ว",
+    "Standard": "มาตรฐาน",
+    "Standing on Tamiya's": "ยืนอยู่บนของทามิย่า",
+    "Starting setups": "กำลังเริ่มการตั้งค่า",
+    "Steady state, not acceleration": "สภาวะคงที่ไม่ใช่การเร่งความเร็ว",
+    "Supply voltage": "แรงดันไฟฟ้า",
+    "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.": "Switch the Motor selector to “Custom motor” and enter its RPM at 3.0 V, or choose “Custom diameter” for any tire from 22 to 35 mm. That covers kit-standard motors, older motors and measured tire sizes. For custom motors, the calculator assumes RPM scales in proportion to voltage; for preset motors it uses Tamiya's published endpoints. Check that the custom motor physically fits your chassis.",
+    "Tamiya Mini 4WD setup calculator": "เครื่องคิดเลขการตั้งค่า Tamiya Mini 4WD",
+    "Tamiya Mini 4WD · tuning field guide": "Tamiya Mini 4WD · คู่มือการปรับแต่งภาคสนาม",
+    "Tamiya Mini 4WD ↗": "ทามิย่า Mini 4WD ↗",
+    "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). เราใช้ปลาย 3.0 V สำหรับตัวอย่างนี้",
+    "Tap to rev": "แตะเพื่อแก้ไข",
+    "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "เครื่องคิดเลขจะให้ตัวเลขแก่คุณ These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "การจับคือหลักสูตร มอเตอร์ที่มีรอบต่อนาทีสูงและมีการเปลี่ยนเกียร์สูงอาจไม่ถึงความเร็วสูงสุดหากสนามแข่งอยู่ทุกโค้งและมีการเปลี่ยนระดับความสูง อัตราส่วนแรงบิดสามารถออกจากโค้งหรือขึ้นทางลาดชันได้เร็วกว่า การรวมกันตามทฤษฎีที่เร็วที่สุดไม่ใช่รถที่เร็วที่สุดในรอบทั้งหมดโดยอัตโนมัติ",
+    "The math": "คณิตศาสตร์",
+    "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "มอเตอร์ได้รับแรงดันไฟฟ้าที่กำหนดภายใต้โหลด และทุกเกียร์ เพลา แบริ่ง และลูกกลิ้งจะถือว่าไม่มีการสูญเสีย การหย่อนของแบตเตอรี่ ความร้อน การลากจาระบี และการเสียดสีในการติดตาม ล้วนลดความเร็วจริงลง",
+    "The motor or tire isn't listed. What can I do?": "มอเตอร์หรือยางไม่อยู่ในรายการ ฉันจะทำอย่างไร?",
+    "The parts cabinet": "ตู้อะไหล่",
+    "The result is the speed at which that wheel RPM would carry the car if nothing slipped. It says nothing about how quickly the motor reaches that RPM or how much torque is left for a slope.": "ผลลัพธ์ก็คือความเร็วที่ RPM ของล้อนั้นจะพารถไปหากไม่มีสิ่งใดลื่นไถล มันไม่ได้บอกอะไรเกี่ยวกับความเร็วของมอเตอร์ถึง RPM นั้นหรือแรงบิดที่เหลืออยู่สำหรับทางลาด",
+    "The tidy combined constant is": "ค่าคงที่รวมเป็นระเบียบเรียบร้อยคือ",
+    "The tune bench": "ม้านั่งปรับแต่ง",
+    "The whole calculation,": "การคำนวณทั้งหมด",
+    "Then there is grip. Tamiya's setup guide explains that soft tires give more grip for stable, slower corners; harder, lower-grip tires can actually carry more corner speed in a roller-guided Mini 4WD. Arched tires reduce the contact patch. Official Tamiya rules require tires": "จากนั้นก็มีด้ามจับ คู่มือการตั้งค่าของ Tamiya อธิบายว่ายางแบบอ่อนให้การยึดเกาะมากขึ้นเมื่อเข้าโค้งที่มั่นคงและช้ากว่า ยางที่แข็งกว่าและยึดเกาะต่ำสามารถบรรทุกความเร็วเข้าโค้งได้มากขึ้นใน Mini 4WD แบบมีลูกกลิ้งนำทาง ยางโค้งลดแผ่นปะหน้าสัมผัส กฎอย่างเป็นทางการของ Tamiya ต้องใช้ยาง",
+    "Theoretical output": "ผลลัพธ์ทางทฤษฎี",
+    "Theoretical speed": "ความเร็วทางทฤษฎี",
+    "Theoretical speed for every gear ratio. Select one to fit it.": "ความเร็วตามทฤษฎีสำหรับทุกอัตราทดเกียร์ เลือกหนึ่งรายการเพื่อให้พอดี",
+    "Theoretical speed in kilometres per hour equals motor RPM divided by gear ratio, multiplied by pi, multiplied by tire diameter in millimetres, multiplied by 0.00006.": "ความเร็วตามทฤษฎีเป็นกิโลเมตรต่อชั่วโมงเท่ากับ RPM ของมอเตอร์หารด้วยอัตราทดเกียร์ คูณด้วย pi คูณด้วยเส้นผ่านศูนย์กลางยางในหน่วยมิลลิเมตร คูณด้วย 0.00006",
+    "Three parts.": "สามส่วน.",
+    "Tiny car.": "รถจิ๋ว.",
+    "Tip: try “super hard”, “PRO”, “3.5”, “sponge” or “rules”": "เคล็ดลับ: ลอง \"ยากมาก\", \"โปร\", \"3.5\", \"ฟองน้ำ\" หรือ \"กฎ\"",
+    "Tire diameter": "เส้นผ่านศูนย์กลางยาง",
+    "Tire outer diameter": "เส้นผ่านศูนย์กลางภายนอกของยาง",
+    "Tire set": "ชุดยาง",
+    "Tire tiles": "กระเบื้องยาง",
+    "Tires": "ยาง",
+    "Try a setup": "ลองตั้งค่า",
+    "Tune bench": "ม้านั่งปรับแต่ง",
+    "Use": "ใช้",
+    "Voltage window": "หน้าต่างแรงดันไฟฟ้า",
+    "Watch it spin.": "ดูมันหมุน.",
+    "What is on the bench": "อะไรอยู่บนม้านั่ง",
+    "Wheel RPM": "รอบต่อนาทีของล้อ",
+    "Wheel speed": "ความเร็วล้อ",
+    "Which motors and tires are allowed in official races?": "มอเตอร์และยางใดบ้างที่ได้รับอนุญาตในการแข่งขันอย่างเป็นทางการ?",
+    "Why does the motor RPM change with voltage?": "เหตุใด RPM ของมอเตอร์จึงเปลี่ยนแปลงตามแรงดันไฟฟ้า",
+    "Within each family, Tamiya's own performance chart tells the story: Torque-Tuned motors sit toward torque, Rev-Tuned motors toward speed, and Atomic-Tuned models balance the two. Dash-series motors push the numbers higher, usually ask for more current, and reward a well-sorted car. Check the current draw and heat, and remember that official race rules may limit which motor is allowed.": "ภายในแต่ละตระกูล แผนภูมิประสิทธิภาพของ Tamiya เองบอกเล่าเรื่องราว: มอเตอร์ที่ปรับแรงบิดจะหันไปหาแรงบิด มอเตอร์ที่ปรับรอบเพื่อความเร็ว และโมเดลที่ปรับแต่งแบบอะตอมจะปรับสมดุลของทั้งสองรุ่น มอเตอร์ซีรีส์ Dash ดันตัวเลขให้สูงขึ้น มักจะขอกระแสมากกว่า และให้รางวัลแก่รถที่จัดเรียงอย่างดี ตรวจสอบการจับสลากและฮีทในปัจจุบัน และจำไว้ว่ากฎการแข่งขันอย่างเป็นทางการอาจจำกัดมอเตอร์ที่อนุญาต",
+    "Workshop language": "ภาษาการประชุมเชิงปฏิบัติการ",
+    "and": "และ",
+    "and search by part, item number or characteristic.": "และค้นหาตามชิ้นส่วน หมายเลขรายการ หรือลักษณะเฉพาะ",
+    "asks for five. That makes 5:1 stronger at the wheel for a given motor output, while 3.5:1 trades that torque for a higher wheel speed. Tamiya's guide puts it plainly: 5:1 gives better acceleration, 3.5:1 gives greater speed.": "ขอห้า นั่นทำให้ล้อแรงขึ้น 5:1 สำหรับเอาท์พุตมอเตอร์ที่กำหนด ในขณะที่ 3.5:1 แลกแรงบิดนั้นกับความเร็วล้อที่สูงขึ้น คำแนะนำของ Tamiya ระบุไว้อย่างชัดเจน: 5:1 ให้อัตราเร่งที่ดีกว่า, 3.5:1 ให้ความเร็วที่มากขึ้น",
+    "at 3.0 V · at recommended load": "ที่ 3.0 V · ที่โหลดที่แนะนำ",
+    "gear asks the motor for 3.5 turns per wheel turn;": "เกียร์ขอให้มอเตอร์หมุน 3.5 รอบต่อการหมุนล้อ",
+    "gear ratios": "อัตราทดเกียร์",
+    "in diameter and": "มีเส้นผ่านศูนย์กลางและ",
+    "its share link.": "ลิงก์แชร์",
+    "km/h": "กม./ชม",
+    "mm": "มม",
+    "motors": "มอเตอร์",
+    "motors have two shafts and fit only MS, MA and ME chassis. They are not interchangeable. The selector above labels every motor so you can check before you fit it.": "มอเตอร์มีสองเพลาและพอดีกับแชสซี MS, MA และ ME เท่านั้น พวกเขาไม่สามารถใช้แทนกันได้ ตัวเลือกด้านบนจะติดป้ายกำกับมอเตอร์ทุกตัวเพื่อให้คุณตรวจสอบได้ก่อนที่จะประกอบ",
+    "mph": "ไมล์ต่อชั่วโมง",
+    "on any card to fit it and jump back to the calculator. For a faster route, hit": "บนการ์ดใดก็ได้เพื่อให้พอดีและกระโดดกลับไปที่เครื่องคิดเลข หากต้องการเส้นทางที่เร็วกว่าให้กด",
+    "on one line.": "ในหนึ่งบรรทัด",
+    "physics": "ฟิสิกส์",
+    "published numbers.": "ตัวเลขที่เผยแพร่",
+    "rpm": "รอบต่อนาที",
+    "tire sets": "ชุดยาง",
+    "to close": "เพื่อปิด",
+    "to load or open": "เพื่อโหลดหรือเปิด",
+    "to navigate": "เพื่อนำทาง",
+    "twist the key.": "บิดกุญแจ",
+    "volts": "โวลต์",
+    "wide, so check both the size and your event's class before a race.": "กว้าง ดังนั้นควรตรวจสอบทั้งขนาดและชั้นเรียนของกิจกรรมของคุณก่อนการแข่งขัน",
+    "works in km/h when diameter is in mm": "ทำงานเป็น กม./ชม. เมื่อเส้นผ่านศูนย์กลางเป็น มม",
+    "π × Tire Ø": "π × ยาง Ø"
+  },
+  "ui": {
+    "meta.title": "Mini 4WD Lab — เครื่องคิดเลขปรับแต่ง Tamiya และคู่มือภาคสนาม",
+    "meta.description": "ผสมมอเตอร์ อัตราทดเกียร์ และยางของ Tamiya Mini 4WD จากนั้นดูความเร็วตามทฤษฎีและ RPM ของล้อได้ทันที ค้นหาคลังเครื่องยนต์ เกียร์ และยาง หรืออ่านคู่มือการปรับแต่งสนาม",
+    "language.change": "เปลี่ยนภาษา",
+    "language.changed": "ภาษาเปลี่ยนเป็น {0}",
+    "menu.open": "เปิดเมนูการนำทาง",
+    "menu.close": "ปิดเมนูการนำทาง",
+    "group.standard": "มาตรฐาน · เพลา เดี่ยว",
+    "group.pro": "PRO · เพลาคู่ (เฉพาะ MS / MA / ME เท่านั้น)",
+    "option.motor": "{0} · {1}–{2} รอบต่อนาที",
+    "option.customMotor": "มอเตอร์แบบกำหนดเอง · ป้อน RPM",
+    "custom.motor": "มอเตอร์แบบกำหนดเอง",
+    "custom.diameter": "เส้นผ่านศูนย์กลางที่กำหนดเอง",
+    "custom.tireLower": "ยางที่กำหนดเอง",
+    "custom.tire": "ยางสั่งทำพิเศษ",
+    "custom.freeDiameter": "กำหนดเอง",
+    "custom.freeTitle": "เส้นผ่านศูนย์กลางภายนอกของคุณเอง",
+    "custom.freeRange": "22–35 มม. · ช่วงกฎ",
+    "badge.standardChassis": "แชสซีมาตรฐาน",
+    "badge.proChassisOnly": "แชสซี PRO เท่านั้น",
+    "badge.standardSingle": "มาตรฐาน · เพลา เดี่ยว",
+    "badge.proDouble": "PRO · เพลาคู่",
+    "title.standardSingle": "มาตรฐาน · เพลา เดี่ยว",
+    "title.proDouble": "PRO · เพลาคู่",
+    "badge.tunedSeries": "ซีรี่ย์ที่แต่งแล้ว",
+    "badge.dashSeries": "แดชซีรีส์",
+    "badge.tuned": "ปรับแล้ว",
+    "badge.dash": "แดช",
+    "badge.openClass": "เปิดชั้นเรียน",
+    "badge.modernRatio": "อัตราส่วนที่ทันสมัย",
+    "badge.legacyRatio": "รุ่นเก่า · แชสซีรุ่นแรกๆ",
+    "badge.smallDiameter": "เส้นผ่านศูนย์กลางเล็ก",
+    "badge.largeDiameter": "เส้นผ่านศูนย์กลางขนาดใหญ่",
+    "label.rpmAtLoad": "รอบต่อนาทีที่โหลด",
+    "label.torque": "แรงบิด",
+    "label.currentDraw": "งวดปัจจุบัน",
+    "label.torqueAtLoad": "แรงบิดที่โหลด",
+    "value.item": "รายการ {0}",
+    "value.itemArrow": "รายการ {0} ↗",
+    "motor.proDetailed": "มอเตอร์ PRO เพลาคู่: เหมาะกับแชสซี MS, MA และ ME เท่านั้น — ไม่ใช่แชสซีเพลาเดียวมาตรฐาน",
+    "note.raceRestricted": "ไม่ใช้สำหรับการแข่งขัน Tamiya อย่างเป็นทางการในญี่ปุ่น ตรวจสอบกฎกิจกรรมของคุณก่อนแข่ง",
+    "warning.pro": "มอเตอร์ PRO: การออกแบบเพลาคู่เหมาะกับแชสซี Mini 4WD PRO (MS, MA, ME) เท่านั้น อย่าติดตั้งเข้ากับแชสซีเพลาเดียวมาตรฐาน",
+    "tire.briefCustom": "เส้นผ่านศูนย์กลางภายนอก {0} มม. กฎการแข่งขันอย่างเป็นทางการของ Tamiya อนุญาต 22–35 มม. ตรวจสอบกฎคลาสและความกว้างของกิจกรรมของคุณอีกครั้งด้วย",
+    "tire.briefNominal": "เส้นผ่านศูนย์กลางภายนอกที่ระบุอย่างเป็นทางการ: {0} มม.",
+    "toast.customMotor": "โหลดมอเตอร์แบบกำหนดเอง — ป้อน RPM ที่ 3.0 V",
+    "toast.motorLoaded": "{0} โหลดไปที่ม้านั่งแล้ว",
+    "toast.gearLoaded": "โหลดอัตราทดเกียร์แล้ว {0}",
+    "toast.customTire": "โหลดยางแบบกำหนดเอง — ป้อนเส้นผ่านศูนย์กลางภายนอก",
+    "toast.tireLoaded": "โหลดแล้ว {0} · {1} มม",
+    "toast.quickApplied": "ใช้การตั้งค่า {0} แล้ว",
+    "toast.reset": "กู้คืนการตั้งค่าเริ่มต้นแล้ว",
+    "toast.copied": "คัดลอกการตั้งค่าแล้ว — พร้อมลิงก์แชร์",
+    "toast.copyFailed": "การคัดลอกล้มเหลว — เลือกข้อความการตั้งค่าจากหน้า",
+    "announce.customMotor": "เลือกมอเตอร์แบบกำหนดเองแล้ว ป้อนพิกัด RPM ที่ 3.0 โวลต์",
+    "announce.motorSelected": "เลือกแล้ว {0} {1}",
+    "announce.proChassis": "แชสซี PRO เท่านั้น",
+    "announce.standardChassis": "แชสซีมาตรฐาน",
+    "announce.opening": "กำลังเปิด {0}",
+    "announce.loaded": "โหลดแล้ว {0}",
+    "error.customRpmRequired": "ป้อนตัวเลขตั้งแต่ 1,000 ถึง 60,000 รอบต่อนาที",
+    "error.customRpmRange": "รักษาพิกัด RPM ไว้ระหว่าง 1,000 ถึง 60,000",
+    "error.customDiameterRequired": "ป้อนเส้นผ่านศูนย์กลางยางตั้งแต่ 22 ถึง 35 มม.",
+    "error.customDiameterRange": "รักษาเส้นผ่านศูนย์กลางภายนอกให้อยู่ระหว่าง 22 ถึง 35 มม.",
+    "voltage.top": "ด้านบนของช่วงที่ได้รับการจัดอันดับ",
+    "voltage.midHigh": "แรงดันไฟฟ้าพิกัดปานกลางถึงสูง",
+    "voltage.midLow": "แรงดันไฟฟ้าพิกัดปานกลางถึงต่ำ",
+    "voltage.low": "ด้านล่างของช่วงที่ได้รับการจัดอันดับ",
+    "unit.spoken.kmh": "กิโลเมตรต่อชั่วโมง",
+    "unit.spoken.mph": "ไมล์ต่อชั่วโมง",
+    "result.subline": "{0} · {1} · {2} มม. ยาง · {3} V",
+    "result.window": "{0} – {1} {2}",
+    "result.rangeAria": "หน้าต่างแรงดันไฟฟ้า: {0} ถึง {1} {2} ค่าประมาณปัจจุบัน: {3} {2} ที่ {4} โวลต์",
+    "result.ratioAria": "{0} อัตราทดเกียร์ — {1} {2} เลือกอัตราส่วนนี้",
+    "result.ratioAriaSelected": "{0} อัตราทดเกียร์ — {1} {2} ที่เลือกอยู่ในปัจจุบัน",
+    "result.announce": "{0} {1} ความเร็วทางทฤษฎีที่ {2} โวลต์ {3} รอบต่อนาทีของล้อ",
+    "hero.note": "ที่ {0} V · โหลดที่แนะนำ",
+    "hero.gearLabel": "{0} เกียร์",
+    "worked.line": "{0} รอบต่อนาทีของมอเตอร์ ÷ {1} = {2} รอบต่อนาทีของล้อ · {2} × π × {3} มม. × 0.00006 = {4} กม./ชม.",
+    "worked.lineWithMph": "{0} รอบต่อนาทีของมอเตอร์ ÷ {1} = {2} รอบต่อนาทีของล้อ · {2} × π × {3} มม. × 0.00006 = {4} กม./ชม. · {5} ไมล์ต่อชั่วโมง",
+    "worked.noteTop": "ช่วง {0} อย่างเป็นทางการของ Tamiya คือ {1}–{2} รอบต่อนาทีที่ 2.4–3.0 V (โหลดที่แนะนำ) นี่คือจุดสิ้นสุด 3.0 V ของช่วงที่เผยแพร่",
+    "worked.noteBottom": "ช่วง {0} อย่างเป็นทางการของ Tamiya คือ {1}–{2} รอบต่อนาทีที่ 2.4–3.0 V (โหลดที่แนะนำ) นี่คือปลาย 2.4 V แบบอนุรักษ์นิยม",
+    "worked.noteInterpolated": "ที่ {0} V เครื่องคิดเลขจะประมาณ {1} rpm ระหว่างจุดสิ้นสุด {2} อย่างเป็นทางการของ Tamiya: {3} rpm ที่ 2.4 V และ {4} rpm ที่ 3.0 V",
+    "worked.noteCustom": "มอเตอร์แบบกำหนดเอง: อัตรา {0} รอบต่อนาทีที่ 3.0 V ปรับสเกลตามสัดส่วนแรงดันไฟฟ้า ที่ {1} V ค่าประมาณคือ {2} rpm",
+    "copy.header": "Mini 4WD Lab — การตั้งค่าทางทฤษฎี",
+    "copy.motor": "มอเตอร์: {0}",
+    "copy.motorPreset": "{0} (ทามิย่า {1}; {2})",
+    "copy.motorCustom": "มอเตอร์แบบกำหนดเอง · {0} รอบต่อนาที ที่ 3.0 โวลต์",
+    "copy.gear": "อัตราทดเกียร์: {0}",
+    "copy.tires": "ยางรถ: {0}",
+    "copy.tirePreset": "{0} มม. {1} (ทามิย่า {2})",
+    "copy.tireCustom": "เส้นผ่านศูนย์กลางที่กำหนดเอง · {0} มม",
+    "copy.supply": "อุปทาน: {0} V",
+    "copy.speed": "ความเร็วตามทฤษฎี: {0} {1}",
+    "copy.wheelExtra": "· {0} รอบต่อนาทีของล้อ",
+    "copy.mphExtra": "({0} กม./ชม.)",
+    "copy.formula": "สูตร: รอบต่อนาทีของมอเตอร์ ÷ อัตราทดเกียร์ × π × เส้นผ่านศูนย์กลางยาง (มม.) × 0.00006",
+    "library.hints.motors": "Single-shaft and double-shaft motors, grouped by family.",
+    "library.hints.gears": "แปดอัตราส่วนจากรายการจับคู่อย่างเป็นทางการของ Tamiya การติดตั้งจะแตกต่างกันไปตามแชสซีและชุดเกียร์",
+    "library.hints.tires": "ชุดยาง Tamiya ห้าชุด ระบุตามเส้นผ่านศูนย์กลางภายนอกอย่างเป็นทางการ วัดขนาดของคุณเองเพื่อกำหนดเอง",
+    "library.useMotor": "ใช้มอเตอร์ตัวนี้",
+    "library.useRatio": "ใช้อัตราส่วนนี้",
+    "library.useTires": "ใช้ยางเหล่านี้",
+    "library.checkChassis": "ตรวจสอบความพอดีของแชสซี",
+    "library.ariaUseMotor": "ใช้ {0} ในม้านั่งปรับแต่ง",
+    "library.ariaUseRatio": "ใช้อัตราทดเกียร์ {0} ในม้านั่งปรับแต่ง",
+    "library.ariaUseTire": "ใช้ {0} มิลลิเมตร {1} ในม้านั่งปรับเสียง",
+    "library.ariaItem": "รายการ {0} บน Tamiya.com",
+    "library.gearPairFallback": "ยืนยันการจับคู่เกียร์บนแผนภูมิอย่างเป็นทางการ",
+    "library.rpmRated": "รอบต่อนาที · ช่วงพิกัด",
+    "library.outerDia": "มม. เส้นผ่านศูนย์กลางภายนอก",
+    "library.legacySubtitle": "อัตราส่วนเดิม·ยืนยันการจับคู่เกียร์",
+    "search.countZero": "0 ผลลัพธ์สำหรับ “{0}”",
+    "search.countOne": "1 ผลลัพธ์สำหรับ “{0}”",
+    "search.countMany": "{0} ผลลัพธ์สำหรับ “{1}”",
+    "search.emptyCount": "{0} มอเตอร์ · {1} อัตราส่วน · {2} ยาง · คู่มือภาคสนาม",
+    "search.emptyTitle": "วันนี้คุณปรับอะไร?",
+    "search.emptyCopy": "ค้นหาหัวข้อมอเตอร์ อัตราทดเกียร์ ยาง หรือการปรับแต่ง สามารถโหลดทุกชิ้นส่วนลงบนโต๊ะได้โดยตรง",
+    "search.noResultsTitle": "ไม่ตรงกับ \"{0}\"",
+    "search.noResultsCopy": "ลองใช้ระยะสั้นกว่านี้ หมายเลขรายการ หรือหนึ่งในรายการโปรดของเวิร์คช็อปเหล่านี้",
+    "search.suggestionsAria": "การค้นหาที่แนะนำ",
+    "search.suggestion.hyper": "ไฮเปอร์แดช 3",
+    "search.suggestion.ratio": "3.5 : 1",
+    "search.suggestion.superHard": "ยากสุดๆ",
+    "search.suggestion.pro": "มอเตอร์โปร",
+    "search.suggestion.rules": "กฎการแข่งขัน",
+    "search.suggestion.motor": "มอเตอร์",
+    "search.suggestion.gear": "เกียร์",
+    "search.suggestion.tire": "ยาง",
+    "search.suggestion.formula": "สูตร",
+    "search.suggestion.custom": "กำหนดเอง",
+    "search.group.motor": "มอเตอร์",
+    "search.group.gear": "อัตราทดเกียร์",
+    "search.group.tire": "ชุดยาง",
+    "search.group.guide": "บันทึกภาคสนามและผู้อธิบาย",
+    "search.meta.loadMotor": "โหลดมอเตอร์",
+    "search.meta.loadRatio": "อัตราส่วนโหลด",
+    "search.meta.loadTire": "โหลดยาง",
+    "search.meta.openGuide": "เปิดคู่มือ",
+    "search.meta.read": "อ่าน",
+    "search.meta.modern": "ทันสมัย",
+    "search.meta.legacy": "มรดก",
+    "search.title.gear": "{0} อัตราทดเกียร์",
+    "search.title.tire": "{0} มม. {1}",
+    "search.guideCustom.title": "การใช้มอเตอร์หรือยางที่ไม่อยู่ในรายการ",
+    "search.guideCustom.subtitle": "ปลายแบบตั้งโต๊ะ · ค่าที่กำหนดเอง",
+    "search.subtitle.motor": "{0} · {1}–{2} รอบต่อนาที · {3}",
+    "search.subtitle.gear": "{0} · {1}",
+    "search.subtitle.tire": "{0} · {1} · {2}",
+    "sources.officialTamiya": "แหล่งที่มาอย่างเป็นทางการของ Tamiya ↗"
+  },
+  "data": {
+    "motors": {
+      "torque-tuned-2": {
+        "summary": "การส่งผ่านแบบใช้แรงบิดสำหรับเส้นทางที่คดเคี้ยว ทางลาด และทางโค้งจำนวนมาก"
+      },
+      "atomic-tuned-2": {
+        "summary": "มอเตอร์ปรับสมดุลสำหรับคอร์สแบบผสมและผู้มาใหม่เพื่อการปรับจูน"
+      },
+      "rev-tuned-2": {
+        "summary": "มอเตอร์ที่ได้รับการปรับแต่งอย่างรอบด้านเพื่อการขับขี่ที่รวดเร็วและทางตรงยาว ยางเส้นผ่านศูนย์กลางเล็กที่แนะนำโดย Tamiya"
+      },
+      "light-dash": {
+        "summary": "จุดกึ่งกลางระหว่าง Atomic-Tuned และ Hyper-Dash 3 พร้อมการดึงกระแสไฟที่มีประสิทธิภาพ"
+      },
+      "hyper-dash-3": {
+        "summary": "รถอเนกประสงค์สมรรถนะสูงที่ Tamiya กล่าวว่าอยู่ที่บ้านในสนามแข่งที่หลากหลาย"
+      },
+      "power-dash": {
+        "summary": "แรงบิดสูงสำหรับวงจรทางเทคนิคและส่วนสนามที่มีความชันมาก"
+      },
+      "sprint-dash": {
+        "summary": "มอเตอร์รอบสูงที่สร้างขึ้นเพื่อการทางตรงยาวและความเร็วระดับบนสุด ยางเส้นผ่านศูนย์กลางเล็กที่แนะนำโดย Tamiya"
+      },
+      "ultra-dash": {
+        "summary": "มอเตอร์ความเร็วสูงเป็นพิเศษสำหรับจูนเนอร์ที่มีประสบการณ์และการโจมตีตามเวลา กระแสไฟสูง."
+      },
+      "plasma-dash": {
+        "summary": "รอบสูงและแรงบิดสูง พร้อมกระดิ่งปลายแผงระบายความร้อน Tamiya ยกธงให้นักแข่งขั้นสูง"
+      },
+      "torque-tuned-2-pro": {
+        "summary": "มอเตอร์ทอร์คเพลาคู่สำหรับแชสซี PRO บนสนามทางเทคนิคที่มีการเลี้ยวและทางลาด"
+      },
+      "atomic-tuned-2-pro": {
+        "summary": "ความสมดุลของความเร็วและแรงบิดเพลาคู่สำหรับสนามแบบผสมในแชสซี PRO"
+      },
+      "rev-tuned-2-pro": {
+        "summary": "มอเตอร์รอบเพลาคู่สำหรับคอร์ส PRO ความเร็วสูงที่มีทางตรงจำนวนมาก ยางเส้นผ่านศูนย์กลางเล็กที่แนะนำโดย Tamiya"
+      },
+      "light-dash-pro": {
+        "summary": "จุดกึ่งกลางระหว่าง Torque-Tuned 2 PRO และ Hyper-Dash PRO; ใช้แบตเตอรี่อัลคาไลน์ให้เกิดประโยชน์สูงสุด"
+      },
+      "hyper-dash-pro": {
+        "summary": "มอเตอร์ PRO ที่สมดุลและประสิทธิภาพสูงสำหรับการตั้งค่าขั้นสูงในคอร์สต่างๆ"
+      },
+      "mach-dash-pro": {
+        "summary": "มอเตอร์ PRO รอบสูงและประสิทธิภาพสูงสำหรับคอร์สที่รวดเร็ว ต้องใช้ความรู้การตั้งค่าขั้นสูง ยางเส้นผ่านศูนย์กลางเล็กที่แนะนำโดย Tamiya"
+      }
+    },
+    "gears": {
+      "4": {
+        "tag": "รวดเร็วทั่วถึง",
+        "summary": "ก้าวสู่ความเร็วอย่างสมดุลซึ่งยังมีพื้นที่ให้มอเตอร์ดึงได้",
+        "gears": "เคาน์เตอร์ G14 · เดือย G11"
+      },
+      "5": {
+        "tag": "การเร่งความเร็ว",
+        "summary": "มอเตอร์หมุนมากขึ้นต่อการปฏิวัติล้อ: แรงบิดของล้อมากขึ้นที่เอาท์พุตมอเตอร์ที่กำหนด แต่ความเร็วสูงสุดลดลง",
+        "gears": "เคาน์เตอร์ G10 · เดือย G6"
+      },
+      "3.5": {
+        "tag": "ความเร็วสูงสุด",
+        "summary": "ความเร็วล้อที่เร็วที่สุดในชุดสมัยใหม่: มอเตอร์หมุนน้อยลงทุกครั้งที่หมุนล้อ",
+        "gears": "เคาน์เตอร์ G17 · เดือย G18"
+      },
+      "3.7": {
+        "tag": "ความเร็ว",
+        "summary": "การเข้าเกียร์สูงกว่า 4:1 เล็กน้อย โดยก้าวขึ้นเล็กน้อยสู่ความเร็วสูงสุด",
+        "gears": "เคาน์เตอร์ G24 · เดือย G18"
+      },
+      "4.2": {
+        "tag": "สมดุล",
+        "summary": "จุดเริ่มต้นหุ้นสามัญและเกียร์กลางที่มีประโยชน์สำหรับรูปแบบหลักสูตรแบบผสม",
+        "gears": "เคาน์เตอร์ G9 · เดือย G11"
+      },
+      "6.4": {
+        "tag": "แรงบิดแบบเดิมๆ",
+        "summary": "อัตราส่วนแชสซีในช่วงต้น ความเร็วล้อลดลงและแรงบิดของมอเตอร์ทวีคูณมากขึ้น"
+      },
+      "8.75": {
+        "tag": "แรงบิดแบบเดิมๆ",
+        "summary": "อัตราส่วนแชสซีในช่วงต้นที่สั้นมากสำหรับการตั้งค่าความเร็วต่ำและแรงบิดสูง"
+      },
+      "11.2": {
+        "tag": "แรงบิดแบบเดิมๆ",
+        "summary": "อัตราส่วนที่สั้นที่สุดในแผนภูมิการจับคู่อย่างเป็นทางการ การคูณแรงบิดสูงสุดและความเร็วล้อต่ำสุด"
+      }
+    },
+    "tires": {
+      "low-friction-24": {
+        "summary": "ยางแคบเส้นผ่านศูนย์กลางเล็กและมีแรงเสียดทานต่ำสำหรับแกนม้วนขึ้นที่คมชัดและมีจุดศูนย์ถ่วงต่ำ"
+      },
+      "super-hard-26": {
+        "summary": "แข็งกว่ายางมาตรฐานของชุดคิท โดยมีการยึดเกาะที่ต่ำกว่าเพื่อความเร็วในการเข้าโค้งและการเด้งกลับน้อยลงหลังจากการกระโดด"
+      },
+      "low-friction-26": {
+        "summary": "การยึดเกาะน้อยกว่ายางที่มีความแข็งมาก Tamiya แนะนำให้ติดตั้งเฉพาะด้านหน้า ด้านเดียว หรือด้านหลังเท่านั้น เพื่อปรับสมดุล"
+      },
+      "low-friction-31": {
+        "summary": "ยางเส้นผ่านศูนย์กลางขนาดใหญ่เพื่อศักยภาพความเร็วสูงสุด สารประกอบที่มีแรงเสียดทานต่ำช่วยให้ส่งความเร็วผ่านโค้งได้"
+      },
+      "low-friction-arched-31": {
+        "summary": "ยางโค้งเส้นผ่านศูนย์กลางขนาดใหญ่พร้อมแผ่นหน้าสัมผัสแบบจำกัด สามารถใช้ด้านหน้าหรือด้านหลังเพื่อปรับแต่งการเข้าโค้งและการลงจอด"
+      }
+    },
+    "quickSetups": {
+      "balanced": {
+        "name": "สโมสรที่สมดุล",
+        "hint": "หลักสูตรผสม"
+      },
+      "technical": {
+        "name": "เทคนิค",
+        "hint": "คดเคี้ยวและขึ้นเนิน"
+      },
+      "straights": {
+        "name": "เส้นตรงยาว",
+        "hint": "รายได้นำ"
+      },
+      "speed-run": {
+        "name": "วิ่งด้วยความเร็วสูงสุด",
+        "hint": "การสาธิตแบบเปิดชั้นเรียน"
+      }
+    },
+    "guides": {
+      "guide-ratios": {
+        "title": "อัตราทดเกียร์และความเร็ว",
+        "subtitle": "คู่มือภาคสนาม·การเข้าเกียร์",
+        "blurb": "เหตุใด 3.5:1 จึงหมุนล้อเร็วกว่า 5:1 — และเหตุใดอัตราส่วนที่สั้นที่สุดจึงไม่ใช่วิธีที่เร็วที่สุดในการวิ่งบนสนามแข่งเสมอไป"
+      },
+      "guide-motors": {
+        "title": "การเลือกมอเตอร์",
+        "subtitle": "คู่มือภาคสนาม·มอเตอร์",
+        "blurb": "ปรับแต่งหรือ Dash? เพลาเดียวหรือ PRO? วิธีจับคู่มอเตอร์กับแชสซีและรูปร่างของสนาม"
+      },
+      "guide-tires": {
+        "title": "เส้นผ่านศูนย์กลางยาง คอมปาวน์ และด้ามจับ",
+        "subtitle": "คู่มือภาคสนาม·ยาง",
+        "blurb": "เล็กหรือใหญ่? นุ่ม แข็ง หรือแรงเสียดทานต่ำ? เส้นผ่านศูนย์กลางของยางเปลี่ยนแปลงไป ส่วนผสมใดเปลี่ยนแปลง และสิ่งใดที่ยังคงเป็นทฤษฎี"
+      },
+      "guide-math": {
+        "title": "สูตรความเร็วทีละขั้นตอน",
+        "subtitle": "อธิบาย·คณิตศาสตร์",
+        "blurb": "จาก RPM ของมอเตอร์ไปจนถึง RPM ของล้อเป็นตัวเลขเดียวในหน่วย km/h — โดยแสดงการยกเลิกหน่วย"
+      },
+      "guide-voltage": {
+        "title": "แรงดันไฟฟ้า ช่วง RPM และกระแสดึง",
+        "subtitle": "ผู้อธิบาย·พลัง",
+        "blurb": "เหตุใดมอเตอร์จึงมีช่วงแทนที่จะเป็นหนึ่ง RPM และเหตุใดจึงเลือกใช้แบตเตอรี่ การดึงกระแสไฟ และความร้อนมีความสำคัญ"
+      },
+      "guide-pro": {
+        "title": "มอเตอร์มาตรฐานเทียบกับมอเตอร์ PRO",
+        "subtitle": "อธิบาย·ความเข้ากันได้",
+        "blurb": "มอเตอร์ PRO เป็นแบบเพลาคู่และพอดีกับแชสซี Mini 4WD PRO เท่านั้น มอเตอร์มาตรฐานเป็นแบบเพลาเดียวและใช้เพลาค้ำ"
+      },
+      "guide-rules": {
+        "title": "กฎการแข่งขันที่ต้องตรวจสอบก่อนวิ่ง",
+        "subtitle": "ผู้อธิบาย · กฎเกณฑ์",
+        "blurb": "กฎอย่างเป็นทางการของ Tamiya ครอบคลุมถึงมอเตอร์ ขนาดยาง ประเภทแชสซี และคลาสเฉพาะงาน เช็คก่อนลงแข่ง.."
+      }
+    },
+    "sources": [
+      {
+        "label": "Tamiya · คู่มือการติดตั้ง Mini 4WD",
+        "note": "หลักการปรับแต่งเกียร์ มอเตอร์ และยาง"
+      },
+      {
+        "label": "Tamiya · คู่มือเปรียบเทียบมอเตอร์ Mini 4WD อย่างเป็นทางการ",
+        "note": "รอบต่อนาที แรงบิด และช่วงกระแส มาตรฐานเทียบกับ PRO"
+      },
+      {
+        "label": "Tamiya · กฎการแข่งขัน Mini 4WD อย่างเป็นทางการ",
+        "note": "แก้ไขเมื่อเดือนธันวาคม 2568 · กฎเกี่ยวกับเครื่องจักรและมอเตอร์"
+      },
+      {
+        "label": "Tamiya ·รายการจับคู่อัตราทดเกียร์",
+        "note": "อัตราทดเกียร์อย่างเป็นทางการและแผนภูมิความเข้ากันได้ของแชสซี"
+      }
+    ]
+  }
+}
