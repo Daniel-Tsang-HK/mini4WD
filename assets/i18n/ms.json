@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "Tukar minit & milimeter",
     "Copies the setup": "Menyalin persediaan",
     "Copy setup": "Salin persediaan",
-    "Dashed marker shows your voltage": "Penanda putus-putus menunjukkan voltan anda",
     "Diameter sets the gearing. Compound sets the grip.": "Diameter menetapkan penggearan. Kompaun menetapkan cengkaman.",
     "Do bigger tires always make the car faster?": "Adakah tayar yang lebih besar sentiasa menjadikan kereta lebih laju?",
     "EN": "EN",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "Semak imbas bahagian Tamiya di belakang bangku. Tekan",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "pada mana-mana kad yang dibenarkan untuk memuatkannya dan melompat semula ke kalkulator. Untuk laluan yang lebih pantas, tekan",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Dinilai 2.4–3.0 V · simulasi kepada 3.2 V",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Untuk motor pratetap, RPM diinterpolasi secara linear antara angka 2.4 V dan 3.0 V Tamiya yang diterbitkan. Di atas 3.0 V hingga 3.2 V, cerun yang sama diekstrapolasi untuk perbandingan teori sahaja — ia bukan penarafan Tamiya rasmi. Gunakan hujung rendah untuk anggaran konservatif.",
     "Custom motor RPM at 3.0 V": "RPM motor tersuai pada 3.0 V",
     "Battery voltage": "Voltan bateri",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Lalai kepada titik tengah rasmi motor pratetap yang dipilih. Untuk motor yang tidak tersenarai, diubah suai atau rosak, masukkan RPM yang diukur pada 3.0 V (1,000–60,000 rpm) — ia mungkin melebihi maksimum yang diterbitkan oleh Tamiya. Menaip nilai menukar pemilih Motor kepada Motor tersuai; Skala RPM dengan voltan bateri."
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Lalai kepada titik tengah rasmi motor pratetap yang dipilih. Untuk motor yang tidak tersenarai, diubah suai atau rosak, masukkan RPM yang diukur pada 3.0 V (1,000–60,000 rpm) — ia mungkin melebihi maksimum yang diterbitkan oleh Tamiya. Menaip nilai menukar pemilih Motor kepada Motor tersuai; Skala RPM dengan voltan bateri.",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Medan Motor RPM pada 3.0 V ialah rujukan 3.0 V pengiraan untuk setiap motor. Ia lalai kepada titik tengah rasmi motor pratetap yang dipilih, dan skala RPM berkadaran dengan voltan bateri daripada 2.4 V kepada 3.2 V. Di atas 3.0 V ialah ekstrapolasi teori, bukan penarafan Tamiya rasmi."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "batu sejam",
     "result.subline": "{0} · {1} · {2} mm tayar · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "Tetingkap voltan: {0} hingga {1} {2}. Anggaran semasa: {3} {2} pada {4} volt.",
+    "result.rangeAria": "Skala voltan bateri: 2.4 hingga 3.2 V. Penanda pada {4} V. Anggaran kelajuan melebihi skala: {0}–{1} {2}. Anggaran semasa: {3} {2}.",
     "result.ratioAria": "{0} nisbah gear — {1} {2}. Pilih nisbah ini.",
     "result.ratioAriaSelected": "{0} nisbah gear — {1} {2}. Dipilih pada masa ini.",
     "result.announce": "{0} {1} kelajuan teori pada {2} volt. {3} rpm roda.",
-    "hero.note": "pada {0} V · beban yang disyorkan",
+    "hero.note": "pada {0} V · diskalakan daripada medan 3.0 V",
     "hero.gearLabel": "{0} gear",
     "worked.line": "{0} rpm motor ÷ {1} = {2} rpm roda · {2} × π × {3} mm × 0.00006 = {4} km/j",
     "worked.lineWithMph": "{0} rpm motor ÷ {1} = {2} rpm roda · {2} × π × {3} mm × 0.00006 = {4} km/j · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "Panjang",
     "chassis.spec.width": "Lebar",
     "chassis.spec.clearance": "Pembersihan tanah",
-    "chassis.spec.gears": "Nisbah yang diluluskan"
+    "chassis.spec.gears": "Nisbah yang diluluskan",
+    "result.markerNote": "Penanda = voltan pilihan anda: {0} V",
+    "worked.noteScaled": "Skala RPM dengan voltan bateri daripada nilai medan 3.0 V: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Edit medan Motor RPM pada 3.0 V untuk menukar rujukan.",
+    "worked.noteScaledOver": "Nilai medan berskala di atas 3.0 V untuk perbandingan: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Ini adalah ekstrapolasi teori, bukan penarafan Tamiya rasmi."
   },
   "data": {
     "motors": {

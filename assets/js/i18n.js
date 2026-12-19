@@ -177,11 +177,12 @@ export const EN_UI = {
 
   'result.subline': '{0} · {1} · {2} mm tire · {3} V',
   'result.window': '{0} – {1} {2}',
-  'result.rangeAria': 'Voltage window: {0} to {1} {2}. Current estimate: {3} {2} at {4} volts.',
+  'result.rangeAria': 'Battery voltage scale: 2.4 to 3.2 V. Marker at {4} V. Speed estimate over the scale: {0}–{1} {2}. Current estimate: {3} {2}.',
+  'result.markerNote': 'Marker = your selected voltage: {0} V',
   'result.ratioAria': '{0} gear ratio — {1} {2}. Select this ratio.',
   'result.ratioAriaSelected': '{0} gear ratio — {1} {2}. Currently selected.',
   'result.announce': '{0} {1} theoretical speed at {2} volts. {3} wheel rpm.',
-  'hero.note': 'at {0} V · recommended load',
+  'hero.note': 'at {0} V · scaled from the 3.0 V field',
   'hero.noteOver': 'at {0} V · extrapolated above rating',
   'warning.overVoltage': 'Above Tamiya’s published 3.0 V range: this is a theoretical extrapolation. Over-voltage can overheat or damage a motor; official race rules may not allow it.',
   'hero.gearLabel': '{0} gear',
@@ -193,6 +194,8 @@ export const EN_UI = {
   'worked.noteInterpolated': 'At {0} V, the calculator interpolates {1} rpm between Tamiya\'s official {2} endpoints: {3} rpm at 2.4 V and {4} rpm at 3.0 V.',
   'worked.noteCustom': 'Custom motor: {0} rpm rated at 3.0 V, scaled in proportion to voltage. At {1} V the estimate is {2} rpm.',
   'worked.noteOver': 'At {0} V the calculator extrapolates {1} rpm beyond Tamiya’s published 3.0 V endpoint using the same slope. Treat this as a theoretical comparison only — it is not an official rating.',
+  'worked.noteScaled': 'RPM scales with battery voltage from the 3.0 V field value: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Edit the Motor RPM at 3.0 V field to change the reference.',
+  'worked.noteScaledOver': 'The field value is scaled above 3.0 V for comparison: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. This is a theoretical extrapolation, not an official Tamiya rating.',
 
   'copy.header': 'Mini 4WD Lab — theoretical setup',
   'copy.class': 'Class: {0}',

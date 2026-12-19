@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "I-convert ang mga minuto at milimetro",
     "Copies the setup": "Kinokopya ang setup",
     "Copy setup": "Kopyahin ang setup",
-    "Dashed marker shows your voltage": "Ipinapakita ng dashed marker ang iyong boltahe",
     "Diameter sets the gearing. Compound sets the grip.": "Itinatakda ng diameter ang gearing. Itinatakda ng tambalan ang mahigpit na pagkakahawak.",
     "Do bigger tires always make the car faster?": "Lagi bang pinapabilis ng malalaking gulong ang sasakyan?",
     "EN": "EN",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "I-browse ang mga bahagi ng Tamiya sa likod ng bangko. Pindutin",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "sa anumang pinahihintulutang card upang magkasya ito at tumalon pabalik sa calculator. Para sa mas mabilis na ruta, pindutin",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Na-rate na 2.4–3.0 V · gayahin sa 3.2 V",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Para sa mga preset na motor, ang RPM ay linearly interpolated sa pagitan ng na-publish na 2.4 V at 3.0 V na figure ng Tamiya. Sa itaas ng 3.0 V hanggang 3.2 V, ang parehong slope ay extrapolated para sa teoretikal na paghahambing lamang - ito ay hindi isang opisyal na rating ng Tamiya. Gamitin ang mababang dulo para sa isang konserbatibong pagtatantya.",
     "Custom motor RPM at 3.0 V": "Custom na RPM ng motor sa 3.0 V",
     "Battery voltage": "Boltahe ng baterya",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Default sa opisyal na midpoint ng napiling preset na motor. Para sa isang hindi nakalista, binago o sirang-in na motor, ilagay ang sinusukat na RPM nito sa 3.0 V (1,000–60,000 rpm) — maaari itong lumampas sa na-publish na maximum ng Tamiya. Ang pag-type ng halaga ay inililipat ang tagapili ng Motor sa Custom na motor; Mga kaliskis ng RPM na may boltahe ng baterya."
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Default sa opisyal na midpoint ng napiling preset na motor. Para sa isang hindi nakalista, binago o sirang-in na motor, ilagay ang sinusukat na RPM nito sa 3.0 V (1,000–60,000 rpm) — maaari itong lumampas sa na-publish na maximum ng Tamiya. Ang pag-type ng halaga ay inililipat ang tagapili ng Motor sa Custom na motor; Mga kaliskis ng RPM na may boltahe ng baterya.",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Ang Motor RPM sa 3.0 V na field ay ang 3.0 V reference ng pagkalkula para sa bawat motor. Nagde-default ito sa opisyal na midpoint ng napiling preset na motor, at RPM scales sa proporsyon sa boltahe ng baterya mula 2.4 V hanggang 3.2 V. Sa itaas ng 3.0 V ay isang theoretical extrapolation, hindi isang opisyal na rating ng Tamiya."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "milya kada oras",
     "result.subline": "{0} · {1} · {2} mm na gulong · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "Voltage window: {0} hanggang {1} {2}. Kasalukuyang pagtatantya: {3} {2} sa {4} volts.",
+    "result.rangeAria": "Sukat ng boltahe ng baterya: 2.4 hanggang 3.2 V. Marker sa {4} V. Pagtatantya ng bilis sa sukat: {0}–{1} {2}. Kasalukuyang pagtatantya: {3} {2}.",
     "result.ratioAria": "{0} gear ratio — {1} {2}. Piliin ang ratio na ito.",
     "result.ratioAriaSelected": "{0} gear ratio — {1} {2}. Kasalukuyang napili.",
     "result.announce": "{0} {1} teoretikal na bilis sa {2} volts. {3} rpm ng gulong.",
-    "hero.note": "sa {0} V · inirerekomendang pagkarga",
+    "hero.note": "sa {0} V · na-scale mula sa 3.0 V na field",
     "hero.gearLabel": "{0} gear",
     "worked.line": "{0} rpm ng motor ÷ {1} = {2} rpm ng gulong · {2} × π × {3} mm × 0.00006 = {4} km/h",
     "worked.lineWithMph": "{0} rpm ng motor ÷ {1} = {2} rpm ng gulong · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "Ang haba",
     "chassis.spec.width": "Lapad",
     "chassis.spec.clearance": "Ground clearance",
-    "chassis.spec.gears": "Mga naaprubahang ratio"
+    "chassis.spec.gears": "Mga naaprubahang ratio",
+    "result.markerNote": "Marker = ang iyong napiling boltahe: {0} V",
+    "worked.noteScaled": "Mga scale ng RPM na may boltahe ng baterya mula sa 3.0 V field value: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. I-edit ang Motor RPM sa 3.0 V na field para baguhin ang reference.",
+    "worked.noteScaledOver": "Ang value ng field ay naka-scale sa itaas ng 3.0 V para sa paghahambing: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Ito ay isang theoretical extrapolation, hindi isang opisyal na rating ng Tamiya."
   },
   "data": {
     "motors": {

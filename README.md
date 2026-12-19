@@ -10,7 +10,7 @@
 
 - **A real Mini 4WD hero** — the comic illustration has been replaced by a full-colour photograph of a tuned Tamiya Mini 4WD racing car with carbon-fibre plates, red fittings and pink tires.
 - **Tune bench** — 15 Tamiya preset motors (single-shaft standard and double-shaft PRO), 8 gear ratios and 5 official tire sets; Open Class also accepts a custom measured 22–35 mm tire diameter. Results update live for motor RPM, wheel RPM, theoretical speed in km/h or mph, and a **Battery voltage** slider from 2.4 V to 3.2 V.
-- **Always-visible custom motor RPM** — a dedicated custom RPM field is shown under the Motor selector even when a preset motor is active. It **defaults to the official midpoint of the selected preset motor's published range** (for example 17,200–21,200 rpm → 19,200 rpm), and following a preset change, chassis auto-pairing, quick setup or library motor load the field is reset to the new motor's midpoint. Typing a valid value switches the bench to *Custom motor*. It accepts **1,000–60,000 rpm at 3.0 V** and may exceed Tamiya's published theoretical limit, for modified or broken-in motors; RPM scales proportionally with battery voltage. This custom field is deliberately independent of the official motor list in both classes.
+- **Always-visible custom motor RPM** — a dedicated custom RPM field is shown under the Motor selector even when a preset motor is active. It **defaults to the official midpoint of the selected preset motor's published range** (for example 17,200–21,200 rpm → 19,200 rpm) and is the active 3.0 V reference used by the Theoretical output. Following a preset change, chassis auto-pairing, quick setup or library motor load the field is reset to the new motor's midpoint. Typing a valid value switches the bench to *Custom motor*. It accepts **1,000–60,000 rpm at 3.0 V** and may exceed Tamiya's published theoretical limit, for modified or broken-in motors; RPM scales proportionally with battery voltage. This field is deliberately independent of the official motor list in both classes.
 - **Official competition classes** — the first bench step offers **Open Class** and **Stock Class / B-Max**. Preset motor eligibility follows Tamiya's official list: Ultra-Dash and Plasma-Dash are locked. Stock/B-Max follows the same published motor list and tire dimensions (Tamiya's FAQ confirms Dash motors are allowed); its difference is the tighter modification rules, which are explained in the class brief. Stock/B-Max allows only the five official tire sets — the custom-diameter option is removed there and reserved for Open Class. Event organisers can still vary local rules.
 - **Chassis-aware motor and gear filter** — choose from 21 Tamiya chassis. MS, MA and ME are PRO double-shaft chassis; the standard single-shaft options include FM-A, AR, Super XX, Super-II, VZ, VS and earlier chassis families. Motors are locked to the matching shaft layout, and the eight gear ratios are filtered against Tamiya's official Gear Ratio Matching List for the selected chassis. Switching chassis automatically repairs an incompatible motor or gear and explains what changed. Library, search, quick-setup and shared-URL loads enforce the same rules.
 - **Real gear photographs and Tamiya motor photos** — every bench gear option and every Parts-cabinet gear card now uses photographic gear cutouts from the supplied reference chart (for example G17 light blue + G18 yellow, PRO G21 green + G22 pink), including the legacy and special colour variants. The Parts cabinet also shows the real Tamiya product photograph for all 15 motors, alongside official item numbers and specs. Disabled parts are clearly marked.
@@ -29,21 +29,23 @@
 
 ## How the number is calculated
 
-For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures:
+The always-visible **Motor RPM at 3.0 V** field is the working 3.0 V reference for every motor (preset or custom):
 
 ```text
-motor RPM(v) = rpm₂.₄ + (rpm₃.₀ − rpm₂.₄) × (v − 2.4) ÷ 0.6
+motor RPM(v) = Motor RPM at 3.0 V field × v ÷ 3.0
 
 wheel RPM    = motor RPM ÷ gear ratio
 speed (km/h) = wheel RPM × π × tire diameter (mm) × 0.00006
 speed (mph)  = speed (km/h) × 0.621371
 ```
 
-The always-visible **Custom motor RPM** field bypasses the official preset list by design. Enter the measured RPM at 3.0 V (valid range 1,000–60,000; above the highest published preset is allowed). Custom RPM is then scaled in proportion to battery voltage, v ÷ 3.0. A modified or broken-in motor may exceed its published rating; this field is for comparing such states. Typing a value automatically selects *Custom motor* and does not change the chassis or gear fit rules.
+For a preset motor the field starts at the official midpoint of its published range: Hyper-Dash 3 (17,200–21,200 rpm) gives 19,200 rpm, so the output at 3.0 V is 19,200 rpm. Editing the field immediately updates the output, and typing a value selects *Custom motor*. The field accepts 1,000–60,000 rpm; a modified or broken-in motor may exceed its published rating. The chassis and gear-fit rules are unaffected.
 
-Above 3.0 V the slider can simulate up to 3.2 V by extending the same 2.4–3.0 V slope linearly beyond the published endpoint. For example, a motor with 17,200–21,200 rpm shows 22,533 rpm at 3.2 V. Every result above 3.0 V is labelled as an extrapolation, with an over-voltage warning. This is **not** a Tamiya rating; actual motors may heat up or be damaged, and official race rules may not allow it.
+The result card's voltage bar is now a true **2.4–3.2 V voltage scale**. Its marker is placed linearly by the selected battery voltage (2.4 V = left edge, 3.0 V = 75%, 3.2 V = right edge). The dark band is the rated 2.4–3.0 V region and the lighter end is the extrapolated 3.0–3.2 V region. The footnote names the selected voltage explicitly rather than describing a dashed marker.
 
-This is a steady-state, rigid-wheel, no-slip estimate using the motor's published RPM at recommended load, or the custom RPM you enter. It does **not** model acceleration, battery sag, drivetrain losses, motor heat, tire slip or track layout. It is a comparison tool, not a lap-time prediction.
+The slider can simulate up to 3.2 V by scaling the same 3.0 V field reference proportionally. For the default Hyper-Dash 3 midpoint (19,200 rpm), 3.2 V gives 20,480 rpm. Every result above 3.0 V is labelled as an extrapolation, with an over-voltage warning. This is **not** a Tamiya rating; actual motors may heat up or be damaged, and official race rules may not allow it.
+
+This is a steady-state, rigid-wheel, no-slip estimate using the editable 3.0 V RPM reference (defaulting to the selected preset motor's official midpoint). It does **not** model acceleration, battery sag, drivetrain losses, motor heat, tire slip or track layout. It is a comparison tool, not a lap-time prediction.
 
 ## Data and sources
 

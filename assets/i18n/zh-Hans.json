@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "转换分钟和毫米",
     "Copies the setup": "复制设置",
     "Copy setup": "复制设置",
-    "Dashed marker shows your voltage": "虚线标记显示您的电压",
     "Diameter sets the gearing. Compound sets the grip.": "直径设置齿轮。复合材料设置抓地力。",
     "Do bigger tires always make the car faster?": "轮胎越大，汽车就越快吗？",
     "EN": "CN",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "浏览工作台背后的 Tamiya 零件。在合规卡片上按",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "即可装入并跳回计算器。想更快，请按",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "额定 2.4–3.0 V · 可模拟至 3.2 V",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "预设电机的转速在 Tamiya 公布的 2.4 V 至 3.0 V 数据之间线性内插。3.0 V 以上至 3.2 V 则以同一斜率外推，仅作理论比较，并非 Tamiya 官方额定值。保守估算请使用低电压端。",
     "Custom motor RPM at 3.0 V": "自定义电机在 3.0 V 时的转速",
     "Battery voltage": "电池电压",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "默认为所选预设电机的官方中值转速。如为未列出、改装或磨合后的电机，可输入其在 3.0 V 下的实测转速（1,000–60,000 rpm）——可高于 Tamiya 公布的上限。输入数值会将 Motor 选择器切换为 Custom motor；转速按电池电压比例变动。"
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "默认为所选预设电机的官方中值转速。如为未列出、改装或磨合后的电机，可输入其在 3.0 V 下的实测转速（1,000–60,000 rpm）——可高于 Tamiya 公布的上限。输入数值会将 Motor 选择器切换为 Custom motor；转速按电池电压比例变动。",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "「Motor RPM at 3.0 V」字段是每款电机在 3.0 V 下的计算基准。它默认为所选预设电机的官方中值；转速会按电池电压（2.4–3.2 V）比例换算。3.0 V 以上属理论外推，并非 Tamiya 官方数值。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驱车调校计算器与实战指南",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "英里每小时",
     "result.subline": "{0} · {1} · {2} 毫米轮胎 · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "电压窗口：{0} 至 {1} {2}。当前估计值：{3} {2}，{4} 伏。",
+    "result.rangeAria": "电池电压刻度：2.4 至 3.2 V。标记位于 {4} V。此刻度下的速度估算：{0}–{1} {2}。当前估算：{3} {2}。",
     "result.ratioAria": "{0} 齿轮比 — {1} {2}。选择这个比例。",
     "result.ratioAriaSelected": "{0} 齿轮比 — {1} {2}。目前已选定。",
     "result.announce": "{2} 伏时的 {0} {1} 理论速度。 {3} 车轮转速。",
-    "hero.note": "在 {0} V · 推荐负载",
+    "hero.note": "在 {0} V · 由 3.0 V 字段值比例换算",
     "hero.gearLabel": "{0} 齿轮",
     "worked.line": "{0} 电机转速 ÷ {1} = {2} 车轮转速 · {2} × π × {3} mm × 0.00006 = {4} km/h",
     "worked.lineWithMph": "{0} 电机转速 ÷ {1} = {2} 车轮转速 · {2} × π × {3} 毫米 × 0.00006 = {4} 公里/小时 · {5} 英里/小时",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "全长",
     "chassis.spec.width": "全宽",
     "chassis.spec.clearance": "离地距",
-    "chassis.spec.gears": "核准齿轮比"
+    "chassis.spec.gears": "核准齿轮比",
+    "result.markerNote": "标记 = 你选择的电压：{0} V",
+    "worked.noteScaled": "转速由 3.0 V 字段值按电池电压比例换算：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。修改「Motor RPM at 3.0 V」字段即可改变基准值。",
+    "worked.noteScaledOver": "已超出 3.0 V 额定上限，按同一比例作比较：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。此为理论外推，并非 Tamiya 官方数值。"
   },
   "data": {
     "motors": {

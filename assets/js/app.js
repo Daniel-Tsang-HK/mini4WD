@@ -139,13 +139,9 @@ function activeTire() {
   return localTire(tireMap.get(state.tire) || tireMap.get(DEFAULTS.tire));
 }
 
-/** Published endpoints are used for presets; custom motors scale from their 3.0 V figure. */
-function motorRpmAt(motor, voltage) {
-  if (motor.custom) return motor.rpm[1] * (voltage / 3.0);
-  const t = clamp((voltage - 2.4) / (3.0 - 2.4), 0, 1);
-  let rpm = motor.rpm[0] + (motor.rpm[1] - motor.rpm[0]) * t;
-  if (voltage > 3.0) rpm += (motor.rpm[1] - motor.rpm[0]) * ((voltage - 3.0) / 0.6);
-  return rpm;
+/** The visible Motor RPM at 3.0 V field is the working 3.0 V reference for any motor. */
+function motorRpmAt(_motor, voltage) {
+  return state.customRpm * (voltage / 3.0);
 }
 
 /** km/h = (motor rpm / gear ratio) × π × tire diameter (mm) × 0.00006 */
@@ -567,14 +563,13 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
 
   // Voltage window & marker
   $('#result-window').textContent = t('result.window', { 0: lowSpeed.toFixed(1), 1: highSpeed.toFixed(1), 2: label });
-  const axisMax = Math.max(highSpeed * 1.14, 0.001);
   const rangeEl = $('.result-range');
-  rangeEl.style.setProperty('--low', `${(lowSpeed / axisMax) * 100}%`);
-  rangeEl.style.setProperty('--width', `${((highSpeed - lowSpeed) / axisMax) * 100}%`);
-  rangeEl.style.setProperty('--marker', `${clamp((display / axisMax) * 100, 0, 100)}%`);
+  const markerPct = clamp(((state.voltage - 2.4) / 0.8) * 100, 0, 100);
+  rangeEl.style.setProperty('--marker', `${Math.round(markerPct * 100) / 100}%`);
   rangeEl.setAttribute('aria-label', t('result.rangeAria', {
     0: lowSpeed.toFixed(1), 1: highSpeed.toFixed(1), 2: label, 3: displayText, 4: state.voltage.toFixed(2),
   }));
+  $('#result-range-note').textContent = t('result.markerNote', { 0: state.voltage.toFixed(1) });
 
   // Ratio sweep
   $('#sweep-unit').textContent = label;
@@ -658,27 +653,9 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
     ? t('worked.lineWithMph', { ...workedVars, 5: (kmh / KMH_PER_MPH).toFixed(1) })
     : t('worked.line', workedVars);
   $('#worked-example-line').textContent = line;
-  if (motor.custom) {
-    $('#worked-example-note').textContent = t('worked.noteCustom', {
-      0: fmtInt(state.customRpm), 1: state.voltage.toFixed(2), 2: fmtInt(rpm),
-    });
-  } else if (state.voltage > 3.001) {
-    $('#worked-example-note').textContent = t('worked.noteOver', {
-      0: state.voltage.toFixed(2), 1: fmtInt(rpm),
-    });
-  } else if (state.voltage >= 2.999) {
-    $('#worked-example-note').textContent = t('worked.noteTop', {
-      0: motor.shortName, 1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]),
-    });
-  } else if (state.voltage <= 2.401) {
-    $('#worked-example-note').textContent = t('worked.noteBottom', {
-      0: motor.shortName, 1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]),
-    });
-  } else {
-    $('#worked-example-note').textContent = t('worked.noteInterpolated', {
-      0: state.voltage.toFixed(2), 1: fmtInt(rpm), 2: motor.shortName, 3: fmtInt(motor.rpm[0]), 4: fmtInt(motor.rpm[1]),
-    });
-  }
+  $('#worked-example-note').textContent = t(state.voltage > 3.001 ? 'worked.noteScaledOver' : 'worked.noteScaled', {
+    0: state.voltage.toFixed(2), 1: fmtInt(rpm), 2: fmtInt(state.customRpm),
+  });
 
   if (shouldAnnounce) {
     announce(t('result.announce', {

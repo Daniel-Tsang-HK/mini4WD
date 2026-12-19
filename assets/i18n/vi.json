@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "Chuyển đổi phút & milimét",
     "Copies the setup": "Sao chép thiết lập",
     "Copy setup": "Sao chép thiết lập",
-    "Dashed marker shows your voltage": "Điểm đánh dấu nét đứt hiển thị điện áp của bạn",
     "Diameter sets the gearing. Compound sets the grip.": "Đường kính thiết lập bánh răng. Hợp chất thiết lập độ bám.",
     "Do bigger tires always make the car faster?": "Có phải lốp lớn hơn luôn làm cho xe chạy nhanh hơn?",
     "EN": "VN",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "Duyệt qua các bộ phận Tamiya phía sau băng ghế. Nhấn",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "trên bất kỳ thẻ được phép nào để vừa với nó và quay trở lại máy tính. Để có lộ trình nhanh hơn, hãy nhấn",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Định mức 2,4–3,0 V · mô phỏng đến 3,2 V",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Đối với các động cơ cài sẵn, RPM được nội suy tuyến tính giữa các số liệu 2,4 V và 3,0 V đã công bố của Tamiya. Trên 3,0 V đến 3,2 V, độ dốc tương tự chỉ được ngoại suy để so sánh về mặt lý thuyết - đây không phải là xếp hạng chính thức của Tamiya. Sử dụng mức thấp nhất để ước tính thận trọng.",
     "Custom motor RPM at 3.0 V": "RPM động cơ tùy chỉnh ở 3.0 V",
     "Battery voltage": "Điện áp pin",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Mặc định là điểm giữa chính thức của động cơ đặt trước đã chọn. Đối với động cơ không được liệt kê, đã được sửa đổi hoặc bị hỏng, hãy nhập RPM đo được ở 3,0 V (1.000–60.000 vòng/phút) — nó có thể vượt quá mức tối đa đã công bố của Tamiya. Nhập một giá trị sẽ chuyển bộ chọn Động cơ sang Động cơ tùy chỉnh; Tỷ lệ RPM theo điện áp pin."
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Mặc định là điểm giữa chính thức của động cơ đặt trước đã chọn. Đối với động cơ không được liệt kê, đã được sửa đổi hoặc bị hỏng, hãy nhập RPM đo được ở 3,0 V (1.000–60.000 vòng/phút) — nó có thể vượt quá mức tối đa đã công bố của Tamiya. Nhập một giá trị sẽ chuyển bộ chọn Động cơ sang Động cơ tùy chỉnh; Tỷ lệ RPM theo điện áp pin.",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Trường RPM của động cơ ở trường 3,0 V là tham chiếu 3,0 V của phép tính cho mọi động cơ. Nó mặc định là điểm giữa chính thức của động cơ đặt trước đã chọn và tỷ lệ RPM tỷ lệ với điện áp pin từ 2,4 V đến 3,2 V. Trên 3,0 V là phép ngoại suy lý thuyết, không phải là xếp hạng chính thức của Tamiya."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "dặm một giờ",
     "result.subline": "{0} · {1} · lốp {2} mm · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "Cửa sổ điện áp: {0} đến {1} {2}. Ước tính hiện tại: {3} {2} ở mức {4} vôn.",
+    "result.rangeAria": "Thang đo điện áp pin: 2,4 đến 3,2 V. Điểm đánh dấu ở {4} V. Ước tính tốc độ trên thang đo: {0}–{1} {2}. Ước tính hiện tại: {3} {2}.",
     "result.ratioAria": "{0} tỷ số truyền — {1} {2}. Chọn tỷ lệ này.",
     "result.ratioAriaSelected": "{0} tỷ số truyền — {1} {2}. Hiện đã được chọn.",
     "result.announce": "{0} {1} tốc độ lý thuyết ở mức {2} vôn. {3} vòng/phút của bánh xe.",
-    "hero.note": "ở mức {0} V · tải khuyến nghị",
+    "hero.note": "tại {0} V · được chia tỷ lệ từ trường 3.0 V",
     "hero.gearLabel": "thiết bị {0}",
     "worked.line": "{0} vòng/phút của động cơ ÷ {1} = {2} vòng/phút của bánh xe · {2} × π × {3} mm × 0,00006 = {4} km/h",
     "worked.lineWithMph": "{0} vòng/phút của động cơ ÷ {1} = {2} vòng/phút của bánh xe · {2} × π × {3} mm × 0,00006 = {4} km/h · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "Chiều dài",
     "chassis.spec.width": "Chiều rộng",
     "chassis.spec.clearance": "Giải phóng mặt bằng",
-    "chassis.spec.gears": "Tỷ lệ được phê duyệt"
+    "chassis.spec.gears": "Tỷ lệ được phê duyệt",
+    "result.markerNote": "Điểm đánh dấu = điện áp bạn đã chọn: {0} V",
+    "worked.noteScaled": "RPM thay đổi theo điện áp pin từ giá trị trường 3,0 V: {2} vòng/phút × {0} V ÷ 3,0 V = {1} vòng/phút. Chỉnh sửa trường RPM của động cơ ở trường 3.0 V để thay đổi tham chiếu.",
+    "worked.noteScaledOver": "Giá trị trường được chia tỷ lệ trên 3,0 V để so sánh: {2} vòng/phút × {0} V ÷ 3,0 V = {1} vòng/phút. Đây là phép ngoại suy lý thuyết, không phải đánh giá chính thức của Tamiya."
   },
   "data": {
     "motors": {

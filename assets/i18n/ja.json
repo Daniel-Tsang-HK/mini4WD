@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "分とミリメートルを変換する",
     "Copies the setup": "設定をコピーします",
     "Copy setup": "設定をコピー",
-    "Dashed marker shows your voltage": "破線のマーカーは電圧を示します",
     "Diameter sets the gearing. Compound sets the grip.": "直径によってギアが設定されます。コンパウンドはグリップを設定します。",
     "Do bigger tires always make the car faster?": "タイヤが大きいと常に車が速くなりますか?",
     "EN": "JP",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "ベンチの後ろの Tamiya パーツを見る。許可されたカードの",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "ボタンを押してベンチに読み込み、計算機に戻ります。すばやく探すには",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "定格 2.4–3.0 V · 3.2 V までシミュレーション可",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "プリセットモーターの回転数は、Tamiya 公表の 2.4 V～3.0 V の数値間を線形補間します。3.0 V 超～3.2 V は同じ傾きで外挿した理論比較用の値で、Tamiya の公式定格ではありません。保守的な見積もりには低電圧側を使用してください。",
     "Custom motor RPM at 3.0 V": "カスタムモーター 3.0 V 回転数",
     "Battery voltage": "電池電圧",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "既定値は、選択中のプリセットモーターの公式中間値です。未掲載・改造・慣らし済みのモーターでは、3.0 V での実測回転数（1,000～60,000 rpm）を入力してください。Tamiya 公表の上限を超える値も入力できます。数値を入力するとモーター選択が Custom motor に切り替わり、回転数は電池電圧に比例して変化します。"
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "既定値は、選択中のプリセットモーターの公式中間値です。未掲載・改造・慣らし済みのモーターでは、3.0 V での実測回転数（1,000～60,000 rpm）を入力してください。Tamiya 公表の上限を超える値も入力できます。数値を入力するとモーター選択が Custom motor に切り替わり、回転数は電池電圧に比例して変化します。",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "「Motor RPM at 3.0 V」欄は、すべてのモーターについて 3.0 V 時点の計算基準になります。選択中のプリセットモーターの公式中間値が既定値で、回転数は 2.4～3.2 V の電池電圧に比例して変化します。3.0 V を超える値は理論上の外挿であり、Tamiya の公式定格ではありません。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — タミヤ ミニ四駆チューニング計算機＆フィールドガイド",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "時速マイル",
     "result.subline": "{0} · {1} · {2} mm タイヤ · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "電圧ウィンドウ: {0} ～ {1} {2}。現在の推定値: {3} {2}、{4} ボルト。",
+    "result.rangeAria": "バッテリー電圧の目盛り：2.4～3.2 V。マーカーは {4} V。目盛り全体での推定速度：{0}–{1} {2}。現在の推定：{3} {2}。",
     "result.ratioAria": "{0} ギア比 — {1} {2}。この比率を選択します。",
     "result.ratioAriaSelected": "{0} ギア比 — {1} {2}。現在選択中です。",
     "result.announce": "{2} ボルトで {0} {1} 理論速度。 {3} ホイールの回転数。",
-    "hero.note": "{0} V · 推奨負荷",
+    "hero.note": "{0} V · 3.0 V の入力値を基準に比例換算",
     "hero.gearLabel": "{0} ギア",
     "worked.line": "{0} モーター回転数 ÷ {1} = {2} ホイール回転数 · {2} × π × {3} mm × 0.00006 = {4} km/h",
     "worked.lineWithMph": "{0} モーター rpm ÷ {1} = {2} ホイール rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "全長",
     "chassis.spec.width": "全幅",
     "chassis.spec.clearance": "最低地上高",
-    "chassis.spec.gears": "承認ギヤ比"
+    "chassis.spec.gears": "承認ギヤ比",
+    "result.markerNote": "マーカー = 選択した電圧：{0} V",
+    "worked.noteScaled": "回転数は 3.0 V 欄の値を基準に電池電圧へ比例換算します：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。基準を変えるには「Motor RPM at 3.0 V」欄を編集してください。",
+    "worked.noteScaledOver": "3.0 V 以上の範囲は比較用に比例計算しています：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。これは理論上の外挿値であり、Tamiya の公式数値ではありません。"
   },
   "data": {
     "motors": {

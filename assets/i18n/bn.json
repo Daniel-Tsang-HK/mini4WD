@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "মিনিট এবং মিলিমিটার রূপান্তর করুন",
     "Copies the setup": "সেটআপ কপি করে",
     "Copy setup": "সেটআপ কপি করুন",
-    "Dashed marker shows your voltage": "ড্যাশযুক্ত মার্কার আপনার ভোল্টেজ দেখায়",
     "Diameter sets the gearing. Compound sets the grip.": "ব্যাস গিয়ারিং সেট করে। যৌগ গ্রিপ সেট করে।",
     "Do bigger tires always make the car faster?": "বড় টায়ার কি সবসময় গাড়িকে দ্রুততর করে?",
     "EN": "EN",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "বেঞ্চের পিছনে তামিয়া অংশগুলি ব্রাউজ করুন। চাপুন",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "যে কোনো অনুমোদিত কার্ডে ফিট করে ক্যালকুলেটরে ফিরে যান। একটি দ্রুত পথের জন্য, আঘাত করুন",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "রেট 2.4–3.0 V · 3.2 V তে অনুকরণ করা হয়েছে",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "পূর্বনির্ধারিত মোটরগুলির জন্য, RPM তামিয়ার প্রকাশিত 2.4 V এবং 3.0 V পরিসংখ্যানগুলির মধ্যে রৈখিকভাবে বিচ্ছুরিত হয়। 3.0 V থেকে 3.2 V পর্যন্ত, একই ঢাল শুধুমাত্র তাত্ত্বিক তুলনার জন্য এক্সট্রাপোলেট করা হয় — এটি একটি অফিসিয়াল তামিয়া রেটিং নয়। একটি রক্ষণশীল অনুমানের জন্য নিম্ন প্রান্ত ব্যবহার করুন.",
     "Custom motor RPM at 3.0 V": "কাস্টম মোটর RPM 3.0 V এ",
     "Battery voltage": "ব্যাটারি ভোল্টেজ",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "নির্বাচিত প্রিসেট মোটরের অফিসিয়াল মিডপয়েন্টে ডিফল্ট। একটি তালিকাবিহীন, পরিবর্তিত বা ভাঙা-ইন মোটরের জন্য, 3.0 V (1,000–60,000 rpm) এ এর ​​পরিমাপ করা RPM লিখুন — এটি তামিয়ার প্রকাশিত সর্বাধিককে অতিক্রম করতে পারে। একটি মান টাইপ করা মোটর নির্বাচককে কাস্টম মোটরে স্যুইচ করে; ব্যাটারি ভোল্টেজ সহ RPM স্কেল।"
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "নির্বাচিত প্রিসেট মোটরের অফিসিয়াল মিডপয়েন্টে ডিফল্ট। একটি তালিকাবিহীন, পরিবর্তিত বা ভাঙা-ইন মোটরের জন্য, 3.0 V (1,000–60,000 rpm) এ এর ​​পরিমাপ করা RPM লিখুন — এটি তামিয়ার প্রকাশিত সর্বাধিককে অতিক্রম করতে পারে। একটি মান টাইপ করা মোটর নির্বাচককে কাস্টম মোটরে স্যুইচ করে; ব্যাটারি ভোল্টেজ সহ RPM স্কেল।",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "3.0 V ক্ষেত্রের মোটর RPM হল প্রতিটি মোটরের জন্য গণনার 3.0 V রেফারেন্স। এটি নির্বাচিত প্রিসেট মোটরের অফিসিয়াল মিডপয়েন্টে ডিফল্ট, এবং ব্যাটারি ভোল্টেজের অনুপাতে RPM স্কেল 2.4 V থেকে 3.2 V পর্যন্ত। 3.0 V এর উপরে একটি তাত্ত্বিক এক্সট্রাপোলেশন, কোনও অফিসিয়াল তামিয়া রেটিং নয়।"
   },
   "ui": {
     "meta.title": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "মাইল প্রতি ঘন্টা",
     "result.subline": "{0} · {1} · {2} মিমি টায়ার · {3} ভি",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "ভোল্টেজ উইন্ডো: {0} থেকে {1} {2}। বর্তমান অনুমান: {3} {2} এ {4} ভোল্ট।",
+    "result.rangeAria": "ব্যাটারি ভোল্টেজ স্কেল: 2.4 থেকে 3.2 V. {4} V এ মার্কার। স্কেলে গতির অনুমান: {0}–{1} {2}। বর্তমান অনুমান: {3} {2}।",
     "result.ratioAria": "{0} গিয়ার অনুপাত — {1} {2}। এই অনুপাত নির্বাচন করুন.",
     "result.ratioAriaSelected": "{0} গিয়ার অনুপাত — {1} {2}। বর্তমানে নির্বাচিত।",
     "result.announce": "{0} {1} তাত্ত্বিক গতি {2} ভোল্টে। {3} চাকার আরপিএম।",
-    "hero.note": "{0} V এ · প্রস্তাবিত লোড",
+    "hero.note": "{0} V এ · 3.0 V ক্ষেত্র থেকে স্কেল করা হয়েছে",
     "hero.gearLabel": "{0} গিয়ার",
     "worked.line": "{0} মোটর rpm ÷ {1} = {2} চাকার rpm · {2} × π × {3} মিমি × 0.00006 = {4} কিমি/ঘন্টা",
     "worked.lineWithMph": "{0} মোটর rpm ÷ {1} = {2} চাকার rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "দৈর্ঘ্য",
     "chassis.spec.width": "প্রস্থ",
     "chassis.spec.clearance": "গ্রাউন্ড ক্লিয়ারেন্স",
-    "chassis.spec.gears": "অনুমোদিত অনুপাত"
+    "chassis.spec.gears": "অনুমোদিত অনুপাত",
+    "result.markerNote": "মার্কার = আপনার নির্বাচিত ভোল্টেজ: {0} V",
+    "worked.noteScaled": "3.0 V ক্ষেত্রের মান থেকে ব্যাটারি ভোল্টেজ সহ RPM স্কেল: {2} rpm × {0} V ÷ 3.0 V = {1} rpm। রেফারেন্স পরিবর্তন করতে 3.0 V ক্ষেত্রে মোটর RPM সম্পাদনা করুন।",
+    "worked.noteScaledOver": "তুলনা করার জন্য ক্ষেত্রের মান 3.0 V এর উপরে মাপানো হয়েছে: {2} rpm × {0} V ÷ 3.0 V = {1} rpm৷ এটি একটি তাত্ত্বিক এক্সট্রাপোলেশন, অফিসিয়াল তামিয়া রেটিং নয়।"
   },
   "data": {
     "motors": {

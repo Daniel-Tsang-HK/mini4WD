@@ -273,7 +273,7 @@
                   <input type="range" id="voltage" name="voltage" min="2.4" max="3.2" step="0.05" value="3.0" aria-describedby="voltage-help">
                   <div class="range-labels" aria-hidden="true" data-i18n-skip><span>2.4 V</span><span>2.8 V</span><span>3.2 V</span></div>
                 </div>
-                <p class="field-hint" id="voltage-help">For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.</p>
+                <p class="field-hint" id="voltage-help">The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.</p>
               </div>
             </div>
 
@@ -315,11 +315,11 @@
 
             <div class="range-panel">
               <div class="range-head"><span>Voltage window</span><strong id="result-window">20.4 – 25.4 km/h</strong></div>
-              <div class="result-range" role="img" aria-label="Speed range across 2.4 to 3.2 volts">
+              <div class="result-range" role="img" aria-label="Battery voltage scale from 2.4 to 3.2 V; the marker shows the selected voltage.">
                 <span class="range-window" id="result-range"></span>
                 <span class="range-marker" id="result-marker"></span>
               </div>
-              <div class="range-foot"><span data-i18n-skip>2.4 V</span><span id="result-range-note">Dashed marker shows your voltage</span><span data-i18n-skip>3.2 V</span></div>
+              <div class="range-foot"><span data-i18n-skip>2.4 V</span><span id="result-range-note">Marker = your selected voltage: 3.0 V</span><span data-i18n-skip>3.2 V</span></div>
             </div>
 
             <div class="result-warning" id="result-warning" hidden>

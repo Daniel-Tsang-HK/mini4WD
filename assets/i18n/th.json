@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "แปลงนาทีและมิลลิเมตร",
     "Copies the setup": "คัดลอกการตั้งค่า",
     "Copy setup": "การตั้งค่าการคัดลอก",
-    "Dashed marker shows your voltage": "เครื่องหมายประแสดงแรงดันไฟฟ้าของคุณ",
     "Diameter sets the gearing. Compound sets the grip.": "เส้นผ่านศูนย์กลางกำหนดเกียร์ สารประกอบตั้งค่าการยึดเกาะ",
     "Do bigger tires always make the car faster?": "ยางที่ใหญ่กว่าจะทำให้รถเร็วขึ้นเสมอหรือไม่?",
     "EN": "TH",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "เรียกดูชิ้นส่วน Tamiya ที่อยู่ด้านหลังม้านั่ง กด",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "บนการ์ดที่ได้รับอนุญาตเพื่อใส่ให้พอดีแล้วกระโดดกลับไปที่เครื่องคิดเลข หากต้องการเส้นทางที่เร็วกว่าให้กด",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "พิกัด 2.4–3.0 V · จำลองเป็น 3.2 V",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. ใช้จุดต่ำสุดสำหรับการประมาณการแบบระมัดระวัง",
     "Custom motor RPM at 3.0 V": "รอบมอเตอร์แบบกำหนดเองที่ 3.0 V",
     "Battery voltage": "แรงดันแบตเตอรี่",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "ตั้งค่าเริ่มต้นที่จุดกึ่งกลางอย่างเป็นทางการของมอเตอร์ที่ตั้งไว้ล่วงหน้าที่เลือก สำหรับมอเตอร์ที่ไม่อยู่ในรายการ ดัดแปลง หรือชำรุด ให้ป้อน RPM ที่วัดได้ที่ 3.0 V (1,000–60,000 rpm) — อาจเกินค่าสูงสุดที่ Tamiya ประกาศไว้ การพิมพ์ค่าจะสลับตัวเลือกมอเตอร์เป็นมอเตอร์แบบกำหนดเอง RPM จะปรับขนาดตามแรงดันแบตเตอรี่"
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "ตั้งค่าเริ่มต้นที่จุดกึ่งกลางอย่างเป็นทางการของมอเตอร์ที่ตั้งไว้ล่วงหน้าที่เลือก สำหรับมอเตอร์ที่ไม่อยู่ในรายการ ดัดแปลง หรือชำรุด ให้ป้อน RPM ที่วัดได้ที่ 3.0 V (1,000–60,000 rpm) — อาจเกินค่าสูงสุดที่ Tamiya ประกาศไว้ การพิมพ์ค่าจะสลับตัวเลือกมอเตอร์เป็นมอเตอร์แบบกำหนดเอง RPM จะปรับขนาดตามแรงดันแบตเตอรี่",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "ฟิลด์ RPM ของมอเตอร์ที่ 3.0 V เป็นค่าอ้างอิง 3.0 V ของการคำนวณสำหรับมอเตอร์ทุกตัว โดยจะมีค่าเริ่มต้นที่จุดกึ่งกลางอย่างเป็นทางการของมอเตอร์ที่ตั้งไว้ล่วงหน้าที่เลือก และ RPM จะปรับขนาดตามสัดส่วนแรงดันไฟฟ้าของแบตเตอรี่ตั้งแต่ 2.4 V ถึง 3.2 V ที่สูงกว่า 3.0 V เป็นการประมาณค่าตามทฤษฎี ไม่ใช่การจัดอันดับ Tamiya อย่างเป็นทางการ"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — เครื่องคิดเลขปรับแต่ง Tamiya และคู่มือภาคสนาม",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "ไมล์ต่อชั่วโมง",
     "result.subline": "{0} · {1} · {2} มม. ยาง · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "หน้าต่างแรงดันไฟฟ้า: {0} ถึง {1} {2} ค่าประมาณปัจจุบัน: {3} {2} ที่ {4} โวลต์",
+    "result.rangeAria": "สเกลแรงดันไฟฟ้าแบตเตอรี่: 2.4 ถึง 3.2 V. เครื่องหมายที่ {4} V. การประมาณความเร็วเหนือสเกล: {0}–{1} {2} ค่าประมาณปัจจุบัน: {3} {2}",
     "result.ratioAria": "{0} อัตราทดเกียร์ — {1} {2} เลือกอัตราส่วนนี้",
     "result.ratioAriaSelected": "{0} อัตราทดเกียร์ — {1} {2} ที่เลือกอยู่ในปัจจุบัน",
     "result.announce": "{0} {1} ความเร็วทางทฤษฎีที่ {2} โวลต์ {3} รอบต่อนาทีของล้อ",
-    "hero.note": "ที่ {0} V · โหลดที่แนะนำ",
+    "hero.note": "ที่ {0} V · ปรับสเกลจากสนาม 3.0 V",
     "hero.gearLabel": "{0} เกียร์",
     "worked.line": "{0} รอบต่อนาทีของมอเตอร์ ÷ {1} = {2} รอบต่อนาทีของล้อ · {2} × π × {3} มม. × 0.00006 = {4} กม./ชม.",
     "worked.lineWithMph": "{0} รอบต่อนาทีของมอเตอร์ ÷ {1} = {2} รอบต่อนาทีของล้อ · {2} × π × {3} มม. × 0.00006 = {4} กม./ชม. · {5} ไมล์ต่อชั่วโมง",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "ความยาว",
     "chassis.spec.width": "ความกว้าง",
     "chassis.spec.clearance": "การกวาดล้างดิน",
-    "chassis.spec.gears": "อัตราส่วนที่ได้รับอนุมัติ"
+    "chassis.spec.gears": "อัตราส่วนที่ได้รับอนุมัติ",
+    "result.markerNote": "Marker = แรงดันไฟฟ้าที่คุณเลือก: {0} V",
+    "worked.noteScaled": "RPM จะปรับขนาดตามแรงดันไฟฟ้าของแบตเตอรี่จากค่าฟิลด์ 3.0 V: {2} rpm × {0} V ÷ 3.0 V = {1} rpm แก้ไขฟิลด์ Motor RPM ที่ 3.0 V เพื่อเปลี่ยนการอ้างอิง",
+    "worked.noteScaledOver": "ค่าของฟิลด์จะถูกปรับขนาดให้สูงกว่า 3.0 V เพื่อการเปรียบเทียบ: {2} rpm × {0} V ÷ 3.0 V = {1} rpm นี่เป็นการคาดการณ์ทางทฤษฎี ไม่ใช่การจัดอันดับ Tamiya อย่างเป็นทางการ"
   },
   "data": {
     "motors": {

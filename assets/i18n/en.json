@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "Convert minutes & millimetres",
     "Copies the setup": "Copies the setup",
     "Copy setup": "Copy setup",
-    "Dashed marker shows your voltage": "Dashed marker shows your voltage",
     "Diameter sets the gearing. Compound sets the grip.": "Diameter sets the gearing. Compound sets the grip.",
     "Do bigger tires always make the car faster?": "Do bigger tires always make the car faster?",
     "EN": "EN",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "Browse the Tamiya parts behind the bench. Press",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "on any permitted card to fit it and jump back to the calculator. For a faster route, hit",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Rated 2.4–3.0 V · simulate to 3.2 V",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.",
     "Custom motor RPM at 3.0 V": "Custom motor RPM at 3.0 V",
     "Battery voltage": "Battery voltage",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage."
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "miles per hour",
     "result.subline": "{0} · {1} · {2} mm tire · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "Voltage window: {0} to {1} {2}. Current estimate: {3} {2} at {4} volts.",
+    "result.rangeAria": "Battery voltage scale: 2.4 to 3.2 V. Marker at {4} V. Speed estimate over the scale: {0}–{1} {2}. Current estimate: {3} {2}.",
     "result.ratioAria": "{0} gear ratio — {1} {2}. Select this ratio.",
     "result.ratioAriaSelected": "{0} gear ratio — {1} {2}. Currently selected.",
     "result.announce": "{0} {1} theoretical speed at {2} volts. {3} wheel rpm.",
-    "hero.note": "at {0} V · recommended load",
+    "hero.note": "at {0} V · scaled from the 3.0 V field",
     "hero.gearLabel": "{0} gear",
     "worked.line": "{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h",
     "worked.lineWithMph": "{0} motor rpm ÷ {1} = {2} wheel rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "Length",
     "chassis.spec.width": "Width",
     "chassis.spec.clearance": "Ground clearance",
-    "chassis.spec.gears": "Approved ratios"
+    "chassis.spec.gears": "Approved ratios",
+    "result.markerNote": "Marker = your selected voltage: {0} V",
+    "worked.noteScaled": "RPM scales with battery voltage from the 3.0 V field value: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Edit the Motor RPM at 3.0 V field to change the reference.",
+    "worked.noteScaledOver": "The field value is scaled above 3.0 V for comparison: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. This is a theoretical extrapolation, not an official Tamiya rating."
   },
   "data": {
     "motors": {

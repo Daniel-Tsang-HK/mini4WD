@@ -39,7 +39,6 @@
     "Convert minutes & millimetres": "분과 밀리미터를 변환하세요",
     "Copies the setup": "설정을 복사합니다.",
     "Copy setup": "설정 복사",
-    "Dashed marker shows your voltage": "점선 마커는 전압을 보여줍니다.",
     "Diameter sets the gearing. Compound sets the grip.": "직경은 기어링을 설정합니다. 컴파운드는 그립을 설정합니다.",
     "Do bigger tires always make the car faster?": "타이어가 클수록 항상 자동차가 더 빨라지나요?",
     "EN": "KO",
@@ -208,10 +207,10 @@
     "Browse the Tamiya parts behind the bench. Press": "Browse the Tamiya parts behind the bench. Press",
     "on any permitted card to fit it and jump back to the calculator. For a faster route, hit": "on any permitted card to fit it and jump back to the calculator. For a faster route, hit",
     "Rated 2.4–3.0 V · simulate to 3.2 V": "정격 2.4~3.0V · 3.2V로 시뮬레이션",
-    "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "사전 설정된 모터의 경우 RPM은 Tamiya가 게시한 2.4V와 3.0V 수치 사이에 선형적으로 보간됩니다. 3.0V 이상에서 3.2V까지 동일한 기울기는 이론적 비교를 위해서만 추정되며 공식 Tamiya 등급은 아닙니다. 보수적인 추정을 위해서는 최저치를 사용하십시오.",
     "Custom motor RPM at 3.0 V": "커스텀 모터 3.0 V 회전수",
     "Battery voltage": "배터리 전압",
-    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "기본값은 현재 선택한 프리셋 모터의 공식 중간값입니다. 목록에 없거나 개조·길들이기한 모터의 경우 3.0 V 실측 회전수(1,000~60,000 rpm)를 입력하세요. Tamiya 공표 상한을 넘는 값도 가능합니다. 숫자를 입력하면 모터 선택기가 Custom motor로 바뀌며 회전수는 배터리 전압에 비례합니다."
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "기본값은 현재 선택한 프리셋 모터의 공식 중간값입니다. 목록에 없거나 개조·길들이기한 모터의 경우 3.0 V 실측 회전수(1,000~60,000 rpm)를 입력하세요. Tamiya 공표 상한을 넘는 값도 가능합니다. 숫자를 입력하면 모터 선택기가 Custom motor로 바뀌며 회전수는 배터리 전압에 비례합니다.",
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Motor RPM at 3.0 V 필드는 모든 모터의 3.0 V 기준값입니다. 선택한 프리셋 모터의 공식 중간값이 기본으로 채워지며, 회전수는 2.4~3.2 V 배터리 전압에 비례해 변합니다. 3.0 V 초과는 이론적 외삽이며 Tamiya 공식 정격이 아닙니다."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
@@ -283,11 +282,11 @@
     "unit.spoken.mph": "시간당 마일",
     "result.subline": "{0} · {1} · {2} mm 타이어 · {3} V",
     "result.window": "{0} – {1} {2}",
-    "result.rangeAria": "전압 창: {0} ~ {1} {2}. 현재 추정치: {4}볼트에서 {3} {2}.",
+    "result.rangeAria": "배터리 전압 눈금: 2.4~3.2 V. 표시 위치 {4} V. 눈금 전체의 예상 속도: {0}–{1} {2}. 현재 예상: {3} {2}.",
     "result.ratioAria": "{0} 기어비 — {1} {2}. 이 비율을 선택하세요.",
     "result.ratioAriaSelected": "{0} 기어비 — {1} {2}. 현재 선택되어 있습니다.",
     "result.announce": "{0} {1} {2}볼트에서의 이론 속도입니다. {3} 휠 rpm.",
-    "hero.note": "{0} V에서 · 권장 부하",
+    "hero.note": "{0} V · 3.0 V 필드 값에서 비례 환산",
     "hero.gearLabel": "{0} 기어",
     "worked.line": "{0} 모터 rpm ¼ {1} = {2} 휠 rpm · {2} × π × {3} mm × 0.00006 = {4} km/h",
     "worked.lineWithMph": "{0} 모터 rpm ¼ {1} = {2} 휠 rpm · {2} × π × {3} mm × 0.00006 = {4} km/h · {5} mph",
@@ -434,7 +433,10 @@
     "chassis.spec.length": "길이",
     "chassis.spec.width": "폭",
     "chassis.spec.clearance": "지상고",
-    "chassis.spec.gears": "승인 기어비"
+    "chassis.spec.gears": "승인 기어비",
+    "result.markerNote": "표시 = 선택한 배터리 전압: {0} V",
+    "worked.noteScaled": "회전수는 3.0 V 필드 값을 기준으로 배터리 전압에 비례해 환산됩니다: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. 기준값을 바꾸려면 Motor RPM at 3.0 V 필드를 수정하세요.",
+    "worked.noteScaledOver": "3.0 V 초과 구간은 비교를 위해 같은 비율로 계산합니다: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. 이는 이론적 외삽값이며 Tamiya 공식 수치가 아닙니다."
   },
   "data": {
     "motors": {
