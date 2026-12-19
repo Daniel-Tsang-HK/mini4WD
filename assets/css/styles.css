@@ -907,11 +907,11 @@ kbd {
 .gear-ratio { font-family: var(--font-display); font-size: 1.83rem; font-weight: 900; line-height: .88; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .gear-ratio small { margin-left: 1px; font-family: var(--font-display); font-size: .86rem; font-weight: 800; letter-spacing: 0; color: var(--ink-soft); }
 .gear-tag { color: var(--ink-soft); font-family: var(--font-mono); font-size: .5rem; font-weight: 500; line-height: 1.3; letter-spacing: .02em; text-transform: uppercase; }
-.gear-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; width: 100%; margin-top: 1px; }
-.gear-part { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
-.gear-cog { flex: none; width: 24px; height: 24px; overflow: visible; filter: drop-shadow(1px 1px 0 rgba(43, 27, 18, .24)); }
-.gear-cog.spur { width: 27px; height: 27px; }
-.gear-code { color: var(--ink-soft); font-family: var(--font-mono); font-size: .43rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.gear-parts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 5px; width: 100%; margin-top: 1px; }
+.gear-part { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.gear-cog { flex: none; width: 34px; height: 34px; object-fit: contain; overflow: visible; filter: drop-shadow(1px 1px 0 rgba(43, 27, 18, .22)); }
+.gear-cog.spur { width: 34px; height: 34px; }
+.gear-code { color: var(--ink-soft); font-family: var(--font-mono); font-size: .46rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
 .gear-option input:checked + .gear-box .gear-code { color: var(--ink); }
 .gear-option.is-unavailable .gear-box { border-style: dashed; cursor: not-allowed; }
 .gear-option.is-unavailable input { cursor: not-allowed; }
@@ -1351,9 +1351,9 @@ input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; }
 .lib-gear-ratio { margin: 1px 0 7px; font-family: var(--font-display); font-size: 3.5rem; font-weight: 900; line-height: .8; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
 .lib-gear-ratio small { margin-left: 3px; font-size: .94rem; font-weight: 800; letter-spacing: 0; }
 .lib-gear-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; margin: 0 0 9px; padding: 7px 10px; border: 1px solid rgba(43, 27, 18, .14); border-radius: 10px; background: #fffaf0; }
-.lib-gear-parts .gear-part { gap: 4px; }
-.lib-gear-parts .gear-cog { width: 34px; height: 34px; }
-.lib-gear-parts .gear-cog.spur { width: 39px; height: 39px; }
+.lib-gear-parts .gear-part { gap: 3px; }
+.lib-gear-parts .gear-cog { width: 54px; height: 54px; }
+.lib-gear-parts .gear-cog.spur { width: 54px; height: 54px; }
 .lib-gear-parts .gear-code { font-size: .55rem; letter-spacing: 0; }
 .lib-card-gear.is-not-permitted .lib-gear-parts { filter: grayscale(.7); }
 .lib-teeth { display: inline-block; align-self: flex-start; margin-bottom: 9px; padding: 4px 8px; border-radius: 7px; background: var(--cream); color: var(--ink-soft); font-family: var(--font-mono); font-size: .54rem; font-weight: 500; line-height: 1.45; }

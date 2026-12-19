@@ -227,28 +227,19 @@ function renderQuickSetups() {
   )).join('');
 }
 
-const gearOutlineCache = new Map();
-function gearOutline(teeth) {
-  if (gearOutlineCache.has(teeth)) return gearOutlineCache.get(teeth);
-  const points = [];
-  const total = teeth * 4;
-  for (let i = 0; i < total; i++) {
-    const radius = i % 4 < 2 ? 29 : 23;
-    const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
-    points.push(`${(32 + Math.cos(angle) * radius).toFixed(2)} ${(32 + Math.sin(angle) * radius).toFixed(2)}`);
-  }
-  const outline = `M${points.join(' L')} Z`;
-  gearOutlineCache.set(teeth, outline);
-  return outline;
+function gearPhotoFile(part, index) {
+  const stem = /^G/i.test(part.code) ? part.code.toLowerCase() : `${part.code}-${index === 0 ? 'counter' : 'spur'}`;
+  return `${stem}.webp`;
 }
-function gearCogSvg(part, index) {
-  const teeth = index === 0 ? 13 : 17;
-  return `<svg class="gear-cog ${index === 0 ? 'counter' : 'spur'}" viewBox="0 0 64 64" aria-hidden="true"><title>${esc(part.code)} · ${esc(part.colorName)}</title><path d="${gearOutline(teeth)}" fill="${part.color}" stroke="#2b1b12" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="32" r="8.5" fill="#fffdf6" stroke="#2b1b12" stroke-width="2.4"/><circle cx="32" cy="32" r="2.5" fill="#2b1b12"/></svg>`;
+function gearCogHtml(part, index) {
+  const src = new URL(`../img/gears/${gearPhotoFile(part, index)}`, import.meta.url).href;
+  const label = `${part.code} · ${part.colorName}`;
+  return `<img class="gear-cog ${index === 0 ? 'counter' : 'spur'}" src="${src}" width="224" height="224" alt="${esc(label)}" title="${esc(label)}" loading="lazy" decoding="async">`;
 }
 function gearPartsHtml(gear, chassis) {
   const variants = GEAR_COLOR_VARIANTS[gear.id] || {};
   const parts = variants[gearVariantKey(gear.id, chassis)] || variants.standard || [];
-  return parts.map((part, index) => `<span class="gear-part">${gearCogSvg(part, index)}<span class="gear-code">${esc(part.code)}</span></span>`).join('');
+  return parts.map((part, index) => `<span class="gear-part">${gearCogHtml(part, index)}<span class="gear-code">${esc(part.code)}</span></span>`).join('');
 }
 function gearOptionHtml(gear, chassis) {
   const available = isGearFit(gear.id, chassis);
