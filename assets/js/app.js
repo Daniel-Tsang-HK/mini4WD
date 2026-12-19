@@ -240,7 +240,7 @@ function gearPhotoFile(part, index) {
 function gearCogHtml(part, index) {
   const src = new URL(`../img/gears/${gearPhotoFile(part, index)}`, import.meta.url).href;
   const label = `${part.code} · ${part.colorName}`;
-  return `<img class="gear-cog ${index === 0 ? 'counter' : 'spur'}" src="${src}" width="224" height="224" alt="${esc(label)}" title="${esc(label)}" loading="lazy" decoding="async">`;
+  return `<img class="gear-cog ${index === 0 ? 'counter' : 'spur'}" src="${src}" width="512" height="512" alt="${esc(label)}" title="${esc(label)}" loading="lazy" decoding="async">`;
 }
 function gearPartsHtml(gear, chassis) {
   const variants = GEAR_COLOR_VARIANTS[gear.id] || {};
