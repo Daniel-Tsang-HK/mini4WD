@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Nilai 2,4–3,0 V · simulasikan hingga 3,2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Untuk motor preset, RPM diinterpolasi secara linier antara angka 2,4 V dan 3,0 V yang diterbitkan Tamiya. Di atas 3,0 V hingga 3,2 V, kemiringan yang sama diekstrapolasi untuk perbandingan teoretis saja — ini bukan peringkat resmi Tamiya. Gunakan harga terendah untuk perkiraan konservatif.",
     "Custom motor RPM at 3.0 V": "RPM motor khusus pada 3,0 V",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Untuk motor yang tidak terdaftar, dimodifikasi atau rusak. Masukkan RPM terukurnya pada 3,0 V (1.000–60.000 rpm) — ini mungkin melebihi maksimum yang dipublikasikan Tamiya. Mengetik nilai akan mengalihkan pemilih Motor ke Motor kustom; RPM berskala dengan voltase baterai.",
-    "Battery voltage": "Tegangan baterai"
+    "Battery voltage": "Tegangan baterai",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Defaultnya adalah titik tengah resmi dari motor preset yang dipilih. Untuk motor yang tidak terdaftar, dimodifikasi, atau rusak, masukkan RPM terukurnya pada 3,0 V (1.000–60.000 rpm) — ini mungkin melebihi maksimum Tamiya yang dipublikasikan. Mengetik nilai akan mengalihkan pemilih Motor ke Motor kustom; RPM berskala dengan voltase baterai."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Kalkulator penyetelan Tamiya & panduan lapangan",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "Pilihan grafik untuk {0}",
     "gear.advice.bestAllRound": "Terbaik secara keseluruhan",
     "gear.advice.topSpeedPick": "Kecepatan tertinggi",
-    "gear.advice.accelClimbPick": "Aksel + pendakian"
+    "gear.advice.accelClimbPick": "Aksel + pendakian",
+    "library.hints.chassis": "Sasis Tamiya 21 dengan tata letak penggerak, dimensi resmi, dan rasio roda gigi yang disetujui. Angka bervariasi menurut pengaturan dan suku cadang.",
+    "chassis.drive.front": "Motor depan",
+    "chassis.drive.mid": "Midship",
+    "chassis.drive.rear": "Motor belakang",
+    "chassis.use": "Gunakan sasis ini",
+    "chassis.current": "Sasis saat ini",
+    "chassis.ariaUse": "Gunakan {0} di bangku lagu",
+    "chassis.photoAlt": "Foto sasis resmi Tamiya {0}",
+    "chassis.useNote": "Memasangkan motor yang kompatibel dan perlengkapan legal",
+    "chassis.currentNote": "Dipilih di bangku lagu",
+    "chassis.spec.wheelbase": "Jarak roda",
+    "chassis.spec.weight": "Berat",
+    "chassis.spec.length": "Panjang",
+    "chassis.spec.width": "Lebar",
+    "chassis.spec.clearance": "Jarak bebas ke tanah",
+    "chassis.spec.gears": "Rasio yang disetujui"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya · Daftar Pencocokan Rasio Gigi",
         "note": "Rasio roda gigi resmi dan bagan kompatibilitas sasis"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "Sasis motor depan dengan dek bawah aerodinamis, skid bar depan dengan gesekan rendah, dan empat roller standar. Bias bobot depannya cocok dengan trek yang bergelombang."
+      },
+      "ar": {
+        "summary": "Sasis motor belakang yang tahan lama dengan posisi baterai rendah, enam roller, dan jarak sumbu roda 82 mm. Basis serbaguna untuk bagian penyetelan."
+      },
+      "super-xx": {
+        "summary": "Berevolusi dari Super X dengan pengaturan roller lebar, pelindung hidung yang diperkuat, dan opsi penahan samping tambahan. Sasis motor belakang yang stabil dan tangguh."
+      },
+      "super-ii": {
+        "summary": "Desain Super-1 generasi berikutnya dengan bumper yang diperkuat, penahan belakang dua sakelar, dan penutup yang dilengkapi sekrup. Sasis motor belakang yang sangat mudah beradaptasi."
+      },
+      "vz": {
+        "summary": "Sasis motor belakang yang ringkas dan ringan dengan bumper yang diperkuat dan dudukan penahan di belakang, ditambah bantalan POM dengan gesekan rendah yang dibentuk."
+      },
+      "vs": {
+        "summary": "Sasis motor belakang yang ringan dan ringkas dengan jarak sumbu roda pendek, penutup roda gigi berengsel, dan tempat baterai untuk memudahkan perawatan."
+      },
+      "super-x": {
+        "summary": "Sasis motor belakang dengan jarak sumbu roda panjang dan tapak lebar dengan akses motor bagian bawah dan penahan belakang diamankan di dua titik."
+      },
+      "super-fm": {
+        "summary": "Evolusi motor depan FM dengan bumper yang diperkuat, saluran pendingin, dan roller stay belakang pertama."
+      },
+      "super-tz-x": {
+        "summary": "Evolusi Super TZ dengan jarak sumbu roda sedang, tapak lebar, lubang sekrup bemper depan ekstra, dan penahan belakang dua titik."
+      },
+      "super-tz": {
+        "summary": "Sasis motor belakang berukuran sedang dan bertapak lebar dengan baterai lemah, bagian bawah rata, dan bemper kokoh untuk stabilitas kecepatan tinggi."
+      },
+      "super-1": {
+        "summary": "Sasis Zero generasi berikutnya dengan penahan samping yang dapat dilepas serta perpaduan kecepatan dan daya tahan."
+      },
+      "zero": {
+        "summary": "Sasis motor belakang dengan jarak sumbu roda pendek dengan posisi motor dan baterai turun ditambah roda gigi mahkota heliks untuk pusat gravitasi yang lebih rendah."
+      },
+      "type-5": {
+        "summary": "Sasis motor belakang dengan jarak sumbu roda panjang dengan bagian bawah rata dan cetakan plastik lebih tipis untuk bobot ringan dan stabilitas."
+      },
+      "type-4": {
+        "summary": "Evolusi Tipe 2 dengan posisi baterai lebih rendah, jarak sumbu roda panjang, dan bobot bias ke belakang untuk stabilitas di garis lurus."
+      },
+      "type-3": {
+        "summary": "Versi on-road Tipe 1 dengan ground clearance yang luas, penutup yang lebih terang, dan banyak opsi pengaturan."
+      },
+      "type-2": {
+        "summary": "Sasis Mini 4WD on-road pertama, dengan ban licin berdiameter besar dan jarak sumbu roda yang panjang untuk stabilitas di jalur lurus."
+      },
+      "type-1": {
+        "summary": "Sasis awal yang terinspirasi off-road dengan ground clearance tinggi dan rasio gigi tertinggi."
+      },
+      "fm": {
+        "summary": "Sasis motor depan antik dengan keseimbangan bias depan untuk trek bergelombang."
+      },
+      "ms": {
+        "summary": "Sasis PRO penggerak langsung tiga bagian, poros ganda dengan jarak sumbu roda 80 mm untuk menikung."
+      },
+      "ma": {
+        "summary": "Sasis PRO poros ganda AERO bagian tengah dengan rangka monocoque satu bagian, enam roller, dan skid bar belakang."
+      },
+      "me": {
+        "summary": "Sasis PRO poros ganda yang lebih baru menyeimbangkan kekakuan dan kelenturan, dengan enam roller standar serta bagian bumper depan dan belakang yang terpisah."
+      }
+    }
   }
 }

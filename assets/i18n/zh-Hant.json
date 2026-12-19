@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "額定 2.4–3.0 V · 可模擬至 3.2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "預設馬達的轉速在 Tamiya 公佈的 2.4 V 至 3.0 V 數據之間線性內插。3.0 V 以上至 3.2 V 則以同一斜率外推，僅作理論比較，並非 Tamiya 官方額定值。保守估算請使用低電壓端。",
     "Custom motor RPM at 3.0 V": "自訂馬達於 3.0 V 的轉速",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "適用於未列出、經改裝或磨合的馬達。輸入其在 3.0 V 下的實測轉速（1,000–60,000 rpm）——可高於 Tamiya 公佈的上限。輸入數值會將「Motor」選擇器切換為「自訂馬達」；轉速會隨電池電壓比例變動。",
-    "Battery voltage": "電池電壓"
+    "Battery voltage": "電池電壓",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "預設為所選預設馬達的官方中值轉速。如為未列出、改裝或磨合後的馬達，可輸入其在 3.0 V 下的實測轉速（1,000–60,000 rpm）——可高於 Tamiya 公佈的上限。輸入數值會將 Motor 選擇器切換為 Custom motor；轉速按電池電壓比例變動。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驅車調校計算機與實戰指南",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "{0} 的圖表推薦",
     "gear.advice.bestAllRound": "最佳全能",
     "gear.advice.topSpeedPick": "極速之選",
-    "gear.advice.accelClimbPick": "加速＋爬坡之選"
+    "gear.advice.accelClimbPick": "加速＋爬坡之選",
+    "library.hints.chassis": "21 款 Tamiya 底盤，列出驅動佈局、官方尺寸及核准齒輪比。尺寸會因設定及所用零件而異。",
+    "chassis.drive.front": "前置馬達",
+    "chassis.drive.mid": "中置馬達",
+    "chassis.drive.rear": "後置馬達",
+    "chassis.use": "使用此底盤",
+    "chassis.current": "目前底盤",
+    "chassis.ariaUse": "在調校台使用 {0}",
+    "chassis.photoAlt": "Tamiya 官方 {0} 底盤相片",
+    "chassis.useNote": "配對相容馬達及合規齒輪",
+    "chassis.currentNote": "已在調校台選用",
+    "chassis.spec.wheelbase": "軸距",
+    "chassis.spec.weight": "重量",
+    "chassis.spec.length": "全長",
+    "chassis.spec.width": "全寬",
+    "chassis.spec.clearance": "離地距",
+    "chassis.spec.gears": "核准齒輪比"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya·齒輪比匹配表",
         "note": "官方齒輪比和底盤相容性表"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "前置馬達底盤，採用空氣動力學下層底板、低摩擦前滑條及四個標準導輪；重心偏前，適合高低起伏的賽道。"
+      },
+      "ar": {
+        "summary": "後置馬達底盤，堅固耐用，電池位置低，配六個導輪及 82 mm 軸距；是加裝升級零件的多功能平台。"
+      },
+      "super-xx": {
+        "summary": "由 Super X 演變而來，具備寬幅導輪設定、強化前保險槓及更多側翼選裝位置；是穩定而堅固的後置馬達底盤。"
+      },
+      "super-ii": {
+        "summary": "Super-1 的下一代設計，配強化保險槓、雙旋鈕後翼固定及螺絲固定式外蓋；後置馬達且適應性高。"
+      },
+      "vz": {
+        "summary": "小巧輕量的後置馬達底盤，配強化保險槓及後翼支柱安裝位，並採用模製低摩擦 POM 軸承。"
+      },
+      "vs": {
+        "summary": "輕巧緊湊的後置馬達底盤，軸距短，採用鉸鏈式齒輪蓋及電池座，方便維修。"
+      },
+      "super-x": {
+        "summary": "長軸距、寬輪距的後置馬達底盤，可從底部拆裝馬達，後翼以兩點固定。"
+      },
+      "super-fm": {
+        "summary": "FM 的前置馬達進化版，配強化保險槓、冷卻風道及首創的後導輪支撐架。"
+      },
+      "super-tz-x": {
+        "summary": "Super TZ 的進化版，軸距適中、輪距寬，前保險槓追加螺絲孔，後翼以兩點固定。"
+      },
+      "super-tz": {
+        "summary": "中等軸距、寬輪距的後置馬達底盤，電池位置低、底部平坦，配堅固保險槓以提升高速穩定性。"
+      },
+      "super-1": {
+        "summary": "Zero 底盤的下一代，採用可拆式側翼，兼具速度與耐用性。"
+      },
+      "zero": {
+        "summary": "短軸距後置馬達底盤，將馬達及電池位置降低，並採用螺旋傘齒，重心更低。"
+      },
+      "type-5": {
+        "summary": "長軸距的後置馬達底盤，底部平坦，以較薄塑膠成形，達到輕量與穩定。"
+      },
+      "type-4": {
+        "summary": "由 Type 2 演變而來，電池位置降低，長軸距加上後置重心，直線行駛穩定。"
+      },
+      "type-3": {
+        "summary": "Type 1 的公路版本，離地距充裕，外蓋經輕量化處理，改裝設定選擇多。"
+      },
+      "type-2": {
+        "summary": "首款公路型 Mini 4WD 底盤，配大直徑光頭胎及長軸距，直線行駛穩定。"
+      },
+      "type-1": {
+        "summary": "早期越野風格底盤，離地距高，支援速比最大的齒輪設定。"
+      },
+      "fm": {
+        "summary": "經典前置馬達底盤，重心偏前，適合高低起伏的賽道。"
+      },
+      "ms": {
+        "summary": "三件式直驅雙軸 PRO 底盤，80 mm 軸距，有利過彎。"
+      },
+      "ma": {
+        "summary": "Midship AERO 雙軸 PRO 底盤，單體式硬殼車架，配六個導輪及後滑條。"
+      },
+      "me": {
+        "summary": "較新的雙軸 PRO 底盤，兼具剛性與韌性，標配六個導輪及獨立前後保險槓零件。"
+      }
+    }
   }
 }

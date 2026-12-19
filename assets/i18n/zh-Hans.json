@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "额定 2.4–3.0 V · 可模拟至 3.2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "预设电机的转速在 Tamiya 公布的 2.4 V 至 3.0 V 数据之间线性内插。3.0 V 以上至 3.2 V 则以同一斜率外推，仅作理论比较，并非 Tamiya 官方额定值。保守估算请使用低电压端。",
     "Custom motor RPM at 3.0 V": "自定义电机在 3.0 V 时的转速",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "适用于未列出、经改装或磨合的电机。输入其在 3.0 V 下的实测转速（1,000–60,000 rpm）——可高于 Tamiya 公布的上限。输入数值会将「Motor」选择器切换为「自定义电机」；转速会随电池电压比例变动。",
-    "Battery voltage": "电池电压"
+    "Battery voltage": "电池电压",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "默认为所选预设电机的官方中值转速。如为未列出、改装或磨合后的电机，可输入其在 3.0 V 下的实测转速（1,000–60,000 rpm）——可高于 Tamiya 公布的上限。输入数值会将 Motor 选择器切换为 Custom motor；转速按电池电压比例变动。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驱车调校计算器与实战指南",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "{0} 的图表推荐",
     "gear.advice.bestAllRound": "最佳全能",
     "gear.advice.topSpeedPick": "极速之选",
-    "gear.advice.accelClimbPick": "加速＋爬坡之选"
+    "gear.advice.accelClimbPick": "加速＋爬坡之选",
+    "library.hints.chassis": "21 款 Tamiya 底盘，列出驱动布局、官方尺寸及核准齿轮比。尺寸会因设置及所用零件而异。",
+    "chassis.drive.front": "前置电机",
+    "chassis.drive.mid": "中置电机",
+    "chassis.drive.rear": "后置电机",
+    "chassis.use": "使用此底盘",
+    "chassis.current": "当前底盘",
+    "chassis.ariaUse": "在调校台使用 {0}",
+    "chassis.photoAlt": "Tamiya 官方 {0} 底盘照片",
+    "chassis.useNote": "配对一个兼容电机及合规齿轮",
+    "chassis.currentNote": "已在调校台选用",
+    "chassis.spec.wheelbase": "轴距",
+    "chassis.spec.weight": "重量",
+    "chassis.spec.length": "全长",
+    "chassis.spec.width": "全宽",
+    "chassis.spec.clearance": "离地距",
+    "chassis.spec.gears": "核准齿轮比"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya·齿轮比匹配表",
         "note": "官方齿轮比和底盘兼容性表"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "前置电机底盘，采用空气动力学下层底板、低摩擦前滑条及四个标准导轮；重心偏前，适合起伏赛道。"
+      },
+      "ar": {
+        "summary": "后置电机底盘，坚固耐用，电池位置低，配六个导轮及 82 mm 轴距；是加装升级零件的多功能平台。"
+      },
+      "super-xx": {
+        "summary": "由 Super X 演变而来，具备宽幅导轮设定、强化前保险杠及更多侧翼选装位置；是稳定坚固的后置电机底盘。"
+      },
+      "super-ii": {
+        "summary": "Super-1 的下一代设计，配强化保险杠、双旋钮后翼固定及螺丝固定式外盖；后置电机且适应性强。"
+      },
+      "vz": {
+        "summary": "小巧轻量的后置电机底盘，配强化保险杠及后翼支柱安装位，并采用模压低摩擦 POM 轴承。"
+      },
+      "vs": {
+        "summary": "轻巧紧凑的后置电机底盘，轴距短，采用铰链式齿轮盖及电池座，方便维护。"
+      },
+      "super-x": {
+        "summary": "长轴距、宽轮距后置电机底盘，可从底部拆装电机，后翼以两点固定。"
+      },
+      "super-fm": {
+        "summary": "FM 的前置电机进化版，配强化保险杠、冷却风道及首创的后导轮支架。"
+      },
+      "super-tz-x": {
+        "summary": "Super TZ 的进化版，轴距适中、轮距宽，前保险杠追加螺丝孔，后翼以两点固定。"
+      },
+      "super-tz": {
+        "summary": "中等轴距、宽轮距后置电机底盘，电池位置低、底部平坦，配坚固保险杠以提升高速稳定性。"
+      },
+      "super-1": {
+        "summary": "Zero 底盘的下一代，采用可拆式侧翼，兼具速度与耐用性。"
+      },
+      "zero": {
+        "summary": "短轴距后置电机底盘，降低电机及电池位置，并采用螺旋伞齿，重心更低。"
+      },
+      "type-5": {
+        "summary": "长轴距后置电机底盘，底部平坦，以较薄塑料成型，实现轻量与稳定。"
+      },
+      "type-4": {
+        "summary": "由 Type 2 演变而来，电池位置降低，长轴距加上后置重心，直线行驶稳定。"
+      },
+      "type-3": {
+        "summary": "Type 1 的公路版本，离地距充足，外盖经过轻量化处理，改装设定选择多。"
+      },
+      "type-2": {
+        "summary": "首款公路型 Mini 4WD 底盘，配大直径光头胎及长轴距，直线行驶稳定。"
+      },
+      "type-1": {
+        "summary": "早期越野风格底盘，离地距高，支持速比最大的齿轮设定。"
+      },
+      "fm": {
+        "summary": "经典前置电机底盘，重心偏前，适合起伏赛道。"
+      },
+      "ms": {
+        "summary": "三件式直驱双轴 PRO 底盘，80 mm 轴距，有利过弯。"
+      },
+      "ma": {
+        "summary": "Midship AERO 双轴 PRO 底盘，单体式硬壳车架，配六个导轮及后滑条。"
+      },
+      "me": {
+        "summary": "较新的双轴 PRO 底盘，兼具刚性与韧性，标配六个导轮及独立前后保险杠零件。"
+      }
+    }
   }
 }

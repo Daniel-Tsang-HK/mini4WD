@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Định mức 2,4–3,0 V · mô phỏng đến 3,2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Đối với các động cơ cài sẵn, RPM được nội suy tuyến tính giữa các số liệu 2,4 V và 3,0 V đã công bố của Tamiya. Trên 3,0 V đến 3,2 V, độ dốc tương tự chỉ được ngoại suy để so sánh về mặt lý thuyết - đây không phải là xếp hạng chính thức của Tamiya. Sử dụng mức thấp nhất để ước tính thận trọng.",
     "Custom motor RPM at 3.0 V": "RPM động cơ tùy chỉnh ở 3.0 V",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Đối với một động cơ không được liệt kê, đã sửa đổi hoặc bị hỏng. Nhập RPM đo được ở 3,0 V (1.000–60.000 vòng/phút) — nó có thể vượt quá mức tối đa đã công bố của Tamiya. Nhập một giá trị sẽ chuyển bộ chọn Động cơ sang Động cơ tùy chỉnh; Tỷ lệ RPM theo điện áp pin.",
-    "Battery voltage": "Điện áp pin"
+    "Battery voltage": "Điện áp pin",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Mặc định là điểm giữa chính thức của động cơ đặt trước đã chọn. Đối với động cơ không được liệt kê, đã được sửa đổi hoặc bị hỏng, hãy nhập RPM đo được ở 3,0 V (1.000–60.000 vòng/phút) — nó có thể vượt quá mức tối đa đã công bố của Tamiya. Nhập một giá trị sẽ chuyển bộ chọn Động cơ sang Động cơ tùy chỉnh; Tỷ lệ RPM theo điện áp pin."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "Biểu đồ chọn cho {0}",
     "gear.advice.bestAllRound": "Tốt nhất toàn diện",
     "gear.advice.topSpeedPick": "Tốc độ tối đa",
-    "gear.advice.accelClimbPick": "Tăng tốc + leo núi"
+    "gear.advice.accelClimbPick": "Tăng tốc + leo núi",
+    "library.hints.chassis": "Khung gầm Tamiya 21 với cách bố trí dẫn động, kích thước chính thức và tỷ số truyền đã được phê duyệt. Số liệu thay đổi tùy theo thiết lập và các bộ phận.",
+    "chassis.drive.front": "Động cơ phía trước",
+    "chassis.drive.mid": "Trung chuyển",
+    "chassis.drive.rear": "Động cơ phía sau",
+    "chassis.use": "Sử dụng khung gầm này",
+    "chassis.current": "Khung gầm hiện tại",
+    "chassis.ariaUse": "Sử dụng {0} trong băng ghế điều chỉnh",
+    "chassis.photoAlt": "Ảnh khung xe Tamiya chính thức của {0}",
+    "chassis.useNote": "Ghép nối một động cơ tương thích và thiết bị hợp pháp",
+    "chassis.currentNote": "Được chọn trong băng ghế điều chỉnh",
+    "chassis.spec.wheelbase": "Chiều dài cơ sở",
+    "chassis.spec.weight": "Cân nặng",
+    "chassis.spec.length": "Chiều dài",
+    "chassis.spec.width": "Chiều rộng",
+    "chassis.spec.clearance": "Giải phóng mặt bằng",
+    "chassis.spec.gears": "Tỷ lệ được phê duyệt"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya · Danh sách kết hợp tỷ số truyền",
         "note": "Tỷ số truyền chính thức và biểu đồ tương thích khung gầm"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "Khung gầm động cơ phía trước có sàn dưới khí động học, thanh trượt phía trước có độ ma sát thấp và bốn con lăn tiêu chuẩn. Độ lệch trọng lượng về phía trước của nó phù hợp với các bản nhạc nhấp nhô."
+      },
+      "ar": {
+        "summary": "Khung gầm động cơ phía sau bền bỉ với vị trí pin yếu, sáu con lăn và chiều dài cơ sở 82 mm. Một cơ sở linh hoạt cho các bộ phận điều chỉnh."
+      },
+      "super-xx": {
+        "summary": "Được phát triển từ Super X với thiết lập con lăn rộng, tấm bảo vệ mũi được gia cố và các tùy chọn tựa bên bổ sung. Khung gầm động cơ phía sau ổn định, cứng cáp."
+      },
+      "super-ii": {
+        "summary": "Thiết kế Super-1 thế hệ tiếp theo với cản trước được gia cố, thanh chống phía sau có hai công tắc và nắp được cố định bằng vít. Khung gầm động cơ phía sau có khả năng thích ứng cao."
+      },
+      "vz": {
+        "summary": "Khung gầm động cơ phía sau nhỏ gọn, nhẹ với thanh cản được gia cố và giá đỡ phía sau cùng với vòng bi POM đúc khuôn có độ ma sát thấp."
+      },
+      "vs": {
+        "summary": "Khung gầm động cơ phía sau nhẹ, nhỏ gọn với chiều dài cơ sở ngắn, vỏ bánh răng có bản lề và giá đỡ pin để dễ dàng bảo trì."
+      },
+      "super-x": {
+        "summary": "Khung gầm động cơ phía sau có chiều dài cơ sở dài, rãnh rộng với khả năng tiếp cận động cơ bên dưới và thanh giằng phía sau được cố định ở hai điểm."
+      },
+      "super-fm": {
+        "summary": "Sự phát triển của động cơ phía trước của FM với cản trước được gia cố, ống dẫn làm mát và thanh chống con lăn phía sau đầu tiên."
+      },
+      "super-tz-x": {
+        "summary": "Super TZ đã được phát triển với chiều dài cơ sở dài vừa phải, gai lốp rộng, thêm lỗ vít ở cản trước và thanh chống hai điểm phía sau."
+      },
+      "super-tz": {
+        "summary": "Khung gầm động cơ phía sau có chiều dài vừa phải, rãnh rộng với pin yếu, mặt dưới phẳng và cản trước cứng cáp giúp ổn định ở tốc độ cao."
+      },
+      "super-1": {
+        "summary": "Khung gầm Zero thế hệ tiếp theo với các thanh chống bên có thể tháo rời và sự kết hợp giữa tốc độ và độ bền."
+      },
+      "zero": {
+        "summary": "Khung gầm động cơ phía sau có chiều dài cơ sở ngắn với vị trí động cơ và pin được thả xuống cùng với các bánh răng xoắn ốc để có trọng tâm thấp hơn."
+      },
+      "type-5": {
+        "summary": "Khung gầm động cơ phía sau trục cơ sở dài với mặt dưới phẳng và khuôn nhựa mỏng hơn giúp trọng lượng nhẹ và ổn định."
+      },
+      "type-4": {
+        "summary": "Loại 2 được cải tiến với vị trí pin được hạ thấp, chiều dài cơ sở dài và trọng lượng nghiêng về phía sau để mang lại sự ổn định trên đường thẳng."
+      },
+      "type-3": {
+        "summary": "Phiên bản on-road của Type 1 với khoảng sáng gầm xe rộng rãi, mui xe nhẹ hơn và nhiều tùy chọn thiết lập."
+      },
+      "type-2": {
+        "summary": "Khung gầm Mini 4WD trên đường đầu tiên, với lốp trơn đường kính lớn và chiều dài cơ sở dài mang lại sự ổn định trên đường thẳng."
+      },
+      "type-1": {
+        "summary": "Khung gầm lấy cảm hứng từ địa hình sớm với khoảng sáng gầm xe cao và tỷ số truyền cao nhất."
+      },
+      "fm": {
+        "summary": "Khung gầm động cơ phía trước kiểu cổ điển với bộ cân bằng thiên về phía trước dành cho đường ray nhấp nhô."
+      },
+      "ms": {
+        "summary": "Khung gầm PRO dẫn động trực tiếp ba mảnh, trục kép với chiều dài cơ sở 80 mm để vào cua."
+      },
+      "ma": {
+        "summary": "Khung gầm PRO trục đôi Midship AERO với khung nguyên khối liền khối, sáu con lăn và thanh trượt phía sau."
+      },
+      "me": {
+        "summary": "Khung gầm PRO trục kép mới hơn giúp cân bằng độ cứng và độ linh hoạt, với sáu con lăn tiêu chuẩn và các bộ phận cản trước và sau riêng biệt."
+      }
+    }
   }
 }

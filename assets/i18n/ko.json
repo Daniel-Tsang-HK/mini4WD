@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "정격 2.4~3.0V · 3.2V로 시뮬레이션",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "사전 설정된 모터의 경우 RPM은 Tamiya가 게시한 2.4V와 3.0V 수치 사이에 선형적으로 보간됩니다. 3.0V 이상에서 3.2V까지 동일한 기울기는 이론적 비교를 위해서만 추정되며 공식 Tamiya 등급은 아닙니다. 보수적인 추정을 위해서는 최저치를 사용하십시오.",
     "Custom motor RPM at 3.0 V": "커스텀 모터 3.0 V 회전수",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "목록에 없거나 개조·길들이기한 모터용입니다. 3.0 V에서 측정한 회전수(1,000~60,000 rpm)를 입력하세요. Tamiya 공표 상한을 초과할 수 있습니다. 숫자를 입력하면 모터 선택기가 \"커스텀 모터\"로 전환되며, 회전수는 배터리 전압에 비례하여 조정됩니다.",
-    "Battery voltage": "배터리 전압"
+    "Battery voltage": "배터리 전압",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "기본값은 현재 선택한 프리셋 모터의 공식 중간값입니다. 목록에 없거나 개조·길들이기한 모터의 경우 3.0 V 실측 회전수(1,000~60,000 rpm)를 입력하세요. Tamiya 공표 상한을 넘는 값도 가능합니다. 숫자를 입력하면 모터 선택기가 Custom motor로 바뀌며 회전수는 배터리 전압에 비례합니다."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "{0}용 차트 추천",
     "gear.advice.bestAllRound": "최고의 올라운드",
     "gear.advice.topSpeedPick": "최고 속도",
-    "gear.advice.accelClimbPick": "가속+등판"
+    "gear.advice.accelClimbPick": "가속+등판",
+    "library.hints.chassis": "드라이브 레이아웃, 공식 치수, 승인 기어비를 포함한 Tamiya 섀시 21종. 수치는 세팅과 사용 부품에 따라 달라집니다.",
+    "chassis.drive.front": "전방 모터",
+    "chassis.drive.mid": "미드십",
+    "chassis.drive.rear": "후방 모터",
+    "chassis.use": "이 섀시 사용",
+    "chassis.current": "현재 섀시",
+    "chassis.ariaUse": "튠 벤치에서 {0} 사용",
+    "chassis.photoAlt": "{0} 공식 Tamiya 섀시 사진",
+    "chassis.useNote": "호환 모터와 합법 기어 자동 선택",
+    "chassis.currentNote": "튠 벤치에서 선택됨",
+    "chassis.spec.wheelbase": "휠베이스",
+    "chassis.spec.weight": "무게",
+    "chassis.spec.length": "길이",
+    "chassis.spec.width": "폭",
+    "chassis.spec.clearance": "지상고",
+    "chassis.spec.gears": "승인 기어비"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "타미야 · 기어비 매칭 목록",
         "note": "공식 기어비 및 섀시 호환성 차트"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "공기 역학적 하부 데크, 저마찰 전면 스키드 바 및 4개의 표준 롤러를 갖춘 전면 모터 섀시. 전방 중량 편향은 기복이 있는 트랙에 적합합니다."
+      },
+      "ar": {
+        "summary": "배터리 부족 위치, 6개의 롤러 및 82mm 휠베이스를 갖춘 내구성 있는 후면 모터 섀시. 튠업 부품을 위한 다용도 베이스입니다."
+      },
+      "super-xx": {
+        "summary": "넓은 롤러 설정, 강화된 노즈 가드 및 추가 사이드 스테이 옵션을 갖춘 Super X에서 진화되었습니다. 안정적이고 견고한 후면 모터 섀시."
+      },
+      "super-ii": {
+        "summary": "강화된 범퍼, 2스위치 후면 스테이 및 나사 고정 커버를 갖춘 차세대 Super-1 디자인입니다. 적응성이 뛰어난 후면 모터 섀시입니다."
+      },
+      "vz": {
+        "summary": "강화된 범퍼와 후방 스테이 마운트, 성형된 저마찰 POM 베어링을 갖춘 작고 가벼운 후방 모터 섀시."
+      },
+      "vs": {
+        "summary": "짧은 휠베이스, 힌지형 기어 커버 및 손쉬운 유지 관리를 위한 배터리 홀더를 갖춘 가볍고 컴팩트한 후면 모터 섀시입니다."
+      },
+      "super-x": {
+        "summary": "긴 휠베이스, 트레드가 넓은 후방 모터 섀시(하부 모터 접근 가능)와 후방 스테이가 두 지점에 고정되어 있습니다."
+      },
+      "super-fm": {
+        "summary": "강화된 범퍼, 냉각 덕트 및 최초의 후방 롤러 스테이를 갖춘 FM의 전면 모터 진화입니다."
+      },
+      "super-tz-x": {
+        "summary": "중간 길이 휠베이스, 넓은 트레드, 추가 전면 범퍼 나사 구멍 및 2점 후면 스테이를 갖춘 진화된 Super TZ입니다."
+      },
+      "super-tz": {
+        "summary": "배터리가 부족하고 밑면이 편평하며 고속 안정성을 위한 견고한 범퍼를 갖춘 중간 길이의 넓은 트레드 후면 모터 섀시입니다."
+      },
+      "super-1": {
+        "summary": "탈착식 측면 스테이를 갖춘 차세대 Zero 섀시로 속도와 내구성이 조화를 이루고 있습니다."
+      },
+      "zero": {
+        "summary": "낮은 무게 중심을 위한 헬리컬 크라운 기어와 드롭된 모터 및 배터리 위치를 갖춘 짧은 휠베이스 후방 모터 섀시."
+      },
+      "type-5": {
+        "summary": "가벼운 무게와 안정성을 위해 밑면이 편평하고 플라스틱 몰딩이 더 얇은 롱 휠베이스 리어 모터 섀시입니다."
+      },
+      "type-4": {
+        "summary": "낮은 배터리 위치, 긴 휠베이스, 직선 안정성을 위해 후방으로 편중된 무게를 갖춘 진화된 Type 2입니다."
+      },
+      "type-3": {
+        "summary": "넉넉한 지상고, 가벼워진 커버 및 다양한 설정 옵션을 갖춘 Type 1의 온로드 버전입니다."
+      },
+      "type-2": {
+        "summary": "직선 안정성을 위한 대구경 슬릭 타이어와 긴 휠베이스를 갖춘 최초의 온로드 미니 4WD 섀시입니다."
+      },
+      "type-1": {
+        "summary": "높은 지상고와 가장 높은 기어비를 갖춘 초기 오프로드에서 영감을 받은 섀시입니다."
+      },
+      "fm": {
+        "summary": "기복이 있는 트랙을 위한 전면 바이어스 밸런스를 갖춘 빈티지 전면 모터 섀시."
+      },
+      "ms": {
+        "summary": "코너링을 위한 80mm 휠베이스를 갖춘 3피스 다이렉트 드라이브, 이중 샤프트 PRO 섀시."
+      },
+      "ma": {
+        "summary": "일체형 모노코크 프레임, 6개의 롤러 및 후면 스키드 바를 갖춘 미드십 AERO 이중 샤프트 PRO 섀시."
+      },
+      "me": {
+        "summary": "6개의 표준 롤러와 별도의 전면 및 후면 범퍼 부품을 갖춘 최신 이중 샤프트 PRO 섀시는 강성과 유연성의 균형을 유지합니다."
+      }
+    }
   }
 }

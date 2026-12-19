@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Na-rate na 2.4–3.0 V · gayahin sa 3.2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Para sa mga preset na motor, ang RPM ay linearly interpolated sa pagitan ng na-publish na 2.4 V at 3.0 V na figure ng Tamiya. Sa itaas ng 3.0 V hanggang 3.2 V, ang parehong slope ay extrapolated para sa teoretikal na paghahambing lamang - ito ay hindi isang opisyal na rating ng Tamiya. Gamitin ang mababang dulo para sa isang konserbatibong pagtatantya.",
     "Custom motor RPM at 3.0 V": "Custom na RPM ng motor sa 3.0 V",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Para sa isang hindi nakalista, binago o sira-in na motor. Ilagay ang sinusukat na RPM nito sa 3.0 V (1,000–60,000 rpm) — maaaring lumampas ito sa na-publish na maximum ng Tamiya. Ang pag-type ng halaga ay inililipat ang tagapili ng Motor sa Custom na motor; Mga kaliskis ng RPM na may boltahe ng baterya.",
-    "Battery voltage": "Boltahe ng baterya"
+    "Battery voltage": "Boltahe ng baterya",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Default sa opisyal na midpoint ng napiling preset na motor. Para sa isang hindi nakalista, binago o sirang-in na motor, ilagay ang sinusukat na RPM nito sa 3.0 V (1,000–60,000 rpm) — maaari itong lumampas sa na-publish na maximum ng Tamiya. Ang pag-type ng halaga ay inililipat ang tagapili ng Motor sa Custom na motor; Mga kaliskis ng RPM na may boltahe ng baterya."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "Mga pinili sa chart para sa {0}",
     "gear.advice.bestAllRound": "Pinakamahusay sa lahat",
     "gear.advice.topSpeedPick": "Pinakamabilis",
-    "gear.advice.accelClimbPick": "Accel + akyat"
+    "gear.advice.accelClimbPick": "Accel + akyat",
+    "library.hints.chassis": "21 Tamiya chassis na may layout ng drive, mga opisyal na dimensyon at mga aprubadong gear ratio. Ang mga figure ay nag-iiba ayon sa setup at mga bahagi.",
+    "chassis.drive.front": "Motor sa harap",
+    "chassis.drive.mid": "kalagitnaan ng barko",
+    "chassis.drive.rear": "Motor sa likuran",
+    "chassis.use": "Gamitin ang chassis na ito",
+    "chassis.current": "Kasalukuyang chassis",
+    "chassis.ariaUse": "Gamitin ang {0} sa tune bench",
+    "chassis.photoAlt": "Opisyal na Tamiya chassis na larawan ng {0}",
+    "chassis.useNote": "Nagpapares ng katugmang motor at legal na gamit",
+    "chassis.currentNote": "Napili sa tune bench",
+    "chassis.spec.wheelbase": "Wheelbase",
+    "chassis.spec.weight": "Timbang",
+    "chassis.spec.length": "Ang haba",
+    "chassis.spec.width": "Lapad",
+    "chassis.spec.clearance": "Ground clearance",
+    "chassis.spec.gears": "Mga naaprubahang ratio"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya · Listahan ng Pagtutugma ng Gear Ratio",
         "note": "Opisyal na gear ratio at chassis compatibility chart"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "Front-motor chassis na may aerodynamic lower deck, low-friction front skid bar at apat na standard roller. Ang forward weight bias nito ay nababagay sa mga alun-alon na track."
+      },
+      "ar": {
+        "summary": "Matibay na rear-motor chassis na may mababang posisyon ng baterya, anim na roller at isang 82 mm na wheelbase. Isang maraming nalalaman na base para sa mga bahagi ng tune-up."
+      },
+      "super-xx": {
+        "summary": "Nag-evolve mula sa Super X na may malawak na roller setup, reinforced nose guard at mga karagdagang opsyon sa side-stay. Isang matatag, matigas na rear-motor chassis."
+      },
+      "super-ii": {
+        "summary": "Susunod na henerasyong Super-1 na disenyo na may reinforced bumper, two-switch rear stay at screw-secured na takip. Isang lubos na madaling ibagay na rear-motor chassis."
+      },
+      "vz": {
+        "summary": "Compact, magaan na rear-motor chassis na may reinforced bumper at rear-stay mounts, kasama ang molded low-friction POM bearings."
+      },
+      "vs": {
+        "summary": "Magaan, compact na rear-motor chassis na may maikling wheelbase, hinged gear cover at mga lalagyan ng baterya para sa madaling pagpapanatili."
+      },
+      "super-x": {
+        "summary": "Long-wheelbase, wide-tread rear-motor chassis na may underside na motor access at isang rear stay na secured sa dalawang punto."
+      },
+      "super-fm": {
+        "summary": "Front-motor evolution ng FM na may pinalakas na bumper, mga cooling duct at ang unang rear roller stay."
+      },
+      "super-tz-x": {
+        "summary": "Nag-evolve ang Super TZ na may mid-length na wheelbase, malawak na tread, dagdag na front-bumper screw hole at two-point rear stay."
+      },
+      "super-tz": {
+        "summary": "Ang mid-length, wide-tread rear-motor chassis na may mababang baterya, flat underside at matigas na bumper para sa high-speed stability."
+      },
+      "super-1": {
+        "summary": "Susunod na henerasyong Zero chassis na may naaalis na side stay at pinaghalong bilis at tibay."
+      },
+      "zero": {
+        "summary": "Short-wheelbase rear-motor chassis na may mga nalaglag na posisyon ng motor at baterya at mga helical crown gear para sa mas mababang center of gravity."
+      },
+      "type-5": {
+        "summary": "Mahaba-wheelbase rear-motor chassis na may flat underside at mas manipis na plastic molding para sa magaan na timbang at katatagan."
+      },
+      "type-4": {
+        "summary": "Evolved Type 2 na may pinababang posisyon ng baterya, mahabang wheelbase at rear-biased weight para sa straight-line stability."
+      },
+      "type-3": {
+        "summary": "On-road na bersyon ng Type 1 na may malawak na ground clearance, lightened cover at maraming opsyon sa pag-setup."
+      },
+      "type-2": {
+        "summary": "Ang unang on-road Mini 4WD chassis, na may malalaking diameter na makinis na gulong at mahabang wheelbase para sa straight-line stability."
+      },
+      "type-1": {
+        "summary": "Maagang off-road-inspired na chassis na may mataas na ground clearance at ang pinakamataas na gear ratio."
+      },
+      "fm": {
+        "summary": "Vintage na front-motor chassis na may front-biased na balanse para sa mga umaalon na track."
+      },
+      "ms": {
+        "summary": "Three-piece direct-drive, double-shaft PRO chassis na may 80 mm wheelbase para sa cornering."
+      },
+      "ma": {
+        "summary": "Midship AERO double-shaft PRO chassis na may one-piece monocoque frame, anim na roller at rear skid bar."
+      },
+      "me": {
+        "summary": "Mas bagong double-shaft PRO chassis na nagbabalanse ng rigidity at flex, na may anim na karaniwang roller at magkahiwalay na bahagi ng bumper sa harap at likuran."
+      }
+    }
   }
 }

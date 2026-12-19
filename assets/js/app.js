@@ -62,7 +62,9 @@ function localQuick(setup) {
   return tr ? { ...setup, ...tr } : setup;
 }
 function localChassis(chassis) {
-  return chassis ? { ...chassis, name: t('chassis.name', { 0: chassis.code }) } : chassis;
+  if (!chassis) return chassis;
+  const tr = localeData.data?.chassis?.[chassis.id];
+  return { ...chassis, ...(tr || {}), name: t('chassis.name', { 0: chassis.code }) };
 }
 function activeChassis() {
   return localChassis(chassisMap.get(state.chassis) || chassisMap.get(DEFAULTS.chassis));
@@ -95,6 +97,7 @@ function localGuide(guide) {
 const localizedMotors = () => MOTORS.map(localMotor);
 const localizedGears = () => GEARS.map(localGear);
 const localizedTires = () => TIRES.map(localTire);
+const localizedChassis = () => CHASSIS.map(localChassis);
 const localizedQuickSetups = () => QUICK_SETUPS.map(localQuick);
 const localizedGuides = () => GUIDES.map(localGuide);
 
@@ -115,6 +118,13 @@ function activeMotor() {
     };
   }
   return localMotor(motorMap.get(state.motor) || motorMap.get(DEFAULTS.motor));
+}
+function officialMidpoint(motor) {
+  const raw = motor?.rpm;
+  return raw ? Math.round((raw[0] + raw[1]) / 2) : DEFAULTS.customRpm;
+}
+function syncCustomRpmWithMotor() {
+  if (state.motor !== 'custom') state.customRpm = officialMidpoint(activeMotor());
 }
 function activeGear() {
   return localGear(gearMap.get(state.gear) || gearMap.get(DEFAULTS.gear));
@@ -379,6 +389,7 @@ function normalizeChassisAndMotor() {
     state.motor = DEFAULT_MOTOR_BY_LAYOUT[chassis.layout];
     motorChanged = true;
   }
+  syncCustomRpmWithMotor();
   let gearChanged = false;
   if (!isGearFit(state.gear, chassis)) {
     state.gear = defaultGearForChassis(chassis);
@@ -710,7 +721,8 @@ function readStateFromUrl() {
   if (motorMap.has(motorParam)) state.motor = motorParam;
   else if (motorParam === 'custom') {
     state.motor = 'custom';
-    const rpm = Number(params.get('rpm'));
+    const rpmRaw = params.get('rpm');
+    const rpm = rpmRaw === null || rpmRaw === '' ? NaN : Number(rpmRaw);
     if (Number.isFinite(rpm)) state.customRpm = clamp(Math.round(rpm), 1000, 60000);
   }
   const gearParam = params.get('gear');
@@ -765,6 +777,7 @@ function applyQuickSetup(id) {
   if (!setup) return;
   state.chassis = chassisMap.has(setup.chassis) ? setup.chassis : DEFAULTS.chassis;
   state.motor = setup.motor;
+  syncCustomRpmWithMotor();
   state.gear = setup.gear;
   state.tire = setup.tire;
   state.voltage = setup.voltage;
@@ -809,6 +822,24 @@ function applyPreset(kind, id, { scroll = true } = {}) {
     showToast(chassisChanged
       ? t('toast.chassisForMotor', { 0: activeChassis().name, 1: motor.shortName })
       : t('toast.motorLoaded', { 0: motor.shortName }));
+  } else if (kind === 'chassis' && chassisMap.has(id)) {
+    state.chassis = id;
+    const changes = normalizeChassisAndMotor();
+    renderGearChoices();
+    renderTireChoices();
+    populateMotorSelect();
+    syncControls();
+    updateAndCommit();
+    renderLibrary(activeLibraryTab);
+    if (scroll) {
+      $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => chassisSelect.focus({ preventScroll: true }), RM.matches ? 0 : 420);
+    }
+    let message = changes.motorChanged
+      ? t('toast.chassisChanged', { 0: activeChassis().name, 1: activeMotor().shortName })
+      : t('chassis.announce', { 0: activeChassis().name });
+    if (changes.gearChanged) message += ` ${t('toast.gearForChassis', { 0: activeGear().label, 1: activeChassis().name })}`;
+    showToast(message);
   } else if (kind === 'gear' && gearMap.has(id)) {
     if (!isGearFit(id)) {
       showToast(t('toast.gearNotFit', { 0: gearMap.get(id).label, 1: activeChassis().name }));
@@ -933,6 +964,7 @@ setupForm.addEventListener('change', (event) => {
       return;
     }
     state.motor = target.value;
+    syncCustomRpmWithMotor();
     customRpm.value = String(state.customRpm);
     customRpm.removeAttribute('aria-invalid');
     customRpmError.textContent = '';
@@ -1202,6 +1234,46 @@ function tireCardHtml(tire) {
   </article>`;
 }
 
+function chassisCardHtml(chassis) {
+  const isPro = chassis.layout === 'pro';
+  const current = chassis.id === state.chassis;
+  const ratios = (GEAR_FIT[chassis.id] || [])
+    .map((id) => gearMap.get(id))
+    .filter(Boolean)
+    .map((gear) => `<span class="chassis-gear-chip">${esc(gearNum(gear.ratio))}:1</span>`)
+    .join('');
+  const spec = chassis.specs || {};
+  const specRows = [
+    ['wheelbase', `${trimNum(spec.wheelbase)} mm`],
+    ['weight', `${trimNum(spec.weight)} g`],
+    ['length', `${trimNum(spec.length)} mm`],
+    ['width', `${trimNum(spec.width)} mm`],
+    ['clearance', `${trimNum(spec.clearance)} mm`],
+  ].map(([key, value]) => `<div><dt>${esc(t(`chassis.spec.${key}`))}</dt><dd>${esc(value)}</dd></div>`).join('');
+  return `<article class="lib-card lib-card-chassis${current ? ' is-current' : ''}">
+    <div class="lib-card-head">
+      <div class="lib-badges">
+        <span class="badge badge-${isPro ? 'pro' : 'standard'}">${esc(t(isPro ? 'badge.proDouble' : 'badge.standardSingle'))}</span>
+        <span class="badge badge-drive-${chassis.drive}">${esc(t(`chassis.drive.${chassis.drive}`))}</span>
+      </div>
+    </div>
+    <figure class="lib-chassis-photo"><img src="${new URL(`../img/chassis/${chassis.id}.webp`, import.meta.url).href}" width="400" height="300" loading="lazy" decoding="async" alt="${esc(t('chassis.photoAlt', { 0: chassis.name }))}"></figure>
+    <h3>${esc(chassis.name)}</h3>
+    <p class="lib-summary">${esc(chassis.summary || '')}</p>
+    <dl class="lib-specs lib-chassis-specs">${specRows}</dl>
+    <div class="lib-chassis-gears">
+      <span class="lib-chassis-gears-label">${esc(t('chassis.spec.gears'))}</span>
+      <span class="lib-chassis-chips">${ratios}</span>
+    </div>
+    <div class="lib-card-foot">
+      <button type="button" class="lib-use" data-kind="chassis" data-id="${chassis.id}" aria-label="${esc(t('chassis.ariaUse', { 0: chassis.name }))}"${current ? ' disabled' : ''}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> ${esc(t(current ? 'chassis.current' : 'chassis.use'))}
+      </button>
+      <span class="lib-load-note">${esc(t(current ? 'chassis.currentNote' : 'chassis.useNote'))}</span>
+    </div>
+  </article>`;
+}
+
 function renderLibrary(tab = activeLibraryTab) {
   activeLibraryTab = tab;
   for (const button of $$('.lib-tab')) {
@@ -1212,13 +1284,14 @@ function renderLibrary(tab = activeLibraryTab) {
   libraryGrid.setAttribute('aria-labelledby', `tab-${tab}`);
   libraryHint.textContent = t(`library.hints.${tab}`);
   if (tab === 'motors') libraryGrid.innerHTML = localizedMotors().map(motorCardHtml).join('');
+  if (tab === 'chassis') libraryGrid.innerHTML = localizedChassis().map(chassisCardHtml).join('');
   if (tab === 'gears') libraryGrid.innerHTML = localizedGears().map(gearCardHtml).join('');
   if (tab === 'tires') libraryGrid.innerHTML = localizedTires().map(tireCardHtml).join('');
   libraryGrid.scrollTop = 0;
 }
 
 function selectLibraryTab(tab, { focus = false } = {}) {
-  if (!['motors', 'gears', 'tires'].includes(tab)) return;
+  if (!['motors', 'chassis', 'gears', 'tires'].includes(tab)) return;
   renderLibrary(tab);
   if (focus) $(`#tab-${tab}`).focus();
 }
@@ -1247,6 +1320,7 @@ libraryGrid.addEventListener('click', (event) => {
 
 // Keep the tab counts honest if the data file is edited later.
 $('#tab-motors .tab-count').textContent = String(MOTORS.length);
+$('#tab-chassis .tab-count').textContent = String(CHASSIS.length);
 $('#tab-gears .tab-count').textContent = String(GEARS.length);
 $('#tab-tires .tab-count').textContent = String(TIRES.length);
 

@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Dinilai 2.4–3.0 V · simulasi kepada 3.2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "Untuk motor pratetap, RPM diinterpolasi secara linear antara angka 2.4 V dan 3.0 V Tamiya yang diterbitkan. Di atas 3.0 V hingga 3.2 V, cerun yang sama diekstrapolasi untuk perbandingan teori sahaja — ia bukan penarafan Tamiya rasmi. Gunakan hujung rendah untuk anggaran konservatif.",
     "Custom motor RPM at 3.0 V": "RPM motor tersuai pada 3.0 V",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Untuk motor yang tidak tersenarai, diubah suai atau rosak. Masukkan RPM yang diukur pada 3.0 V (1,000–60,000 rpm) — ia mungkin melebihi maksimum terbitan Tamiya. Menaip nilai menukar pemilih Motor kepada Motor tersuai; Skala RPM dengan voltan bateri.",
-    "Battery voltage": "Voltan bateri"
+    "Battery voltage": "Voltan bateri",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Lalai kepada titik tengah rasmi motor pratetap yang dipilih. Untuk motor yang tidak tersenarai, diubah suai atau rosak, masukkan RPM yang diukur pada 3.0 V (1,000–60,000 rpm) — ia mungkin melebihi maksimum yang diterbitkan oleh Tamiya. Menaip nilai menukar pemilih Motor kepada Motor tersuai; Skala RPM dengan voltan bateri."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "Pilihan carta untuk {0}",
     "gear.advice.bestAllRound": "Terbaik sepanjang masa",
     "gear.advice.topSpeedPick": "Kelajuan tertinggi",
-    "gear.advice.accelClimbPick": "Accel + mendaki"
+    "gear.advice.accelClimbPick": "Accel + mendaki",
+    "library.hints.chassis": "21 Tamiya casis dengan susun atur pemacu, dimensi rasmi dan nisbah gear yang diluluskan. Angka berbeza mengikut persediaan dan bahagian.",
+    "chassis.drive.front": "Motor hadapan",
+    "chassis.drive.mid": "Pertengahan",
+    "chassis.drive.rear": "Motor belakang",
+    "chassis.use": "Gunakan casis ini",
+    "chassis.current": "Casis semasa",
+    "chassis.ariaUse": "Gunakan {0} dalam bangku lagu",
+    "chassis.photoAlt": "Foto casis Tamiya rasmi {0}",
+    "chassis.useNote": "Memasangkan motor yang serasi dan peralatan undang-undang",
+    "chassis.currentNote": "Dipilih dalam bangku lagu",
+    "chassis.spec.wheelbase": "Jarak roda",
+    "chassis.spec.weight": "Berat badan",
+    "chassis.spec.length": "Panjang",
+    "chassis.spec.width": "Lebar",
+    "chassis.spec.clearance": "Pembersihan tanah",
+    "chassis.spec.gears": "Nisbah yang diluluskan"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya · Senarai Padanan Nisbah Gear",
         "note": "Nisbah gear rasmi dan carta keserasian casis"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "Casis motor hadapan dengan dek bawah aerodinamik, bar gelincir hadapan geseran rendah dan empat penggelek standard. Pincang berat hadapannya sesuai dengan trek beralun."
+      },
+      "ar": {
+        "summary": "Casis motor belakang tahan lasak dengan kedudukan bateri rendah, enam penggelek dan jarak roda 82 mm. Asas serba boleh untuk bahagian talaan."
+      },
+      "super-xx": {
+        "summary": "Berevolusi daripada Super X dengan persediaan roller lebar, pelindung hidung yang diperkukuh dan pilihan penginapan sampingan tambahan. Casis motor belakang yang stabil dan lasak."
+      },
+      "super-ii": {
+        "summary": "Reka bentuk Super-1 generasi akan datang dengan bampar bertetulang, sandaran belakang dua suis dan penutup bercagar skru. Casis motor belakang yang sangat boleh disesuaikan."
+      },
+      "vz": {
+        "summary": "Casis motor belakang yang padat dan ringan dengan bampar bertetulang dan pelekap belakang, serta bearing POM geseran rendah yang dibentuk."
+      },
+      "vs": {
+        "summary": "Casis motor belakang yang ringan dan padat dengan jarak roda pendek, penutup gear berengsel dan pemegang bateri untuk penyelenggaraan yang mudah."
+      },
+      "super-x": {
+        "summary": "Casis motor belakang jarak roda panjang, tapak lebar dengan akses motor bahagian bawah dan tempat tinggal belakang diikat pada dua titik."
+      },
+      "super-fm": {
+        "summary": "Evolusi motor hadapan FM dengan bampar yang diperkukuh, saluran penyejuk dan tempat penggelek belakang pertama."
+      },
+      "super-tz-x": {
+        "summary": "Super TZ berevolusi dengan jarak roda pertengahan panjang, bunga lebar, lubang skru bampar hadapan tambahan dan tempat tinggal dua mata di belakang."
+      },
+      "super-tz": {
+        "summary": "Casis motor belakang panjang pertengahan, bunga lebar dengan bateri rendah, bahagian bawah rata dan bampar yang kuat untuk kestabilan kelajuan tinggi."
+      },
+      "super-1": {
+        "summary": "Casis sifar generasi seterusnya dengan bahagian sisi boleh tanggal dan gabungan kelajuan dan ketahanan."
+      },
+      "zero": {
+        "summary": "Casis motor belakang jarak roda pendek dengan kedudukan motor dan bateri yang terjatuh serta gear mahkota heliks untuk pusat graviti yang lebih rendah."
+      },
+      "type-5": {
+        "summary": "Casis motor belakang jarak roda panjang dengan bahagian bawah rata dan acuan plastik yang lebih nipis untuk berat dan kestabilan yang ringan."
+      },
+      "type-4": {
+        "summary": "Evolved Type 2 dengan kedudukan bateri yang diturunkan, jarak roda yang panjang dan berat sebelah belakang untuk kestabilan garis lurus."
+      },
+      "type-3": {
+        "summary": "Versi atas jalan Jenis 1 dengan pelepasan tanah yang besar, penutup yang diringankan dan banyak pilihan persediaan."
+      },
+      "type-2": {
+        "summary": "Casis Mini 4WD pertama atas jalan, dengan tayar licin berdiameter besar dan jarak roda yang panjang untuk kestabilan garisan lurus."
+      },
+      "type-1": {
+        "summary": "Casis yang diinspirasikan dari luar jalan awal dengan pelepasan tanah yang tinggi dan nisbah gear tertinggi."
+      },
+      "fm": {
+        "summary": "Casis motor hadapan vintaj dengan keseimbangan berat sebelah hadapan untuk trek beralun."
+      },
+      "ms": {
+        "summary": "Casis PRO pacuan terus tiga keping, dua aci dengan jarak roda 80 mm untuk selekoh."
+      },
+      "ma": {
+        "summary": "Casis PRO aci dua AERO pertengahan kapal dengan bingkai monokok sekeping, enam penggelek dan bar gelincir belakang."
+      },
+      "me": {
+        "summary": "Casis PRO dua aci yang lebih baharu mengimbangi ketegaran dan lentur, dengan enam penggelek standard dan bahagian bampar depan dan belakang yang berasingan."
+      }
+    }
   }
 }

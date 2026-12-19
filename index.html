@@ -215,10 +215,10 @@
               <div class="custom-fields" id="custom-motor-fields">
                 <label class="field-label" for="custom-rpm">Custom motor RPM at 3.0 V</label>
                 <div class="field-row">
-                  <input class="number-input" id="custom-rpm" name="custom-rpm" type="number" inputmode="numeric" min="1000" max="60000" step="100" value="18000" aria-describedby="custom-rpm-hint custom-rpm-error">
+                  <input class="number-input" id="custom-rpm" name="custom-rpm" type="number" inputmode="numeric" min="1000" max="60000" step="100" value="19200" aria-describedby="custom-rpm-hint custom-rpm-error">
                   <span class="field-unit">rpm</span>
                 </div>
-                <p class="field-hint" id="custom-rpm-hint">For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.</p>
+                <p class="field-hint" id="custom-rpm-hint">Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.</p>
                 <p class="field-error" id="custom-rpm-error" role="alert"></p>
               </div>
             </div>
@@ -364,6 +364,7 @@
           <div class="library-toolbar">
             <div class="lib-tabs" role="tablist" aria-label="Parts cabinet categories">
               <button class="lib-tab" id="tab-motors" type="button" role="tab" aria-selected="true" aria-controls="library-grid" data-tab="motors">Motors <span class="tab-count">15</span></button>
+              <button class="lib-tab" id="tab-chassis" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="chassis" tabindex="-1">Chassis <span class="tab-count">21</span></button>
               <button class="lib-tab" id="tab-gears" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="gears" tabindex="-1">Gear ratios <span class="tab-count">8</span></button>
               <button class="lib-tab" id="tab-tires" type="button" role="tab" aria-selected="false" aria-controls="library-grid" data-tab="tires" tabindex="-1">Tires <span class="tab-count">5</span></button>
             </div>

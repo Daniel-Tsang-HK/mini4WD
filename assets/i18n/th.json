@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "พิกัด 2.4–3.0 V · จำลองเป็น 3.2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. ใช้จุดต่ำสุดสำหรับการประมาณการแบบระมัดระวัง",
     "Custom motor RPM at 3.0 V": "รอบมอเตอร์แบบกำหนดเองที่ 3.0 V",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "สำหรับมอเตอร์ที่ไม่อยู่ในรายการ ดัดแปลง หรือชำรุด Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM จะปรับขนาดตามแรงดันแบตเตอรี่",
-    "Battery voltage": "แรงดันแบตเตอรี่"
+    "Battery voltage": "แรงดันแบตเตอรี่",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "ตั้งค่าเริ่มต้นที่จุดกึ่งกลางอย่างเป็นทางการของมอเตอร์ที่ตั้งไว้ล่วงหน้าที่เลือก สำหรับมอเตอร์ที่ไม่อยู่ในรายการ ดัดแปลง หรือชำรุด ให้ป้อน RPM ที่วัดได้ที่ 3.0 V (1,000–60,000 rpm) — อาจเกินค่าสูงสุดที่ Tamiya ประกาศไว้ การพิมพ์ค่าจะสลับตัวเลือกมอเตอร์เป็นมอเตอร์แบบกำหนดเอง RPM จะปรับขนาดตามแรงดันแบตเตอรี่"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — เครื่องคิดเลขปรับแต่ง Tamiya และคู่มือภาคสนาม",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "แผนภูมิเลือกสำหรับ {0}",
     "gear.advice.bestAllRound": "ดีที่สุดทั่วๆไป",
     "gear.advice.topSpeedPick": "ความเร็วสูงสุด",
-    "gear.advice.accelClimbPick": "แอคเซล+ไต่เขา"
+    "gear.advice.accelClimbPick": "แอคเซล+ไต่เขา",
+    "library.hints.chassis": "แชสซี 21 Tamiya พร้อมโครงร่างการขับเคลื่อน ขนาดอย่างเป็นทางการ และอัตราทดเกียร์ที่ได้รับอนุมัติ ตัวเลขจะแตกต่างกันไปตามการตั้งค่าและชิ้นส่วน",
+    "chassis.drive.front": "มอเตอร์หน้า",
+    "chassis.drive.mid": "เรือกลาง",
+    "chassis.drive.rear": "มอเตอร์หลัง",
+    "chassis.use": "ใช้แชสซีนี้",
+    "chassis.current": "แชสซีปัจจุบัน",
+    "chassis.ariaUse": "ใช้ {0} ในม้านั่งปรับแต่ง",
+    "chassis.photoAlt": "ภาพถ่ายแชสซี Tamiya อย่างเป็นทางการของ {0}",
+    "chassis.useNote": "จับคู่มอเตอร์และอุปกรณ์ทางกฎหมายที่เข้ากันได้",
+    "chassis.currentNote": "คัดเลือกมาในม้านั่งปรับแต่ง",
+    "chassis.spec.wheelbase": "ฐานล้อ",
+    "chassis.spec.weight": "น้ำหนัก",
+    "chassis.spec.length": "ความยาว",
+    "chassis.spec.width": "ความกว้าง",
+    "chassis.spec.clearance": "การกวาดล้างดิน",
+    "chassis.spec.gears": "อัตราส่วนที่ได้รับอนุมัติ"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya ·รายการจับคู่อัตราทดเกียร์",
         "note": "อัตราทดเกียร์อย่างเป็นทางการและแผนภูมิความเข้ากันได้ของแชสซี"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "แชสซีมอเตอร์ด้านหน้าพร้อมส่วนล่างตามหลักอากาศพลศาสตร์ แถบกันลื่นด้านหน้าที่มีแรงเสียดทานต่ำ และลูกกลิ้งมาตรฐานสี่ตัว ความเอนเอียงของน้ำหนักไปข้างหน้าเหมาะสมกับเส้นทางที่เป็นลูกคลื่น"
+      },
+      "ar": {
+        "summary": "โครงมอเตอร์ด้านหลังที่ทนทานพร้อมตำแหน่งแบตเตอรี่ต่ำ หกลูกกลิ้ง และระยะฐานล้อ 82 มม. ฐานอเนกประสงค์สำหรับปรับแต่งชิ้นส่วน"
+      },
+      "super-xx": {
+        "summary": "Evolved from the Super X with a wide roller setup, reinforced nose guard and extra side-stay options. โครงมอเตอร์ด้านหลังที่มั่นคงและแข็งแกร่ง"
+      },
+      "super-ii": {
+        "summary": "การออกแบบ Super-1 เจเนอเรชั่นถัดไปพร้อมกันชนเสริม ตะเกียบด้านหลังแบบ 2 สวิตช์ และฝาครอบแบบยึดด้วยสกรู โครงมอเตอร์ด้านหลังที่ปรับเปลี่ยนได้สูง"
+      },
+      "vz": {
+        "summary": "โครงมอเตอร์ด้านหลังขนาดกะทัดรัด น้ำหนักเบา พร้อมกันชนเสริมแรงและแท่นยึดส่วนค้ำยันด้านหลัง พร้อมตลับลูกปืน POM แรงเสียดทานต่ำแบบขึ้นรูป"
+      },
+      "vs": {
+        "summary": "โครงมอเตอร์ด้านหลังน้ำหนักเบาและกะทัดรัดพร้อมฐานล้อสั้น ฝาครอบเกียร์แบบบานพับ และที่ใส่แบตเตอรี่เพื่อให้บำรุงรักษาง่าย"
+      },
+      "super-x": {
+        "summary": "โครงมอเตอร์ด้านหลังที่มีระยะฐานล้อยาว ดอกยางกว้างพร้อมการเข้าถึงมอเตอร์ด้านล่างและหลักยึดด้านหลังที่จุดสองจุด"
+      },
+      "super-fm": {
+        "summary": "วิวัฒนาการของมอเตอร์หน้าของ FM พร้อมกันชนที่แข็งแกร่งขึ้น ท่อระบายความร้อน และที่พักลูกกลิ้งด้านหลังตัวแรก"
+      },
+      "super-tz-x": {
+        "summary": "Super TZ ที่ได้รับการพัฒนาโดยมีฐานล้อที่มีความยาวปานกลาง ดอกยางกว้าง รูสกรูที่กันชนหน้าเพิ่มเติม และตะเกียบด้านหลังแบบสองจุด"
+      },
+      "super-tz": {
+        "summary": "โครงมอเตอร์ด้านหลังดอกยางกว้างยาวปานกลางพร้อมแบตเตอรี่เหลือน้อย ด้านล่างเรียบ และกันชนที่แข็งแกร่งเพื่อความเสถียรในความเร็วสูง"
+      },
+      "super-1": {
+        "summary": "แชสซี Zero เจเนอเรชันถัดไปพร้อมที่พักด้านข้างแบบถอดได้ และการผสมผสานระหว่างความเร็วและความทนทาน"
+      },
+      "zero": {
+        "summary": "โครงมอเตอร์ด้านหลังฐานล้อสั้นพร้อมตำแหน่งมอเตอร์และแบตเตอรี่ที่ลดลง พร้อมด้วยเฟืองมงกุฎแบบเฮลิคอลเพื่อให้จุดศูนย์ถ่วงต่ำลง"
+      },
+      "type-5": {
+        "summary": "โครงมอเตอร์ด้านหลังฐานล้อยาวพร้อมด้านล่างแบบแบนและโครงพลาสติกที่บางกว่าเพื่อน้ำหนักเบาและความมั่นคง"
+      },
+      "type-4": {
+        "summary": "พัฒนาประเภท 2 ด้วยตำแหน่งแบตเตอรี่ที่ต่ำลง ฐานล้อยาว และน้ำหนักเอนหลังเพื่อความเสถียรในแนวตรง"
+      },
+      "type-3": {
+        "summary": "Type 1 เวอร์ชันบนถนนที่มีระยะห่างจากพื้นมาก ฝาครอบที่เบาขึ้น และตัวเลือกการตั้งค่ามากมาย"
+      },
+      "type-2": {
+        "summary": "แชสซี Mini 4WD บนถนนรุ่นแรกที่มียางสลิคเส้นผ่านศูนย์กลางขนาดใหญ่และฐานล้อที่ยาวเพื่อความเสถียรในแนวตรง"
+      },
+      "type-1": {
+        "summary": "แชสซีที่ได้แรงบันดาลใจจากออฟโรดในยุคแรกๆ พร้อมระยะห่างจากพื้นที่สูงและอัตราทดเกียร์ที่สูงที่สุด"
+      },
+      "fm": {
+        "summary": "แชสซีมอเตอร์หน้าแบบวินเทจที่มีความสมดุลด้านหน้าสำหรับทางลาดลูกคลื่น"
+      },
+      "ms": {
+        "summary": "แชสซี PRO เพลาคู่แบบขับเคลื่อนโดยตรงสามชิ้นพร้อมฐานล้อ 80 มม. สำหรับการเข้าโค้ง"
+      },
+      "ma": {
+        "summary": "แชสซี PRO เพลาคู่ Midship AERO พร้อมเฟรมชิ้นเดียวแบบชิ้นเดียว หกโรลเลอร์ และแถบกันไถลด้านหลัง"
+      },
+      "me": {
+        "summary": "แชสซี PRO เพลาคู่รุ่นใหม่ที่ปรับสมดุลระหว่างความแข็งแกร่งและการยืดหยุ่น พร้อมด้วยลูกกลิ้งมาตรฐาน 6 ตัว และชิ้นส่วนกันชนหน้าและหลังแยกกัน"
+      }
+    }
   }
 }

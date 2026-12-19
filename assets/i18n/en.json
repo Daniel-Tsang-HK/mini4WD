@@ -210,8 +210,8 @@
     "Rated 2.4–3.0 V · simulate to 3.2 V": "Rated 2.4–3.0 V · simulate to 3.2 V",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Above 3.0 V up to 3.2 V, the same slope is extrapolated for theoretical comparison only — it is not an official Tamiya rating. Use the low end for a conservative estimate.",
     "Custom motor RPM at 3.0 V": "Custom motor RPM at 3.0 V",
-    "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "For an unlisted, modified or broken-in motor. Enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.",
-    "Battery voltage": "Battery voltage"
+    "Battery voltage": "Battery voltage",
+    "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
@@ -418,7 +418,23 @@
     "gear.advice.picks": "Chart picks for {0}",
     "gear.advice.bestAllRound": "Best all-round",
     "gear.advice.topSpeedPick": "Top speed",
-    "gear.advice.accelClimbPick": "Accel + climbing"
+    "gear.advice.accelClimbPick": "Accel + climbing",
+    "library.hints.chassis": "21 Tamiya chassis with drive layout, official dimensions and approved gear ratios. Figures vary with setup and parts.",
+    "chassis.drive.front": "Front motor",
+    "chassis.drive.mid": "Midship",
+    "chassis.drive.rear": "Rear motor",
+    "chassis.use": "Use this chassis",
+    "chassis.current": "Current chassis",
+    "chassis.ariaUse": "Use {0} in the tune bench",
+    "chassis.photoAlt": "Official Tamiya chassis photo of {0}",
+    "chassis.useNote": "Pairs a compatible motor and legal gear",
+    "chassis.currentNote": "Selected in the tune bench",
+    "chassis.spec.wheelbase": "Wheelbase",
+    "chassis.spec.weight": "Weight",
+    "chassis.spec.length": "Length",
+    "chassis.spec.width": "Width",
+    "chassis.spec.clearance": "Ground clearance",
+    "chassis.spec.gears": "Approved ratios"
   },
   "data": {
     "motors": {
@@ -596,6 +612,71 @@
         "label": "Tamiya · Gear Ratio Matching List",
         "note": "Official gear ratio and chassis compatibility chart"
       }
-    ]
+    ],
+    "chassis": {
+      "fm-a": {
+        "summary": "Front-motor chassis with an aerodynamic lower deck, low-friction front skid bar and four standard rollers. Its forward weight bias suits undulating tracks."
+      },
+      "ar": {
+        "summary": "Durable rear-motor chassis with a low battery position, six rollers and an 82 mm wheelbase. A versatile base for tune-up parts."
+      },
+      "super-xx": {
+        "summary": "Evolved from the Super X with a wide roller setup, reinforced nose guard and extra side-stay options. A stable, tough rear-motor chassis."
+      },
+      "super-ii": {
+        "summary": "Next-generation Super-1 design with a reinforced bumper, two-switch rear stay and screw-secured cover. A highly adaptable rear-motor chassis."
+      },
+      "vz": {
+        "summary": "Compact, lightweight rear-motor chassis with reinforced bumper and rear-stay mounts, plus moulded low-friction POM bearings."
+      },
+      "vs": {
+        "summary": "Lightweight, compact rear-motor chassis with a short wheelbase, hinged gear cover and battery holders for easy maintenance."
+      },
+      "super-x": {
+        "summary": "Long-wheelbase, wide-tread rear-motor chassis with underside motor access and a rear stay secured at two points."
+      },
+      "super-fm": {
+        "summary": "Front-motor evolution of the FM with a strengthened bumper, cooling ducts and the first rear roller stay."
+      },
+      "super-tz-x": {
+        "summary": "Evolved Super TZ with a mid-length wheelbase, wide tread, extra front-bumper screw holes and a two-point rear stay."
+      },
+      "super-tz": {
+        "summary": "Mid-length, wide-tread rear-motor chassis with low batteries, a flat underside and a tough bumper for high-speed stability."
+      },
+      "super-1": {
+        "summary": "Next-generation Zero chassis with removable side stays and a blend of speed and durability."
+      },
+      "zero": {
+        "summary": "Short-wheelbase rear-motor chassis with dropped motor and battery positions plus helical crown gears for a lower centre of gravity."
+      },
+      "type-5": {
+        "summary": "Long-wheelbase rear-motor chassis with a flat underside and a thinner plastic moulding for light weight and stability."
+      },
+      "type-4": {
+        "summary": "Evolved Type 2 with a lowered battery position, long wheelbase and rear-biased weight for straight-line stability."
+      },
+      "type-3": {
+        "summary": "On-road version of the Type 1 with generous ground clearance, lightened covers and many setup options."
+      },
+      "type-2": {
+        "summary": "The first on-road Mini 4WD chassis, with large-diameter slick tyres and a long wheelbase for straight-line stability."
+      },
+      "type-1": {
+        "summary": "Early off-road-inspired chassis with high ground clearance and the tallest gear ratios."
+      },
+      "fm": {
+        "summary": "Vintage front-motor chassis with a front-biased balance for undulating tracks."
+      },
+      "ms": {
+        "summary": "Three-piece direct-drive, double-shaft PRO chassis with an 80 mm wheelbase for cornering."
+      },
+      "ma": {
+        "summary": "Midship AERO double-shaft PRO chassis with a one-piece monocoque frame, six rollers and a rear skid bar."
+      },
+      "me": {
+        "summary": "Newer double-shaft PRO chassis balancing rigidity and flex, with six standard rollers and separate front and rear bumper parts."
+      }
+    }
   }
 }
