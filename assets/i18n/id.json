@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Untuk motor yang tidak terdaftar. RPM diskalakan secara proporsional dengan voltase dari 2,4–3,0 V; 1.000–60.000 rpm.",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Untuk motor preset, RPM diinterpolasi secara linier antara angka 2,4 V dan 3,0 V yang diterbitkan Tamiya. Gunakan harga terendah untuk perkiraan konservatif.",
     "Formula 01": "Rumus 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Empat pilihan. Satu pembacaan langsung. Mulailah dengan kombinasi cepat, lalu ubah satu bagian dan lihat apa yang bergerak. Setiap hasil disimpan ke URL halaman sehingga Anda dapat membagikan pengaturan yang tepat.",
     "Fresh pair of alkalines": "Sepasang basa segar",
     "Fresh supply, ideal drivetrain": "Pasokan segar, drivetrain ideal",
     "Gear Ratio Matching List ↗": "Daftar Pencocokan Rasio Roda Gigi ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "Penyiapan disalin",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Jawaban singkat atas pertanyaan yang menentukan apakah angka di bangku cadangan memiliki arti di lintasan.",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "Tarikan gigi pendek. Roda gigi tinggi akan terbang - jika motor dapat menariknya.",
-    "Single or double shaft": "Poros tunggal atau ganda",
     "Single-shaft and double-shaft motors, grouped by family.": "Motor poros tunggal dan poros ganda, dikelompokkan berdasarkan keluarga.",
     "Skip to content": "Lewati ke konten",
     "Sources & data notes": "Sumber & catatan data",
@@ -207,7 +205,11 @@
     "Measured.": "Terukur.",
     "Engineered.": "Terekayasa.",
     "faster": "lebih cepat",
-    "Measured. Engineered. Faster.": "Terukur. Terekayasa. Lebih cepat."
+    "Measured. Engineered. Faster.": "Terukur. Terekayasa. Lebih cepat.",
+    "Chassis": "Sasis",
+    "Sets the motor shaft type": "Mengatur jenis poros motor",
+    "Compatible motors only": "Hanya motor yang kompatibel",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Lima pilihan. Satu pembacaan langsung. Mulailah dengan kombinasi cepat, lalu ubah satu bagian dan lihat apa yang bergerak. Setiap hasil disimpan ke URL halaman sehingga Anda dapat membagikan pengaturan yang tepat."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Kalkulator penyetelan Tamiya & panduan lapangan",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Sumber resmi Tamiya ↗"
+    "sources.officialTamiya": "Sumber resmi Tamiya ↗",
+    "chassis.name": "Sasis {0}",
+    "chassis.briefPro": "{0} · penggerak PRO poros ganda. Hanya motor PRO yang kompatibel yang dapat dipilih; motor khusus mengikuti sasis ini.",
+    "chassis.briefStandard": "{0} · penggerak poros tunggal. Hanya motor standar yang kompatibel yang dapat dipilih; motor khusus mengikuti sasis ini.",
+    "chassis.announce": "{0} dipilih. Hanya motor yang kompatibel yang tersedia.",
+    "toast.chassisChanged": "{0} dipilih. Motor disetel ke {1}.",
+    "toast.chassisForMotor": "{0} dipilih untuk mencocokkan {1}.",
+    "copy.chassis": "Sasis: {0}"
   },
   "data": {
     "motors": {

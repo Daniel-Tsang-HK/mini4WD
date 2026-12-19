@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "リストにないモーターの場合。 RPM は 2.4 ～ 3.0 V の電圧に比例して調整されます。 1,000 ～ 60,000 rpm。",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "プリセットモーターの場合、RPM はTamiyaが公開している 2.4 V と 3.0 V の数値の間で線形補間されます。控えめな見積もりには下限を使用してください。",
     "Formula 01": "フォーミュラ01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "4 つの選択肢。ライブ読み上げが 1 つあります。まずは簡単な組み合わせから始めて、次に 1 つのパーツを変更して何が動くかを確認してください。すべての結果はページ URL に保存されるため、正確な設定を共有できます。",
     "Fresh pair of alkalines": "新鮮なアルカリのペア",
     "Fresh supply, ideal drivetrain": "新鮮な供給、理想的なドライブトレイン",
     "Gear Ratio Matching List ↗": "ギヤ比マッチングリスト ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "セットアップがコピーされました",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "ベンチの数字がトラック上で何か意味があるかどうかを決定する質問に対する短い回答。",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "短いギアの引き。モーターが歯車を引っ張ることができれば、背の高い歯車は飛びます。",
-    "Single or double shaft": "片軸または両軸",
     "Single-shaft and double-shaft motors, grouped by family.": "一軸モーターと二軸モーターをファミリーごとにグループ化。",
     "Skip to content": "コンテンツにスキップ",
     "Sources & data notes": "ソースとデータノート",
@@ -207,7 +205,11 @@
     "Measured.": "精密計測。",
     "Engineered.": "理論検証。",
     "faster": "速度解析。",
-    "Measured. Engineered. Faster.": "精密計測。理論検証。速度解析。"
+    "Measured. Engineered. Faster.": "精密計測。理論検証。速度解析。",
+    "Chassis": "シャーシ",
+    "Sets the motor shaft type": "モーター軸の仕様を選択",
+    "Compatible motors only": "対応モーターのみ表示",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "5 つの選択肢。ライブ読み上げが 1 つあります。まずは簡単な組み合わせから始めて、次に 1 つのパーツを変更して何が動くかを確認してください。すべての結果はページ URL に保存されるため、正確な設定を共有できます。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — タミヤ ミニ四駆チューニング計算機＆フィールドガイド",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Tamiyaの公式情報源 ↗"
+    "sources.officialTamiya": "Tamiyaの公式情報源 ↗",
+    "chassis.name": "{0} シャーシ",
+    "chassis.briefPro": "{0}・両軸 PRO ドライブ。対応する PRO モーターのみ選択できます。カスタムモーターはこのシャーシの軸仕様に従います。",
+    "chassis.briefStandard": "{0}・片軸ドライブ。対応する単軸モーターのみ選択できます。カスタムモーターはこのシャーシの軸仕様に従います。",
+    "chassis.announce": "{0} を選択しました。対応するモーターのみ選べます。",
+    "toast.chassisChanged": "{0} を選択しました。モーターを {1} に変更しました。",
+    "toast.chassisForMotor": "{1} に合わせて {0} を選択しました。",
+    "copy.chassis": "シャーシ：{0}"
   },
   "data": {
     "motors": {

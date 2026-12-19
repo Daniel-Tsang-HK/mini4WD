@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "对于未列出的电机。 RPM 与电压成比例缩放，范围为 2.4–3.0 V； 1,000–60,000 转/分。",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "对于预设电机，RPM 在Tamiya公布的 2.4 V 和 3.0 V 数字之间线性插值。使用低端进行保守估计。",
     "Formula 01": "方程式01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "四种选择。一份实时读数。从快速组合开始，然后更改单个零件，看看会发生什么变化。每个结果都会保存到页面 URL，以便您可以共享确切的设置。",
     "Fresh pair of alkalines": "新鲜的一对碱性物质",
     "Fresh supply, ideal drivetrain": "供电稳定，理想传动",
     "Gear Ratio Matching List ↗": "齿轮比匹配列表 ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "设置已复制",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "用几个简短答案，判断调校台上的数字在赛道上是否真正有意义。",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "短齿轮拉动。高大的齿轮会飞——如果电机可以拉动它们的话。",
-    "Single or double shaft": "单轴或双轴",
     "Single-shaft and double-shaft motors, grouped by family.": "单轴和双轴电机，按系列分组。",
     "Skip to content": "跳至内容",
     "Sources & data notes": "来源和数据说明",
@@ -207,7 +205,11 @@
     "Measured.": "精密测量。",
     "Engineered.": "科学调校。",
     "faster": "极速性能。",
-    "Measured. Engineered. Faster.": "精密测量。科学调校。极速性能。"
+    "Measured. Engineered. Faster.": "精密测量。科学调校。极速性能。",
+    "Chassis": "底盘",
+    "Sets the motor shaft type": "决定电机轴类型",
+    "Compatible motors only": "只显示兼容电机",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "五种选择。一份实时读数。从快速组合开始，然后更改单个零件，看看会发生什么变化。每个结果都会保存到页面 URL，以便您可以共享确切的设置。"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驱车调校计算器与实战指南",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} 转/分钟 · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Tamiya官方来源 ↗"
+    "sources.officialTamiya": "Tamiya官方来源 ↗",
+    "chassis.name": "{0} 底盘",
+    "chassis.briefPro": "{0} · 双轴 PRO 驱动。只可选择兼容的 PRO 电机；自定义电机将沿用此底盘的轴型。",
+    "chassis.briefStandard": "{0} · 单轴驱动。只可选择兼容的单轴电机；自定义电机将沿用此底盘的轴型。",
+    "chassis.announce": "已选择 {0}。只可使用兼容的电机。",
+    "toast.chassisChanged": "已选择 {0}。电机已切换为 {1}。",
+    "toast.chassisForMotor": "已选择 {0} 以匹配 {1}。",
+    "copy.chassis": "底盘：{0}"
   },
   "data": {
     "motors": {

@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.",
     "Formula 01": "Formula 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.",
     "Fresh pair of alkalines": "Fresh pair of alkalines",
     "Fresh supply, ideal drivetrain": "Fresh supply, ideal drivetrain",
     "Gear Ratio Matching List ↗": "Gear Ratio Matching List ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "Setup copied",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Short answers to the questions that decide whether the number on the bench means anything on the track.",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "Short gears pull. Tall gears fly — if the motor can pull them.",
-    "Single or double shaft": "Single or double shaft",
     "Single-shaft and double-shaft motors, grouped by family.": "Single-shaft and double-shaft motors, grouped by family.",
     "Skip to content": "Skip to content",
     "Sources & data notes": "Sources & data notes",
@@ -207,7 +205,11 @@
     "Measured.": "Measured.",
     "Engineered.": "Engineered.",
     "faster": "faster",
-    "Measured. Engineered. Faster.": "Measured. Engineered. Faster."
+    "Measured. Engineered. Faster.": "Measured. Engineered. Faster.",
+    "Chassis": "Chassis",
+    "Sets the motor shaft type": "Sets the motor shaft type",
+    "Compatible motors only": "Compatible motors only",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator & field guide",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Official Tamiya source ↗"
+    "sources.officialTamiya": "Official Tamiya source ↗",
+    "chassis.name": "{0} chassis",
+    "chassis.briefPro": "{0} · double-shaft PRO drive. Only compatible PRO motors can be selected; a custom motor follows this chassis.",
+    "chassis.briefStandard": "{0} · single-shaft drive. Only compatible standard motors can be selected; a custom motor follows this chassis.",
+    "chassis.announce": "{0} selected. Only compatible motors are available.",
+    "toast.chassisChanged": "{0} selected. Motor set to {1}.",
+    "toast.chassisForMotor": "{0} selected to match {1}.",
+    "copy.chassis": "Chassis: {0}"
   },
   "data": {
     "motors": {

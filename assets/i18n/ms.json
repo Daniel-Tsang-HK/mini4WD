@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Untuk motor yang tidak tersenarai. RPM diskalakan mengikut kadar voltan daripada 2.4–3.0 V; 1,000–60,000 rpm.",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Untuk motor pratetap, RPM diinterpolasi secara linear antara angka 2.4 V dan 3.0 V Tamiya yang diterbitkan. Gunakan hujung rendah untuk anggaran konservatif.",
     "Formula 01": "Formula 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Empat pilihan. Satu bacaan langsung. Mulakan dengan gabungan cepat, kemudian tukar satu bahagian dan lihat apa yang bergerak. Setiap hasil carian disimpan pada URL halaman supaya anda boleh berkongsi persediaan yang tepat.",
     "Fresh pair of alkalines": "Sepasang alkali segar",
     "Fresh supply, ideal drivetrain": "Bekalan segar, pemanduan yang ideal",
     "Gear Ratio Matching List ↗": "Senarai Padanan Nisbah Gear ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "Persediaan disalin",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Jawapan ringkas kepada soalan yang menentukan sama ada nombor di bangku simpanan bermakna apa-apa di trek.",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "Gear pendek ditarik. Gear tinggi terbang — jika motor boleh menariknya.",
-    "Single or double shaft": "Aci tunggal atau berganda",
     "Single-shaft and double-shaft motors, grouped by family.": "Motor aci tunggal dan dua aci, dikumpulkan mengikut keluarga.",
     "Skip to content": "Langkau ke kandungan",
     "Sources & data notes": "Sumber & nota data",
@@ -207,7 +205,11 @@
     "Measured.": "Diukur.",
     "Engineered.": "Direka.",
     "faster": "lebih laju",
-    "Measured. Engineered. Faster.": "Diukur. Direka. Lebih laju."
+    "Measured. Engineered. Faster.": "Diukur. Direka. Lebih laju.",
+    "Chassis": "Casis",
+    "Sets the motor shaft type": "Menetapkan jenis aci motor",
+    "Compatible motors only": "Motor yang serasi sahaja",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Lima pilihan. Satu bacaan langsung. Mulakan dengan gabungan cepat, kemudian tukar satu bahagian dan lihat apa yang bergerak. Setiap hasil carian disimpan pada URL halaman supaya anda boleh berkongsi persediaan yang tepat."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Sumber rasmi Tamiya ↗"
+    "sources.officialTamiya": "Sumber rasmi Tamiya ↗",
+    "chassis.name": "Casis {0}",
+    "chassis.briefPro": "{0} · pemacu PRO dua aci. Hanya motor PRO yang serasi boleh dipilih; motor tersuai mengikuti casis ini.",
+    "chassis.briefStandard": "{0} · pemacu aci tunggal. Hanya motor standard yang serasi boleh dipilih; motor tersuai mengikuti casis ini.",
+    "chassis.announce": "{0} dipilih. Hanya motor yang serasi tersedia.",
+    "toast.chassisChanged": "{0} dipilih. Motor ditetapkan kepada {1}.",
+    "toast.chassisForMotor": "{0} dipilih untuk memadankan {1}.",
+    "copy.chassis": "Casis: {0}"
   },
   "data": {
     "motors": {

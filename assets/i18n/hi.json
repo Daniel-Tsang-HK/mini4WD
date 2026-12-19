@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "एक असूचीबद्ध मोटर के लिए. आरपीएम को 2.4-3.0 वी के वोल्टेज के अनुपात में मापा जाता है; 1,000-60,000 आरपीएम।",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "प्रीसेट मोटरों के लिए, आरपीएम को तामिया के प्रकाशित 2.4 वी और 3.0 वी आंकड़ों के बीच रैखिक रूप से प्रक्षेपित किया जाता है। रूढ़िवादी अनुमान के लिए निम्न अंत का उपयोग करें।",
     "Formula 01": "फॉर्मूला 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "चार विकल्प. एक लाइव रीडआउट. त्वरित संयोजन से शुरुआत करें, फिर एक भाग बदलें और देखें कि क्या होता है। प्रत्येक परिणाम पृष्ठ URL में सहेजा जाता है ताकि आप सटीक सेटअप साझा कर सकें।",
     "Fresh pair of alkalines": "क्षार की ताज़ा जोड़ी",
     "Fresh supply, ideal drivetrain": "ताजा आपूर्ति, आदर्श ड्राइवट्रेन",
     "Gear Ratio Matching List ↗": "गियर अनुपात मिलान सूची ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "सेटअप कॉपी किया गया",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "उन प्रश्नों के संक्षिप्त उत्तर जो यह तय करते हैं कि बेंच पर संख्या का ट्रैक पर कोई मतलब है या नहीं।",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "छोटे गियर खींचते हैं। लम्बे गियर उड़ते हैं - यदि मोटर उन्हें खींच सके।",
-    "Single or double shaft": "सिंगल या डबल शाफ्ट",
     "Single-shaft and double-shaft motors, grouped by family.": "सिंगल-शाफ्ट और डबल-शाफ्ट मोटरें, परिवार द्वारा समूहीकृत।",
     "Skip to content": "सामग्री पर जाएं",
     "Sources & data notes": "स्रोत एवं डेटा नोट्स",
@@ -207,7 +205,11 @@
     "Measured.": "सटीक माप।",
     "Engineered.": "इंजीनियरिंग।",
     "faster": "शुद्ध गति।",
-    "Measured. Engineered. Faster.": "सटीक माप। इंजीनियरिंग। शुद्ध गति।"
+    "Measured. Engineered. Faster.": "सटीक माप। इंजीनियरिंग। शुद्ध गति।",
+    "Chassis": "चेसिस",
+    "Sets the motor shaft type": "मोटर शाफ्ट प्रकार सेट करता है",
+    "Compatible motors only": "केवल संगत मोटरें",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "पाँच विकल्प. एक लाइव रीडआउट. त्वरित संयोजन से शुरुआत करें, फिर एक भाग बदलें और देखें कि क्या होता है। प्रत्येक परिणाम पृष्ठ URL में सहेजा जाता है ताकि आप सटीक सेटअप साझा कर सकें।"
   },
   "ui": {
     "meta.title": "Mini 4WD लैब - तामिया ट्यूनिंग कैलकुलेटर और फील्ड गाइड",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} आरपीएम · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "आधिकारिक तामिया स्रोत ↗"
+    "sources.officialTamiya": "आधिकारिक तामिया स्रोत ↗",
+    "chassis.name": "{0} चेसिस",
+    "chassis.briefPro": "{0} · डबल-शाफ्ट प्रो ड्राइव। केवल संगत प्रो मोटर्स का चयन किया जा सकता है; एक कस्टम मोटर इस चेसिस का अनुसरण करती है।",
+    "chassis.briefStandard": "{0} · एकल-शाफ्ट ड्राइव। केवल संगत मानक मोटरों का चयन किया जा सकता है; एक कस्टम मोटर इस चेसिस का अनुसरण करती है।",
+    "chassis.announce": "{0} चयनित. केवल संगत मोटरें उपलब्ध हैं।",
+    "toast.chassisChanged": "{0} चयनित. मोटर को {1} पर सेट किया गया।",
+    "toast.chassisForMotor": "{1} से मिलान करने के लिए {0} का चयन किया गया।",
+    "copy.chassis": "चेसिस: {0}"
   },
   "data": {
     "motors": {

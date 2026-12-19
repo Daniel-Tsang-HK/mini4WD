@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Para sa isang hindi nakalistang motor. Ang RPM ay pinaliit sa proporsyon sa boltahe mula 2.4–3.0 V; 1,000–60,000 rpm.",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Para sa mga preset na motor, ang RPM ay linearly interpolated sa pagitan ng Tamiya's published 2.4 V at 3.0 V figures. Gamitin ang mababang dulo para sa isang konserbatibong pagtatantya.",
     "Formula 01": "Formula 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Apat na pagpipilian. Isang live na pagbabasa. Magsimula sa isang mabilis na kumbinasyon, pagkatapos ay baguhin ang isang bahagi at tingnan kung ano ang gumagalaw. Ang bawat resulta ay nai-save sa URL ng pahina upang maibahagi mo ang eksaktong setup.",
     "Fresh pair of alkalines": "Sariwang pares ng alkalines",
     "Fresh supply, ideal drivetrain": "Sariwang supply, perpektong drivetrain",
     "Gear Ratio Matching List ↗": "Listahan ng Pagtutugma ng Gear Ratio ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "Nakopya ang setup",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Mga maikling sagot sa mga tanong na magpapasya kung ang numero sa bench ay may ibig sabihin sa track.",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "Ang mga maikling gear ay humihila. Ang mga matataas na gear ay lumilipad — kung ang motor ay maaaring hilahin ang mga ito.",
-    "Single or double shaft": "Single o double shaft",
     "Single-shaft and double-shaft motors, grouped by family.": "Single-shaft at double-shaft na mga motor, na nakapangkat ayon sa pamilya.",
     "Skip to content": "Lumaktaw sa nilalaman",
     "Sources & data notes": "Mga mapagkukunan at tala ng data",
@@ -207,7 +205,11 @@
     "Measured.": "Tumpak.",
     "Engineered.": "Teknikal.",
     "faster": "mabilis",
-    "Measured. Engineered. Faster.": "Tumpak. Teknikal. Mabilis."
+    "Measured. Engineered. Faster.": "Tumpak. Teknikal. Mabilis.",
+    "Chassis": "Chassis",
+    "Sets the motor shaft type": "Itinatakda ang uri ng motor shaft",
+    "Compatible motors only": "Mga katugmang motor lamang",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Limang pagpipilian. Isang live na pagbabasa. Magsimula sa isang mabilis na kumbinasyon, pagkatapos ay baguhin ang isang bahagi at tingnan kung ano ang gumagalaw. Ang bawat resulta ay nai-save sa URL ng pahina upang maibahagi mo ang eksaktong setup."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Opisyal na pinagmulan ng Tamiya ↗"
+    "sources.officialTamiya": "Opisyal na pinagmulan ng Tamiya ↗",
+    "chassis.name": "{0} chassis",
+    "chassis.briefPro": "{0} · double-shaft PRO drive. Ang mga katugmang PRO motor lamang ang maaaring piliin; sinusundan ng custom na motor ang chassis na ito.",
+    "chassis.briefStandard": "{0} · single-shaft drive. Ang mga katugmang karaniwang motor lamang ang maaaring piliin; sinusundan ng custom na motor ang chassis na ito.",
+    "chassis.announce": "Napili ang {0}. Mga compatible na motor lang ang available.",
+    "toast.chassisChanged": "Napili ang {0}. Nakatakda ang motor sa {1}.",
+    "toast.chassisForMotor": "{0} pinili upang tumugma sa {1}.",
+    "copy.chassis": "Chassis: {0}"
   },
   "data": {
     "motors": {

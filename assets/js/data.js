@@ -3,6 +3,7 @@
  * (all ranges are shown there at 2.4–3.0 V; RPM and current are at recommended load).
  * Tire diameters and product names: Tamiya official product pages.
  * Gear ratios: Tamiya official Gear Ratio Matching List.
+ * Chassis layouts: Tamiya's official Mini 4WD Chassis & Compatible Parts Catalogs.
  */
 
 export const MOTOR_GUIDE_URL = 'https://d7z22c0gz59ng.cloudfront.net/cms/images/stories/mini4eventinfo/guide/motorguide_en.jpg';
@@ -211,6 +212,35 @@ export const MOTORS = [
   },
 ];
 
+/* Shaft layout is the hard compatibility boundary:
+ * MS / MA / ME are midship double-shaft PRO chassis;
+ * every other chassis listed here is a single-shaft standard chassis. */
+export const CHASSIS = [
+  { id: 'fm-a', code: 'FM-A', layout: 'standard' },
+  { id: 'ar', code: 'AR', layout: 'standard' },
+  { id: 'super-xx', code: 'Super XX', layout: 'standard' },
+  { id: 'super-ii', code: 'Super-II', layout: 'standard' },
+  { id: 'vz', code: 'VZ', layout: 'standard' },
+  { id: 'vs', code: 'VS', layout: 'standard' },
+  { id: 'super-x', code: 'Super X', layout: 'standard' },
+  { id: 'super-fm', code: 'Super FM', layout: 'standard' },
+  { id: 'super-tz-x', code: 'Super TZ-X', layout: 'standard' },
+  { id: 'super-tz', code: 'Super TZ', layout: 'standard' },
+  { id: 'super-1', code: 'Super-1', layout: 'standard' },
+  { id: 'zero', code: 'Zero', layout: 'standard' },
+  { id: 'type-5', code: 'Type 5', layout: 'standard' },
+  { id: 'type-4', code: 'Type 4', layout: 'standard' },
+  { id: 'type-3', code: 'Type 3', layout: 'standard' },
+  { id: 'type-2', code: 'Type 2', layout: 'standard' },
+  { id: 'type-1', code: 'Type 1', layout: 'standard' },
+  { id: 'fm', code: 'FM', layout: 'standard' },
+  { id: 'ms', code: 'MS', layout: 'pro' },
+  { id: 'ma', code: 'MA', layout: 'pro' },
+  { id: 'me', code: 'ME', layout: 'pro' },
+];
+export const DEFAULT_CHASSIS_BY_LAYOUT = { standard: 'super-xx', pro: 'ma' };
+export const DEFAULT_MOTOR_BY_LAYOUT = { standard: 'hyper-dash-3', pro: 'hyper-dash-pro' };
+
 export const GEARS = [
   {
     id: '3.5',
@@ -354,6 +384,7 @@ export const QUICK_SETUPS = [
     id: 'balanced',
     name: 'Balanced club',
     hint: 'Mixed course',
+    chassis: 'super-xx',
     motor: 'atomic-tuned-2',
     gear: '4.2',
     tire: 'super-hard-26',
@@ -363,6 +394,7 @@ export const QUICK_SETUPS = [
     id: 'technical',
     name: 'Technical',
     hint: 'Twisty & uphill',
+    chassis: 'super-xx',
     motor: 'torque-tuned-2',
     gear: '5',
     tire: 'low-friction-24',
@@ -372,6 +404,7 @@ export const QUICK_SETUPS = [
     id: 'straights',
     name: 'Long straights',
     hint: 'Rev-led',
+    chassis: 'super-xx',
     motor: 'rev-tuned-2',
     gear: '3.5',
     tire: 'super-hard-26',
@@ -381,6 +414,7 @@ export const QUICK_SETUPS = [
     id: 'speed-run',
     name: 'Top-speed run',
     hint: 'Open-class demo',
+    chassis: 'super-xx',
     motor: 'hyper-dash-3',
     gear: '3.5',
     tire: 'low-friction-31',
@@ -389,6 +423,7 @@ export const QUICK_SETUPS = [
 ];
 
 export const DEFAULTS = {
+  chassis: 'super-xx',
   motor: 'hyper-dash-3',
   gear: '3.5',
   tire: 'super-hard-26',

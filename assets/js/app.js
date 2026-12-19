@@ -1,5 +1,6 @@
 import {
-  MOTORS, GEARS, TIRES, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
+  MOTORS, GEARS, TIRES, CHASSIS, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
+  DEFAULT_CHASSIS_BY_LAYOUT, DEFAULT_MOTOR_BY_LAYOUT,
   PRODUCT_BASE,
 } from './data.js';
 import {
@@ -11,6 +12,7 @@ import {
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const motorMap = new Map(MOTORS.map((m) => [m.id, m]));
+const chassisMap = new Map(CHASSIS.map((c) => [c.id, c]));
 const gearMap = new Map(GEARS.map((g) => [g.id, g]));
 const tireMap = new Map(TIRES.map((t) => [t.id, t]));
 const KMH_PER_MPH = 1.609344;
@@ -58,6 +60,15 @@ function localQuick(setup) {
   const tr = setup && localeData.data?.quickSetups?.[setup.id];
   return tr ? { ...setup, ...tr } : setup;
 }
+function localChassis(chassis) {
+  return chassis ? { ...chassis, name: t('chassis.name', { 0: chassis.code }) } : chassis;
+}
+function activeChassis() {
+  return localChassis(chassisMap.get(state.chassis) || chassisMap.get(DEFAULTS.chassis));
+}
+function chassisName(id) {
+  return localChassis(chassisMap.get(id) || chassisMap.get(DEFAULTS.chassis)).name;
+}
 function localGuide(guide) {
   const tr = guide && localeData.data?.guides?.[guide.id];
   return tr ? { ...guide, ...tr } : guide;
@@ -78,6 +89,7 @@ function activeMotor() {
     return {
       id: 'custom',
       custom: true,
+      layout: activeChassis().layout,
       name: t('custom.motor'),
       shortName: t('custom.motor'),
       rpm: [state.customRpm * 0.8, state.customRpm],
@@ -125,6 +137,8 @@ function computeSetup(motor = activeMotor(), gear = activeGear(), tire = activeT
 
 /* ────────────────────────────── rendering choices ────────────────────────────── */
 const setupForm = $('#setup-form');
+const chassisSelect = $('#chassis-select');
+const chassisBrief = $('#chassis-brief');
 const motorSelect = $('#motor-select');
 const motorBrief = $('#motor-brief');
 const customMotorFields = $('#custom-motor-fields');
@@ -140,18 +154,39 @@ const tireBrief = $('#tire-brief');
 const quickSetups = $('#quick-setups');
 const ratioBars = $('#ratio-bars');
 
+function populateChassisSelect() {
+  if (!chassisSelect) return;
+  chassisSelect.innerHTML = '';
+  const standard = document.createElement('optgroup');
+  standard.label = t('group.standard');
+  const pro = document.createElement('optgroup');
+  pro.label = t('group.pro');
+  for (const raw of CHASSIS) {
+    const chassis = localChassis(raw);
+    const option = document.createElement('option');
+    option.value = chassis.id;
+    option.textContent = chassis.name;
+    (chassis.layout === 'pro' ? pro : standard).appendChild(option);
+  }
+  chassisSelect.append(standard, pro);
+}
+
 function populateMotorSelect() {
   motorSelect.innerHTML = '';
   const standard = document.createElement('optgroup');
   standard.label = t('group.standard');
   const pro = document.createElement('optgroup');
   pro.label = t('group.pro');
+  const chassis = activeChassis();
   for (const motor of localizedMotors()) {
     const option = document.createElement('option');
     option.value = motor.id;
     option.textContent = t('option.motor', { 0: motor.name, 1: fmtInt(motor.rpm[0]), 2: fmtInt(motor.rpm[1]) });
+    option.disabled = motor.layout !== chassis.layout;
     (motor.layout === 'pro' ? pro : standard).appendChild(option);
   }
+  standard.disabled = chassis.layout !== 'standard';
+  pro.disabled = chassis.layout !== 'pro';
   const custom = document.createElement('option');
   custom.value = 'custom';
   custom.textContent = t('option.customMotor');
@@ -213,8 +248,21 @@ function renderRatioBarShell() {
   </button>`).join('');
 }
 
+function normalizeChassisAndMotor() {
+  if (!chassisMap.has(state.chassis)) state.chassis = DEFAULTS.chassis;
+  if (state.motor === 'custom') return false;
+  const chassis = chassisMap.get(state.chassis);
+  const motor = motorMap.get(state.motor);
+  if (!motor || motor.layout !== chassis.layout) {
+    state.motor = DEFAULT_MOTOR_BY_LAYOUT[chassis.layout];
+    return true;
+  }
+  return false;
+}
+
 /* ────────────────────────────── sync controls from state ────────────────────────────── */
 function syncControls() {
+  if (chassisSelect) chassisSelect.value = activeChassis().id;
   motorSelect.value = state.motor;
   for (const radio of $$('input[name="gear"]', setupForm)) radio.checked = radio.value === state.gear;
   for (const radio of $$('input[name="tire"]', setupForm)) radio.checked = radio.value === state.tire;
@@ -236,6 +284,10 @@ function syncCustomVisibility() {
 }
 
 /* ────────────────────────────── briefs & warnings ────────────────────────────── */
+function renderChassisBrief(chassis) {
+  if (!chassisBrief) return;
+  chassisBrief.textContent = t(chassis.layout === 'pro' ? 'chassis.briefPro' : 'chassis.briefStandard', { 0: chassis.name });
+}
 function renderMotorBrief(motor) {
   if (motor.custom) {
     motorBrief.hidden = true;
@@ -392,10 +444,10 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   }
 
   // Briefs & warnings
+  renderChassisBrief(activeChassis());
   renderMotorBrief(motor);
   renderTireBrief(tire);
   const warnings = [];
-  if (motor.layout === 'pro') warnings.push(t('warning.pro'));
   if (motor.raceNote) warnings.push(t('note.raceRestricted'));
   const warningEl = $('#result-warning');
   if (warnings.length) {
@@ -425,6 +477,7 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   for (const button of $$('.quick-btn', quickSetups)) {
     const setup = QUICK_SETUPS.find((q) => q.id === button.dataset.quick);
     const active = setup
+      && setup.chassis === state.chassis
       && setup.motor === state.motor
       && setup.gear === state.gear
       && setup.tire === state.tire
@@ -472,6 +525,7 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
 function writeStateToUrl() {
   const url = new URL(window.location.href);
   const params = new URLSearchParams();
+  params.set('chassis', state.chassis);
   params.set('motor', state.motor);
   params.set('gear', state.gear);
   params.set('tire', state.tire);
@@ -490,6 +544,8 @@ function writeStateToUrl() {
 
 function readStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
+  const chassisParam = params.get('chassis');
+  if (chassisMap.has(chassisParam)) state.chassis = chassisParam;
   const motorParam = params.get('motor');
   if (motorMap.has(motorParam)) state.motor = motorParam;
   else if (motorParam === 'custom') {
@@ -510,12 +566,21 @@ function readStateFromUrl() {
   const vParam = vRaw === null ? NaN : Number(vRaw);
   if (Number.isFinite(vParam)) state.voltage = clamp(Math.round(vParam * 20) / 20, 2.4, 3.0);
   if (params.get('unit') === 'mph') state.unit = 'mph';
+  // A visitor can edit the URL by hand. Never allow a single-shaft / double-shaft
+  // mismatch: derive a chassis for old links, or pick that chassis's default motor.
+  if (!chassisMap.has(chassisParam)) {
+    const chosenMotor = motorMap.get(state.motor);
+    if (chosenMotor) state.chassis = DEFAULT_CHASSIS_BY_LAYOUT[chosenMotor.layout];
+    else state.chassis = DEFAULTS.chassis;
+  }
+  normalizeChassisAndMotor();
 }
 
 function shareUrl() {
   const url = new URL(window.location.href);
   url.hash = '';
   const params = new URLSearchParams();
+  params.set('chassis', state.chassis);
   params.set('motor', state.motor);
   params.set('gear', state.gear);
   params.set('tire', state.tire);
@@ -537,18 +602,20 @@ function updateAndCommit(options = {}) {
 function applyQuickSetup(id) {
   const setup = QUICK_SETUPS.find((q) => q.id === id);
   if (!setup) return;
+  state.chassis = chassisMap.has(setup.chassis) ? setup.chassis : DEFAULTS.chassis;
   state.motor = setup.motor;
   state.gear = setup.gear;
   state.tire = setup.tire;
   state.voltage = setup.voltage;
+  populateMotorSelect();
   syncControls();
   updateAndCommit();
 }
 
 function applyPreset(kind, id, { scroll = true } = {}) {
   if (kind === 'motor' && (motorMap.has(id) || id === 'custom')) {
-    state.motor = id;
     if (id === 'custom') {
+      state.motor = id;
       syncControls();
       updateAndCommit();
       if (scroll) {
@@ -559,13 +626,19 @@ function applyPreset(kind, id, { scroll = true } = {}) {
       return;
     }
     const motor = motorMap.get(id);
+    const chassisChanged = motor.layout !== activeChassis().layout;
+    if (chassisChanged) state.chassis = DEFAULT_CHASSIS_BY_LAYOUT[motor.layout];
+    state.motor = id;
+    populateMotorSelect();
     syncControls();
     updateAndCommit();
     if (scroll) {
       $('#tune').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
       setTimeout(() => motorSelect.focus({ preventScroll: true }), RM.matches ? 0 : 420);
     }
-    showToast(t('toast.motorLoaded', { 0: motor.shortName }));
+    showToast(chassisChanged
+      ? t('toast.chassisForMotor', { 0: activeChassis().name, 1: motor.shortName })
+      : t('toast.motorLoaded', { 0: motor.shortName }));
   } else if (kind === 'gear' && gearMap.has(id)) {
     state.gear = id;
     syncControls();
@@ -630,7 +703,35 @@ setupForm.addEventListener('submit', (event) => event.preventDefault());
 setupForm.addEventListener('change', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) return;
+  if (target === chassisSelect) {
+    const chassis = chassisMap.get(target.value);
+    if (!chassis) return;
+    state.chassis = chassis.id;
+    let motorChanged = false;
+    if (state.motor !== 'custom') {
+      const currentMotor = motorMap.get(state.motor);
+      if (!currentMotor || currentMotor.layout !== chassis.layout) {
+        state.motor = DEFAULT_MOTOR_BY_LAYOUT[chassis.layout];
+        motorChanged = true;
+      }
+    }
+    populateMotorSelect();
+    syncControls();
+    updateAndCommit();
+    const selectedChassis = activeChassis();
+    showToast(motorChanged
+      ? t('toast.chassisChanged', { 0: selectedChassis.name, 1: activeMotor().shortName })
+      : t('chassis.announce', { 0: selectedChassis.name }));
+    return;
+  }
   if (target === motorSelect) {
+    if (target.value !== 'custom') {
+      const chosenMotor = motorMap.get(target.value);
+      if (!chosenMotor || chosenMotor.layout !== activeChassis().layout) {
+        target.value = state.motor;
+        return;
+      }
+    }
     state.motor = target.value;
     // Reveal / hide the custom field before reading it.
     syncCustomVisibility();
@@ -742,6 +843,7 @@ function setupSummary() {
     + t('copy.wheelExtra', { 0: fmtInt(wheelRpm) });
   const lines = [
     t('copy.header'),
+    t('copy.chassis', { 0: activeChassis().name }),
     t('copy.motor', { 0: motorLine }),
     t('copy.gear', { 0: gear.label }),
     t('copy.tires', { 0: tireLine }),
@@ -1394,7 +1496,6 @@ function renderLanguageOptions() {
 
 function updateLanguageControls() {
   $('#language-current').textContent = currentLanguage.short;
-  $('#language-current-mobile').textContent = currentLanguage.native;
   const headerTrigger = $('.header-language');
   if (headerTrigger) headerTrigger.setAttribute('aria-label', t('language.change'));
   for (const button of $$('.language-option')) {
@@ -1410,6 +1511,7 @@ function applyLocaleData() {
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute('content', t('meta.description'));
 
+  populateChassisSelect();
   populateMotorSelect();
   renderQuickSetups();
   renderGearChoices();
@@ -1498,6 +1600,7 @@ function initHeroInteractions() {
   if (!art || !revButton) return;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let revTimer = 0;
+  let lastPointerRev = 0;
   const resetTilt = () => {
     art.style.setProperty('--tilt-x', '0deg');
     art.style.setProperty('--tilt-y', '0deg');
@@ -1519,13 +1622,29 @@ function initHeroInteractions() {
     art.style.setProperty('--glow-y', `${((dy + 0.5) * 100).toFixed(1)}%`);
   });
   art.addEventListener('pointerleave', resetTilt);
-  revButton.addEventListener('click', () => {
+  const triggerRev = () => {
     if (RM.matches) { resetTilt(); return; }
     art.classList.remove('is-revving');
     void art.offsetWidth;
     art.classList.add('is-revving');
     window.clearTimeout(revTimer);
     revTimer = window.setTimeout(() => art.classList.remove('is-revving'), 1120);
+  };
+  // Start on pointerdown so the click cannot be lost when the parallaxed frame
+  // moves beneath the cursor. A normal keyboard activation still arrives as click.
+  revButton.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    lastPointerRev = performance.now();
+    triggerRev();
+  });
+  revButton.addEventListener('click', (event) => {
+    if (event.detail > 0 && performance.now() - lastPointerRev < 750) return;
+    triggerRev();
+  });
+  // Be forgiving: clicking the photo, sticker or a floating readout also revs.
+  art.addEventListener('click', (event) => {
+    if (event.target.closest('a, button, input, select, textarea, label')) return;
+    triggerRev();
   });
 }
 
@@ -1625,6 +1744,7 @@ async function boot() {
     if (nextLanguage && nextLanguage.code !== currentLocale) {
       setCurrentLanguage(nextLanguage.code, { animate: false, updateUrl: false });
     } else {
+      populateMotorSelect();
       syncControls();
       updateAll({ shouldAnnounce: false });
     }

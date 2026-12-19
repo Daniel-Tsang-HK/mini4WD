@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "목록에 없는 모터의 경우. RPM은 2.4~3.0V의 전압에 비례하여 조정됩니다. 1,000~60,000rpm.",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "사전 설정된 모터의 경우 RPM은 Tamiya가 게시한 2.4V와 3.0V 수치 사이에 선형적으로 보간됩니다. 보수적인 추정을 위해서는 최저치를 사용하십시오.",
     "Formula 01": "포뮬러 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "네 가지 선택. 하나의 실시간 판독. 빠른 조합으로 시작한 다음 단일 부품을 변경하고 무엇이 움직이는지 확인하세요. 모든 결과는 페이지 URL에 저장되므로 정확한 설정을 공유할 수 있습니다.",
     "Fresh pair of alkalines": "신선한 알칼리성 쌍",
     "Fresh supply, ideal drivetrain": "신선한 공급, 이상적인 구동계",
     "Gear Ratio Matching List ↗": "기어비 매칭 목록 ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "설정이 복사되었습니다.",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "벤치의 숫자가 트랙에서 어떤 의미를 갖는지 결정하는 질문에 대한 짧은 답변입니다.",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "짧은 기어가 당겨집니다. 모터가 당길 수 있으면 높은 기어가 날아갑니다.",
-    "Single or double shaft": "단일 또는 이중 샤프트",
     "Single-shaft and double-shaft motors, grouped by family.": "제품군별로 그룹화된 단일 샤프트 및 이중 샤프트 모터.",
     "Skip to content": "콘텐츠로 건너뛰기",
     "Sources & data notes": "소스 및 데이터 참고 사항",
@@ -207,7 +205,11 @@
     "Measured.": "정밀 측정.",
     "Engineered.": "과학적 튜닝.",
     "faster": "이론 속도",
-    "Measured. Engineered. Faster.": "정밀 측정. 과학적 튜닝. 이론 속도."
+    "Measured. Engineered. Faster.": "정밀 측정. 과학적 튜닝. 이론 속도.",
+    "Chassis": "섀시",
+    "Sets the motor shaft type": "모터 샤프트 방식을 결정합니다",
+    "Compatible motors only": "호환 모터만 표시",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "다섯 가지 선택. 하나의 실시간 판독. 빠른 조합으로 시작한 다음 단일 부품을 변경하고 무엇이 움직이는지 확인하세요. 모든 결과는 페이지 URL에 저장되므로 정확한 설정을 공유할 수 있습니다."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2}rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "타미야 공식 출처 ↗"
+    "sources.officialTamiya": "타미야 공식 출처 ↗",
+    "chassis.name": "{0} 섀시",
+    "chassis.briefPro": "{0} · 이중 샤프트 PRO 구동. 호환되는 PRO 모터만 선택할 수 있으며, 사용자 지정 모터는 이 섀시의 샤프트 방식을 따릅니다.",
+    "chassis.briefStandard": "{0} · 단일 샤프트 구동. 호환되는 단일 샤프트 모터만 선택할 수 있으며, 사용자 지정 모터는 이 섀시의 샤프트 방식을 따릅니다.",
+    "chassis.announce": "{0} 섀시가 선택되었습니다. 호환되는 모터만 사용할 수 있습니다.",
+    "toast.chassisChanged": "{0} 섀시가 선택되었습니다. 모터가 {1}(으)로 변경되었습니다.",
+    "toast.chassisForMotor": "{1}에 맞춰 {0} 섀시가 선택되었습니다.",
+    "copy.chassis": "섀시: {0}"
   },
   "data": {
     "motors": {

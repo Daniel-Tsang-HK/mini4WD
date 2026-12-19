@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "একটি তালিকাবিহীন মোটর জন্য. RPM 2.4-3.0 V থেকে ভোল্টেজের অনুপাতে মাপানো হয়; 1,000–60,000 rpm।",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "পূর্বনির্ধারিত মোটরগুলির জন্য, RPM তামিয়ার প্রকাশিত 2.4 V এবং 3.0 V পরিসংখ্যানগুলির মধ্যে রৈখিকভাবে প্রসারিত হয়। একটি রক্ষণশীল অনুমানের জন্য নিম্ন প্রান্ত ব্যবহার করুন.",
     "Formula 01": "সূত্র 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "চারটি পছন্দ। এক লাইভ পড়া. একটি দ্রুত সংমিশ্রণ দিয়ে শুরু করুন, তারপর একটি একক অংশ পরিবর্তন করুন এবং দেখুন কি চলে। প্রতিটি ফলাফল পৃষ্ঠা URL-এ সংরক্ষিত হয় যাতে আপনি সঠিক সেটআপ শেয়ার করতে পারেন।",
     "Fresh pair of alkalines": "ক্ষারীয় তাজা জোড়া",
     "Fresh supply, ideal drivetrain": "তাজা সরবরাহ, আদর্শ ড্রাইভট্রেন",
     "Gear Ratio Matching List ↗": "গিয়ার অনুপাত ম্যাচিং তালিকা ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "সেটআপ কপি করা হয়েছে",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "প্রশ্নগুলির সংক্ষিপ্ত উত্তর যা সিদ্ধান্ত নেয় যে বেঞ্চের নম্বরটি ট্র্যাকের উপর কিছু বোঝায় কিনা।",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "ছোট গিয়ার টান. লম্বা গিয়ারগুলি উড়ে যায় - যদি মোটর তাদের টানতে পারে।",
-    "Single or double shaft": "একক বা ডবল খাদ",
     "Single-shaft and double-shaft motors, grouped by family.": "একক-শ্যাফ্ট এবং ডাবল-শ্যাফ্ট মোটর, পরিবার দ্বারা গোষ্ঠীবদ্ধ।",
     "Skip to content": "বিষয়বস্তু এড়িয়ে যান",
     "Sources & data notes": "উত্স এবং তথ্য নোট",
@@ -207,7 +205,11 @@
     "Measured.": "নির্ভুল পরিমাপ।",
     "Engineered.": "প্রকৌশল নকশা।",
     "faster": "তাত্ত্বিক গতি।",
-    "Measured. Engineered. Faster.": "নির্ভুল পরিমাপ। প্রকৌশল নকশা। তাত্ত্বিক গতি।"
+    "Measured. Engineered. Faster.": "নির্ভুল পরিমাপ। প্রকৌশল নকশা। তাত্ত্বিক গতি।",
+    "Chassis": "চ্যাসিস",
+    "Sets the motor shaft type": "মোটর শ্যাফ্ট টাইপ সেট করে",
+    "Compatible motors only": "সামঞ্জস্যপূর্ণ মোটর শুধুমাত্র",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "পাঁচটি পছন্দ। এক লাইভ পড়া. একটি দ্রুত সংমিশ্রণ দিয়ে শুরু করুন, তারপর একটি একক অংশ পরিবর্তন করুন এবং দেখুন কি চলে। প্রতিটি ফলাফল পৃষ্ঠা URL-এ সংরক্ষিত হয় যাতে আপনি সঠিক সেটআপ শেয়ার করতে পারেন।"
   },
   "ui": {
     "meta.title": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} rpm · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "অফিসিয়াল তামিয়া উৎস ↗"
+    "sources.officialTamiya": "অফিসিয়াল তামিয়া উৎস ↗",
+    "chassis.name": "{0} চ্যাসিস",
+    "chassis.briefPro": "{0} · ডবল-শ্যাফ্ট প্রো ড্রাইভ। শুধুমাত্র সামঞ্জস্যপূর্ণ PRO মোটর নির্বাচন করা যেতে পারে; একটি কাস্টম মোটর এই চ্যাসিস অনুসরণ করে।",
+    "chassis.briefStandard": "{0} · একক-শ্যাফ্ট ড্রাইভ। শুধুমাত্র সামঞ্জস্যপূর্ণ স্ট্যান্ডার্ড মোটর নির্বাচন করা যেতে পারে; একটি কাস্টম মোটর এই চ্যাসিস অনুসরণ করে।",
+    "chassis.announce": "{0} নির্বাচিত৷ শুধুমাত্র সামঞ্জস্যপূর্ণ মোটর উপলব্ধ.",
+    "toast.chassisChanged": "{0} নির্বাচিত৷ মোটর সেট {1}.",
+    "toast.chassisForMotor": "{0} {1} এর সাথে মেলে নির্বাচন করা হয়েছে৷",
+    "copy.chassis": "চ্যাসিস: {0}"
   },
   "data": {
     "motors": {

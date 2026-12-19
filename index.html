@@ -79,11 +79,6 @@
       <a href="#field-notes"><span>03</span> Field notes</a>
       <a href="#library"><span>04</span> Parts cabinet</a>
       <a href="#faq"><span>05</span> Good questions</a>
-      <button class="mobile-language-btn" type="button" data-open-language>
-        <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></svg>
-        <span class="mobile-language-copy"><small>Language</small><strong id="language-current-mobile">English</strong></span>
-        <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
     </nav>
   </header>
 
@@ -170,7 +165,7 @@
             <p class="kicker"><span>01</span> The tune bench</p>
             <h2 id="tune-title">Build a setup.<br><em>Watch it spin.</em></h2>
           </div>
-          <p class="section-intro">Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.</p>
+          <p class="section-intro">Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.</p>
         </div>
 
         <div class="quick-setups" role="group" aria-label="Starting setups">
@@ -180,11 +175,24 @@
 
         <div class="bench">
           <form class="control-card reveal" id="setup-form" novalidate aria-label="Tamiya Mini 4WD setup calculator">
+            <!-- Chassis -->
+            <div class="control-step chassis-step">
+              <div class="step-head">
+                <div class="step-title"><span class="step-no">01</span><label for="chassis-select">Chassis</label></div>
+                <span class="step-hint">Sets the motor shaft type</span>
+              </div>
+              <div class="select-wrap">
+                <select id="chassis-select" name="chassis" aria-describedby="chassis-brief"></select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+              <p class="chassis-brief" id="chassis-brief"></p>
+            </div>
+
             <!-- Motor -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">01</span><label for="motor-select">Motor</label></div>
-                <span class="step-hint">Single or double shaft</span>
+                <div class="step-title"><span class="step-no">02</span><label for="motor-select">Motor</label></div>
+                <span class="step-hint">Compatible motors only</span>
               </div>
               <div class="select-wrap">
                 <select id="motor-select" name="motor" aria-describedby="motor-brief"></select>
@@ -205,7 +213,7 @@
             <!-- Gears -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">02</span><span id="gear-label">Gear ratio</span></div>
+                <div class="step-title"><span class="step-no">03</span><span id="gear-label">Gear ratio</span></div>
                 <span class="step-hint">Motor turns per wheel turn</span>
               </div>
               <fieldset class="choice-fieldset">
@@ -220,7 +228,7 @@
             <!-- Tires -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">03</span><span id="tire-label">Tire set</span></div>
+                <div class="step-title"><span class="step-no">04</span><span id="tire-label">Tire set</span></div>
                 <span class="step-hint">Outer diameter sets the rollout</span>
               </div>
               <fieldset class="choice-fieldset">
@@ -242,7 +250,7 @@
             <!-- Voltage -->
             <div class="control-step">
               <div class="step-head">
-                <div class="step-title"><span class="step-no">04</span><label for="voltage">Supply voltage</label></div>
+                <div class="step-title"><span class="step-no">05</span><label for="voltage">Supply voltage</label></div>
                 <span class="step-hint">Official range: 2.4–3.0 V</span>
               </div>
               <div class="voltage-wrap">

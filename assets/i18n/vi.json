@@ -55,7 +55,6 @@
     "For an unlisted motor. RPM is scaled in proportion to voltage from 2.4–3.0 V; 1,000–60,000 rpm.": "Đối với một động cơ chưa được liệt kê. RPM được điều chỉnh theo tỷ lệ điện áp từ 2,4–3,0 V; 1.000–60.000 vòng/phút.",
     "For preset motors, RPM is linearly interpolated between Tamiya's published 2.4 V and 3.0 V figures. Use the low end for a conservative estimate.": "Đối với các động cơ cài sẵn, RPM được nội suy tuyến tính giữa các số liệu 2,4 V và 3,0 V được Tamiya công bố. Sử dụng mức thấp nhất để ước tính thận trọng.",
     "Formula 01": "Công thức 01",
-    "Four choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Bốn sự lựa chọn. Một bài đọc trực tiếp. Bắt đầu với sự kết hợp nhanh chóng, sau đó thay đổi một phần duy nhất và xem phần nào chuyển động. Mọi kết quả đều được lưu vào URL trang để bạn có thể chia sẻ thiết lập chính xác.",
     "Fresh pair of alkalines": "Cặp kiềm tươi",
     "Fresh supply, ideal drivetrain": "Nguồn cung cấp mới, hệ thống truyền động lý tưởng",
     "Gear Ratio Matching List ↗": "Danh sách kết hợp tỷ số truyền ↗",
@@ -127,7 +126,6 @@
     "Setup copied": "Đã sao chép thiết lập",
     "Short answers to the questions that decide whether the number on the bench means anything on the track.": "Câu trả lời ngắn gọn cho các câu hỏi quyết định xem con số trên băng ghế dự bị có ý nghĩa gì trên đường đua hay không.",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "Kéo bánh răng ngắn. Bánh răng cao bay - nếu động cơ có thể kéo chúng.",
-    "Single or double shaft": "Trục đơn hoặc đôi",
     "Single-shaft and double-shaft motors, grouped by family.": "Động cơ một trục và hai trục, được nhóm theo họ.",
     "Skip to content": "Chuyển đến nội dung",
     "Sources & data notes": "Nguồn và ghi chú dữ liệu",
@@ -207,7 +205,11 @@
     "Measured.": "Chuẩn xác.",
     "Engineered.": "Thiết kế.",
     "faster": "tối ưu",
-    "Measured. Engineered. Faster.": "Chuẩn xác. Thiết kế. Tối ưu."
+    "Measured. Engineered. Faster.": "Chuẩn xác. Thiết kế. Tối ưu.",
+    "Chassis": "Khung gầm",
+    "Sets the motor shaft type": "Đặt loại trục động cơ",
+    "Compatible motors only": "Chỉ có động cơ tương thích",
+    "Five choices. One live readout. Start with a quick combination, then change a single part and see what moves. Every result is saved to the page URL so you can share the exact setup.": "Năm sự lựa chọn. Một bài đọc trực tiếp. Bắt đầu với sự kết hợp nhanh chóng, sau đó thay đổi một phần duy nhất và xem phần nào chuyển động. Mọi kết quả đều được lưu vào URL trang để bạn có thể chia sẻ thiết lập chính xác."
   },
   "ui": {
     "meta.title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
@@ -357,7 +359,14 @@
     "search.subtitle.motor": "{0} · {1}–{2} vòng/phút · {3}",
     "search.subtitle.gear": "{0} · {1}",
     "search.subtitle.tire": "{0} · {1} · {2}",
-    "sources.officialTamiya": "Nguồn Tamiya chính thức ↗"
+    "sources.officialTamiya": "Nguồn Tamiya chính thức ↗",
+    "chassis.name": "Khung gầm {0}",
+    "chassis.briefPro": "{0} · truyền động PRO hai trục. Chỉ có thể chọn động cơ PRO tương thích; một động cơ tùy chỉnh đi theo khung gầm này.",
+    "chassis.briefStandard": "{0} · truyền động một trục. Chỉ có thể chọn động cơ tiêu chuẩn tương thích; một động cơ tùy chỉnh đi theo khung gầm này.",
+    "chassis.announce": "Đã chọn {0}. Chỉ có động cơ tương thích mới có sẵn.",
+    "toast.chassisChanged": "Đã chọn {0}. Động cơ được đặt thành {1}.",
+    "toast.chassisForMotor": "{0} được chọn để khớp với {1}.",
+    "copy.chassis": "Khung gầm: {0}"
   },
   "data": {
     "motors": {
