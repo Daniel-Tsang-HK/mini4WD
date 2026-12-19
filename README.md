@@ -4,7 +4,7 @@
 
 [**Open the live site →**](https://daniel-tsang-hk.github.io/mini4WD/)
 
-![Mini 4WD Lab — Tiny car. Serious physics. A tuned Mini 4WD racing car beside the live tuning readout.](assets/img/og-card.png)
+![Mini 4WD Lab — Measured. Engineered. Faster. A tuned Mini 4WD racing car beside the live tuning readout.](assets/img/og-card.png)
 
 ## What is inside
 
@@ -12,7 +12,8 @@
 - **Tune bench** — 15 Tamiya motors (single-shaft standard and double-shaft PRO), 8 gear ratios and 5 official tire sets, plus a custom RPM and a custom 22–35 mm tire diameter. Results update live for motor RPM, wheel RPM, theoretical speed in km/h or mph, and the 2.4–3.0 V voltage window.
 - **12 languages with automatic adaptation** — English, 日本語, 繁體中文, 简体中文, 한국어, ไทย, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu, Filipino, हिन्दी and বাংলা. The page follows `navigator.languages` on first visit, remembers the visitor's choice, accepts `?lang=ja`-style shared links, and includes a globe chooser in the header (or the mobile menu).
 - **Real responsive interface** — layouts are tuned for PC, tablet and phones down to 320 px: a full desktop nav, compact tablet header, mobile menu with its own language button, two-column mobile chooser and a photo hero that reflows without horizontal scrolling.
-- **Interactive motion** — pointer-driven parallax on the hero photo and floating readouts, a click/tap “rev” burst with speed streaks and card wobble, animated number count-up and gauge movement, a scroll-progress hairline, staggered reveals, hover sheen, a soft result-card pulse, a crossfade when switching language (View Transitions where available) and an animated mobile menu. All motion respects `prefers-reduced-motion`.
+- **Carbon-black accents on a fresh light canvas** — the photo sits in a carbon-dark machined bezel with a moving optical scan; a slow orbital ring sits behind it, the telemetry ticker is a black band with gold type and a travelling glint, and the active ratio row turns into a dark instrument readout. The rest of the page keeps its sun-yellow, tangerine and cream workshop palette.
+- **Interactive motion** — pointer-driven parallax on the hero photo and floating readouts, a click/tap “rev” burst with speed streaks and card wobble, animated number count-up and gauge movement, a light sweep across the result card on each change, a scroll-progress hairline, staggered reveals, hover sheen, a soft result-card pulse, a crossfade when switching language (View Transitions where available) and an animated mobile menu. All motion respects `prefers-reduced-motion`.
 - **Ratio sweep** — one click compares the current motor and tire across every gear ratio on Tamiya's official matching list.
 - **Professional search** — `Ctrl K`, `Cmd K` or `/` opens a keyboard-navigable palette covering motors, gears, tires, item numbers, characteristics and field notes. Search works in the selected language too; try `15542`, `super hard`, `PRO`, `3.5`, `sponge`, `rules`, `ギア比` or `tier`.
 - **Parts cabinet** — a filterable library with official item numbers, specs and a *Use* button that loads the part straight into the bench.

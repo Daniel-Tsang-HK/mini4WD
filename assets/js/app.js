@@ -1503,6 +1503,8 @@ function initHeroInteractions() {
     art.style.setProperty('--tilt-y', '0deg');
     art.style.setProperty('--shift-x', '0px');
     art.style.setProperty('--shift-y', '0px');
+    art.style.setProperty('--glow-x', '50%');
+    art.style.setProperty('--glow-y', '50%');
   };
   art.addEventListener('pointermove', (event) => {
     if (RM.matches || !finePointer.matches || art.classList.contains('is-revving') || event.pointerType === 'touch') return;
@@ -1513,6 +1515,8 @@ function initHeroInteractions() {
     art.style.setProperty('--tilt-y', `${(dx * 5).toFixed(2)}deg`);
     art.style.setProperty('--shift-x', `${(dx * 10).toFixed(2)}px`);
     art.style.setProperty('--shift-y', `${(dy * 8).toFixed(2)}px`);
+    art.style.setProperty('--glow-x', `${((dx + 0.5) * 100).toFixed(1)}%`);
+    art.style.setProperty('--glow-y', `${((dy + 0.5) * 100).toFixed(1)}%`);
   });
   art.addEventListener('pointerleave', resetTilt);
   revButton.addEventListener('click', () => {
