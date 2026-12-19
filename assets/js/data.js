@@ -298,6 +298,25 @@ export const GEAR_COLOR_VARIANTS = {
   '11.2': { standard: [{ code: 'G4', colorName: 'Yellow', color: '#f4da3e' }, { code: 'G3', colorName: 'Green', color: '#409f63' }] },
 };
 
+/* Comparative 1–5 star ratings from the supplied ROXAS Mini 4WD reference chart.
+ * "standard" = the chart's SINGLE SHAFT MOTOR table; "pro" = DUAL SHAFT MOTOR.
+ * The chart's single-shaft 4.1:1 row is mapped to the catalogue's 4.0:1 set (id '4').
+ * These are guidance from that chart, not official Tamiya performance figures. */
+export const GEAR_PERFORMANCE = {
+  standard: {
+    '3.5': { acceleration: 1, speed: 5, climbing: 1, advice: 'topSpeed' },
+    '3.7': { acceleration: 2, speed: 4, climbing: 2, advice: 'speedBiased' },
+    '4': { acceleration: 3, speed: 3, climbing: 3, advice: 'balanced', chartRatio: '4.1' },
+    '4.2': { acceleration: 4, speed: 2, climbing: 4, advice: 'accelBiased' },
+    '5': { acceleration: 5, speed: 1, climbing: 5, advice: 'accelClimb' },
+  },
+  pro: {
+    '3.5': { acceleration: 1, speed: 5, climbing: 1, advice: 'topSpeed' },
+    '3.7': { acceleration: 3, speed: 3, climbing: 3, advice: 'balanced' },
+    '4': { acceleration: 5, speed: 1, climbing: 5, advice: 'accelClimb' },
+  },
+};
+
 export const GEARS = [
   {
     id: '3.5',

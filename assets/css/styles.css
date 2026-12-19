@@ -939,6 +939,36 @@ kbd {
   line-height: 1;
 }
 .gear-option input:focus-visible + .gear-box, .tire-option input:focus-visible + .tire-box { outline: 3px solid var(--berry); outline-offset: 2px; }
+.gear-rating { display: grid; gap: 4px; margin: 0 0 9px; }
+.gear-rating-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gear-rating-label { color: var(--ink-soft); font-family: var(--font-body); font-size: .62rem; font-weight: 700; line-height: 1.3; }
+.gear-stars { display: inline-flex; align-items: center; font-family: var(--font-body); font-size: .68rem; line-height: 1; letter-spacing: .06em; white-space: nowrap; }
+.gear-stars .stars-on { color: var(--berry); }
+.gear-stars .stars-off { color: rgba(43, 27, 18, .24); }
+.gear-advice { margin-top: 11px; padding: 12px 13px 11px; border: 1.5px dashed rgba(43, 27, 18, .34); border-radius: 14px; background: rgba(255, 253, 246, .62); }
+.gear-advice-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.gear-advice-kicker { display: block; margin-bottom: 1px; color: var(--ink-soft); font-family: var(--font-mono); font-size: .5rem; font-weight: 600; letter-spacing: .07em; line-height: 1.4; text-transform: uppercase; }
+.gear-advice-ratio { display: block; font-family: var(--font-display); font-size: 1.83rem; font-weight: 900; line-height: .88; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.gear-advice-title { display: block; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1; }
+.gear-advice-chart { flex: none; margin-top: 2px; padding: 4px 8px; border-radius: 999px; background: var(--cream); color: var(--ink-soft); font-family: var(--font-mono); font-size: .5rem; font-weight: 600; letter-spacing: .035em; line-height: 1.25; text-align: right; text-transform: uppercase; }
+.gear-advice .gear-rating { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 5px 0 8px; }
+.gear-advice .gear-rating-row { flex-direction: column; align-items: flex-start; gap: 2px; padding: 5px 7px 4px; border-radius: 8px; background: rgba(255, 255, 255, .55); }
+.gear-advice .gear-rating-label { font-size: .55rem; letter-spacing: .02em; line-height: 1.25; text-transform: uppercase; }
+.gear-advice .gear-stars { font-size: .73rem; }
+.gear-advice-copy { margin: 0 0 7px; color: var(--ink); font-size: .68rem; font-weight: 600; line-height: 1.56; }
+.gear-advice-quiet { color: var(--ink-soft); font-weight: 500; }
+.gear-advice-alias { margin: 0 0 7px; color: var(--ink-soft); font-size: .58rem; font-weight: 500; line-height: 1.45; }
+.gear-picks { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(43, 27, 18, .15); }
+.gear-picks-label { margin: 0 0 5px; color: var(--ink-soft); font-family: var(--font-mono); font-size: .5rem; font-weight: 500; letter-spacing: .035em; line-height: 1.45; }
+.gear-pick-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.gear-pick { display: inline-flex; align-items: baseline; gap: 5px; min-height: 31px; padding: 4px 9px; border: 1.5px solid rgba(43, 27, 18, .45); border-radius: 999px; background: var(--paper-bright); color: var(--ink); font-family: var(--font-body); font-size: .57rem; font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer; transition: background .16s ease, box-shadow .16s ease, transform .16s ease; }
+.gear-pick strong { font-family: var(--font-display); font-size: .94rem; font-weight: 800; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
+.gear-pick:hover { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+.gear-pick:focus-visible { outline: 2px solid var(--berry); outline-offset: 2px; }
+.gear-pick.is-current { border-color: var(--ink); background: var(--ink); color: var(--paper-bright); }
+.gear-pick.is-current strong { color: var(--yellow); }
+.gear-advice-source { margin: 8px 0 0; color: var(--ink-soft); font-size: .5rem; font-weight: 500; line-height: 1.45; }
+.lib-gear-alias { margin: -4px 0 8px; color: var(--ink-soft); font-size: .52rem; font-weight: 500; line-height: 1.4; }
 .gear-grid-legacy .gear-box { min-height: 61px; gap: 4px; padding: 9px 10px 8px; }
 .gear-grid-legacy .gear-ratio { font-size: 1.55rem; }
 .gear-grid-legacy .gear-ratio small { font-size: .76rem; }

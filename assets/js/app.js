@@ -1,6 +1,6 @@
 import {
   MOTORS, GEARS, TIRES, CHASSIS, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
-  RACE_CLASSES, GEAR_FIT, GEAR_COLOR_VARIANTS,
+  RACE_CLASSES, GEAR_FIT, GEAR_COLOR_VARIANTS, GEAR_PERFORMANCE,
   DEFAULT_CHASSIS_BY_LAYOUT, DEFAULT_MOTOR_BY_LAYOUT,
   PRODUCT_BASE,
 } from './data.js';
@@ -175,6 +175,7 @@ const voltageOutput = $('#voltage-value');
 const voltageNote = $('#voltage-note');
 const tireBrief = $('#tire-brief');
 const gearNote = $('#gear-note');
+const gearAdvice = $('#gear-advice');
 const quickSetups = $('#quick-setups');
 const ratioBars = $('#ratio-bars');
 
@@ -255,7 +256,7 @@ function gearOptionHtml(gear, chassis) {
     <input type="radio" name="gear" id="gear-${gear.id}" value="${gear.id}"${available ? '' : ' disabled'}>
     <span class="gear-box">
       <span class="gear-ratio">${gearNum(gear.ratio)}<small>:1</small></span>
-      <span class="gear-tag">${esc(available ? gear.tag : t('gear.notFit'))}</span>
+      <span class="gear-tag">${esc(available ? gearShortTag(gear, chassis) : t('gear.notFit'))}</span>
       <span class="gear-parts">${gearPartsHtml(gear, chassis)}</span>
     </span>
   </label>`;
@@ -266,6 +267,83 @@ function renderGearChoices() {
   const legacy = localizedGears().filter((g) => g.group === 'legacy');
   $('#gear-options-modern').innerHTML = modern.map((gear) => gearOptionHtml(gear, chassis)).join('');
   $('#gear-options-legacy').innerHTML = legacy.map((gear) => gearOptionHtml(gear, chassis)).join('');
+}
+
+const GEAR_METRICS = ['acceleration', 'speed', 'climbing'];
+function gearPerformance(gearId, chassis = activeChassis()) {
+  return GEAR_PERFORMANCE[chassis.layout]?.[gearId] || null;
+}
+function gearShortTag(gear, chassis = activeChassis()) {
+  const performance = gearPerformance(gear.id, chassis);
+  return performance ? t(`gear.tag.${performance.advice}`) : gear.tag;
+}
+function gearStarRowHtml(metric, score) {
+  const label = t(`gear.performance.${metric}`);
+  return `<div class="gear-rating-row">
+    <span class="gear-rating-label">${esc(label)}</span>
+    <span class="gear-stars" role="img" aria-label="${esc(t('gear.performance.starAria', { 0: label, 1: score }))}"><span class="stars-on">${'★'.repeat(score)}</span><span class="stars-off">${'☆'.repeat(5 - score)}</span></span>
+  </div>`;
+}
+function gearRatingHtml(gear, chassis = activeChassis()) {
+  const performance = gearPerformance(gear.id, chassis);
+  if (!performance) return '';
+  return `<div class="gear-rating" role="group" aria-label="${esc(t('gear.advice.ratingGroup', { 0: gear.label }))}">
+    ${GEAR_METRICS.map((metric) => gearStarRowHtml(metric, performance[metric])).join('')}
+  </div>`;
+}
+function gearAdvicePicksHtml(rated, currentGear, chassis) {
+  const scores = {
+    bestAllRound: (r) => Math.min(r.performance.acceleration, r.performance.speed, r.performance.climbing) * 100
+      + r.performance.acceleration + r.performance.speed + r.performance.climbing,
+    topSpeed: (r) => r.performance.speed * 100 + r.performance.acceleration * 10 + r.performance.climbing,
+    accelClimb: (r) => (r.performance.acceleration + r.performance.climbing) * 100 + r.performance.speed,
+  };
+  const labels = {
+    bestAllRound: 'gear.advice.bestAllRound',
+    topSpeed: 'gear.advice.topSpeedPick',
+    accelClimb: 'gear.advice.accelClimbPick',
+  };
+  const pick = (kind) => [...rated].sort((a, b) => scores[kind](b) - scores[kind](a))[0];
+  return `<div class="gear-picks">
+    <p class="gear-picks-label">${esc(t('gear.advice.picks', { 0: chassis.name }))}</p>
+    <div class="gear-pick-list">
+      ${Object.keys(scores).map((kind) => {
+        const choice = pick(kind);
+        return `<button type="button" class="gear-pick${choice.gear.id === currentGear.id ? ' is-current' : ''}" data-suggest-gear="${choice.gear.id}" data-pick="${kind}">
+          <span>${esc(t(labels[kind]))}</span><strong>${esc(choice.gear.label)}</strong>
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+function gearAdviceHtml(gear, chassis = activeChassis()) {
+  const performance = gearPerformance(gear.id, chassis);
+  const chartLabel = t(chassis.layout === 'pro' ? 'gear.performance.chart.dual' : 'gear.performance.chart.single');
+  const rated = GEARS
+    .filter((g) => isGearFit(g.id, chassis) && gearPerformance(g.id, chassis))
+    .map((g) => ({ gear: localGear(g), performance: gearPerformance(g.id, chassis) }));
+  const picks = rated.length ? gearAdvicePicksHtml(rated, gear, chassis) : '';
+  if (!performance) {
+    return `<div class="gear-advice-head"><strong class="gear-advice-title">${esc(t('gear.advice.title'))}</strong><span class="gear-advice-chart">${esc(chartLabel)}</span></div>
+      <p class="gear-advice-copy">${esc(t('gear.performance.noRating'))}</p>
+      ${rated.length ? picks : `<p class="gear-advice-copy gear-advice-quiet">${esc(t('gear.performance.noOptions'))}</p>`}
+      <p class="gear-advice-source">${esc(t('gear.performance.source'))}</p>`;
+  }
+  const alias = performance.chartRatio
+    ? `<p class="gear-advice-alias">${esc(t('gear.performance.chartAlias', { 0: performance.chartRatio }))}</p>`
+    : '';
+  return `<div class="gear-advice-head">
+      <div><span class="gear-advice-kicker">${esc(t('gear.advice.title'))}</span><strong class="gear-advice-ratio">${esc(gear.label)}</strong></div>
+      <span class="gear-advice-chart">${esc(chartLabel)}</span>
+    </div>
+    ${gearRatingHtml(gear, chassis)}
+    <p class="gear-advice-copy">${esc(t(`gear.advice.${performance.advice}`))}</p>
+    ${alias}
+    ${picks}
+    <p class="gear-advice-source">${esc(t('gear.performance.scale'))} · ${esc(t('gear.performance.source'))}</p>`;
+}
+function renderGearAdvice(gear, chassis) {
+  if (gearAdvice) gearAdvice.innerHTML = gearAdviceHtml(gear, chassis);
 }
 
 function tireOptionHtml(tire) {
@@ -527,6 +605,7 @@ function updateAll({ shouldAnnounce = true, animate = true } = {}) {
   renderClassBrief();
   renderChassisBrief(activeChassis());
   if (gearNote) gearNote.textContent = t('gear.fitNote', { 0: activeChassis().name });
+  renderGearAdvice(gear, activeChassis());
   renderMotorBrief(motor);
   renderTireBrief(tire);
   const warnings = [];
@@ -899,6 +978,18 @@ setupForm.addEventListener('change', (event) => {
   }
 });
 
+gearAdvice?.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? event.target.closest('[data-suggest-gear]') : null;
+  if (!button) return;
+  const gearId = button.dataset.suggestGear;
+  if (!gearMap.has(gearId) || !isGearFit(gearId)) return;
+  state.gear = gearId;
+  syncControls();
+  updateAndCommit();
+  showToast(t('toast.gearLoaded', { 0: activeGear().label }));
+  gearAdvice.querySelector(`[data-pick="${button.dataset.pick}"]`)?.focus({ preventScroll: true });
+});
+
 customRpm.addEventListener('input', () => {
   if (!validateCustomRpm()) return;
   if (state.motor !== 'custom') {
@@ -1074,14 +1165,19 @@ function motorCardHtml(motor) {
 function gearCardHtml(gear) {
   const group = gear.group === 'modern' ? t('badge.modernRatio') : t('badge.legacyRatio');
   const fit = isGearFit(gear.id);
+  const performance = gearPerformance(gear.id);
+  const alias = performance?.chartRatio
+    ? `<p class="lib-gear-alias">${esc(t('gear.performance.chartAlias', { 0: performance.chartRatio }))}</p>`
+    : '';
   return `<article class="lib-card lib-card-gear${fit ? '' : ' is-not-permitted'}">
     <div class="lib-card-head">
-      <div class="lib-badges"><span class="badge badge-${gear.group === 'modern' ? 'standard' : 'custom'}">${group}</span><span class="badge badge-dash">${esc(gear.tag)}</span></div>
+      <div class="lib-badges"><span class="badge badge-${gear.group === 'modern' ? 'standard' : 'custom'}">${group}</span><span class="badge badge-dash">${esc(gearShortTag(gear))}</span></div>
     </div>
     <div class="lib-gear-ratio">${gearNum(gear.ratio)}<small>:1</small></div>
     <div class="lib-gear-parts">${gearPartsHtml(gear, activeChassis())}</div>
     <span class="lib-teeth">${gear.gears ? esc(gear.gears) : esc(t('library.gearPairFallback'))}</span>
-    <p class="lib-summary">${esc(gear.summary)}</p>
+    ${performance ? gearRatingHtml(gear) + alias : ''}
+    <p class="lib-summary">${esc(performance ? t(`gear.advice.${performance.advice}`) : gear.summary)}</p>
     <div class="lib-card-foot">
       <button type="button" class="lib-use" data-kind="gear" data-id="${gear.id}" aria-label="${esc(t('library.ariaUseRatio', { 0: gear.label }))}"${fit ? '' : ' disabled'}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> ${esc(t('library.useRatio'))}
