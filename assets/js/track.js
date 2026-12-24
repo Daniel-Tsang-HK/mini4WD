@@ -185,12 +185,10 @@ const CHALLENGE_TYPES = new Set([
 function isChallengePiece(piece) { return CHALLENGE_TYPES.has(piece.name); }
 
 function paintToolThumb(canvas, def) {
-  const ratio = 2;
-  canvas.width = 104; canvas.height = 68;
-  const g = canvas.getContext('2d');
-  g.clearRect(0, 0, canvas.width, canvas.height);
-  const base = T.createTileCanvas(def.id, 0, state.laneCount, ratio);
-  if (base) g.drawImage(base, 2, 2, canvas.width - 4, canvas.height - 4);
+  const icon = T.createIconCanvas(def.id, 0, 60, 36, 2);
+  if (!icon) return;
+  canvas.width = icon.width; canvas.height = icon.height;
+  canvas.getContext('2d').drawImage(icon, 0, 0);
 }
 
 function renderToolLists() {
@@ -375,6 +373,7 @@ function drawPiece(context, piece) {
   const def = T.defFor(piece.name);
   if (!def) return;
   const base = tileFor(piece);
+  if (!base) return;
   context.save();
   context.translate(piece.x, piece.y);
   context.rotate((piece.a || 0) * RAD);
@@ -485,7 +484,7 @@ function openPieceMenu(piece, clientX, clientY) {
   els.menuLabel.textContent = t('tool.' + piece.name);
   els.menuSwatch.style.background = T.toneFor(def, piece.c || 0).b;
   const colorButton = $('[data-piece-action="color"]', els.pieceMenu);
-  if (colorButton) colorButton.disabled = !def.tones || def.tones.length < 2;
+  if (colorButton) colorButton.disabled = T.colorCount(def) < 2;
   els.pieceMenu.hidden = false;
   els.pieceMenu.style.left = '0px';
   els.pieceMenu.style.top = '0px';
@@ -531,9 +530,9 @@ function handlePieceAction(action) {
     afterEdit();
   } else if (action === 'color') {
     const def = T.defFor(piece.name);
-    if (def && def.tones && def.tones.length > 1) {
+    if (def && T.colorCount(def) > 1) {
       pushHistory();
-      piece.c = ((piece.c || 0) + 1) % def.tones.length;
+      piece.c = ((piece.c || 0) + 1) % T.colorCount(def);
       closePieceMenu(false);
       afterEdit();
     } else {
@@ -1171,7 +1170,7 @@ function bindEvents() {
   });
 }
 
-function init() {
+async function init() {
   els = {
     app: $('#editor-app'), topbar: $('.editor-topbar'),
     canvas: $('#editor-canvas'), scroll: $('#canvas-scroll'),
@@ -1191,6 +1190,12 @@ function init() {
   state.locale = initial;
   currentLanguage = languageByCode(initial) || languageByCode(DEFAULT_LOCALE);
   messages = TRACK_EDITOR_TEXT[currentLanguage.code] || TRACK_EDITOR_TEXT.en;
+  // The 96lou bitmaps are local files; wait for them before painting the rail.
+  try {
+    await T.loadTileSprites();
+  } catch (err) {
+    console.error('Tile artwork failed to load', err);
+  }
   localizeInterface();
   syncLaneButtons();
   bindEvents();
@@ -1207,9 +1212,9 @@ function init() {
     openFinish, closeFinish, exportHtml: buildOfflineHtml, piecesFor3D,
     get scene() { return scene; },
     selectTool, rotate, undo, setLaneCount, fitArea, render,
-    generateRandomTrack, validateLoop: () => validateLoop(state.pieces), buildRandomCircuit
+    generateRandomTrack, validateLoop: (pieces) => validateLoop(pieces || state.pieces), buildRandomCircuit
   };
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { init().catch((err) => console.error('Track editor failed to start', err)); });
+else init().catch((err) => console.error('Track editor failed to start', err));

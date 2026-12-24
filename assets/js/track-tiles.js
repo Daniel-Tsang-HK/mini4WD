@@ -43,7 +43,7 @@
     { id: 'Bri1', key: '6', name: 'Hump bridge', kind: 'bridge', w: 72, h: 36, length: 1.62, tones: GREEN },
     { id: 'Ban1', key: '7', name: '20° slope', kind: 'slope', w: 72, h: 36, length: 0.66, tones: GREEN },
     { id: 'Bri2', key: '8', name: 'Single-side jump', kind: 'jump', w: 72, h: 36, length: 1.62, tones: NEUTRAL },
-    { id: 'Lan2', key: '9', name: 'Rainbow / 80° lane changer', kind: 'rainbow', w: 144, h: 108, radius: 36, length: 9.81, tones: ['lilac', 'blue', 'rose', 'sage', 'sand', 'silver'] }
+    { id: 'Lan2', key: '9', name: 'Rainbow / 80° lane changer', kind: 'rainbow', w: 180, h: 144, radius: 54, length: 9.81, tones: ['lilac', 'blue', 'rose', 'sage', 'sand', 'silver'] }
   ];
 
   const TOOLS5 = [
@@ -286,7 +286,73 @@
     }
   }
 
+
+  /* ── Original 96lou component artwork (bitmap icons) ─────────────────────
+     These 64 PNGs are the unmodified track-piece sprites downloaded from
+     96lou.com/4wd/ (Pimentoso original). They are used verbatim for every
+     toolbar icon. The Lan2 plan tile also uses its original bitmap because
+     its interwoven rainbow U-turn cannot be represented by our rounded arc. */
+  const ASSET_ROOT = new URL('../img/track96/', document.currentScript.src).href;
+  const SPRITE_COUNTS = {
+    Str1: 7, Cor1: 10, Lan1: 2, Chi1: 2, Str2: 1, Bri1: 4, Ban1: 4, Bri2: 1, Lan2: 1,
+    Str3: 4, Str4: 4, Str5: 4, Str6: 4, Cor2: 3, Cor3: 3, Cor4: 3, Cor5: 1, Lan4: 1, Lan3: 1, Chi2: 1, Bri3: 1, Bri4: 1, Ban2: 1
+  };
+  const SPRITE_IMAGES = new Map();
+  let spriteLoadPromise = null;
+  function colorCount(defOrId) {
+    const id = typeof defOrId === 'string' ? defOrId : defOrId && defOrId.id;
+    return SPRITE_COUNTS[id] || 1;
+  }
+  function spriteImage(name, colorIndex) {
+    const count = colorCount(name);
+    const c = ((Math.round(Number(colorIndex) || 0) % count) + count) % count;
+    return SPRITE_IMAGES.get(name + '.' + c) || null;
+  }
+  function loadTileSprites() {
+    if (spriteLoadPromise) return spriteLoadPromise;
+    const jobs = [];
+    for (const [name, count] of Object.entries(SPRITE_COUNTS)) {
+      for (let c = 0; c < count; c++) {
+        jobs.push(new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => { SPRITE_IMAGES.set(name + '.' + c, img); resolve(img); };
+          img.onerror = () => reject(new Error('Unable to load tile artwork: ' + name + '.' + c + '.png'));
+          img.src = ASSET_ROOT + name + '.' + c + '.png';
+        }));
+      }
+    }
+    spriteLoadPromise = Promise.all(jobs).then(() => true);
+    return spriteLoadPromise;
+  }
+  function createIconCanvas(name, colorIndex, width = 60, height = 36, dpr = 2) {
+    const img = spriteImage(name, colorIndex);
+    if (!img) return null;
+    const ratio = dpr || 2;
+    const c = document.createElement('canvas');
+    c.width = Math.round(width * ratio); c.height = Math.round(height * ratio);
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const scale = Math.min((width - 4) / iw, (height - 4) / ih);
+    const dw = iw * scale, dh = ih * scale;
+    ctx.drawImage(img, (width - dw) / 2 * ratio, (height - dh) / 2 * ratio, dw * ratio, dh * ratio);
+    return c;
+  }
+
   function createTileCanvas(name, colorIndex, lanes, dpr) {
+    // Lan2 uses the reference bitmap at its native 180x144 geometry.
+    if (name === 'Lan2') {
+      const def = defFor(name), img = spriteImage(name, colorIndex);
+      if (!def || !img) return null;
+      const ratio = dpr || 2;
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(def.w * ratio); c.height = Math.ceil(def.h * ratio);
+      const g = c.getContext('2d');
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.drawImage(img, 0, 0, c.width, c.height);
+      return c;
+    }
+
     const def = defFor(name);
     if (!def || def.action) return null;
     const ratio = dpr || 2;
@@ -304,6 +370,6 @@
   window.MiniTrackTiles = {
     TINTS, TOOLS3, TOOLS5, U3, U5, LANE_WIDTH,
     defFor, toolsFor, unitFor, toneFor, rotatePoint, verticesOf, worldVertices, hitTest,
-    drawTile, createTileCanvas
+    drawTile, createTileCanvas, createIconCanvas, loadTileSprites, colorCount, ASSET_ROOT, SPRITE_COUNTS
   };
 })();

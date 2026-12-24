@@ -11,6 +11,8 @@
   const TYPE_ORDER = ['straight', 'curve', 'banked', 'lanechange', 'hump', 'wave'];
   const RAIL_W = 0.048;
   const RAIL_H = 0.105;
+  const LANE_WALL_H = 0.064;
+  const LANE_WALL_HALF = 0.018;
   const BASE_DEPTH = 0.075;
   const TILT = 0.15;
 
@@ -322,7 +324,7 @@
         const z = s.z + (isBanked ? TILT * (off / half) : 0) + (extra || 0) + lift;
         return { x: s.x + s.nx * off, y: s.y + s.ny * off, z };
       }
-      function add(points, fill) {
+      function add(points, fill, bias, groupDepth, order, wallLayer) {
         let depth = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
         const proj = [];
         for (const w of points) {
@@ -332,7 +334,8 @@
           if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
         }
         if (maxX < -30 || minX > scene.width + 30 || maxY < -30 || minY > scene.height + 30) return;
-        faces.push({ pts: proj, depth: depth / points.length, fill, ghost: !!ghost });
+        const surfaceDepth = depth / points.length + (bias || 0);
+        faces.push({ pts: proj, depth: surfaceDepth, sortDepth: groupDepth === undefined ? surfaceDepth : groupDepth, order: order || 0, wallLayer: !!wallLayer, fill, ghost: !!ghost });
       }
 
       // Raised deck surface — full-width ribbons, lightly shaded at rises.
@@ -341,13 +344,31 @@
         const tone = 0.9 + 0.1 * Math.min(1, ((a.z + b.z) / 2) / 0.24);
         add([wp(a, -half, 0), wp(a, half, 0), wp(b, half, 0), wp(b, -half, 0)], shade(def.color, tone));
       }
-      // Lane divider ridges on the deck.
-      const stripeW = 0.014;
+      // Raised lane walls. Each interior lane boundary is a real two-sided
+      // wall: a bright top, lit inner face and shaded outer face. These follow
+      // straights, curves, waves and humps just like the outer rails do.
       for (let boundary = 1; boundary < metrics.lanes; boundary++) {
         const off = -half + boundary * metrics.laneW;
         for (let i = 0; i < n; i++) {
           const a = samples[i], b = samples[i + 1];
-          add([wp(a, off - stripeW, 0.011), wp(a, off + stripeW, 0.011), wp(b, off + stripeW, 0.011), wp(b, off - stripeW, 0.011)], 'rgba(57,82,102,.48)');
+          const left = off - LANE_WALL_HALF;
+          const right = off + LANE_WALL_HALF;
+          // Wall sections are painted as raised assemblies after the flat
+          // deck, with the section's bright cap following its side face.
+          const capAw = wp(a, off, LANE_WALL_H), capBw = wp(b, off, LANE_WALL_H);
+          const capA = project(capAw.x, capAw.y, capAw.z);
+          const capB = project(capBw.x, capBw.y, capBw.z);
+          const groupDepth = (capA.depth + capB.depth) / 2;
+          // Draw only the side facing the camera. Painting the hidden back
+          // face after a neighbouring cap caused triangular bite marks.
+          const nx = (a.nx + b.nx) / 2, ny = (a.ny + b.ny) / 2;
+          const facing = nx * Math.sin(scene.camera.yaw) + ny * Math.cos(scene.camera.yaw);
+          if (facing > 0) add([wp(a, right, 0), wp(b, right, 0), wp(b, right, LANE_WALL_H), wp(a, right, LANE_WALL_H)], shade(def.side, 0.68), 0, groupDepth, 1, true);
+          else add([wp(a, left, 0), wp(b, left, 0), wp(b, left, LANE_WALL_H), wp(a, left, LANE_WALL_H)], shade(def.side, 0.86), 0, groupDepth, 0, true);
+          // Bright rounded-looking cap along the top of the divider.
+          add([wp(a, left, LANE_WALL_H), wp(b, left, LANE_WALL_H), wp(b, right, LANE_WALL_H), wp(a, right, LANE_WALL_H)], boundary % 2 ? '#f4f9fc' : '#eef5f9', 0, groupDepth, 2, true);
+          // Soft highlight line along the top centre catches the light.
+          add([wp(a, off - 0.006, LANE_WALL_H + 0.002), wp(a, off + 0.006, LANE_WALL_H + 0.002), wp(b, off + 0.006, LANE_WALL_H + 0.002), wp(b, off - 0.006, LANE_WALL_H + 0.002)], 'rgba(255,255,255,.8)', 0, groupDepth, 3, true);
         }
       }
       // Side rails: inner wall, rounded rail top, outer skirt.
@@ -427,9 +448,11 @@
       const faces = [];
       for (const p of scene.pieces) addFacesForPiece(p, faces, scene.project, now, false);
       if (scene.ghost) addFacesForPiece(scene.ghost, faces, scene.project, now, true);
-      faces.sort((a, b) => a.depth - b.depth);
+      faces.sort((a, b) => (a.sortDepth - b.sortDepth) || (a.order - b.order) || (a.depth - b.depth));
+      const wallAssemblies = faces.filter((f) => f.wallLayer).sort((a, b) => (a.sortDepth - b.sortDepth) || (a.order - b.order));
+      const regularFaces = faces.filter((f) => !f.wallLayer);
       ctx.lineJoin = 'round';
-      for (const f of faces) {
+      for (const f of regularFaces.concat(wallAssemblies)) {
         ctx.globalAlpha = f.ghost ? 0.6 : 1;
         ctx.beginPath();
         ctx.moveTo(f.pts[0].x, f.pts[0].y);
@@ -524,7 +547,7 @@
   }
 
   global.MiniTrack3D = {
-    TAU, DIRS, TYPE_ORDER, DEFS, RAIL_W, RAIL_H, BASE_DEPTH,
+    TAU, DIRS, TYPE_ORDER, DEFS, RAIL_W, RAIL_H, LANE_WALL_H, LANE_WALL_HALF, BASE_DEPTH,
     normalizeLane, laneMetrics, portsFor, buildFromOps, freePorts, openEndCount, findPlacement, boundPoint,
     createScene, shade
   };
