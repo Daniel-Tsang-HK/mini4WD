@@ -142,7 +142,8 @@ body.editor-page {
 .editor-footnote { flex: none; margin: auto 0 0; padding-top: 3px; color: #526d7e; font-size: .56rem; font-weight: 500; line-height: 1.5; text-align: center; }
 
 /* ── Drafting canvas ─────────────────────────────────────────────────────── */
-.editor-main { min-width: 0; min-height: 0; background: #e8eef2; }
+.editor-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #e8eef2; }
+.editor-main > .canvas-wrap { flex: 1 1 auto; height: auto; min-height: 0; }
 .canvas-wrap { position: relative; width: 100%; height: 100%; min-width: 0; overflow: hidden; }
 .canvas-scroll { width: 100%; height: 100%; padding: 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: #a7bac7 #e0e8ee; }
 .canvas-sheet { position: relative; width: max-content; overflow: hidden; border: 1px solid #b1c3d0; background: #fbfcfd; box-shadow: 0 1px 2px rgba(21, 45, 62, .07); }
@@ -355,4 +356,68 @@ body.editor-page {
 
 @media (prefers-reduced-motion: reduce) {
   .editor-page *, .editor-page *::before, .editor-page *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Office-style ribbon above the placement canvas ───────────────────────── */
+.office-ribbon { flex: none; position: relative; z-index: 8; min-width: 0; border-bottom: 1px solid #9fb6c5; background: linear-gradient(180deg, #f8fbfd 0%, #e9f1f6 100%); box-shadow: 0 2px 7px rgba(19, 49, 67, .11); color: #21465a; font-size: .66rem; }
+.ribbon-tabs { display: flex; align-items: flex-end; gap: 2px; min-width: 0; padding: 5px 10px 0; overflow: visible; background: #1d6078; }
+.ribbon-tabs::-webkit-scrollbar { display: none; }
+.ribbon-tablist { display: flex; align-items: flex-end; gap: 2px; flex: none; }
+.ribbon-tab, .ribbon-file-button { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 13px 5px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; color: #eaf6fa; font: inherit; font-size: .68rem; font-weight: 650; letter-spacing: .015em; cursor: pointer; white-space: nowrap; }
+.ribbon-tab:hover, .ribbon-file-button:hover { background: rgba(255, 255, 255, .13); }
+.ribbon-tab.is-active, .ribbon-tab[aria-selected="true"] { color: #123b4f; background: #f1f7fa; border-color: #9fb6c5; box-shadow: 0 -1px 0 rgba(255, 255, 255, .7) inset; }
+.ribbon-tab:focus-visible, .ribbon-file-button:focus-visible, .ribbon-btn:focus-visible, .ribbon-menu-item:focus-visible { outline: 2px solid #0c708f; outline-offset: -2px; }
+.ribbon-file-wrap { position: relative; flex: none; }
+.ribbon-file-button { margin-right: 7px; padding-inline: 11px 10px; background: #e7f4f9; color: #0c526a; border-color: #9fc2d2; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.ribbon-file-button[aria-expanded="true"] { background: #fff; }
+.ribbon-file-button svg { width: 15px; height: 15px; }
+.ribbon-file-button .ribbon-caret { width: 9px; height: 7px; margin-left: 2px; }
+.ribbon-tabs svg, .ribbon-panels svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ribbon-menu { position: absolute; top: calc(100% + 1px); left: 0; z-index: 45; min-width: 226px; padding: 5px; border: 1px solid #94afc0; border-radius: 0 6px 6px 6px; background: #fff; box-shadow: 0 12px 28px rgba(12, 36, 52, .25); }
+.ribbon-menu[hidden], .ribbon-panel[hidden] { display: none !important; }
+.ribbon-menu-item { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 32px; padding: 5px 9px; border: 0; border-radius: 4px; background: transparent; color: #1d4256; font: inherit; font-size: .66rem; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; }
+.ribbon-menu-item:hover { background: #e5f2f7; }
+.ribbon-menu-item svg { flex: none; width: 18px; height: 18px; color: #1f738e; }
+.ribbon-menu-item:disabled, .ribbon-btn:disabled { opacity: .4; cursor: default; }
+.ribbon-menu-item:disabled:hover, .ribbon-btn:disabled:hover { background: transparent; border-color: transparent; }
+.ribbon-menu-sep { height: 1px; margin: 4px 5px; background: #d7e2e9; }
+.ribbon-panels { padding: 7px 11px 5px; min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #a7bac7 transparent; }
+.ribbon-panel { display: flex; align-items: stretch; width: max-content; min-width: 100%; }
+.ribbon-group { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; flex: none; padding: 0 13px; border-right: 1px solid #c4d4de; }
+.ribbon-group:first-child { padding-left: 0; }
+.ribbon-group:last-child { border-right: 0; }
+.ribbon-buttons { display: flex; align-items: stretch; gap: 3px; }
+.ribbon-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 52px; max-width: 114px; min-height: 48px; padding: 4px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: #21485c; font: inherit; font-size: .62rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.ribbon-btn svg { width: 21px; height: 21px; }
+.ribbon-btn:hover { background: #fff; border-color: #a7c4d4; box-shadow: 0 1px 3px rgba(25, 58, 78, .1); }
+.ribbon-btn:active { background: #d8ebf3; }
+.ribbon-btn-large { min-width: 58px; }
+.ribbon-btn-accent { min-width: 94px; border-color: #a8cbdb; background: #e8f5fa; color: #07556c; }
+.ribbon-btn-accent:hover { background: #fff; border-color: #5da5bc; }
+.ribbon-finish { min-width: 94px; background: #1b7893; border-color: #12647d; color: #fff; }
+.ribbon-finish:hover { background: #0f6781; border-color: #0c526a; color: #fff; }
+.ribbon-group-label { color: #66808f; font-size: .55rem; font-weight: 600; line-height: 1.2; letter-spacing: .035em; text-align: center; white-space: nowrap; }
+.ribbon-lane-btn { min-width: 76px; flex-direction: row; gap: 6px; }
+.ribbon-lane-btn .lane-glyph { flex: none; }
+.ribbon-lane-btn[aria-pressed="true"] { background: #fff; border-color: #4694ad; color: #08536a; box-shadow: 0 0 0 1px rgba(70, 148, 173, .22); }
+
+@media (max-width: 920px) {
+  .office-ribbon { font-size: .62rem; }
+  .ribbon-tabs { padding: 4px 7px 0; }
+  .ribbon-tab, .ribbon-file-button { min-height: 29px; padding-inline: 11px; font-size: .64rem; }
+  .ribbon-panels { padding: 5px 7px 4px; }
+  .ribbon-group { padding-inline: 8px; }
+  .ribbon-btn { min-width: 46px; min-height: 46px; padding: 4px 6px; font-size: .58rem; }
+  .ribbon-btn-large { min-width: 50px; }
+  .ribbon-btn-accent, .ribbon-finish { min-width: 80px; }
+  .ribbon-lane-btn { min-width: 66px; }
+}
+@media (max-width: 560px) {
+  .ribbon-btn { min-width: 42px; font-size: .55rem; }
+  .ribbon-btn-large { min-width: 45px; }
+  .ribbon-btn-accent, .ribbon-finish { min-width: 72px; }
+  .ribbon-group { padding-inline: 6px; }
+  .ribbon-group-label { font-size: .5rem; }
+  .ribbon-file-wrap { position: static; }
+  .ribbon-menu { left: 7px; top: 32px; }
 }

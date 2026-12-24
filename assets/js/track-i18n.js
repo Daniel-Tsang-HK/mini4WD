@@ -1117,3 +1117,32 @@ export const TRACK_EDITOR_TEXT = {
     "help.contextKeys": "রাইট-ক্লিক করুন"
   }
 };
+
+for (const strings of Object.values(TRACK_EDITOR_TEXT)) strings["tool.Start5"] = strings["tool.Str2"];
+
+/* Office-style ribbon labels (English fallback for locales without bespoke copy). */
+const RIBBON_EN = {
+  "ribbon.label": "Track editor ribbon", "ribbon.tabsLabel": "Ribbon tabs", "ribbon.file": "File",
+  "ribbon.home": "Home", "ribbon.track": "Track", "ribbon.view": "View", "ribbon.undo": "Undo", "ribbon.redo": "Redo",
+  "ribbon.history": "History", "ribbon.rotate": "Rotate", "ribbon.arrange": "Arrange", "ribbon.build": "Build & review",
+  "ribbon.edit": "Edit", "ribbon.enlarge": "Enlarge area", "ribbon.shrink": "Shrink area", "ribbon.workspace": "Workspace",
+  "ribbon.helpGroup": "Help"
+};
+const RIBBON_ZH_HANT = {
+  "ribbon.label": "軌道編輯器功能區", "ribbon.tabsLabel": "功能區索引標籤", "ribbon.file": "檔案",
+  "ribbon.home": "常用", "ribbon.track": "賽道", "ribbon.view": "檢視", "ribbon.undo": "復原", "ribbon.redo": "重做",
+  "ribbon.history": "編輯記錄", "ribbon.rotate": "旋轉組件", "ribbon.arrange": "排列", "ribbon.build": "建立及檢視",
+  "ribbon.edit": "清理", "ribbon.enlarge": "放大工作區", "ribbon.shrink": "縮小工作區", "ribbon.workspace": "工作區",
+  "ribbon.helpGroup": "說明"
+};
+const RIBBON_ZH_HANS = {
+  "ribbon.label": "赛道编辑器功能区", "ribbon.tabsLabel": "功能区选项卡", "ribbon.file": "文件",
+  "ribbon.home": "开始", "ribbon.track": "赛道", "ribbon.view": "视图", "ribbon.undo": "撤销", "ribbon.redo": "重做",
+  "ribbon.history": "编辑记录", "ribbon.rotate": "旋转组件", "ribbon.arrange": "排列", "ribbon.build": "创建和查看",
+  "ribbon.edit": "清理", "ribbon.enlarge": "扩大工作区", "ribbon.shrink": "缩小工作区", "ribbon.workspace": "工作区",
+  "ribbon.helpGroup": "帮助"
+};
+Object.assign(TRACK_EDITOR_TEXT.en, RIBBON_EN);
+Object.assign(TRACK_EDITOR_TEXT["zh-Hant"], RIBBON_ZH_HANT);
+Object.assign(TRACK_EDITOR_TEXT["zh-Hans"], RIBBON_ZH_HANS);
+for (const strings of Object.values(TRACK_EDITOR_TEXT)) for (const [key, value] of Object.entries(RIBBON_EN)) if (!strings[key]) strings[key] = value;

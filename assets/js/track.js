@@ -47,7 +47,7 @@ function offlineViewerMain(config) {
   document.getElementById('viewer-reset').textContent = config.reset;
   var autoBtn = document.getElementById('viewer-auto');
   autoBtn.textContent = config.auto;
-  var pieces = config.pieces.map(function (p, i) { return { id: 'v' + i, type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror }; });
+  var pieces = config.pieces.map(function (p, i) { return { id: 'v' + i, type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror, span: p.span }; });
   scene.setPieces(pieces, config.laneCount);
   scene.resize();
   scene.fitView();
@@ -119,6 +119,7 @@ const state = {
   angle: 0,
   pieces: [],
   history: [],
+  future: [],
   held: null,
   ghost: null,
   snapPoint: null,
@@ -217,6 +218,7 @@ function syncSelection() {
 
 function syncLaneButtons() {
   for (const button of $$('.lane-choice')) button.setAttribute('aria-pressed', String(Number(button.dataset.lanes) === state.laneCount));
+  for (const button of $$('[data-ribbon-lanes]')) button.setAttribute('aria-pressed', String(Number(button.dataset.ribbonLanes) === state.laneCount));
   els.modeBadge.textContent = t(state.laneCount === 3 ? 'editor.lane3' : 'editor.lane5');
 }
 
@@ -238,6 +240,7 @@ function updateHud() {
   els.finish.disabled = n === 0;
   els.reset.disabled = n === 0 && !state.held;
   els.fit.disabled = n === 0 && !state.held;
+  syncRibbon();
   els.liveStatus.textContent = t('editor.live', { 0: n, 1: length.toFixed(2) });
 }
 
@@ -315,6 +318,7 @@ function chooseLocale() {
 function pushHistory() {
   state.history.push(state.pieces.map((piece) => ({ ...piece })));
   if (state.history.length > 80) state.history.shift();
+  state.future = [];
 }
 
 function pointerFromEvent(event) {
@@ -457,12 +461,22 @@ function undo() {
   if (state.held) {
     state.pieces = state.history.pop() || state.pieces;
     state.held = null;
+    state.future = [];
   } else if (state.history.length) {
+    state.future.push(state.pieces.map((piece) => ({ ...piece })));
+    if (state.future.length > 80) state.future.shift();
     state.pieces = state.history.pop();
   } else {
     return;
   }
   if (!state.pieces.length) state.angle = 0;
+  afterEdit();
+}
+
+function redo() {
+  if (state.held || !state.future.length) return;
+  state.history.push(state.pieces.map((piece) => ({ ...piece })));
+  state.pieces = state.future.pop();
   afterEdit();
 }
 
@@ -607,7 +621,7 @@ function clearTrack() {
   if (!state.pieces.length && !state.held) return;
   if (!window.confirm(t('confirm.reset'))) return;
   if (state.menuOpen) closePieceMenu(false);
-  state.pieces = []; state.history = []; state.held = null; state.ghost = null; state.angle = 0;
+  state.pieces = []; state.history = []; state.future = []; state.held = null; state.ghost = null; state.angle = 0;
   state.pointer.inside = false;
   resetAreaToViewport();
   syncSelection(); updateHud();
@@ -619,7 +633,7 @@ function setLaneCount(next) {
   if ((state.pieces.length || state.held) && !window.confirm(t('confirm.lane'))) return;
   if (state.menuOpen) closePieceMenu(false);
   state.laneCount = next;
-  state.pieces = []; state.history = []; state.held = null; state.ghost = null; state.angle = 0;
+  state.pieces = []; state.history = []; state.future = []; state.held = null; state.ghost = null; state.angle = 0;
   state.tool = next === 5 ? 'Str6' : 'Str1';
   state.pointer.inside = false;
   cache = new Map();
@@ -641,8 +655,8 @@ function setLaneCount(next) {
    ───────────────────────────────────────────────────────────────────────────── */
 const LOOP_DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const RANDOM_PIECES = {
-  3: { normal: { 1: 'Str1' }, special: { 1: ['Chi1', 'Bri1', 'Ban1', 'Bri2'], 2: ['Lan1'] } },
-  5: { normal: { 1: 'Str3', 2: 'Str4', 3: 'Str5', 4: 'Str6' }, special: { 1: ['Ban2', 'Bri3'], 2: ['Chi2', 'Lan4', 'Lan3', 'Bri4'] } }
+  3: { normal: { 1: 'Str1' }, special: { 1: ['Chi1', 'Bri1', 'Bri2'], 2: ['Lan1'] } },
+  5: { normal: { 1: 'Str3', 2: 'Str4', 3: 'Str5', 4: 'Str6' }, special: { 1: ['Ban2', 'Bri3'], 2: ['Chi2', 'Lan4', 'Bri4'] } }
 };
 
 function loopDirectionBetween(a, b) {
@@ -715,13 +729,15 @@ function loopRuns(path) {
     const a = corners[k], b = corners[(k + 1) % corners.length], idx = [];
     let j = (a + 1) % length;
     while (j !== b) { idx.push(j); j = (j + 1) % length; }
-    if (idx.length) runs.push(idx);
+    // Keep one (possibly empty) run per corner so random-plan ordering can
+    // interleave corner → run → corner correctly.
+    runs.push(idx);
   }
   return { runs, corners };
 }
 
 function tokenizeLoop(path, laneCount) {
-  const length = path.length, { runs, corners } = loopRuns(path), pool = RANDOM_PIECES[laneCount], tokens = [], used = new Set();
+  const length = path.length, { runs, corners } = loopRuns(path), pool = RANDOM_PIECES[laneCount], tokens = [], used = new Set(), runTokenLists = [];
   for (const cornerIndex of corners) {
     const prev = path[(cornerIndex - 1 + length) % length], cur = path[cornerIndex], next = path[(cornerIndex + 1) % length];
     const incoming = loopDirectionBetween(prev, cur), outgoing = loopDirectionBetween(cur, next);
@@ -733,6 +749,7 @@ function tokenizeLoop(path, laneCount) {
     });
   }
   for (const run of runs) {
+    const runTokens = [];
     let position = 0;
     while (position < run.length) {
       const remaining = run.length - position;
@@ -752,18 +769,40 @@ function tokenizeLoop(path, laneCount) {
       let cx = 0, cy = 0;
       for (let k = 0; k < units; k++) { const idx = run[position + k]; cx += path[idx][0]; cy += path[idx][1]; }
       const first = run[position], prev = path[(first - 1 + length) % length], cur = path[first];
-      tokens.push({
+      const token = {
         name, x: cx / units * 72, y: cy / units * 72, a: loopDirectionBetween(prev, cur) * 90,
         special, units
-      });
+      };
+      tokens.push(token); runTokens.push(token);
       position += units;
     }
+    runTokenLists.push(runTokens);
   }
   if (laneCount === 3) {
     const startCandidates = tokens.filter((token) => token.name === 'Str1' && !token.special);
-    if (startCandidates.length) startCandidates[Math.floor(Math.random() * startCandidates.length)].name = 'Str2';
+    if (!startCandidates.length) return [];
+    startCandidates[Math.floor(Math.random() * startCandidates.length)].name = 'Str2';
+  } else {
+    // Every random circuit needs a visible start line. The five-lane variant
+    // replaces one normal half-straight token so its length stays unchanged.
+    const startCandidates = tokens.filter((token) => token.name === 'Str4' && !token.special);
+    if (!startCandidates.length) return [];
+    startCandidates[Math.floor(Math.random() * startCandidates.length)].name = 'Start5';
   }
-  return tokens;
+  // Restore travelling order: corner, following straight run, next corner…
+  const ordered = [];
+  for (let k = 0; k < corners.length; k++) ordered.push(tokens[k], ...runTokenLists[k]);
+  // Pieces that launch a Mini 4WD into the air need a landing strip. Never
+  // follow any ramp/jump/bridge/bank with a bend: require two straight tokens.
+  const straightNames = new Set(['Str1', 'Str2', 'Str3', 'Str4', 'Str5', 'Str6', 'Start5']);
+  const airborne = new Set(['Bri1', 'Ban1', 'Bri2', 'Bri3', 'Bri4', 'Ban2']);
+  for (let i = 0; i < ordered.length; i++) {
+    if (!airborne.has(ordered[i].name)) continue;
+    for (let step = 1; step <= 2; step++) {
+      if (!straightNames.has(ordered[(i + step) % ordered.length].name)) return [];
+    }
+  }
+  return ordered;
 }
 
 function buildRandomCircuit(laneCount) {
@@ -775,9 +814,11 @@ function buildRandomCircuit(laneCount) {
     if (info.turns < 6 || info.turns > 10 || info.straight < 12 || info.width < 5 || info.height < 4 || info.area / (info.width * info.height) < 0.30) continue;
     for (let tries = 0; tries < 30; tries++) {
       const tokens = tokenizeLoop(path, laneCount);
+      if (!tokens.length) continue;
       const specials = tokens.filter((token) => token.special);
       const distinct = new Set(specials.map((token) => token.name));
-      if (specials.length >= 3 && distinct.size >= 3) return { path, info, tokens, specials: specials.length, distinct: [...distinct] };
+      const starts = tokens.filter((token) => token.name === 'Str2' || token.name === 'Start5').length;
+      if (specials.length >= 3 && distinct.size >= 3 && starts === 1) return { path, info, tokens, specials: specials.length, distinct: [...distinct] };
     }
   }
   return null;
@@ -825,8 +866,8 @@ function generateRandomTrack() {
    Final 3D review
    ───────────────────────────────────────────────────────────────────────────── */
 const CORE_BY_NAME = {
-  Str1: 'straight', Cor1: 'curve', Lan1: 'lanechange', Chi1: 'wave', Str2: 'straight', Bri1: 'hump', Ban1: 'hump', Bri2: 'hump', Lan2: 'lanechange',
-  Str3: 'straight', Str4: 'straight', Str5: 'straight', Str6: 'straight', Cor2: 'curve', Cor3: 'curve', Cor4: 'banked', Cor5: 'curve', Lan4: 'lanechange', Lan3: 'lanechange', Chi2: 'wave', Bri3: 'hump', Bri4: 'hump', Ban2: 'hump'
+  Str1: 'straight', Cor1: 'curve', Lan1: 'lanechange', Chi1: 'wave', Str2: 'start', Bri1: 'hump', Ban1: 'hump', Bri2: 'hump', Lan2: 'lanechange', Start5: 'start',
+  Str3: 'straight', Str4: 'straight', Str5: 'straight', Str6: 'straight', Cor2: 'curve', Cor3: 'curve', Cor4: 'curve', Cor5: 'curve', Lan4: 'lanechange', Lan3: 'lanechange', Chi2: 'wave', Bri3: 'hump', Bri4: 'hump', Ban2: 'bankstraight'
 };
 
 /**
@@ -849,17 +890,12 @@ function piecesFor3D() {
     const rx = (piece.x - origin.x) / unit, ry = (piece.y - origin.y) / unit;
     const along = rot * 90;
     const c = Math.cos(along * RAD), s = Math.sin(along * RAD);
-    const isCurve = def.kind === 'curve';
-    const count = isCurve ? 1 : Math.max(1, Math.round(def.w / unit));
-    for (let k = 0; k < count; k++) {
-      const offset = k - (count - 1) / 2;
-      out.push({
-        id: 't' + (sequence++), type: coreType,
-        x: Number((rx + offset * c).toFixed(3)),
-        y: Number((ry + offset * s).toFixed(3)),
-        rot, mirror: !!piece.mirror
-      });
-    }
+    const span = def.kind === 'curve' ? 1 : Math.max(0.15, def.w / unit);
+    out.push({
+      id: 't' + (sequence++), type: coreType,
+      x: Number(rx.toFixed(3)), y: Number(ry.toFixed(3)), rot, mirror: !!piece.mirror,
+      span: Number(span.toFixed(4))
+    });
   }
   return out;
 }
@@ -983,7 +1019,7 @@ async function buildOfflineHtml() {
   const config = {
     lang: currentLanguage.bcp47,
     laneCount: state.laneCount,
-    pieces: piecesFor3D().map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror })),
+    pieces: piecesFor3D().map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror, span: p.span })),
     title: t('finish.modelTitle'),
     subtitle: t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) }),
     kicker: 'MINI 4WD LAB · TRACK LAB · 3D',
@@ -1067,6 +1103,7 @@ function handleKeydown(event) {
   const target = event.target;
   if (target && target.closest && target.closest('select, textarea')) return;
   if (target && target.tagName === 'INPUT' && target.type !== 'radio') return;
+  if ((event.ctrlKey || event.metaKey) && (event.key.toLowerCase() === 'y' || (event.shiftKey && event.key.toLowerCase() === 'z'))) { event.preventDefault(); redo(); return; }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); return; }
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   const key = event.key.toLowerCase();
@@ -1088,7 +1125,88 @@ function handleKeydown(event) {
   if (used) event.preventDefault();
 }
 
+/* Office-style ribbon: tabs, grouped commands and the File dropdown. */
+function closeRibbonMenus() {
+  if (!els.ribbonFileMenu) return;
+  els.ribbonFileMenu.hidden = true;
+  els.ribbonFileButton.setAttribute('aria-expanded', 'false');
+}
+
+function activateRibbonTab(name, focus) {
+  for (const tab of $$('.ribbon-tab', els.ribbon)) {
+    const active = tab.dataset.ribbonTab === name;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    const panel = $('#' + tab.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !active;
+    if (active && focus) tab.focus();
+  }
+  closeRibbonMenus();
+}
+
+function syncRibbon() {
+  if (!els.ribbonUndo) return;
+  els.ribbonUndo.disabled = !state.history.length && !state.held;
+  els.ribbonRedo.disabled = !state.future.length || !!state.held;
+  const hasWork = state.pieces.length > 0 || !!state.held;
+  for (const button of $$('[data-ribbon-command="finish-3d"]', els.ribbon)) button.disabled = !state.pieces.length;
+  for (const button of $$('[data-ribbon-command="clear-track"], [data-ribbon-command="fit-area"]', els.ribbon)) button.disabled = !hasWork;
+}
+
+function runRibbonCommand(command) {
+  closeRibbonMenus();
+  if (command === 'undo') undo();
+  else if (command === 'redo') redo();
+  else if (command === 'rotate-cw') rotate(1);
+  else if (command === 'fit-area') { if (state.pieces.length || state.held) fitArea(); }
+  else if (command === 'resize-up') resizeArea(100);
+  else if (command === 'resize-down') resizeArea(-100);
+  else if (command === 'clear-track') clearTrack();
+  else if (command === 'random-track') generateRandomTrack();
+  else if (command === 'finish-3d') { if (state.pieces.length) openFinish(); }
+  else if (command === 'help') els.helpDialog.showModal();
+}
+
 function bindEvents() {
+  els.ribbon.addEventListener('click', (event) => {
+    const tab = event.target.closest('[data-ribbon-tab]');
+    if (tab) { activateRibbonTab(tab.dataset.ribbonTab); return; }
+    const lane = event.target.closest('[data-ribbon-lanes]');
+    if (lane) { setLaneCount(Number(lane.dataset.ribbonLanes)); return; }
+    const command = event.target.closest('[data-ribbon-command]');
+    if (command && !command.disabled) runRibbonCommand(command.dataset.ribbonCommand);
+  });
+  els.ribbonFileButton.addEventListener('click', () => {
+    const open = els.ribbonFileMenu.hidden;
+    els.ribbonFileMenu.hidden = !open;
+    els.ribbonFileButton.setAttribute('aria-expanded', String(open));
+    if (open) { const first = $('.ribbon-menu-item:not(:disabled)', els.ribbonFileMenu); if (first) first.focus({ preventScroll: true }); }
+  });
+  els.ribbon.addEventListener('keydown', (event) => {
+    if (event.target.matches('.ribbon-tab') && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      const tabs = $$('.ribbon-tab', els.ribbon);
+      const current = tabs.indexOf(event.target);
+      let next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      event.preventDefault(); activateRibbonTab(tabs[next].dataset.ribbonTab, true);
+    }
+  });
+  els.ribbonFileMenu.addEventListener('keydown', (event) => {
+    const items = $$('.ribbon-menu-item:not(:disabled)', els.ribbonFileMenu);
+    const current = items.indexOf(document.activeElement);
+    let target = null;
+    if (event.key === 'ArrowDown') target = items[(current + 1 + items.length) % items.length];
+    else if (event.key === 'ArrowUp') target = items[(current - 1 + items.length) % items.length];
+    else if (event.key === 'Home') target = items[0];
+    else if (event.key === 'End') target = items[items.length - 1];
+    else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeRibbonMenus(); els.ribbonFileButton.focus({ preventScroll: true }); return; }
+    else if (event.key === 'Tab') { closeRibbonMenus(); return; }
+    if (target) { event.preventDefault(); target.focus({ preventScroll: true }); }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target.closest && event.target.closest('.ribbon-file-wrap')) return;
+    closeRibbonMenus();
+  });
   els.trackTools.addEventListener('change', (event) => { if (event.target.matches('input[type="radio"]')) selectTool(event.target.value); });
   for (const button of $$('.lane-choice')) button.addEventListener('click', () => setLaneCount(Number(button.dataset.lanes)));
   els.language.addEventListener('change', () => setLocale(els.language.value, { persist: true }));
@@ -1173,6 +1291,7 @@ function bindEvents() {
 async function init() {
   els = {
     app: $('#editor-app'), topbar: $('.editor-topbar'),
+    ribbon: $('#office-ribbon'), ribbonFileButton: $('#ribbon-file-button'), ribbonFileMenu: $('#ribbon-file-menu'), ribbonUndo: $('#ribbon-undo'), ribbonRedo: $('#ribbon-redo'),
     canvas: $('#editor-canvas'), scroll: $('#canvas-scroll'),
     coordsX: $('#coord-x'), coordsY: $('#coord-y'),
     trackTools: $('#track-tools'), modeBadge: $('#tool-mode-badge'),
@@ -1203,7 +1322,7 @@ async function init() {
   updateHud();
   render();
   window.__miniTrackEditor = {
-    state: () => ({ ...state, pieces: state.pieces.map((piece) => ({ ...piece })), history: state.history.length, pointer: { ...state.pointer } }),
+    state: () => ({ ...state, pieces: state.pieces.map((piece) => ({ ...piece })), history: state.history.length, future: state.future.length, pointer: { ...state.pointer } }),
     add: (name, x, y, angle = 0, color = 0, mirror = false) => {
       if (!T.defFor(name)) return;
       state.pieces.push({ id: nextPieceId++, name, x, y, a: angle, c: color, lanes: state.laneCount, mirror });
@@ -1211,7 +1330,7 @@ async function init() {
     },
     openFinish, closeFinish, exportHtml: buildOfflineHtml, piecesFor3D,
     get scene() { return scene; },
-    selectTool, rotate, undo, setLaneCount, fitArea, render,
+    selectTool, rotate, undo, redo, setLaneCount, fitArea, render,
     generateRandomTrack, validateLoop: (pieces) => validateLoop(pieces || state.pieces), buildRandomCircuit
   };
 }

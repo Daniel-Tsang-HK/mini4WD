@@ -41,7 +41,7 @@
     { id: 'Chi1', key: '4', name: 'Wave', kind: 'wave', w: 72, h: 48, length: 1.62, tones: NEUTRAL },
     { id: 'Str2', key: '5', name: 'Start', kind: 'start', w: 72, h: 36, length: 1.62, tones: ['start'] },
     { id: 'Bri1', key: '6', name: 'Hump bridge', kind: 'bridge', w: 72, h: 36, length: 1.62, tones: GREEN },
-    { id: 'Ban1', key: '7', name: '20° slope', kind: 'slope', w: 72, h: 36, length: 0.66, tones: GREEN },
+    { id: 'Ban1', key: '7', name: '20° slope', kind: 'slope', w: 28, h: 36, length: 0.66, tones: GREEN },
     { id: 'Bri2', key: '8', name: 'Single-side jump', kind: 'jump', w: 72, h: 36, length: 1.62, tones: NEUTRAL },
     { id: 'Lan2', key: '9', name: 'Rainbow / 80° lane changer', kind: 'rainbow', w: 180, h: 144, radius: 54, length: 9.81, tones: ['lilac', 'blue', 'rose', 'sage', 'sand', 'silver'] }
   ];
@@ -56,11 +56,12 @@
     { id: 'Cor4', key: '2', name: 'Digital curve', kind: 'curve', digital: true, w: 72, h: 72, length: 4.92, tones: ['blue', 'silver', 'aqua', 'sage', 'sand', 'rose'] },
     { id: 'Cor5', key: '2', name: 'R2100 curve', kind: 'curve', w: 72, h: 72, length: 14.33, tones: NEUTRAL },
     { id: 'Lan4', key: '3', name: 'Lane changer', kind: 'lanechange', w: 144, h: 60, length: 12, tones: ['steel', 'silver', 'blue', 'sage', 'sand', 'lilac'] },
-    { id: 'Lan3', key: '3', name: 'Burning changer', kind: 'lanechange', w: 144, h: 60, length: 9.84, tones: ['rose', 'lilac', 'blue', 'silver', 'sage', 'sand'] },
-    { id: 'Chi2', key: '4', name: 'Wave', kind: 'wave', w: 144, h: 72, length: 6, tones: NEUTRAL },
+    { id: 'Lan3', key: '3', name: 'Burning changer', kind: 'rainbow', w: 90, h: 180, radius: 60, length: 9.84, tones: ['rose', 'lilac', 'blue', 'silver', 'sage', 'sand'] },
+    { id: 'Chi2', key: '4', name: 'Wave', kind: 'wave', w: 144, h: 84, length: 6, tones: NEUTRAL },
     { id: 'Bri3', key: '5', name: 'Slope ½', kind: 'slope', w: 72, h: 60, length: 3, tones: GREEN },
     { id: 'Bri4', key: '5', name: 'Slope full', kind: 'slope', w: 144, h: 60, length: 6, tones: GREEN },
-    { id: 'Ban2', key: '6', name: 'Bank', kind: 'bank', w: 72, h: 60, length: 2.7, tones: GOLD }
+    { id: 'Ban2', key: '6', name: 'Bank', kind: 'bank', w: 72, h: 60, length: 2.7, tones: GOLD },
+    { id: 'Start5', key: '7', name: 'Start line', kind: 'start', w: 144, h: 60, length: 3, tones: ['start'] }
   ];
 
   const BY_ID = {};
@@ -295,7 +296,7 @@
   const ASSET_ROOT = new URL('../img/track96/', document.currentScript.src).href;
   const SPRITE_COUNTS = {
     Str1: 7, Cor1: 10, Lan1: 2, Chi1: 2, Str2: 1, Bri1: 4, Ban1: 4, Bri2: 1, Lan2: 1,
-    Str3: 4, Str4: 4, Str5: 4, Str6: 4, Cor2: 3, Cor3: 3, Cor4: 3, Cor5: 1, Lan4: 1, Lan3: 1, Chi2: 1, Bri3: 1, Bri4: 1, Ban2: 1
+    Str3: 4, Str4: 4, Str5: 4, Str6: 4, Cor2: 3, Cor3: 3, Cor4: 3, Cor5: 1, Lan4: 1, Lan3: 1, Chi2: 1, Bri3: 1, Bri4: 1, Ban2: 1, Start5: 1
   };
   const SPRITE_IMAGES = new Map();
   let spriteLoadPromise = null;
@@ -340,30 +341,35 @@
   }
 
   function createTileCanvas(name, colorIndex, lanes, dpr) {
-    // Lan2 uses the reference bitmap at its native 180x144 geometry.
-    if (name === 'Lan2') {
-      const def = defFor(name), img = spriteImage(name, colorIndex);
-      if (!def || !img) return null;
-      const ratio = dpr || 2;
-      const c = document.createElement('canvas');
-      c.width = Math.ceil(def.w * ratio); c.height = Math.ceil(def.h * ratio);
-      const g = c.getContext('2d');
-      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-      g.drawImage(img, 0, 0, c.width, c.height);
-      return c;
-    }
-
     const def = defFor(name);
     if (!def || def.action) return null;
     const ratio = dpr || 2;
     const c = document.createElement('canvas');
     c.width = Math.ceil(def.w * ratio); c.height = Math.ceil(def.h * ratio);
     const ctx = c.getContext('2d');
+    // Every plan tile is now the untouched 96lou bitmap, not only the sidebar
+    // icon. Ports are mapped exactly onto our connector footprint so seams
+    // stay closed even where the original art is asymmetric.
+    const img = spriteImage(name, colorIndex);
+    if (!img) return null;
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.scale(ratio, ratio);
     ctx.translate(def.w / 2, def.h / 2);
-    // Each track drawing belongs to the lane mode it was designed for.
-    const localDef = Object.assign({}, def, { lanes: lanes || (TOOLS3.includes(def) ? 3 : 5) });
-    drawTile(ctx, localDef, colorIndex);
+    if (def.kind === 'curve') {
+      // Curves stay as the rounded annular-arc drawing: it meets every
+      // straight port pixel-for-pixel without the white slivers a mapped
+      // asymmetric reference bitmap leaves at the seam.
+      const localDef = Object.assign({}, def, { lanes: lanes || (TOOLS3.includes(def) ? 3 : 5) });
+      drawTile(ctx, localDef, colorIndex);
+      return c;
+    }
+    // Native wave ports sit 3 px (3-lane) or 6 px (5-lane) below the
+    // sprite centre. Raising the bitmap aligns those ports with straights.
+    const waveLift = name === 'Chi1' ? 3 : name === 'Chi2' ? 6 : 0;
+    if (waveLift) ctx.translate(0, -waveLift);
+    ctx.scale(def.w / iw, name === 'Chi1' || name === 'Chi2' ? 1 : def.h / ih);
+    ctx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
     return c;
   }
 

@@ -8,7 +8,7 @@
 
   const TAU = Math.PI * 2;
   const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-  const TYPE_ORDER = ['straight', 'curve', 'banked', 'lanechange', 'hump', 'wave'];
+  const TYPE_ORDER = ['straight', 'curve', 'banked', 'bankstraight', 'lanechange', 'hump', 'wave'];
   const RAIL_W = 0.048;
   const RAIL_H = 0.105;
   const LANE_WALL_H = 0.052;
@@ -26,6 +26,8 @@
     straight: { ports: [0, 2], kind: 'straight', color: '#e7edf1', side: '#4b6272' },
     curve: { ports: [2, 1], kind: 'curve', color: '#d6e1e9', side: '#436274' },
     banked: { ports: [2, 1], kind: 'curve', color: '#a8c4d8', side: '#365b71' },
+    bankstraight: { ports: [0, 2], kind: 'straight', color: '#d7c9a5', side: '#6f654d' },
+    start: { ports: [0, 2], kind: 'straight', color: '#e9e5d7', side: '#66717a' },
     lanechange: { ports: [0, 2], kind: 'straight', color: '#cbd3e4', side: '#4b5b7a' },
     hump: { ports: [0, 2], kind: 'hump', color: '#acd6d0', side: '#37645e' },
     wave: { ports: [0, 2], kind: 'wave', color: '#b6cfe7', side: '#3b5d78' }
@@ -238,8 +240,13 @@
       }
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       for (const p of scene.pieces) {
-        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
-        minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+        const def = DEFS[p.type] || DEFS.straight;
+        const span = def.kind === 'curve' ? 1 : Math.max(0.15, Number(p.span) || 1);
+        const quarter = ((Number(p.rot) || 0) % 2 + 2) % 2;
+        const ex = (quarter ? Math.max(1, span) : span) / 2;
+        const ey = (quarter ? span : Math.max(1, span)) / 2;
+        minX = Math.min(minX, p.x - ex); maxX = Math.max(maxX, p.x + ex);
+        minY = Math.min(minY, p.y - ey); maxY = Math.max(maxY, p.y + ey);
       }
       const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
       const yc = Math.cos(cam.yaw), ys = Math.sin(cam.yaw);
@@ -297,7 +304,8 @@
           const a = -Math.PI / 2 + t * Math.PI / 2;
           lx = -0.5 + 0.5 * Math.cos(a); ly = 0.5 + 0.5 * Math.sin(a);
         } else {
-          lx = -0.5 + t; ly = 0;
+          const span = Math.max(0.15, Number(piece.span) || 1);
+          lx = (-0.5 + t) * span; ly = 0;
           if (kind === 'hump') z = 0.27 * Math.pow(Math.sin(Math.PI * t), 1.35);
           else if (kind === 'wave') z = 0.072 * Math.pow(Math.sin(TAU * t), 2);
         }
@@ -320,7 +328,7 @@
       const n = samples.length - 1;
       const metrics = laneMetrics(scene.laneCount);
       const half = metrics.half;
-      const isBanked = piece.type === 'banked';
+      const isBanked = piece.type === 'banked' || piece.type === 'bankstraight';
       let lift = 0;
       if (piece.placedAt) {
         const age = Math.max(0, now - piece.placedAt);
@@ -349,6 +357,19 @@
         const a = samples[i], b = samples[i + 1];
         const tone = 0.9 + 0.1 * Math.min(1, ((a.z + b.z) / 2) / 0.24);
         add([wp(a, -half, 0), wp(a, half, 0), wp(b, half, 0), wp(b, -half, 0)], shade(def.color, tone));
+      }
+      // Checkered start band on start-line pieces, visible in the 3D model.
+      if (piece.type === 'start') {
+        const cols = 4, cell = 0.065, x0 = -cols * cell / 2;
+        for (let r = 0; r < metrics.lanes; r++) for (let c = 0; c < cols; c++) {
+          if ((r + c) % 2) continue;
+          const y0 = -half + r * metrics.laneW + 0.018, y1 = y0 + metrics.laneW - 0.036;
+          const xa = x0 + c * cell, xb = xa + cell;
+          add([[xa, y0], [xb, y0], [xb, y1], [xa, y1]].map(([lx, ly]) => {
+            const q = rotXY(lx, ly, piece.rot);
+            return { x: piece.x + q[0], y: piece.y + q[1], z: 0.012 + lift };
+          }), 'rgba(31,52,68,.62)');
+        }
       }
       // Raised rounded lane dividers, like the soft moulded ribs on a real
       // Mini 4WD track. Each boundary is built from longitudinal bevel bands
@@ -399,7 +420,10 @@
       }
       // Small cream chevrons on lane-change decks make the crossover readable in 3D.
       if (piece.type === 'lanechange') {
-        for (const cx of [-0.2, 0.19]) {
+        const span = Math.max(0.15, Number(piece.span) || 1);
+        const repeats = Math.max(1, Math.round(span));
+        for (let repeat = 0; repeat < repeats; repeat++) for (const base of [-0.2, 0.19]) {
+          const cx = base + (repeat - (repeats - 1) / 2) * 1;
           const ptsLocal = [[cx - 0.105, -half + 0.065], [cx, -half * 0.15], [cx + 0.105, -half + 0.065], [cx + 0.105, -half + 0.12], [cx, -half * 0.15 + 0.052], [cx - 0.105, -half + 0.12]];
           // Two mirrored chevrons read as a lane-change marker.
           add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(38,56,78,.58)');

@@ -1,8 +1,9 @@
 Track-component artwork — source and credit
 ===========================================
 
-The 64 PNG files in this directory (Str1.0.png … Chi2.0.png) are the original
-track-piece sprites served by the reference Mini 4WD track editor at:
+The 64 numbered reference PNG files in this directory (Str1.0.png … Chi2.0.png)
+are the original track-piece sprites served by the reference Mini 4WD track
+editor at:
 
     http://www.96lou.com/4wd/
 
@@ -14,9 +15,15 @@ owner's request that the track editor use the exact reference component
 artwork. They are not covered by the MIT licence that applies to this
 project's own code and original graphics.
 
-The sprites are used for the toolbar icons and, for the Rainbow / 80° lane
-changer (Lan2), for its plan-canvas tile as well. Our own code provides the
-snapping geometry, the vector redraws of the other plan-canvas tiles, the
-editor UI, random circuit generator, 3D renderer and offline export.
+The original sprites are used for the toolbar icons and for the plan-canvas
+tiles of all straight-like pieces (straight, wave, start, hump/bridge, slope,
+jump, bank, lane changers and rainbow). Our own code provides the snapping
+geometry, the vector redraws of the curved plan tiles, the editor UI,
+random circuit generator, 3D renderer and offline export.
+
+Start5.0.png is an additional 120×60 five-lane start-line composite created
+for this project on 2026-12-24 from the original Str6.0.png five-lane straight
+artwork, with our own red start bars/arrows and START lettering added. It is
+not a downloaded 96lou file and is covered by this project's MIT licence.
 
 Source snapshot retrieved: 2026-12-24.
