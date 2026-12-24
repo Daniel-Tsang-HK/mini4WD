@@ -47,7 +47,7 @@ function offlineViewerMain(config) {
   document.getElementById('viewer-reset').textContent = config.reset;
   var autoBtn = document.getElementById('viewer-auto');
   autoBtn.textContent = config.auto;
-  var pieces = config.pieces.map(function (p, i) { return { id: 'v' + i, type: p.type, x: p.x, y: p.y, rot: p.rot }; });
+  var pieces = config.pieces.map(function (p, i) { return { id: 'v' + i, type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror }; });
   scene.setPieces(pieces, config.laneCount);
   scene.resize();
   scene.fitView();
@@ -122,6 +122,8 @@ const state = {
   held: null,
   ghost: null,
   snapPoint: null,
+  menuOpen: false,
+  contextId: null,
   pointer: { x: 0, y: 0, inside: false },
   worldW: 0,
   worldH: 0,
@@ -140,6 +142,7 @@ let autoActive = false;
 let autoRaf = 0;
 let autoLast = 0;
 let resizeTimer = 0;
+let suppressCanvasClick = false;
 
 function t(key, vars) {
   let value = messages[key] !== undefined ? messages[key] : (TRACK_EDITOR_TEXT.en[key] !== undefined ? TRACK_EDITOR_TEXT.en[key] : key);
@@ -175,28 +178,19 @@ function showToast(text) {
 /* ─────────────────────────────────────────────────────────────────────────────
    Interface rendering
    ───────────────────────────────────────────────────────────────────────────── */
-const ACTION_ICONS = {
-  Move: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>',
-  Delete: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
-  Color: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/></svg>'
-};
+const CHALLENGE_TYPES = new Set([
+  'Chi1', 'Bri1', 'Ban1', 'Bri2', 'Lan1', 'Lan2',
+  'Chi2', 'Lan4', 'Lan3', 'Ban2', 'Bri3', 'Bri4', 'Cor4', 'Cor5'
+]);
+function isChallengePiece(piece) { return CHALLENGE_TYPES.has(piece.name); }
 
 function paintToolThumb(canvas, def) {
   const ratio = 2;
-  canvas.width = 88; canvas.height = 60;
+  canvas.width = 104; canvas.height = 68;
   const g = canvas.getContext('2d');
   g.clearRect(0, 0, canvas.width, canvas.height);
   const base = T.createTileCanvas(def.id, 0, state.laneCount, ratio);
-  if (base) {
-    if (def.kind === 'curve') {
-      // A quarter bend occupies one quadrant of its snapping box. Crop that
-      // quadrant for the small tool icon so all lane arcs stay legible.
-      const size = canvas.height - 4;
-      g.drawImage(base, 0, base.height / 2, base.width / 2, base.height / 2, (canvas.width - size) / 2, 2, size, size);
-    } else {
-      g.drawImage(base, 2, 2, canvas.width - 4, canvas.height - 4);
-    }
-  }
+  if (base) g.drawImage(base, 2, 2, canvas.width - 4, canvas.height - 4);
 }
 
 function renderToolLists() {
@@ -211,12 +205,6 @@ function renderToolLists() {
     const id = canvas.closest('.tool-option').dataset.tool;
     paintToolThumb(canvas, T.defFor(id));
   }
-  els.actionTools.innerHTML = T.ACTIONS.map((act) => (
-    `<label class="tool-option" data-tool="${act.id}" title="${esc(t('tool.' + act.id))}">` +
-    `<input type="radio" name="editor-tool" value="${act.id}" aria-label="${esc(t('tool.' + act.id))}">` +
-    `<span class="action-icon">${ACTION_ICONS[act.id]}</span>` +
-    `<kbd>${esc(act.key)}</kbd><span class="tool-label">${esc(t('tool.' + act.id))}</span></label>`
-  )).join('');
   syncSelection();
 }
 
@@ -231,7 +219,7 @@ function syncSelection() {
 
 function syncLaneButtons() {
   for (const button of $$('.lane-choice')) button.setAttribute('aria-pressed', String(Number(button.dataset.lanes) === state.laneCount));
-  els.modeBadge.textContent = state.laneCount + 'L';
+  els.modeBadge.textContent = t(state.laneCount === 3 ? 'editor.lane3' : 'editor.lane5');
 }
 
 function updateHud() {
@@ -245,6 +233,9 @@ function updateHud() {
     els.pieceCounts.appendChild(span);
   }
   els.lengthReadout.textContent = t('editor.length', { 0: length.toFixed(2) });
+  const hazards = state.pieces.filter(isChallengePiece).length;
+  els.hazardReadout.hidden = hazards === 0;
+  els.hazardReadout.textContent = t('editor.hazards', { 0: hazards });
   els.emptyHint.hidden = n > 0 || !!state.held;
   els.finish.disabled = n === 0;
   els.reset.disabled = n === 0 && !state.held;
@@ -285,6 +276,8 @@ function localizeInterface() {
   els.language.setAttribute('aria-label', t('editor.language'));
   els.language.value = state.locale;
   updateMainLinks();
+  if (state.menuOpen) closePieceMenu(false);
+  syncLaneButtons();
   renderToolLists();
 }
 
@@ -343,7 +336,7 @@ function findHit() {
 function snapGhost(ghost) {
   const def = T.defFor(ghost.name);
   if (!def || def.action) return;
-  const vertices = T.verticesOf(def).map(([x, y]) => T.rotatePoint(x, y, ghost.a || 0));
+  const vertices = T.verticesOf(def).map(([x, y]) => T.rotatePoint(x, ghost.mirror ? -y : y, ghost.a || 0));
   let best = null;
   for (const piece of state.pieces) {
     for (const [vx, vy] of T.worldVertices(piece)) {
@@ -364,7 +357,7 @@ function snapGhost(ghost) {
 function updateGhost() {
   state.ghost = null;
   state.snapPoint = null;
-  if (!state.pointer.inside) return;
+  if (!state.pointer.inside || state.menuOpen) return;
   if (state.held) {
     const ghost = { ...state.held, x: state.pointer.x, y: state.pointer.y };
     snapGhost(ghost);
@@ -385,6 +378,7 @@ function drawPiece(context, piece) {
   context.save();
   context.translate(piece.x, piece.y);
   context.rotate((piece.a || 0) * RAD);
+  if (piece.mirror) context.scale(1, -1);
   context.drawImage(base, -def.w / 2, -def.h / 2, def.w, def.h);
   context.restore();
 }
@@ -404,9 +398,10 @@ function render() {
   ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
   ctx.clearRect(0, 0, state.worldW, state.worldH);
   for (const piece of state.pieces) drawPiece(ctx, piece);
-  const isEdit = state.tool === 'Move' || state.tool === 'Delete' || state.tool === 'Color';
-  const hover = isEdit && !state.held ? findHit() : null;
-  if (hover) drawTargetRing(hover, state.tool === 'Delete' ? '#b74b42' : '#0d8faa');
+  if (state.menuOpen) {
+    const target = state.pieces.find((piece) => piece.id === state.contextId);
+    if (target) drawTargetRing(target, '#0d8faa');
+  }
   if (state.ghost) {
     ctx.save();
     ctx.globalAlpha = state.held ? 0.84 : 0.74;
@@ -420,7 +415,7 @@ function render() {
       ctx.restore();
     }
   }
-  els.canvas.style.cursor = state.held ? 'grabbing' : (state.tool === 'Delete' ? 'not-allowed' : (isEdit ? 'pointer' : 'crosshair'));
+  els.canvas.style.cursor = state.held ? 'grabbing' : (state.menuOpen ? 'default' : 'crosshair');
 }
 
 function afterEdit() {
@@ -479,40 +474,84 @@ function cancelHeld() {
   afterEdit();
 }
 
+/* Right-click piece menu replaces the old persistent edit toolbar. */
+function openPieceMenu(piece, clientX, clientY) {
+  const def = T.defFor(piece.name);
+  if (!def) return;
+  state.contextId = piece.id;
+  state.menuOpen = true;
+  state.ghost = null;
+  state.snapPoint = null;
+  els.menuLabel.textContent = t('tool.' + piece.name);
+  els.menuSwatch.style.background = T.toneFor(def, piece.c || 0).b;
+  const colorButton = $('[data-piece-action="color"]', els.pieceMenu);
+  if (colorButton) colorButton.disabled = !def.tones || def.tones.length < 2;
+  els.pieceMenu.hidden = false;
+  els.pieceMenu.style.left = '0px';
+  els.pieceMenu.style.top = '0px';
+  const box = els.pieceMenu.getBoundingClientRect();
+  els.pieceMenu.style.left = `${clamp(clientX + 2, 8, Math.max(8, window.innerWidth - box.width - 8))}px`;
+  els.pieceMenu.style.top = `${clamp(clientY + 2, 8, Math.max(8, window.innerHeight - box.height - 8))}px`;
+  updateGhost();
+  render();
+  const first = $('.piece-menu-item:not([disabled])', els.pieceMenu);
+  if (first) first.focus({ preventScroll: true });
+}
+
+function closePieceMenu(redraw = true) {
+  if (!state.menuOpen && els.pieceMenu.hidden) return;
+  els.pieceMenu.hidden = true;
+  state.menuOpen = false;
+  state.contextId = null;
+  if (redraw) { updateGhost(); render(); }
+}
+
+function handlePieceAction(action) {
+  const piece = state.pieces.find((item) => item.id === state.contextId);
+  if (!piece) { closePieceMenu(); return; }
+  if (action === 'move') {
+    pushHistory();
+    state.held = { ...piece };
+    state.pieces = state.pieces.filter((item) => item !== piece);
+    state.angle = piece.a || 0;
+    closePieceMenu(false);
+    afterEdit();
+    els.canvas.focus({ preventScroll: true });
+    return;
+  }
+  if (action === 'rotate') {
+    pushHistory();
+    piece.a = ((piece.a || 0) + 45) % 360;
+    closePieceMenu(false);
+    afterEdit();
+  } else if (action === 'delete') {
+    pushHistory();
+    state.pieces = state.pieces.filter((item) => item !== piece);
+    closePieceMenu(false);
+    afterEdit();
+  } else if (action === 'color') {
+    const def = T.defFor(piece.name);
+    if (def && def.tones && def.tones.length > 1) {
+      pushHistory();
+      piece.c = ((piece.c || 0) + 1) % def.tones.length;
+      closePieceMenu(false);
+      afterEdit();
+    } else {
+      closePieceMenu();
+    }
+  } else {
+    return;
+  }
+  els.canvas.focus({ preventScroll: true });
+}
+
 function handleCanvasClick(event) {
   const point = pointerFromEvent(event);
   state.pointer.x = point.x; state.pointer.y = point.y; state.pointer.inside = true;
+  if (suppressCanvasClick) { suppressCanvasClick = false; return; }
   updateGhost();
   updateCoords();
   if (state.held) { placeGhost(); return; }
-  if (state.tool === 'Move') {
-    const hit = findHit();
-    if (!hit) return;
-    pushHistory();
-    state.held = { ...hit };
-    state.pieces = state.pieces.filter((piece) => piece !== hit);
-    state.angle = hit.a || 0;
-    afterEdit();
-    return;
-  }
-  if (state.tool === 'Delete') {
-    const hit = findHit();
-    if (!hit) return;
-    pushHistory();
-    state.pieces = state.pieces.filter((piece) => piece !== hit);
-    afterEdit();
-    return;
-  }
-  if (state.tool === 'Color') {
-    const hit = findHit();
-    if (!hit) return;
-    const def = T.defFor(hit.name);
-    if (!def || def.tones.length < 2) return;
-    pushHistory();
-    hit.c = (hit.c + 1) % def.tones.length;
-    afterEdit();
-    return;
-  }
   placeGhost();
 }
 
@@ -539,7 +578,7 @@ function resetAreaToViewport() {
   updateCanvasSize(area.w, area.h);
 }
 
-function fitArea() {
+function fitArea(recordHistory = true) {
   if (!state.pieces.length) return;
   const pieces = state.pieces;
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -551,7 +590,7 @@ function fitArea() {
     maxX = Math.max(maxX, piece.x + ext); maxY = Math.max(maxY, piece.y + ext);
   }
   if (!Number.isFinite(minX)) return;
-  pushHistory();
+  if (recordHistory) pushHistory();
   const dx = 90 - minX, dy = 90 - minY;
   for (const piece of pieces) { piece.x += dx; piece.y += dy; }
   state.pointer.inside = false; state.ghost = null;
@@ -568,6 +607,7 @@ function resizeArea(delta) {
 function clearTrack() {
   if (!state.pieces.length && !state.held) return;
   if (!window.confirm(t('confirm.reset'))) return;
+  if (state.menuOpen) closePieceMenu(false);
   state.pieces = []; state.history = []; state.held = null; state.ghost = null; state.angle = 0;
   state.pointer.inside = false;
   resetAreaToViewport();
@@ -578,6 +618,7 @@ function setLaneCount(next) {
   if (next !== 3 && next !== 5) return;
   if (next === state.laneCount) return;
   if ((state.pieces.length || state.held) && !window.confirm(t('confirm.lane'))) return;
+  if (state.menuOpen) closePieceMenu(false);
   state.laneCount = next;
   state.pieces = []; state.history = []; state.held = null; state.ghost = null; state.angle = 0;
   state.tool = next === 5 ? 'Str6' : 'Str1';
@@ -588,6 +629,197 @@ function setLaneCount(next) {
   resetAreaToViewport();
   updateHud();
   render();
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Random complete circuit generator
+   A weighted depth-first walk builds a simple orthogonal polygon (every
+   non-corner lattice point becomes a straight, every bend a corner piece).
+   Straight runs are then tiled with quarter/half/three-quarter/full straights
+   and populated with distinct challenge pieces. Every candidate is checked for
+   at least three challenge spots in three different families. The resulting
+   pieces snap port-for-port into one closed loop.
+   ───────────────────────────────────────────────────────────────────────────── */
+const LOOP_DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const RANDOM_PIECES = {
+  3: { normal: { 1: 'Str1' }, special: { 1: ['Chi1', 'Bri1', 'Ban1', 'Bri2'], 2: ['Lan1'] } },
+  5: { normal: { 1: 'Str3', 2: 'Str4', 3: 'Str5', 4: 'Str6' }, special: { 1: ['Ban2', 'Bri3'], 2: ['Chi2', 'Lan4', 'Lan3', 'Bri4'] } }
+};
+
+function loopDirectionBetween(a, b) {
+  for (let i = 0; i < 4; i++) if (b[0] - a[0] === LOOP_DIRS[i][0] && b[1] - a[1] === LOOP_DIRS[i][1]) return i;
+  return -1;
+}
+
+function randomLoopWalk(target, maxNodes = 30000) {
+  for (let attempt = 0; attempt < 25; attempt++) {
+    let nodes = 0;
+    const path = [[0, 0]], seen = new Set(['0,0']);
+    let found = null;
+    function dfs(x, y, direction, steps) {
+      if (found) return;
+      if (++nodes > maxNodes) return;
+      if (steps === target - 1) {
+        if (Math.abs(x) + Math.abs(y) === 1) found = path.slice();
+        return;
+      }
+      const remaining = target - steps, dist = Math.abs(x) + Math.abs(y);
+      if (dist > remaining || ((remaining - dist) & 1)) return;
+      const options = [];
+      for (let i = 0; i < 4; i++) {
+        const nx = x + LOOP_DIRS[i][0], ny = y + LOOP_DIRS[i][1];
+        if ((nx === 0 && ny === 0) || seen.has(nx + ',' + ny)) continue;
+        // Prefer continuing straight so the result reads as a real track with
+        // straights between corners instead of a noisy lattice scribble.
+        const weight = direction < 0 ? 1 : (i === direction ? 0.72 : 0.14);
+        options.push([i, weight]);
+      }
+      while (options.length) {
+        let total = options.reduce((sum, item) => sum + item[1], 0);
+        let pick = Math.random() * total, index = 0;
+        while (index < options.length - 1 && pick > options[index][1]) { pick -= options[index][1]; index++; }
+        const d = options.splice(index, 1)[0][0];
+        const nx = x + LOOP_DIRS[d][0], ny = y + LOOP_DIRS[d][1];
+        path.push([nx, ny]); seen.add(nx + ',' + ny);
+        dfs(nx, ny, d, steps + 1);
+        if (found) return;
+        path.pop(); seen.delete(nx + ',' + ny);
+      }
+    }
+    dfs(0, 0, -1, 0);
+    if (found) return found;
+  }
+  return null;
+}
+
+function loopStats(path) {
+  const length = path.length;
+  let turns = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, area2 = 0;
+  for (let i = 0; i < length; i++) {
+    const prev = path[(i - 1 + length) % length], point = path[i], next = path[(i + 1) % length];
+    if (loopDirectionBetween(prev, point) !== loopDirectionBetween(point, next)) turns++;
+    minX = Math.min(minX, point[0]); maxX = Math.max(maxX, point[0]);
+    minY = Math.min(minY, point[1]); maxY = Math.max(maxY, point[1]);
+    area2 += point[0] * next[1] - next[0] * point[1];
+  }
+  return { turns, straight: length - turns, width: maxX - minX + 1, height: maxY - minY + 1, area: Math.abs(area2) / 2 };
+}
+
+function loopRuns(path) {
+  const length = path.length, corners = [];
+  for (let i = 0; i < length; i++) {
+    const prev = path[(i - 1 + length) % length], point = path[i], next = path[(i + 1) % length];
+    if (loopDirectionBetween(prev, point) !== loopDirectionBetween(point, next)) corners.push(i);
+  }
+  const runs = [];
+  for (let k = 0; k < corners.length; k++) {
+    const a = corners[k], b = corners[(k + 1) % corners.length], idx = [];
+    let j = (a + 1) % length;
+    while (j !== b) { idx.push(j); j = (j + 1) % length; }
+    if (idx.length) runs.push(idx);
+  }
+  return { runs, corners };
+}
+
+function tokenizeLoop(path, laneCount) {
+  const length = path.length, { runs, corners } = loopRuns(path), pool = RANDOM_PIECES[laneCount], tokens = [], used = new Set();
+  for (const cornerIndex of corners) {
+    const prev = path[(cornerIndex - 1 + length) % length], cur = path[cornerIndex], next = path[(cornerIndex + 1) % length];
+    const incoming = loopDirectionBetween(prev, cur), outgoing = loopDirectionBetween(cur, next);
+    let name = laneCount === 3 ? 'Cor1' : (Math.random() < 0.22 ? ['Cor4', 'Cor5'][Math.floor(Math.random() * 2)] : 'Cor3');
+    tokens.push({
+      name, x: cur[0] * 72, y: cur[1] * 72, a: incoming * 90,
+      mirror: outgoing === (incoming + 3) % 4,
+      special: laneCount === 5 && (name === 'Cor4' || name === 'Cor5')
+    });
+  }
+  for (const run of runs) {
+    let position = 0;
+    while (position < run.length) {
+      const remaining = run.length - position;
+      let units = 1, name, special = false;
+      if (Math.random() < 0.36) {
+        const two = pool.special[2] && remaining >= 2 && Math.random() < 0.42;
+        const list = two ? pool.special[2] : pool.special[1];
+        const unused = list.filter((n) => !used.has(n));
+        const choices = unused.length ? unused : list;
+        name = choices[Math.floor(Math.random() * choices.length)];
+        units = two ? 2 : 1; used.add(name); special = true;
+      } else {
+        const maxUnits = laneCount === 3 ? 1 : Math.min(4, remaining);
+        units = 1 + Math.floor(Math.random() * maxUnits);
+        name = pool.normal[units];
+      }
+      let cx = 0, cy = 0;
+      for (let k = 0; k < units; k++) { const idx = run[position + k]; cx += path[idx][0]; cy += path[idx][1]; }
+      const first = run[position], prev = path[(first - 1 + length) % length], cur = path[first];
+      tokens.push({
+        name, x: cx / units * 72, y: cy / units * 72, a: loopDirectionBetween(prev, cur) * 90,
+        special, units
+      });
+      position += units;
+    }
+  }
+  if (laneCount === 3) {
+    const startCandidates = tokens.filter((token) => token.name === 'Str1' && !token.special);
+    if (startCandidates.length) startCandidates[Math.floor(Math.random() * startCandidates.length)].name = 'Str2';
+  }
+  return tokens;
+}
+
+function buildRandomCircuit(laneCount) {
+  for (let attempt = 0; attempt < 120; attempt++) {
+    const target = [26, 28, 30, 32][Math.floor(Math.random() * 4)];
+    const path = randomLoopWalk(target);
+    if (!path) continue;
+    const info = loopStats(path);
+    if (info.turns < 6 || info.turns > 10 || info.straight < 12 || info.width < 5 || info.height < 4 || info.area / (info.width * info.height) < 0.30) continue;
+    for (let tries = 0; tries < 30; tries++) {
+      const tokens = tokenizeLoop(path, laneCount);
+      const specials = tokens.filter((token) => token.special);
+      const distinct = new Set(specials.map((token) => token.name));
+      if (specials.length >= 3 && distinct.size >= 3) return { path, info, tokens, specials: specials.length, distinct: [...distinct] };
+    }
+  }
+  return null;
+}
+
+/** Every generated connector must be shared by exactly two pieces. */
+function validateLoop(pieces = state.pieces, tolerance = 1.5) {
+  if (!pieces.length) return false;
+  const ends = [];
+  for (const piece of pieces) {
+    const points = T.worldVertices(piece);
+    if (points.length !== 2) return false;
+    ends.push(...points.map(([x, y]) => ({ x, y, partner: false })));
+  }
+  for (let i = 0; i < ends.length; i++) {
+    let matches = 0;
+    for (let j = 0; j < ends.length; j++) {
+      if (i === j) continue;
+      if (Math.hypot(ends[i].x - ends[j].x, ends[i].y - ends[j].y) <= tolerance) matches++;
+    }
+    if (matches !== 1) return false;
+    ends[i].partner = true;
+  }
+  return ends.every((end) => end.partner);
+}
+
+function generateRandomTrack() {
+  if ((state.pieces.length || state.held) && !window.confirm(t('confirm.random'))) return;
+  const result = buildRandomCircuit(state.laneCount);
+  if (!result) { showToast(t('random.failed')); return; }
+  if (state.menuOpen) closePieceMenu(false);
+  pushHistory();
+  state.held = null; state.ghost = null; state.snapPoint = null; state.pointer.inside = false;
+  state.pieces = result.tokens.map((token) => ({
+    id: nextPieceId++, name: token.name, x: token.x, y: token.y, a: token.a,
+    c: 0, lanes: state.laneCount, mirror: !!token.mirror
+  }));
+  fitArea(false);
+  const info = trackMetrics();
+  showToast(t('random.toast', { 0: state.pieces.length, 1: info.length.toFixed(2), 2: state.pieces.filter(isChallengePiece).length }));
+  els.canvas.focus({ preventScroll: true });
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -626,7 +858,7 @@ function piecesFor3D() {
         id: 't' + (sequence++), type: coreType,
         x: Number((rx + offset * c).toFixed(3)),
         y: Number((ry + offset * s).toFixed(3)),
-        rot
+        rot, mirror: !!piece.mirror
       });
     }
   }
@@ -699,6 +931,9 @@ function initFinishScene() {
 
 function openFinish() {
   if (!state.pieces.length) return;
+  clearTimeout(toastTimer);
+  els.toast.hidden = true;
+  if (state.menuOpen) closePieceMenu(false);
   if (state.held) cancelHeld();
   state.pointer.inside = false; state.ghost = null; state.snapPoint = null;
   render();
@@ -749,7 +984,7 @@ async function buildOfflineHtml() {
   const config = {
     lang: currentLanguage.bcp47,
     laneCount: state.laneCount,
-    pieces: piecesFor3D().map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot })),
+    pieces: piecesFor3D().map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror })),
     title: t('finish.modelTitle'),
     subtitle: t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) }),
     kicker: 'MINI 4WD LAB · TRACK LAB · 3D',
@@ -822,6 +1057,10 @@ async function downloadOffline() {
    ───────────────────────────────────────────────────────────────────────────── */
 function handleKeydown(event) {
   if (els.helpDialog.open) return;
+  if (state.menuOpen) {
+    if (event.key === 'Escape') { event.preventDefault(); closePieceMenu(); els.canvas.focus({ preventScroll: true }); }
+    return;
+  }
   if (!els.finishView.hidden) {
     if (event.key === 'Escape') { event.preventDefault(); closeFinish(); }
     return;
@@ -840,10 +1079,7 @@ function handleKeydown(event) {
       const current = group.findIndex((def) => def.id === state.tool);
       selectTool(group[current >= 0 ? (current + 1) % group.length : 0].id);
     }
-  } else if (key === 'q') selectTool('Move');
-  else if (key === 'w') selectTool('Delete');
-  else if (key === 'e') selectTool('Color');
-  else if (key === 'z') rotate(-1);
+  } else if (key === 'z') rotate(-1);
   else if (key === 'x') rotate(1);
   else if (key === 'r' || key === 'backspace' || key === 'delete') undo();
   else if (key === 'n' || key === '-') resizeArea(-100);
@@ -855,11 +1091,11 @@ function handleKeydown(event) {
 
 function bindEvents() {
   els.trackTools.addEventListener('change', (event) => { if (event.target.matches('input[type="radio"]')) selectTool(event.target.value); });
-  els.actionTools.addEventListener('change', (event) => { if (event.target.matches('input[type="radio"]')) selectTool(event.target.value); });
   for (const button of $$('.lane-choice')) button.addEventListener('click', () => setLaneCount(Number(button.dataset.lanes)));
   els.language.addEventListener('change', () => setLocale(els.language.value, { persist: true }));
   els.reset.addEventListener('click', clearTrack);
   els.fit.addEventListener('click', fitArea);
+  els.random.addEventListener('click', generateRandomTrack);
   els.finish.addEventListener('click', openFinish);
   els.finishBack.addEventListener('click', closeFinish);
   els.export.addEventListener('click', downloadOffline);
@@ -867,6 +1103,29 @@ function bindEvents() {
   els.helpDone.addEventListener('click', () => els.helpDialog.close());
   els.helpClose.addEventListener('click', () => els.helpDialog.close());
   els.helpDialog.addEventListener('click', (event) => { if (event.target === els.helpDialog) els.helpDialog.close(); });
+  els.pieceMenu.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-piece-action]');
+    if (item && !item.disabled) handlePieceAction(item.dataset.pieceAction);
+  });
+  els.pieceMenu.addEventListener('keydown', (event) => {
+    const items = $$('.piece-menu-item:not([disabled])', els.pieceMenu);
+    const current = items.indexOf(document.activeElement);
+    let target = null;
+    if (event.key === 'ArrowDown') target = items[(current + 1 + items.length) % items.length];
+    else if (event.key === 'ArrowUp') target = items[(current - 1 + items.length) % items.length];
+    else if (event.key === 'Home') target = items[0];
+    else if (event.key === 'End') target = items[items.length - 1];
+    else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closePieceMenu(); els.canvas.focus({ preventScroll: true }); return; }
+    else if (event.key === 'Tab') { closePieceMenu(); return; }
+    if (target) { event.preventDefault(); event.stopPropagation(); target.focus({ preventScroll: true }); }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!state.menuOpen) return;
+    if (event.target.closest && event.target.closest('#piece-menu')) return;
+    const onCanvas = event.target === els.canvas && event.button === 0;
+    closePieceMenu();
+    if (onCanvas) suppressCanvasClick = true;
+  }, true);
 
   els.canvas.addEventListener('pointermove', (event) => {
     const point = pointerFromEvent(event);
@@ -888,6 +1147,17 @@ function bindEvents() {
   });
   els.canvas.addEventListener('pointerdown', () => { try { els.canvas.focus({ preventScroll: true }); } catch (err) { /* ignore */ } });
   els.canvas.addEventListener('click', handleCanvasClick);
+  els.canvas.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    if (state.held) return;
+    const point = pointerFromEvent(event);
+    state.pointer.x = point.x; state.pointer.y = point.y; state.pointer.inside = true;
+    updateCoords();
+    closePieceMenu(false);
+    const hit = findHit();
+    if (!hit) { updateGhost(); render(); return; }
+    openPieceMenu(hit, event.clientX, event.clientY);
+  });
   els.canvas.addEventListener('wheel', (event) => {
     event.preventDefault();
     rotate(event.deltaY > 0 ? 1 : -1);
@@ -906,10 +1176,11 @@ function init() {
     app: $('#editor-app'), topbar: $('.editor-topbar'),
     canvas: $('#editor-canvas'), scroll: $('#canvas-scroll'),
     coordsX: $('#coord-x'), coordsY: $('#coord-y'),
-    trackTools: $('#track-tools'), actionTools: $('#action-tools'), modeBadge: $('#tool-mode-badge'),
-    reset: $('#reset-track'), fit: $('#fit-track'), finish: $('#finish-button'),
+    trackTools: $('#track-tools'), modeBadge: $('#tool-mode-badge'),
+    reset: $('#reset-track'), fit: $('#fit-track'), random: $('#random-track'), finish: $('#finish-button'),
     language: $('#track-language'), toast: $('#editor-toast'), toastText: $('#editor-toast-text'),
-    emptyHint: $('#canvas-empty'), pieceCounts: $('#piece-counts'), lengthReadout: $('#length-readout'), liveStatus: $('#live-status'),
+    emptyHint: $('#canvas-empty'), pieceCounts: $('#piece-counts'), lengthReadout: $('#length-readout'), hazardReadout: $('#hazard-readout'), liveStatus: $('#live-status'),
+    pieceMenu: $('#piece-menu'), menuLabel: $('#piece-menu-label'), menuSwatch: $('#piece-menu-swatch'),
     helpButton: $('#help-button'), helpDialog: $('#help-dialog'), helpDone: $('#help-done'), helpClose: $('#help-close'),
     finishView: $('#finish-view'), finishBack: $('#finish-back'), export: $('#finish-export'), finishCanvas: $('#finish-canvas'), finishSubtitle: $('#finish-subtitle'),
     auto: $('#viewer-auto')
@@ -928,14 +1199,15 @@ function init() {
   render();
   window.__miniTrackEditor = {
     state: () => ({ ...state, pieces: state.pieces.map((piece) => ({ ...piece })), history: state.history.length, pointer: { ...state.pointer } }),
-    add: (name, x, y, angle = 0, color = 0) => {
+    add: (name, x, y, angle = 0, color = 0, mirror = false) => {
       if (!T.defFor(name)) return;
-      state.pieces.push({ id: nextPieceId++, name, x, y, a: angle, c: color, lanes: state.laneCount });
+      state.pieces.push({ id: nextPieceId++, name, x, y, a: angle, c: color, lanes: state.laneCount, mirror });
       afterEdit();
     },
     openFinish, closeFinish, exportHtml: buildOfflineHtml, piecesFor3D,
     get scene() { return scene; },
-    selectTool, rotate, undo, setLaneCount, fitArea, render
+    selectTool, rotate, undo, setLaneCount, fitArea, render,
+    generateRandomTrack, validateLoop: () => validateLoop(state.pieces), buildRandomCircuit
   };
 }
 

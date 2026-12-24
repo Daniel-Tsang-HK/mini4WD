@@ -293,7 +293,8 @@
           if (kind === 'hump') z = 0.27 * Math.pow(Math.sin(Math.PI * t), 1.35);
           else if (kind === 'wave') z = 0.072 * Math.pow(Math.sin(TAU * t), 2);
         }
-        const [rx, ry] = rotXY(lx, ly, piece.rot);
+        // Mirrored curves are the opposite-hand bend (left instead of right).
+        const [rx, ry] = rotXY(lx, piece.mirror ? -ly : ly, piece.rot);
         pts.push({ x: piece.x + rx, y: piece.y + ry, z });
       }
       for (let i = 0; i <= n; i++) {

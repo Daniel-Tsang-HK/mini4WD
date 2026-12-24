@@ -13,6 +13,9 @@
   // Both modes use the same snap/module size. Five-lane parts therefore read
   // as a wider, longer family while still mapping cleanly to the 3D cells.
   const U5 = 72;
+  // Every connector shares the same cross-section: three lanes are 36 px wide
+  // and five lanes are 60 px wide (12 px per lane in both modes).
+  const LANE_WIDTH = 12;
 
   const TINTS = {
     silver: { a: '#f7f9fb', b: '#dbe3e9', line: '#738694', rail: '#ffffff', accent: '#0a7a98' },
@@ -40,35 +43,28 @@
     { id: 'Bri1', key: '6', name: 'Hump bridge', kind: 'bridge', w: 72, h: 36, length: 1.62, tones: GREEN },
     { id: 'Ban1', key: '7', name: '20° slope', kind: 'slope', w: 72, h: 36, length: 0.66, tones: GREEN },
     { id: 'Bri2', key: '8', name: 'Single-side jump', kind: 'jump', w: 72, h: 36, length: 1.62, tones: NEUTRAL },
-    { id: 'Lan2', key: '9', name: 'Rainbow / 80° lane changer', kind: 'lanechange', w: 144, h: 72, length: 9.81, tones: ['lilac', 'blue', 'rose', 'sage', 'sand', 'silver'] }
+    { id: 'Lan2', key: '9', name: 'Rainbow / 80° lane changer', kind: 'rainbow', w: 144, h: 108, radius: 36, length: 9.81, tones: ['lilac', 'blue', 'rose', 'sage', 'sand', 'silver'] }
   ];
 
   const TOOLS5 = [
-    { id: 'Str3', key: '1', name: 'Straight ¼', kind: 'straight', w: 72, h: 52, length: 1.5, tones: NEUTRAL },
-    { id: 'Str4', key: '1', name: 'Straight ½', kind: 'straight', w: 144, h: 52, length: 3, tones: NEUTRAL },
-    { id: 'Str5', key: '1', name: 'Straight ¾', kind: 'straight', w: 216, h: 52, length: 4.5, tones: NEUTRAL },
-    { id: 'Str6', key: '1', name: 'Straight full', kind: 'straight', w: 288, h: 52, length: 6, tones: NEUTRAL },
+    { id: 'Str3', key: '1', name: 'Straight ¼', kind: 'straight', w: 72, h: 60, length: 1.5, tones: NEUTRAL },
+    { id: 'Str4', key: '1', name: 'Straight ½', kind: 'straight', w: 144, h: 60, length: 3, tones: NEUTRAL },
+    { id: 'Str5', key: '1', name: 'Straight ¾', kind: 'straight', w: 216, h: 60, length: 4.5, tones: NEUTRAL },
+    { id: 'Str6', key: '1', name: 'Straight full', kind: 'straight', w: 288, h: 60, length: 6, tones: NEUTRAL },
     { id: 'Cor2', key: '2', name: '45° corner', kind: 'curve', w: 72, h: 72, length: 2.46, tones: NEUTRAL },
     { id: 'Cor3', key: '2', name: '90° corner', kind: 'curve', w: 72, h: 72, length: 4.92, tones: NEUTRAL },
     { id: 'Cor4', key: '2', name: 'Digital curve', kind: 'curve', digital: true, w: 72, h: 72, length: 4.92, tones: ['blue', 'silver', 'aqua', 'sage', 'sand', 'rose'] },
     { id: 'Cor5', key: '2', name: 'R2100 curve', kind: 'curve', w: 72, h: 72, length: 14.33, tones: NEUTRAL },
-    { id: 'Lan4', key: '3', name: 'Lane changer', kind: 'lanechange', w: 144, h: 52, length: 12, tones: ['steel', 'silver', 'blue', 'sage', 'sand', 'lilac'] },
-    { id: 'Lan3', key: '3', name: 'Burning changer', kind: 'lanechange', w: 144, h: 72, length: 9.84, tones: ['rose', 'lilac', 'blue', 'silver', 'sage', 'sand'] },
-    { id: 'Chi2', key: '4', name: 'Wave', kind: 'wave', w: 144, h: 56, length: 6, tones: NEUTRAL },
-    { id: 'Bri3', key: '5', name: 'Slope ½', kind: 'slope', w: 72, h: 52, length: 3, tones: GREEN },
-    { id: 'Bri4', key: '5', name: 'Slope full', kind: 'slope', w: 144, h: 52, length: 6, tones: GREEN },
-    { id: 'Ban2', key: '6', name: 'Bank', kind: 'bank', w: 72, h: 52, length: 2.7, tones: GOLD }
-  ];
-
-  const ACTIONS = [
-    { id: 'Move', key: 'Q', action: true },
-    { id: 'Delete', key: 'W', action: true },
-    { id: 'Color', key: 'E', action: true }
+    { id: 'Lan4', key: '3', name: 'Lane changer', kind: 'lanechange', w: 144, h: 60, length: 12, tones: ['steel', 'silver', 'blue', 'sage', 'sand', 'lilac'] },
+    { id: 'Lan3', key: '3', name: 'Burning changer', kind: 'lanechange', w: 144, h: 60, length: 9.84, tones: ['rose', 'lilac', 'blue', 'silver', 'sage', 'sand'] },
+    { id: 'Chi2', key: '4', name: 'Wave', kind: 'wave', w: 144, h: 72, length: 6, tones: NEUTRAL },
+    { id: 'Bri3', key: '5', name: 'Slope ½', kind: 'slope', w: 72, h: 60, length: 3, tones: GREEN },
+    { id: 'Bri4', key: '5', name: 'Slope full', kind: 'slope', w: 144, h: 60, length: 6, tones: GREEN },
+    { id: 'Ban2', key: '6', name: 'Bank', kind: 'bank', w: 72, h: 60, length: 2.7, tones: GOLD }
   ];
 
   const BY_ID = {};
   for (const list of [TOOLS3, TOOLS5]) for (const def of list) BY_ID[def.id] = def;
-  for (const act of ACTIONS) BY_ID[act.id] = act;
 
   function defFor(id) { return BY_ID[id] || null; }
   function toolsFor(lanes) { return lanes === 5 ? TOOLS5 : TOOLS3; }
@@ -82,6 +78,7 @@
     return [x * c - y * s, x * s + y * c];
   }
   function verticesOf(def) {
+    if (def.kind === 'rainbow') return [[-def.w / 2, -def.radius], [-def.w / 2, def.radius]];
     if (def.kind === 'curve') return [[-def.w / 2, 0], [0, def.h / 2]];
     return [[-def.w / 2, 0], [def.w / 2, 0]];
   }
@@ -89,14 +86,15 @@
     const def = defFor(piece.name);
     if (!def) return [];
     return verticesOf(def).map(([x, y]) => {
-      const [rx, ry] = rotatePoint(x, y, piece.a || 0);
+      const [rx, ry] = rotatePoint(x, piece.mirror ? -y : y, piece.a || 0);
       return [piece.x + rx, piece.y + ry];
     });
   }
   function hitTest(piece, x, y) {
     const def = defFor(piece.name);
     if (!def) return false;
-    const [lx, ly] = rotatePoint(x - piece.x, y - piece.y, -(piece.a || 0));
+    const [lx, ly0] = rotatePoint(x - piece.x, y - piece.y, -(piece.a || 0));
+    const ly = piece.mirror ? -ly0 : ly0;
     return Math.abs(lx) <= def.w / 2 + 3 && Math.abs(ly) <= def.h / 2 + 3;
   }
 
@@ -117,20 +115,24 @@
   }
 
   function drawStraight(ctx, def, tint) {
-    const w = def.w, h = def.h, n = def.lanes, lw = h / n;
+    const w = def.w, h = def.h, n = def.lanes, lw = LANE_WIDTH;
     ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h);
     ctx.fillStyle = deckGradient(ctx, def, tint, false); ctx.fill();
-    ctx.lineWidth = 1.6; ctx.strokeStyle = tint.line; ctx.stroke();
+    for (let i = 1; i < n; i += 2) {
+      ctx.fillStyle = 'rgba(23,55,78,.065)';
+      ctx.fillRect(-w / 2, -h / 2 + i * lw, w, lw);
+    }
+    ctx.lineWidth = 2; ctx.strokeStyle = tint.line; ctx.stroke();
     for (let i = 1; i < n; i++) {
       const y = -h / 2 + i * lw;
-      strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, y); ctx.lineTo(w / 2 - 2, y); }, tint.line, 1.15, .72);
-      strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, y + 1.1); ctx.lineTo(w / 2 - 2, y + 1.1); }, tint.rail, .8, .66);
+      strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, y); ctx.lineTo(w / 2 - 2, y); }, tint.line, 1.8, .94);
+      strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, y - 1.45); ctx.lineTo(w / 2 - 2, y - 1.45); }, tint.rail, .8, .55);
     }
-    strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, -h / 2 + 1.5); ctx.lineTo(w / 2 - 2, -h / 2 + 1.5); }, tint.rail, .9, .75);
+    strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, -h / 2 + 1.7); ctx.lineTo(w / 2 - 2, -h / 2 + 1.7); }, tint.rail, .9, .72);
   }
 
   function drawWave(ctx, def, tint) {
-    const w = def.w, h = def.h, n = def.lanes, amp = 6, band = h - amp * 2, lw = band / n;
+    const w = def.w, h = def.h, n = def.lanes, lw = LANE_WIDTH, band = n * lw, amp = (h - band) / 2;
     const cy = (x) => Math.sin(((x + w / 2) / w) * Math.PI * 2) * amp;
     const ribbon = (offset) => {
       ctx.beginPath();
@@ -140,17 +142,31 @@
     for (let x = w / 2 - 2; x >= -w / 2 + 2; x -= 2) ctx.lineTo(x, cy(x) + band / 2);
     ctx.closePath();
     ctx.fillStyle = deckGradient(ctx, def, tint, false); ctx.fill();
-    ctx.lineWidth = 1.6; ctx.strokeStyle = tint.line; ctx.lineJoin = 'round'; ctx.stroke();
+    for (let i = 1; i < n; i += 2) {
+      const off = -band / 2 + i * lw;
+      ribbon(off);
+      for (let x = w / 2 - 2; x >= -w / 2 + 2; x -= 2) ctx.lineTo(x, cy(x) + off + lw);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(23,55,78,.06)'; ctx.fill();
+    }
+    ribbon(-band / 2);
+    for (let x = w / 2 - 2; x >= -w / 2 + 2; x -= 2) ctx.lineTo(x, cy(x) + band / 2);
+    ctx.closePath();
+    ctx.lineWidth = 2; ctx.strokeStyle = tint.line; ctx.lineJoin = 'round'; ctx.stroke();
     for (let i = 1; i < n; i++) {
-      strokePath(ctx, () => ribbon(-band / 2 + i * lw), tint.line, 1.15, .72);
-      strokePath(ctx, () => ribbon(-band / 2 + i * lw + 1.1), tint.rail, .8, .64);
+      const off = -band / 2 + i * lw;
+      strokePath(ctx, () => ribbon(off), tint.line, 1.8, .94);
+      strokePath(ctx, () => ribbon(off - 1.45), tint.rail, .8, .55);
     }
   }
 
   function drawCurve(ctx, def, tint) {
     const w = def.w, h = def.h, n = def.lanes;
-    const R = Math.min(w, h) / 2 - 1.5, cx = -w / 2 + 1.5, cy = h / 2 - 1.5;
-    const inner = R * 0.19, lw = (R - inner) / n;
+    // The arc centre is the bottom-left tile corner. A centre-line radius of
+    // U/2 matches the shared 72 px module, while the band thickness equals the
+    // straight's cross-section exactly (36 px for 3 lanes, 60 px for 5 lanes).
+    const lw = LANE_WIDTH, band = n * lw, cx = -w / 2, cy = h / 2, mid = Math.min(w, h) / 2;
+    const R = mid + band / 2, inner = mid - band / 2;
     ctx.beginPath();
     ctx.arc(cx, cy, R, -Math.PI / 2, 0, false);
     ctx.arc(cx, cy, inner, 0, -Math.PI / 2, true);
@@ -158,26 +174,35 @@
     const g = ctx.createRadialGradient(cx, cy, inner, cx, cy, R);
     g.addColorStop(0, tint.b); g.addColorStop(.65, tint.a); g.addColorStop(1, tint.b);
     ctx.fillStyle = g; ctx.fill();
-    ctx.lineWidth = 1.6; ctx.strokeStyle = tint.line; ctx.stroke();
+    for (let i = 1; i < n; i += 2) {
+      const r0 = inner + i * lw, r1 = r0 + lw;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r1, -Math.PI / 2, 0, false);
+      ctx.arc(cx, cy, r0, 0, -Math.PI / 2, true);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(23,55,78,.06)'; ctx.fill();
+    }
+    ctx.lineWidth = 2; ctx.strokeStyle = tint.line; ctx.stroke();
     for (let i = 1; i < n; i++) {
       const r = inner + i * lw;
-      strokePath(ctx, () => { ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, 0); }, tint.line, 1.15, .72);
-      strokePath(ctx, () => { ctx.beginPath(); ctx.arc(cx, cy, r + 1, -Math.PI / 2, 0); }, tint.rail, .8, .6);
+      strokePath(ctx, () => { ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, 0); }, tint.line, 1.8, .94);
+      strokePath(ctx, () => { ctx.beginPath(); ctx.arc(cx, cy, r - 1.45, -Math.PI / 2, 0); }, tint.rail, .8, .55);
     }
     if (def.digital) {
       for (let k = 1; k < 8; k++) {
         const a = -Math.PI / 2 + k * Math.PI / 16;
         if (k === 4) continue;
-        strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(cx + inner * Math.cos(a), cy + inner * Math.sin(a)); ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); }, tint.line, .75, .5);
+        strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(cx + inner * Math.cos(a), cy + inner * Math.sin(a)); ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); }, tint.line, .9, .7);
       }
     }
   }
 
   function drawLaneChange(ctx, def, tint) {
-    const w = def.w, h = def.h, n = def.lanes, lw = h / n;
+    const w = def.w, h = def.h, n = def.lanes, lw = LANE_WIDTH;
     ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h);
     ctx.fillStyle = deckGradient(ctx, def, tint, false); ctx.fill();
-    ctx.lineWidth = 1.6; ctx.strokeStyle = tint.line; ctx.stroke();
+    for (let i = 1; i < n; i += 2) { ctx.fillStyle = 'rgba(23,55,78,.06)'; ctx.fillRect(-w / 2, -h / 2 + i * lw, w, lw); }
+    ctx.lineWidth = 2; ctx.strokeStyle = tint.line; ctx.stroke();
     for (let j = 1; j < n; j++) {
       const y1 = -h / 2 + j * lw, y2 = -h / 2 + (n - j) * lw;
       const draw = (offset) => {
@@ -185,17 +210,51 @@
         ctx.bezierCurveTo(-w * 0.23, y1 + offset, -w * 0.23, y2 + offset, 0, (y1 + y2) / 2 + offset);
         ctx.bezierCurveTo(w * 0.23, y2 + offset, w * 0.23, y2 + offset, w / 2 - 2, y2 + offset);
       };
-      strokePath(ctx, () => draw(0), tint.line, 1.25, .8);
-      strokePath(ctx, () => draw(1.1), tint.rail, .85, .7);
+      strokePath(ctx, () => draw(0), tint.line, 1.8, .94);
+      strokePath(ctx, () => draw(-1.45), tint.rail, .8, .55);
     }
-    strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, -h / 2 + 1.5); ctx.lineTo(w / 2 - 2, -h / 2 + 1.5); }, tint.rail, .9, .75);
+    strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 2, -h / 2 + 1.7); ctx.lineTo(w / 2 - 2, -h / 2 + 1.7); }, tint.rail, .9, .72);
     // A slender mid-track guide makes the crossover readable in the smallest thumbnails.
     strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2 + 8, 0); ctx.lineTo(w / 2 - 8, 0); }, tint.accent, .8, .22);
   }
 
+  // 96lou's Lan2 is a broad U-turn ("rainbow" / 80° changer), not an S-shaped
+  // crossover. Two straight approaches enter from the left; the full-width
+  // band sweeps around a semicircular elbow and returns on the opposite leg.
+  function drawRainbow(ctx, def, tint) {
+    const w = def.w, h = def.h, n = def.lanes, lw = LANE_WIDTH, band = n * lw;
+    const R = def.radius, cx = w / 2 - (R + band / 2), cy = 0;
+    const outer = R + band / 2, inner = R - band / 2;
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, cy - outer);
+    ctx.lineTo(cx, cy - outer);
+    ctx.arc(cx, cy, outer, -Math.PI / 2, Math.PI / 2, false);
+    ctx.lineTo(-w / 2, cy + outer);
+    ctx.lineTo(-w / 2, cy + inner);
+    ctx.lineTo(cx, cy + inner);
+    ctx.arc(cx, cy, inner, Math.PI / 2, -Math.PI / 2, true);
+    ctx.lineTo(-w / 2, cy - inner);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    g.addColorStop(0, tint.a); g.addColorStop(.5, tint.b); g.addColorStop(1, tint.a);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = tint.line; ctx.lineJoin = 'round'; ctx.stroke();
+    for (let i = 1; i < n; i++) {
+      const r = inner + i * lw;
+      strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2, cy - r); ctx.lineTo(cx, cy - r); ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, false); ctx.lineTo(-w / 2, cy + r); }, tint.line, 1.8, .94);
+      strokePath(ctx, () => { ctx.beginPath(); ctx.moveTo(-w / 2, cy - r + 1.45); ctx.lineTo(cx, cy - r + 1.45); ctx.arc(cx, cy, r - 1.45, -Math.PI / 2, Math.PI / 2, false); ctx.lineTo(-w / 2, cy + r - 1.45); }, tint.rail, .8, .5);
+    }
+    // A subtle row of coloured lane studs marks the rainbow identity.
+    const colors = ['#3f9bb5', '#72a9c6', '#b7a4d1', '#d9a6ad', '#9bc7a8'];
+    for (let i = 0; i < n; i++) {
+      const yy = cy - R - band / 2 + i * lw + lw / 2;
+      ctx.beginPath(); ctx.arc(-w / 2 + 9, yy, 1.7, 0, Math.PI * 2); ctx.fillStyle = colors[i % colors.length]; ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+
   function drawStart(ctx, def, tint) {
     drawStraight(ctx, def, tint);
-    const n = def.lanes, lw = def.h / n, red = tint.accent;
+    const n = def.lanes, lw = LANE_WIDTH, red = tint.accent;
     ctx.save();
     for (const row of [0, n - 1]) {
       const y = -def.h / 2 + row * lw;
@@ -221,6 +280,7 @@
       case 'curve': drawCurve(ctx, def, tint); break;
       case 'wave': drawWave(ctx, def, tint); break;
       case 'lanechange': drawLaneChange(ctx, def, tint); break;
+      case 'rainbow': drawRainbow(ctx, def, tint); break;
       case 'start': drawStart(ctx, def, tint); break;
       default: drawStraight(ctx, def, tint);
     }
@@ -242,7 +302,7 @@
   }
 
   window.MiniTrackTiles = {
-    TINTS, TOOLS3, TOOLS5, ACTIONS, U3, U5,
+    TINTS, TOOLS3, TOOLS5, U3, U5, LANE_WIDTH,
     defFor, toolsFor, unitFor, toneFor, rotatePoint, verticesOf, worldVertices, hitTest,
     drawTile, createTileCanvas
   };

@@ -55,7 +55,7 @@ body.editor-page {
 .editor-home svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── Workbench layout ────────────────────────────────────────────────────── */
-.editor-app { display: grid; grid-template-columns: 254px minmax(0, 1fr); height: calc(100vh - var(--ed-top-h)); height: calc(100dvh - var(--ed-top-h)); min-height: 0; }
+.editor-app { display: grid; grid-template-columns: 268px minmax(0, 1fr); height: calc(100vh - var(--ed-top-h)); height: calc(100dvh - var(--ed-top-h)); min-height: 0; }
 .editor-sidebar {
   display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 12px 11px 13px; overflow-y: auto;
   background: var(--ed-rail); border-right: 1px solid var(--ed-line); scrollbar-width: thin; scrollbar-color: #b6c6d1 transparent;
@@ -95,23 +95,24 @@ body.editor-page {
 .tool-section { flex: none; }
 .tool-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
 .tool-section-head .ed-section-label { margin: 0; }
-.tool-mode-badge { padding: 2px 5px; border: 1px solid #b4d6e2; border-radius: 3px; background: #ebf5f9; color: #0b6680; font-family: var(--font-mono, monospace); font-size: .49rem; font-weight: 500; line-height: 1.35; }
+.tool-mode-badge { padding: 2px 5px; border: 1px solid #b4d6e2; border-radius: 3px; background: #ebf5f9; color: #0b6680; font-family: var(--font-body, sans-serif); font-size: .55rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
 .tool-section-hint { margin: 2px 0 6px; color: #4e697b; font-size: .6rem; font-weight: 500; line-height: 1.45; }
 .tool-list { display: flex; flex-direction: column; gap: 1px; }
 .tool-option {
-  display: grid; grid-template-columns: 14px 44px 22px minmax(0, 1fr); align-items: center; column-gap: 4px;
-  min-height: 36px; padding: 2px 3px 2px 1px; border-radius: 4px; color: #263f4e; font-size: .67rem; font-weight: 600; line-height: 1.25; cursor: pointer;
+  display: grid; grid-template-columns: 14px 52px 22px minmax(0, 1fr); align-items: center; column-gap: 4px;
+  min-height: 40px; padding: 2px 3px 2px 1px; border-radius: 4px; color: #263f4e; font-size: .67rem; font-weight: 600; line-height: 1.25; cursor: pointer;
 }
 .tool-option:hover { background: #edf5f9; }
 .tool-option.is-selected { background: #dceff5; color: #0a5b72; }
 .tool-option input[type="radio"] { width: 13px; height: 13px; margin: 0; accent-color: #0a7895; cursor: pointer; }
-.tool-option .tool-thumb { display: block; width: 44px; height: 30px; border: 1px solid #a9bfcf; border-radius: 3px; background: #1b3040; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.tool-option .tool-thumb { display: block; width: 52px; height: 34px; border: 1px solid #a9bfcf; border-radius: 3px; background: #1b3040; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
 .tool-option .tool-label { min-width: 0; overflow-wrap: anywhere; }
 .editor-page kbd {
   display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 2px;
   background: #526b7c; color: #f8fcfe; box-shadow: 0 1px 0 rgba(10, 30, 45, .2);
   font-family: var(--font-mono, monospace); font-size: .52rem; font-weight: 500; line-height: 1;
 }
+.editor-page kbd.kbd-wide { display: inline-flex; width: auto; min-width: 0; padding: 0 7px; }
 .tool-option kbd { justify-self: start; }
 .tool-section-actions { margin-top: 0; }
 .tool-list-actions { gap: 1px; }
@@ -120,6 +121,14 @@ body.editor-page {
 .action-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .editor-button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 1px; }
+.random-button {
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; width: 100%; min-height: 36px; padding: 0 10px;
+  border: 1px solid #8bb6c8; border-radius: 5px; background: #eef7fa; color: #0b6078; font-size: .67rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+  transition: background .14s ease, border-color .14s ease;
+}
+.random-button:hover { background: #dff1f7; border-color: #5f9eb8; color: #084e63; }
+.random-button:active { background: #ceeaf3; }
+.random-button svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .finish-button {
   display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; width: 100%; min-height: 44px; margin-top: 3px; padding: 0 10px;
   border: 1px solid #08708c; border-radius: 6px; background: var(--ed-accent); color: #fff; font-size: .74rem; font-weight: 700; line-height: 1.2; cursor: pointer;
@@ -129,6 +138,7 @@ body.editor-page {
 .finish-button:disabled { opacity: 1; border-color: #b8c9d3; background: #dbe7ed; color: #607d8e; box-shadow: none; cursor: not-allowed; }
 .finish-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .finish-button-hint { flex: none; margin: 0; color: #536d7e; font-size: .56rem; font-weight: 500; line-height: 1.5; text-align: center; }
+.editor-context-hint { flex: none; margin: 0; color: #526d7e; font-size: .56rem; font-weight: 500; line-height: 1.5; text-align: center; }
 .editor-footnote { flex: none; margin: auto 0 0; padding-top: 3px; color: #526d7e; font-size: .56rem; font-weight: 500; line-height: 1.5; text-align: center; }
 
 /* ── Drafting canvas ─────────────────────────────────────────────────────── */
@@ -156,7 +166,30 @@ body.editor-page {
 .piece-counts { display: flex; flex-wrap: wrap; gap: 1px 10px; color: #365566; font-size: .62rem; font-weight: 600; line-height: 1.55; }
 .piece-counts:empty { display: none; }
 .length-readout { color: #213e50; font-size: .72rem; font-weight: 700; line-height: 1.45; }
+.hazard-readout { color: #0a6781; font-size: .61rem; font-weight: 650; line-height: 1.5; }
 .canvas-credit { color: #4e697a; font-family: var(--font-mono, monospace); font-size: .5rem; font-weight: 500; line-height: 1.5; letter-spacing: .055em; }
+
+/* ── Right-click piece menu (replaces the old persistent edit tools) ──────── */
+.piece-menu-layer { position: fixed; inset: 0; z-index: 460; pointer-events: none; }
+.piece-menu {
+  position: fixed; z-index: 460; width: 208px; padding: 5px; overflow: hidden; pointer-events: auto;
+  border: 1px solid #9eb6c7; border-radius: 7px; background: #fff; color: #203b4c;
+  box-shadow: 0 14px 36px rgba(7, 26, 41, .25), 0 2px 6px rgba(7, 26, 41, .1);
+  font-family: var(--font-body, "Manrope", sans-serif);
+}
+.piece-menu-head { display: flex; align-items: center; gap: 7px; padding: 5px 7px 6px; color: #536e7f; font-size: .58rem; font-weight: 650; line-height: 1.35; }
+.piece-menu-swatch { flex: none; width: 13px; height: 13px; border: 1px solid #8fa7b7; border-radius: 50%; background: #e7edf1; }
+.piece-menu-label { min-width: 0; overflow-wrap: anywhere; }
+.piece-menu-sep { height: 1px; margin: 1px 3px 4px; background: #e2eaef; }
+.piece-menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border: 0; border-radius: 4px;
+  background: transparent; color: #244455; font-size: .66rem; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer;
+}
+.piece-menu-item:hover, .piece-menu-item:focus-visible { outline: none; background: #e6f3f8; color: #0a627b; }
+.piece-menu-item:active { background: #d5ecf4; }
+.piece-menu-item:disabled { opacity: .42; cursor: not-allowed; }
+.piece-menu-item svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.piece-menu-item.piece-menu-danger:hover, .piece-menu-item.piece-menu-danger:focus-visible { background: #faeae8; color: #9d3d34; }
 
 /* ── Shortcut dialog ─────────────────────────────────────────────────────── */
 .editor-dialog {
@@ -236,14 +269,15 @@ body.editor-page {
   .tool-section-head { justify-content: flex-start; gap: 7px; margin-bottom: 3px; }
   .tool-section-hint { display: none; }
   .tool-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 4px; }
-  .tool-option { grid-template-columns: 13px 40px 20px minmax(0, 1fr); column-gap: 3px; min-height: 34px; padding: 2px 2px 2px 1px; font-size: .62rem; }
-  .tool-option .tool-thumb { width: 40px; height: 28px; }
+  .tool-option { grid-template-columns: 13px 46px 20px minmax(0, 1fr); column-gap: 3px; min-height: 36px; padding: 2px 2px 2px 1px; font-size: .62rem; }
+  .tool-option .tool-thumb { width: 46px; height: 30px; }
   .tool-list-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tool-list-actions .tool-option { grid-template-columns: 13px 19px 20px minmax(0, 1fr); }
   .tool-section-actions { margin-top: 5px; }
   .editor-button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: none; }
   .finish-button { min-height: 40px; margin-top: 7px; }
-  .finish-button-hint, .editor-footnote { display: none; }
+  .finish-button-hint, .editor-context-hint, .editor-footnote { display: none; }
+  .random-button { min-height: 34px; margin-top: 6px; }
   .editor-main { flex: none; width: 100%; height: 62vh; min-height: 470px; }
   #editor-canvas { touch-action: pan-x pan-y; }
   .canvas-scroll { padding: 8px; }
@@ -252,6 +286,7 @@ body.editor-page {
   .canvas-credit { display: none; }
   .piece-counts { font-size: .57rem; }
   .length-readout { font-size: .66rem; }
+  .hazard-readout { font-size: .55rem; }
 }
 
 @media (max-width: 720px) {
@@ -282,6 +317,8 @@ body.editor-page {
   .finish-approx { font-size: .5rem; padding-top: 2px; }
   .finish-footer { font-size: .46rem; padding-bottom: 8px; }
   .editor-dialog { border-radius: 8px; }
+  .piece-menu { width: 196px; padding: 4px; }
+  .piece-menu-item { min-height: 34px; font-size: .63rem; }
   .dialog-head { padding: 15px 15px 9px; }
   .dialog-head h2 { font-size: 1.12rem; }
   .dialog-intro { padding: 11px 15px 3px; font-size: .64rem; }
@@ -293,8 +330,8 @@ body.editor-page {
 
 @media (max-width: 560px) {
   .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tool-option { grid-template-columns: 13px 42px 20px minmax(0, 1fr); min-height: 35px; font-size: .64rem; }
-  .tool-option .tool-thumb { width: 42px; height: 29px; }
+  .tool-option { grid-template-columns: 13px 46px 20px minmax(0, 1fr); min-height: 36px; font-size: .64rem; }
+  .tool-option .tool-thumb { width: 46px; height: 30px; }
   .tool-list-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tool-list-actions .tool-option { grid-template-columns: 13px 18px 20px minmax(0, 1fr); }
   .editor-main { height: 58vh; min-height: 400px; }
@@ -311,8 +348,8 @@ body.editor-page {
   .editor-language select { max-width: 58px; font-size: .54rem; padding-right: 11px; line-height: 32px; }
   .editor-language::after { right: 4px; width: 3px; height: 3px; }
   .editor-home svg { width: 16px; height: 16px; }
-  .tool-option { grid-template-columns: 13px 38px 20px minmax(0, 1fr); column-gap: 2px; font-size: .6rem; }
-  .tool-option .tool-thumb { width: 38px; height: 27px; }
+  .tool-option { grid-template-columns: 13px 40px 20px minmax(0, 1fr); column-gap: 2px; font-size: .6rem; }
+  .tool-option .tool-thumb { width: 40px; height: 26px; }
   .shortcut-list li { grid-template-columns: 103px minmax(0, 1fr); font-size: .58rem; }
 }
 
