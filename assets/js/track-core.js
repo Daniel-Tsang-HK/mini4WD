@@ -11,8 +11,14 @@
   const TYPE_ORDER = ['straight', 'curve', 'banked', 'lanechange', 'hump', 'wave'];
   const RAIL_W = 0.048;
   const RAIL_H = 0.105;
-  const LANE_WALL_H = 0.064;
-  const LANE_WALL_HALF = 0.018;
+  const LANE_WALL_H = 0.052;
+  const LANE_WALL_HALF = 0.02;
+  // Low rounded ridge profile, sampled across each interior divider: [offset, height fraction, tone].
+  // This mirrors the soft same-material rails in the reference photo instead of tall box walls.
+  const LANE_RIDGE_PROFILE = [
+    [-1, 0, 0.48], [-0.78, 0.43, 0.67], [-0.48, 0.82, 0.88], [-0.16, 0.98, 1.0],
+    [0.18, 1, 1.055], [0.5, 0.82, 0.9], [0.8, 0.43, 0.68], [1, 0, 0.48]
+  ];
   const BASE_DEPTH = 0.075;
   const TILT = 0.15;
 
@@ -185,7 +191,7 @@
     const scene = {
       canvas, ctx, pieces: [], laneCount: 3, selectionId: null, ghost: null, pulses: [],
       width: 1, height: 1, dpr: 1, _raf: 0, _dirty: true,
-      camera: { yaw: opts.yaw === undefined ? -0.62 : opts.yaw, pitch: opts.pitch === undefined ? 0.56 : opts.pitch, zoom: 1, fitScale: 70, tx: 0, ty: 0, tz: 0.08 }
+      camera: { yaw: opts.yaw === undefined ? -0.62 : opts.yaw, pitch: opts.pitch === undefined ? 0.64 : opts.pitch, zoom: 1, fitScale: 70, tx: 0, ty: 0, tz: 0.08 }
     };
     const cam = scene.camera;
 
@@ -344,17 +350,16 @@
         const tone = 0.9 + 0.1 * Math.min(1, ((a.z + b.z) / 2) / 0.24);
         add([wp(a, -half, 0), wp(a, half, 0), wp(b, half, 0), wp(b, -half, 0)], shade(def.color, tone));
       }
-      // Raised lane walls. Each interior lane boundary is a real two-sided
-      // wall: a bright top, lit inner face and shaded outer face. These follow
-      // straights, curves, waves and humps just like the outer rails do.
+      // Raised rounded lane dividers, like the soft moulded ribs on a real
+      // Mini 4WD track. Each boundary is built from longitudinal bevel bands
+      // (dark feet -> bright crown) so it reads as a rounded wall rather than
+      // a painted stripe. They follow straights, bends, waves and humps.
       for (let boundary = 1; boundary < metrics.lanes; boundary++) {
         const off = -half + boundary * metrics.laneW;
         for (let i = 0; i < n; i++) {
           const a = samples[i], b = samples[i + 1];
-          const left = off - LANE_WALL_HALF;
-          const right = off + LANE_WALL_HALF;
-          // Wall sections are painted as raised assemblies after the flat
-          // deck, with the section's bright cap following its side face.
+          // All bevel bands of a divider section share one painter depth;
+          // the raised ribs are drawn after the flat deck surfaces.
           const capAw = wp(a, off, LANE_WALL_H), capBw = wp(b, off, LANE_WALL_H);
           const capA = project(capAw.x, capAw.y, capAw.z);
           const capB = project(capBw.x, capBw.y, capBw.z);
@@ -363,12 +368,18 @@
           // face after a neighbouring cap caused triangular bite marks.
           const nx = (a.nx + b.nx) / 2, ny = (a.ny + b.ny) / 2;
           const facing = nx * Math.sin(scene.camera.yaw) + ny * Math.cos(scene.camera.yaw);
-          if (facing > 0) add([wp(a, right, 0), wp(b, right, 0), wp(b, right, LANE_WALL_H), wp(a, right, LANE_WALL_H)], shade(def.side, 0.68), 0, groupDepth, 1, true);
-          else add([wp(a, left, 0), wp(b, left, 0), wp(b, left, LANE_WALL_H), wp(a, left, LANE_WALL_H)], shade(def.side, 0.86), 0, groupDepth, 0, true);
-          // Bright rounded-looking cap along the top of the divider.
-          add([wp(a, left, LANE_WALL_H), wp(b, left, LANE_WALL_H), wp(b, right, LANE_WALL_H), wp(a, right, LANE_WALL_H)], boundary % 2 ? '#f4f9fc' : '#eef5f9', 0, groupDepth, 2, true);
-          // Soft highlight line along the top centre catches the light.
-          add([wp(a, off - 0.006, LANE_WALL_H + 0.002), wp(a, off + 0.006, LANE_WALL_H + 0.002), wp(b, off + 0.006, LANE_WALL_H + 0.002), wp(b, off - 0.006, LANE_WALL_H + 0.002)], 'rgba(255,255,255,.8)', 0, groupDepth, 3, true);
+          // Write the longitudinal bevel strips far-to-near so their shared
+          // edges meet cleanly and the bright crown stays continuous.
+          for (let k = 0; k < LANE_RIDGE_PROFILE.length - 1; k++) {
+            const j = facing > 0 ? k : LANE_RIDGE_PROFILE.length - 2 - k;
+            const p = LANE_RIDGE_PROFILE[j], q = LANE_RIDGE_PROFILE[j + 1];
+            add([
+              wp(a, off + p[0] * LANE_WALL_HALF, p[1] * LANE_WALL_H),
+              wp(b, off + p[0] * LANE_WALL_HALF, p[1] * LANE_WALL_H),
+              wp(b, off + q[0] * LANE_WALL_HALF, q[1] * LANE_WALL_H),
+              wp(a, off + q[0] * LANE_WALL_HALF, q[1] * LANE_WALL_H)
+            ], shade(def.color, (p[2] + q[2]) / 2), 0, groupDepth, k, true);
+          }
         }
       }
       // Side rails: inner wall, rounded rail top, outer skirt.
@@ -547,7 +558,7 @@
   }
 
   global.MiniTrack3D = {
-    TAU, DIRS, TYPE_ORDER, DEFS, RAIL_W, RAIL_H, LANE_WALL_H, LANE_WALL_HALF, BASE_DEPTH,
+    TAU, DIRS, TYPE_ORDER, DEFS, RAIL_W, RAIL_H, LANE_WALL_H, LANE_WALL_HALF, LANE_RIDGE_PROFILE, BASE_DEPTH,
     normalizeLane, laneMetrics, portsFor, buildFromOps, freePorts, openEndCount, findPlacement, boundPoint,
     createScene, shade
   };

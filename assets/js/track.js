@@ -35,7 +35,7 @@ body{font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC","N
 function offlineViewerMain(config) {
   var M = window.MiniTrack3D;
   var canvas = document.getElementById('track-canvas');
-  var scene = M.createScene(canvas, { yaw: -0.62, pitch: 0.56 });
+  var scene = M.createScene(canvas, { yaw: -0.62, pitch: 0.64 });
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   document.documentElement.lang = config.lang;
   document.title = config.title + ' — Mini 4WD Lab';
@@ -81,12 +81,12 @@ function offlineViewerMain(config) {
     else if (e.key === 'ArrowDown') scene.camera.pitch = clamp(scene.camera.pitch - 0.08, 0.16, 1.3);
     else if (e.key === '+' || e.key === '=') scene.camera.zoom = clamp(scene.camera.zoom * 1.16, 0.55, 2.9);
     else if (e.key === '-') scene.camera.zoom = clamp(scene.camera.zoom / 1.16, 0.55, 2.9);
-    else if (e.key === 'Home' || e.key === '0') { scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1; scene.fitView(); }
+    else if (e.key === 'Home' || e.key === '0') { scene.camera.yaw = -0.62; scene.camera.pitch = 0.64; scene.camera.zoom = 1; scene.fitView(); }
     else used = false;
     if (used) { e.preventDefault(); scene.requestRender(); }
   });
   var resetBtn = document.getElementById('viewer-reset');
-  resetBtn.addEventListener('click', function () { scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1; scene.fitView(); scene.requestRender(); });
+  resetBtn.addEventListener('click', function () { scene.camera.yaw = -0.62; scene.camera.pitch = 0.64; scene.camera.zoom = 1; scene.fitView(); scene.requestRender(); });
   var zoomIn = document.getElementById('viewer-zoom-in');
   var zoomOut = document.getElementById('viewer-zoom-out');
   zoomIn.addEventListener('click', function () { scene.camera.zoom = clamp(scene.camera.zoom * 1.18, 0.55, 2.9); scene.requestRender(); });
@@ -874,7 +874,7 @@ function stopAuto() {
 function initFinishScene() {
   if (scene) return;
   const canvas = els.finishCanvas;
-  scene = M.createScene(canvas, { yaw: -0.62, pitch: 0.56 });
+  scene = M.createScene(canvas, { yaw: -0.62, pitch: 0.64 });
   let drag = null;
   canvas.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -903,11 +903,11 @@ function initFinishScene() {
     else if (event.key === 'ArrowDown') scene.camera.pitch = clamp(scene.camera.pitch - 0.08, 0.16, 1.3);
     else if (event.key === '+' || event.key === '=') scene.camera.zoom = clamp(scene.camera.zoom * 1.16, 0.55, 2.9);
     else if (event.key === '-') scene.camera.zoom = clamp(scene.camera.zoom / 1.16, 0.55, 2.9);
-    else if (event.key === 'Home' || event.key === '0') { scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1; scene.fitView(); }
+    else if (event.key === 'Home' || event.key === '0') { scene.camera.yaw = -0.62; scene.camera.pitch = 0.64; scene.camera.zoom = 1; scene.fitView(); }
     else used = false;
     if (used) { event.preventDefault(); event.stopPropagation(); scene.requestRender(); }
   });
-  $('#viewer-reset').addEventListener('click', () => { scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1; scene.fitView(); scene.requestRender(); });
+  $('#viewer-reset').addEventListener('click', () => { scene.camera.yaw = -0.62; scene.camera.pitch = 0.64; scene.camera.zoom = 1; scene.fitView(); scene.requestRender(); });
   $('#viewer-zoom-in').addEventListener('click', () => { scene.camera.zoom = clamp(scene.camera.zoom * 1.18, 0.55, 2.9); scene.requestRender(); });
   $('#viewer-zoom-out').addEventListener('click', () => { scene.camera.zoom = clamp(scene.camera.zoom / 1.18, 0.55, 2.9); scene.requestRender(); });
   els.auto.addEventListener('click', () => {
@@ -945,7 +945,7 @@ function openFinish() {
   const info = trackMetrics();
   els.finishSubtitle.textContent = t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) });
   scene.setPieces(piecesFor3D(), state.laneCount);
-  scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1;
+  scene.camera.yaw = -0.62; scene.camera.pitch = 0.64; scene.camera.zoom = 1;
   scene.resize();
   scene.fitView();
   scene.requestRender();
