@@ -328,7 +328,7 @@
       const n = samples.length - 1;
       const metrics = laneMetrics(scene.laneCount);
       const half = metrics.half;
-      const isBanked = piece.type === 'banked' || piece.type === 'bankstraight';
+      const isBanked = piece.type === 'banked';
       let lift = 0;
       if (piece.placedAt) {
         const age = Math.max(0, now - piece.placedAt);
