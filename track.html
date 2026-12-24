@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#124b60"><title>賽道規劃 — Mini 4WD Lab</title><link rel="stylesheet" href="./assets/monkee/track-editor.css?v=48"><link rel="stylesheet" href="./assets/monkee/theme.css?v=48"></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#124b60"><title>賽道規劃 — Mini 4WD Lab</title><link rel="stylesheet" href="./assets/monkee/track-editor.css?v=56"><link rel="stylesheet" href="./assets/monkee/theme.css?v=56"></head><body>
 <header class="tte-top-shell"><a class="brand" href="./index.html"><span class="mark">4WD</span><span><span class="eyebrow">MINI 4WD LAB · TRACK PLANNER</span><span class="title" id="clone-page-title">迷你四驅車賽道規劃</span></span></a><span class="spacer"></span><label>🌐 <span class="sr-only">Language</span><select id="clone-language" aria-label="Language"><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select></label><a class="home" id="clone-home" href="./index.html">← 返回迷你四驅車實驗室</a></header>
 <main class="container site-main">
 <section id="tte-root" class="tte"
-             aria-labelledby="clone-page-title" data-logged-in="false" data-login-url="/account/login?redirect=%2Ftamiya%2Ftrack-editor" data-register-url="/account/register?redirect=%2Ftamiya%2Ftrack-editor" data-three-module="./track-3d.js?v=48">
+             aria-labelledby="clone-page-title" data-logged-in="false" data-login-url="/account/login?redirect=%2Ftamiya%2Ftrack-editor" data-register-url="/account/register?redirect=%2Ftamiya%2Ftrack-editor" data-three-module="./track-3d.js?v=56">
         <nav class="tte-breadcrumb" aria-label="Breadcrumb">
             <a href="index.html?lang=zh-Hant">Tamiya Mini 4WD</a><span>/</span><span>Track Editor</span>
         </nav>
@@ -12,7 +12,7 @@
             <div>
                 <p class="tte-eyebrow">MONKEE MODS · MINI 4WD COURSE PLANNER</p>
                 <h1 id="tte-title">Tamiya Mini 4WD Track Editor</h1>
-                <p>Size your exact room or table first, snap 3-lane and 5-lane official course pieces together at 1:1 cm scale, count your parts, and save shareable layouts.</p>
+                <p>Size your exact space or table first, snap 3-lane and 5-lane official course pieces together at 1:1 cm scale, count your parts, and save shareable layouts.</p>
             </div>
             <div class="tte-auth-pill" id="tte-auth-pill">
                 
@@ -35,13 +35,13 @@
                 </label>
 
                 <label class="tte-field tte-field--dim">
-                    Room W
-                    <input id="tte-space-w" type="number" step="0.1" min="0.1" value="5.00" aria-label="Room width"/>
+                    Space W
+                    <input id="tte-space-w" type="number" step="0.1" min="0.1" value="5.00" aria-label="Space width"/>
                 </label>
                 <span class="tte-dim-x" aria-hidden="true">×</span>
                 <label class="tte-field tte-field--dim">
-                    Room L
-                    <input id="tte-space-h" type="number" step="0.1" min="0.1" value="3.00" aria-label="Room length"/>
+                    Space L
+                    <input id="tte-space-h" type="number" step="0.1" min="0.1" value="3.00" aria-label="Space length"/>
                 </label>
                 <label class="tte-field tte-field--unit">
                     Unit
@@ -53,13 +53,13 @@
                 </label>
                 <label class="tte-field">
                     Space Preset
-                    <select id="tte-space-preset" aria-label="Room space preset">
+                    <select id="tte-space-preset" aria-label="Space preset">
                         <option value="">Custom space…</option>
                     </select>
                 </label>
-                <button type="button" class="tte-btn" id="tte-fit-space" title="Resize room around current track with margin">Fit to Track</button>
-                <button type="button" class="tte-btn" id="tte-center-track" title="Center track inside room boundary">Center</button>
-                <button type="button" class="tte-btn is-active" id="tte-toggle-boundary" aria-pressed="true" title="Show or hide room boundary">Boundary</button>
+                <button type="button" class="tte-btn" id="tte-fit-space" title="Resize space around current track with margin">Fit to Track</button>
+                <button type="button" class="tte-btn" id="tte-center-track" title="Center track inside space boundary">Center</button>
+                <button type="button" class="tte-btn is-active" id="tte-toggle-boundary" aria-pressed="true" title="Show or hide space boundary">Boundary</button>
             </div>
 
             <div class="tte-topbar-group">
@@ -164,7 +164,7 @@
                         <button type="button" id="tte-zoom-out" title="Zoom out (-)">−</button>
                         <span class="tte-zoom-pct" id="tte-zoom-pct">100%</span>
                         <button type="button" id="tte-zoom-in" title="Zoom in (+)">+</button>
-                        <button type="button" id="tte-zoom-fit-room" title="Fit room in viewport (F)">Fit Room</button>
+                        <button type="button" id="tte-zoom-fit-room" title="Fit space in viewport (F)">Fit Space</button>
                         <button type="button" id="tte-zoom-fit-track" title="Fit track in viewport">Fit Track</button>
                         <button type="button" id="tte-open-help" title="Controls & shortcuts (?)">? Help</button>
                     </div>
@@ -173,7 +173,7 @@
                         <button type="button" id="tte-3d-iso" class="is-active" title="Isometric 3D angle">Iso</button>
                         <button type="button" id="tte-3d-top" title="Top-down 3D angle">Top</button>
                         <button type="button" id="tte-3d-low" title="Low track-side angle">Low</button>
-                        <button type="button" id="tte-3d-fit-room" title="Frame room space in 3D">Fit Room</button>
+                        <button type="button" id="tte-3d-fit-room" title="Frame space in 3D">Fit Space</button>
                         <button type="button" id="tte-3d-fit-track" title="Frame track in 3D">Fit Track</button>
                         <button type="button" id="tte-3d-sim" title="Animate Mini 4WD cars around a closed loop">▶ Run Cars</button>
                     </div>
@@ -336,7 +336,7 @@
                     <option value="white">Solid White</option>
                     <option value="transparent">Transparent</option>
                 </select>
-                <label class="tte-toggle"><input type="checkbox" id="tte-png-room" checked/> Include Room Boundary</label>
+                <label class="tte-toggle"><input type="checkbox" id="tte-png-room" checked/> Include Space Boundary</label>
                 <label class="tte-toggle"><input type="checkbox" id="tte-png-legend" checked/> Include Parts Legend</label>
                 <button type="button" class="tte-btn tte-btn--primary tte-btn--sm" id="tte-download-png-btn">Download PNG</button>
             </div>
@@ -365,19 +365,19 @@
                 <button type="button" class="tte-btn tte-btn--sm" data-close-dialog="tte-help-dialog">Close</button>
             </div>
             <ul style="line-height:1.65;font-size:0.88rem;padding-left:20px;margin:0;">
-                <li><strong>Room Space Sizing:</strong> Enter Width × Length at the top, pick a preset, or drag the right / bottom / corner handles directly on the canvas.</li>
+                <li><strong>Space auto-sizing:</strong> Enter Width × Length at the top or pick a preset. When you drag or place pieces beyond the current boundary, the space automatically grows to keep everything inside with a small margin.</li>
                 <li><strong>Zoom &amp; Pan:</strong> Scroll mouse wheel to zoom toward your cursor. Drag with middle-mouse, right-mouse, <kbd>Space</kbd>+drag, or use the <strong>Pan (H)</strong> tool. Pinch with two fingers on touch devices.</li>
                 <li><strong>Place &amp; Snap:</strong> Pick a piece (<kbd>1</kbd>–<kbd>9</kbd>) and click to place. Magnetic Snap + Auto-Align smoothly joins and curves pieces toward your cursor.</li>
                 <li><strong>Rotate &amp; Flip:</strong> Press <kbd>Z</kbd> (−45°), <kbd>X</kbd> (+45°), <kbd>Shift</kbd>+Scroll, or <kbd>T</kbd> to flip turn direction.</li>
                 <li><strong>Edit Placed Pieces:</strong> Switch to <strong>Select (Q)</strong> (or press <kbd>Esc</kbd> from placement) to click or drag-box select pieces, drag-move with snap, recolor, duplicate (<kbd>Ctrl+D</kbd>), or delete (<kbd>Del</kbd> / <kbd>Backspace</kbd>).</li>
                 <li><strong>Undo / Redo:</strong> <kbd>Ctrl+Z</kbd> (or <kbd>R</kbd> to undo), <kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd> to redo.</li>
-                <li><strong>Quick Views:</strong> <kbd>F</kbd> Fit Room, <kbd>+</kbd>/<kbd>-</kbd> Zoom, <kbd>W</kbd> Delete brush, <kbd>E</kbd> Color paint brush.</li>
+                <li><strong>Quick Views:</strong> <kbd>F</kbd> Fit Space, <kbd>+</kbd>/<kbd>-</kbd> Zoom, <kbd>W</kbd> Delete brush, <kbd>E</kbd> Color paint brush.</li>
             </ul>
         </dialog>
     </section>
 </main>
-<script src="./assets/monkee/offline-export.js?v=48"></script>
-<script src="./assets/monkee/i18n-all.js?v=48"></script>
-<script src="./assets/monkee/i18n-layer.js?v=48"></script>
-<script src="./assets/monkee/track-editor.js?v=48" defer></script>
+<script src="./assets/monkee/offline-export.js?v=56"></script>
+<script src="./assets/monkee/i18n-all.js?v=56"></script>
+<script src="./assets/monkee/i18n-layer.js?v=56"></script>
+<script src="./assets/monkee/track-editor.js?v=56" defer></script>
 <script>(function(){const T={"en":"Mini 4WD Track Planner","ja":"Mini 4WD コースプランナー","zh-Hant":"迷你四驅車賽道規劃","zh-Hans":"迷你四驱车赛道规划","ko":"미니 4WD 코스 플래너","th":"วางแผนสนาม Mini 4WD","vi":"Trình lập kế hoạch đường đua Mini 4WD","id":"Perencana Sirkuit Mini 4WD","ms":"Perancang Litar Mini 4WD","fil":"Planner ng Track ng Mini 4WD","hi":"मिनी 4WD ट्रैक प्लानर","bn":"মিনি 4WD ট্র্যাক প্ল্যানার"},B={"en":"← Back to the lab","zh-Hant":"← 返回迷你四驅車實驗室","zh-Hans":"← 返回实验室","ja":"← ラボに戻る","ko":"← 랩으로 돌아가기","th":"← กลับไปยังแล็บ","vi":"← Quay lại phòng thí nghiệm","id":"← Kembali ke lab","ms":"← Kembali ke makmal","fil":"← Bumalik sa lab","hi":"← लैब में वापस जाएं","bn":"← ল্যাবে ফিরে যান"};const valid=["en","zh-Hant","zh-Hans","ja","ko","th","vi","id","ms","fil","hi","bn"];const sel=document.getElementById('clone-language'),title=document.getElementById('clone-page-title'),home=document.getElementById('clone-home');function choose(){try{const saved=localStorage.getItem('mini4wd-lang');if(saved&&valid.includes(saved))return saved}catch(e){}const q=new URLSearchParams(location.search).get('lang');if(q&&valid.includes(q))return q;const n=(navigator.language||'en').toLowerCase();if(n.startsWith('zh'))return n.includes('hans')||n.includes('cn')||n.includes('sg')?'zh-Hans':'zh-Hant';for(const v of valid){if(n.startsWith(v))return v}return'en'}function apply(code,push){if(!T[code])code='en';sel.value=code;document.documentElement.lang=code;document.title=T[code]+' — Mini 4WD Lab';title.textContent=T[code];home.textContent=B[code];home.href='./index.html?lang='+encodeURIComponent(code);if(push){const u=new URL(location.href);u.searchParams.set('lang',code);history.replaceState(null,'',u);try{localStorage.setItem('mini4wd-lang',code)}catch(e){}}}sel.addEventListener('change',()=>apply(sel.value,true));apply(choose(),false)})();</script></body></html>

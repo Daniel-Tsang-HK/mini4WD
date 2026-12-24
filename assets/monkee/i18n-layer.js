@@ -12,9 +12,9 @@
     let m,out=key;
     if(m=key.match(/^Open end on (.+)$/))out=trw('Open end on')+' '+trw(m[1]);
     else if(m=key.match(/^(.+) overlaps (.+)$/))out=trw(m[1])+' '+trw('overlaps')+' '+trw(m[2]);
-    else if(m=key.match(/^(\d+) (piece is|pieces are) outside the room$/))out=m[1]+' '+trw(m[2]);
+    else if(m=key.match(/^(\d+) (piece is|pieces are) outside the space$/))out=m[1]+' '+trw(m[2]);
     else if(m=key.match(/^(\d+) unconnected ends\. Add a piece here or close the loop\.$/))out=m[1]+' '+trw('unconnected ends. Add a piece here or close the loop.');
-    else if(m=key.match(/^The track exceeds the room by (.+)\. Use Fit to Track or move the pieces in\.$/))out=trw('The track exceeds the room by')+' '+m[1]+'. '+trw('Use Fit to Track or move the pieces in.');
+    else if(m=key.match(/^The track exceeds the space by (.+)\. Use Fit to Track or move the pieces in\.$/))out=trw('The track exceeds the space by')+' '+m[1]+'. '+trw('Use Fit to Track or move the pieces in.');
     else if(m=key.match(/^(\d+) (issue|issues)$/))out=m[1]+' '+trw('issues');
     else if(m=key.match(/^(\d+) more\. Fix these first, then check again\.$/))out=m[1]+' '+trw('more. Fix these first, then check again.');
     else if((m=key.match(/^(.+)\. Show on the plan\.$/)))out=(dict[m[1]]||m[1])+'. '+trw('Show on the plan.');
