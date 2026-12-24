@@ -883,7 +883,7 @@ function generateRandomTrack() {
    Final 3D review
    ───────────────────────────────────────────────────────────────────────────── */
 const CORE_BY_NAME = {
-  Str1: 'straight', Cor1: 'curve', Lan1: 'lanechange', Chi1: 'wave', Str2: 'start', Bri1: 'hump', Ban1: 'slope', Bri2: 'hump', Lan2: 'lanechange', Start5: 'start',
+  Str1: 'straight', Cor1: 'curve', Lan1: 'straight', Chi1: 'wave', Str2: 'start', Bri1: 'hump', Ban1: 'slope', Bri2: 'hump', Lan2: 'lanechange', Start5: 'start',
   Str3: 'straight', Str4: 'straight', Str5: 'straight', Str6: 'straight', Cor2: 'curve', Cor3: 'curve', Cor4: 'curve', Cor5: 'curve', Lan4: 'lanechange', Lan3: 'lanechange', Chi2: 'wave', Bri3: 'hump', Bri4: 'hump', Ban2: 'bankstraight'
 };
 const TAMIYA_MODEL_PAINT = {

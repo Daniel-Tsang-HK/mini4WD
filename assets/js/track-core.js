@@ -508,9 +508,10 @@
         ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q.c.x, q.c.y - 1) : ctx.moveTo(q.c.x, q.c.y - 1)); ctx.stroke();
         ctx.restore();
       }
-      const items = scene.pieces.filter((p) => p.art && artTextures[p.art]);
+      const items = scene.pieces.filter((p) => p.art && (p.art.indexOf('Lan1.') === 0 || artTextures[p.art]));
       items.sort((a, b) => project(a.x, a.y, 0).depth - project(b.x, b.y, 0).depth);
       for (const piece of items) {
+        if (piece.art.indexOf('Lan1.') === 0) { drawLan1Flyover(piece); continue; }
         const img = artTextures[piece.art];
         const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
         const hw = (piece.artW || 1) / 2, hh = (piece.artH || 1) / 2;
@@ -530,7 +531,6 @@
         // Extruded side wall (stacked dark slices), then the coloured top.
         for (let z = -0.03; z < 0.048; z += 0.016) layer(z, true);
         layer(0.058, false);
-        if (piece.art.indexOf('Lan1.') === 0) drawLan1Flyover(piece);
       }
     }
 
@@ -636,7 +636,7 @@
       drawGround(now);
 
       const faces = [];
-      for (const p of scene.pieces) if (!p.art) addFacesForPiece(p, faces, scene.project, now, false);
+      for (const p of scene.pieces) if (!p.art || p.art.indexOf('Lan1.') === 0) addFacesForPiece(p, faces, scene.project, now, false);
       if (scene.ghost) addFacesForPiece(scene.ghost, faces, scene.project, now, true);
       faces.sort((a, b) => (a.sortDepth - b.sortDepth) || (a.order - b.order) || (a.depth - b.depth));
       const wallAssemblies = faces.filter((f) => f.wallLayer).sort((a, b) => (a.sortDepth - b.sortDepth) || (a.order - b.order));
