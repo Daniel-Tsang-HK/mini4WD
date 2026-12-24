@@ -1,19 +1,54 @@
-
-/* Translate every live text node inside the cloned Monkee Mods editor; restore English on switch. */
+/* Live localization for the cloned Monkee Mods editor. Every supported site locale has its own dictionary; dynamic checker/status sentences are composed from translated fragments. */
 (function(){
-  const dict=(window.MONKEE_I18N||{})['zh-Hant']||{};
-  const root=document.getElementById('tte-root');if(!root)return;
-  const origText=new WeakMap(),origAttr=new WeakMap();let active=false,busy=false;
+  const all=window.MONKEE_I18N||{},root=document.getElementById('tte-root');if(!root)return;
+  const origText=new WeakMap(),origAttr=new WeakMap();let active=false,busy=false,lang='en',dict={},values=new Set();
   const norm=s=>s.replace(/\s+/g,' ').trim();
-  const translatedValues=new Set(Object.values(dict));
-  const patterns=[[/\bFootprint:/g,'佔用尺寸：'],[/Fits space/g,'符合空間'],[/\bClosed loop\b/g,'完整閉合'],[/\bLeft:/g,'左側：'],[/\bRight:/g,'右側：'],[/\bTop:/g,'上方：'],[/\bBottom:/g,'下方：'],[/\bpcs\b/g,'件'],[/\bpc\b/g,'件']];
-  function trNode(node){if(!active||busy||!node||!node.parentNode)return;const raw=node.nodeValue,key=norm(raw),val=dict[key];if(!origText.has(node))origText.set(node,raw);let out=val;if(!out){out=raw;for(const [re,to] of patterns)out=out.replace(re,to)}if(out!==raw){if(!translatedValues.has(raw)&&!patterns.some(([re])=>re.test(raw)))origText.set(node,raw);busy=true;node.nodeValue=out;busy=false;return}if(translatedValues.has(raw))return;const stored=origText.get(node);if(raw!==stored&&!patterns.some(([re])=>re.test(raw))){origText.set(node,raw)}}
-  function trAttr(el,name){if(!active||busy)return;let key=el.getAttribute(name);if(!key)return;if(!origAttr.has(el))origAttr.set(el,{});let store=origAttr.get(el);if(!(name in store))store[name]=key;let base=store[name],val=dict[base.trim()];if(val){if(key!==val){busy=true;el.setAttribute(name,val);busy=false}return}if(translatedValues.has(key))return;if(key!==base)store[name]=key;}
-  function walk(node){if(node.nodeType===3)trNode(node);else if(node.nodeType===1){for(let n of ['placeholder','title','aria-label'])if(node.hasAttribute(n))trAttr(node,n);for(let c of node.childNodes)walk(c);}}
-  function restore(node){if(node.nodeType===3){if(origText.has(node)){busy=true;node.nodeValue=origText.get(node);busy=false;}}else if(node.nodeType===1){let store=origAttr.get(node);if(store){busy=true;for(let [n,v] of Object.entries(store))node.setAttribute(n,v);busy=false;}}for(let c of node.childNodes||[])restore(c);}
-  new MutationObserver(muts=>{if(busy)return;for(const m of muts){if(m.type==='characterData')trNode(m.target);else for(const n of m.addedNodes)walk(n);if(m.type==='attributes'&&m.target.nodeType===1){for(let n of ['placeholder','title','aria-label'])if(m.target.hasAttribute(n))trAttr(m.target,n)}}}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
-  window.setMonkeeLocale=function(code){let next=code==='zh-Hant';if(next===active){if(next)walk(root);return}if(!next){active=false;restore(root);return}active=true;walk(root);};
+  function setLang(code){lang=code||'en';dict=all[lang]||all.en||{};values=new Set(Object.values(dict));active=lang!=='en'&&Object.keys(dict).length>0;}
+  const trw=w=>dict[w]||w;
+  function translate(raw){
+    const lead=(raw.match(/^\s*/)||[''])[0],tail=(raw.match(/\s*$/)||[''])[0],key=norm(raw);
+    if(!key)return raw;
+    const exact=dict[key];if(exact!==undefined)return lead+exact+tail;
+    let m,out=key;
+    if(m=key.match(/^Open end on (.+)$/))out=trw('Open end on')+' '+trw(m[1]);
+    else if(m=key.match(/^(.+) overlaps (.+)$/))out=trw(m[1])+' '+trw('overlaps')+' '+trw(m[2]);
+    else if(m=key.match(/^(\d+) (piece is|pieces are) outside the room$/))out=m[1]+' '+trw(m[2]);
+    else if(m=key.match(/^(\d+) unconnected ends\. Add a piece here or close the loop\.$/))out=m[1]+' '+trw('unconnected ends. Add a piece here or close the loop.');
+    else if(m=key.match(/^The track exceeds the room by (.+)\. Use Fit to Track or move the pieces in\.$/))out=trw('The track exceeds the room by')+' '+m[1]+'. '+trw('Use Fit to Track or move the pieces in.');
+    else if(m=key.match(/^(\d+) (issue|issues)$/))out=m[1]+' '+trw('issues');
+    else if(m=key.match(/^(\d+) more\. Fix these first, then check again\.$/))out=m[1]+' '+trw('more. Fix these first, then check again.');
+    else if((m=key.match(/^(.+)\. Show on the plan\.$/)))out=(dict[m[1]]||m[1])+'. '+trw('Show on the plan.');
+    else if(m=key.match(/^Saved · (.+)$/))out=trw('Saved')+' · '+m[1];
+    else if(m=key.match(/^Footprint: (.+)$/))out=trw('Footprint')+': '+m[1];
+    else if(m=key.match(/^Fits space(.*)$/))out=trw('Fits space ✓')+m[1].replace('✓','');
+    else if(m=key.match(/^Left: (.+)$/))out=trw('Left')+': '+m[1];
+    else if(m=key.match(/^Right: (.+)$/))out=trw('Right')+': '+m[1];
+    else if(m=key.match(/^Top: (.+)$/))out=trw('Top')+': '+m[1];
+    else if(m=key.match(/^Bottom: (.+)$/))out=trw('Bottom')+': '+m[1];
+    else if(m=key.match(/^(\d+(?:\.\d+)?) m · (\d+) pcs$/))out=m[1]+' m · '+m[2]+' '+trw('pcs');
+    else if(m=key.match(/^(\d+) pcs$/))out=m[1]+' '+trw('pcs');
+    else if(key==='Closed loop ✓')out=trw('Closed loop');
+    return out===key&&out===raw?raw:lead+out+tail;
+  }
+  function trNode(node){
+    if(busy||!node||!node.parentNode)return;const raw=node.nodeValue,out=translate(raw),key=norm(raw);
+    if(!origText.has(node))origText.set(node,raw);
+    if(!active)return;
+    if(out!==raw){origText.set(node,raw);if(values.has(raw)&&!dict[key]){/* already localized */}node.__localized=true;busy=true;node.nodeValue=out;busy=false;}
+  }
+  function trAttr(el,name){
+    if(busy)return;let raw=el.getAttribute(name);if(!raw)return;if(!origAttr.has(el))origAttr.set(el,{});let store=origAttr.get(el);if(!(name in store))store[name]=raw;
+    if(!active)return;
+    let out=translate(raw);if(out!==raw){origAttr.get(el)[name]=raw;el.__locAttr=true;busy=true;el.setAttribute(name,out);busy=false;}
+  }
+  function walk(node){if(node.nodeType===3)trNode(node);else if(node.nodeType===1){for(const n of ['placeholder','title','aria-label'])if(node.hasAttribute(n))trAttr(node,n);for(const c of node.childNodes)walk(c);}}
+  function restore(node){if(node.nodeType===3){if(origText.has(node)){busy=true;node.nodeValue=origText.get(node);busy=false;}}else if(node.nodeType===1){let store=origAttr.get(node);if(store){busy=true;for(const [n,v] of Object.entries(store))node.setAttribute(n,v);busy=false;}}for(const c of node.childNodes||[])restore(c);}
+  new MutationObserver(muts=>{if(busy)return;for(const m of muts){if(m.type==='characterData')trNode(m.target);else for(const n of m.addedNodes)walk(n);if(m.type==='attributes'&&m.target.nodeType===1){for(const n of ['placeholder','title','aria-label'])if(m.target.hasAttribute(n))trAttr(m.target,n)}}}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+  window.setMonkeeLocale=function(code){
+    if(code===lang){if(active)walk(root);return;}
+    if(active){active=false;restore(root);}
+    lang=code;setLang(code);if(active)walk(root);
+  };
   const sel=document.getElementById('clone-language');if(sel)sel.addEventListener('change',()=>window.setMonkeeLocale(sel.value));
-  document.addEventListener('DOMContentLoaded',()=>{if(sel)window.setMonkeeLocale(sel.value)});
-  if(document.readyState!=='loading'){if(sel)window.setMonkeeLocale(sel.value)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(sel)window.setMonkeeLocale(sel.value)});else if(sel)window.setMonkeeLocale(sel.value);
 })();
