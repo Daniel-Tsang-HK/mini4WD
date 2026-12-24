@@ -1815,10 +1815,18 @@ function updateLanguageControls() {
   }
 }
 
+/** Keep the track-lab link in the visitor's current language. */
+function updateTrackPlannerLink() {
+  for (const link of $$('a[data-track-link]')) {
+    link.setAttribute('href', `track.html?lang=${encodeURIComponent(currentLocale)}`);
+  }
+}
+
 /** Re-render every localized surface after localeData/currentLanguage change. */
 function applyLocaleData() {
   document.documentElement.lang = currentLanguage.bcp47;
   applyStaticLocalization();
+  updateTrackPlannerLink();
   document.title = t('meta.title');
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute('content', t('meta.description'));

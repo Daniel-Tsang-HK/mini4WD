@@ -210,7 +210,8 @@
     "Custom motor RPM at 3.0 V": "自訂馬達於 3.0 V 的轉速",
     "Battery voltage": "電池電壓",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "預設為所選預設馬達的官方中值轉速。如為未列出、改裝或磨合後的馬達，可輸入其在 3.0 V 下的實測轉速（1,000–60,000 rpm）——可高於 Tamiya 公佈的上限。輸入數值會將 Motor 選擇器切換為 Custom motor；轉速按電池電壓比例變動。",
-    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "「Motor RPM at 3.0 V」欄位是每款馬達在 3.0 V 下的計算基準。它預設為所選預設馬達的官方中值；轉速會按電池電壓（2.4–3.2 V）比例換算。3.0 V 以上屬理論外推，並非 Tamiya 官方數值。"
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "「Motor RPM at 3.0 V」欄位是每款馬達在 3.0 V 下的計算基準。它預設為所選預設馬達的官方中值；轉速會按電池電壓（2.4–3.2 V）比例換算。3.0 V 以上屬理論外推，並非 Tamiya 官方數值。",
+    "Track planner": "軌道規劃"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驅車調校計算機與實戰指南",

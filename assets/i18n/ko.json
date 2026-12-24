@@ -210,7 +210,8 @@
     "Custom motor RPM at 3.0 V": "커스텀 모터 3.0 V 회전수",
     "Battery voltage": "배터리 전압",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "기본값은 현재 선택한 프리셋 모터의 공식 중간값입니다. 목록에 없거나 개조·길들이기한 모터의 경우 3.0 V 실측 회전수(1,000~60,000 rpm)를 입력하세요. Tamiya 공표 상한을 넘는 값도 가능합니다. 숫자를 입력하면 모터 선택기가 Custom motor로 바뀌며 회전수는 배터리 전압에 비례합니다.",
-    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Motor RPM at 3.0 V 필드는 모든 모터의 3.0 V 기준값입니다. 선택한 프리셋 모터의 공식 중간값이 기본으로 채워지며, 회전수는 2.4~3.2 V 배터리 전압에 비례해 변합니다. 3.0 V 초과는 이론적 외삽이며 Tamiya 공식 정격이 아닙니다."
+    "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Motor RPM at 3.0 V 필드는 모든 모터의 3.0 V 기준값입니다. 선택한 프리셋 모터의 공식 중간값이 기본으로 채워지며, 회전수는 2.4~3.2 V 배터리 전압에 비례해 변합니다. 3.0 V 초과는 이론적 외삽이며 Tamiya 공식 정격이 아닙니다.",
+    "Track planner": "트랙 플래너"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",

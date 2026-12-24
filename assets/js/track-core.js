@@ -1,0 +1,530 @@
+/*!
+ * Mini 4WD Lab — Track lab 3D engine
+ * Self-contained, dependency-free Canvas renderer shared by the planner and its
+ * single-file offline export. Units are "track cells" (one modular section).
+ */
+(function (global) {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const TYPE_ORDER = ['straight', 'curve', 'banked', 'lanechange', 'hump', 'wave'];
+  const RAIL_W = 0.048;
+  const RAIL_H = 0.105;
+  const BASE_DEPTH = 0.075;
+  const TILT = 0.15;
+
+  const DEFS = {
+    straight: { ports: [0, 2], kind: 'straight', color: '#ff9b32', side: '#8e3612' },
+    curve: { ports: [2, 1], kind: 'curve', color: '#ffbe3d', side: '#92500e' },
+    banked: { ports: [2, 1], kind: 'curve', color: '#ff7047', side: '#8f2815' },
+    lanechange: { ports: [0, 2], kind: 'straight', color: '#b486ff', side: '#4b2b84' },
+    hump: { ports: [0, 2], kind: 'hump', color: '#35b8a6', side: '#105e56' },
+    wave: { ports: [0, 2], kind: 'wave', color: '#529ef2', side: '#174978' }
+  };
+
+  function normalizeLane(laneCount) {
+    return Number(laneCount) === 5 ? 5 : 3;
+  }
+  function laneMetrics(laneCount) {
+    const lanes = normalizeLane(laneCount);
+    const laneW = lanes === 5 ? 0.158 : 0.18;
+    return { lanes, laneW, half: (lanes * laneW) / 2 };
+  }
+  function rotMod(rot) {
+    return ((Number(rot) || 0) % 4 + 4) % 4;
+  }
+  function rotXY(lx, ly, rot) {
+    const r = rotMod(rot);
+    const c = [1, 0, -1, 0][r];
+    const s = [0, 1, 0, -1][r];
+    return [lx * c - ly * s, lx * s + ly * c];
+  }
+  function portsFor(piece) {
+    const def = DEFS[piece.type] || DEFS.straight;
+    return def.ports.map((d) => (d + rotMod(piece.rot)) % 4);
+  }
+  function boundaryKey(x, y, dir) {
+    return `${x * 2 + DIRS[dir][0]},${y * 2 + DIRS[dir][1]}`;
+  }
+
+  /** Turn a compact operations string into a snapped, closed-loop layout. */
+  function buildFromOps(ops) {
+    const pieces = [];
+    let x = 0, y = 0, d = 0;
+    const chars = String(ops || '').replace(/\s+/g, '');
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (i > 0) { x += DIRS[d][0]; y += DIRS[d][1]; }
+      let type = 'straight';
+      let rot = d;
+      let nextDir = d;
+      if (ch === 'l') { type = 'curve'; nextDir = (d + 1) % 4; }
+      else if (ch === 'r') { type = 'curve'; rot = (d + 1) % 4; nextDir = (d + 3) % 4; }
+      else if (ch === 'b') { type = 'banked'; nextDir = (d + 1) % 4; }
+      else if (ch === 'B') { type = 'banked'; rot = (d + 1) % 4; nextDir = (d + 3) % 4; }
+      else if (ch === 'c') type = 'lanechange';
+      else if (ch === 'h') type = 'hump';
+      else if (ch === 'w') type = 'wave';
+      pieces.push({ id: `p${i + 1}`, type, x, y, rot, placedAt: 0 });
+      d = nextDir;
+    }
+    return pieces;
+  }
+
+  function allPorts(pieces) {
+    const map = new Map();
+    for (const p of pieces) {
+      for (const dir of portsFor(p)) {
+        const key = boundaryKey(p.x, p.y, dir);
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push({ pieceId: p.id, dir, x: p.x, y: p.y, key });
+      }
+    }
+    return map;
+  }
+
+  /** An open end is a connector boundary used by only one section. */
+  function freePorts(pieces) {
+    const map = allPorts(pieces);
+    const free = [];
+    for (const ports of map.values()) {
+      if (ports.length === 1) {
+        const p = ports[0];
+        free.push({
+          pieceId: p.pieceId, dir: p.dir, x: p.x, y: p.y, key: p.key,
+          wx: p.x + DIRS[p.dir][0] * 0.5, wy: p.y + DIRS[p.dir][1] * 0.5,
+          _count: 1
+        });
+      }
+    }
+    return free;
+  }
+
+  function openEndCount(pieces) {
+    const map = allPorts(pieces);
+    let n = 0;
+    for (const ports of map.values()) if (ports.length === 1) n++;
+    return n;
+  }
+
+  /** Returns the first valid cell/orientation for a piece, or null. */
+  function findPlacement(pieces, type, point, options) {
+    const def = DEFS[type] || DEFS.straight;
+    const opts = options || {};
+    const occupied = new Set(pieces.map((p) => `${p.x},${p.y}`));
+    if (!pieces.length) {
+      return { x: Math.round(point.x), y: Math.round(point.y), rot: 0, snap: false, connectTo: null };
+    }
+    const free = freePorts(pieces);
+    let best = null;
+    for (const fp of free) {
+      const cx = fp.x + DIRS[fp.dir][0];
+      const cy = fp.y + DIRS[fp.dir][1];
+      if (occupied.has(`${cx},${cy}`)) continue;
+      for (let rot = 0; rot < 4; rot++) {
+        const dirs = def.ports.map((q) => (q + rot) % 4);
+        const entry = (fp.dir + 2) % 4;
+        if (!dirs.includes(entry)) continue;
+        const exits = dirs.filter((q) => q !== entry);
+        if (!exits.length) continue;
+        const ex = cx + DIRS[exits[0]][0] * 0.5;
+        const ey = cy + DIRS[exits[0]][1] * 0.5;
+        const centerDist = Math.hypot(point.x - cx, point.y - cy);
+        const exitDist = Math.hypot(point.x - ex, point.y - ey);
+        const score = centerDist + exitDist * 0.34;
+        if (centerDist <= (opts.snapDistance || 2.75) && (!best || score < best.score - 0.0001)) {
+          best = { x: cx, y: cy, rot, snap: true, connectTo: fp, score, _exitDist: exitDist };
+        }
+      }
+    }
+    if (best) return best;
+
+    // Empty table around the drop point: choose the nearest free cell.
+    const roundX = Math.round(point.x);
+    const roundY = Math.round(point.y);
+    let freeCell = null;
+    let freeDist = Infinity;
+    for (let radius = 0; radius <= 5 && !freeCell; radius++) {
+      for (let dy = -radius; dy <= radius; dy++) {
+        for (let dx = -radius; dx <= radius; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
+          const tx = roundX + dx, ty = roundY + dy;
+          if (occupied.has(`${tx},${ty}`)) continue;
+          const d = Math.hypot(point.x - tx, point.y - ty);
+          if (d < freeDist - 0.0001) { freeDist = d; freeCell = { x: tx, y: ty }; }
+        }
+      }
+    }
+    if (!freeCell) return null;
+    return { ...freeCell, rot: 0, snap: false, connectTo: null };
+  }
+
+  function boundPoint(candidate) {
+    if (!candidate || !candidate.connectTo) return null;
+    const fp = candidate.connectTo;
+    return { x: fp.wx, y: fp.wy, z: 0.07 };
+  }
+
+  /* ───────────────────────────── Canvas 3D scene ───────────────────────────── */
+
+  function hexRgb(hex) {
+    const h = hex.replace('#', '');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function shade(hex, factor) {
+    const v = hexRgb(hex).map((c) => Math.max(0, Math.min(255, Math.round(c * factor))));
+    return `rgb(${v[0]},${v[1]},${v[2]})`;
+  }
+
+  function createScene(canvas, options) {
+    const opts = options || {};
+    const ctx = canvas.getContext('2d');
+    const scene = {
+      canvas, ctx, pieces: [], laneCount: 3, selectionId: null, ghost: null, pulses: [],
+      width: 1, height: 1, dpr: 1, _raf: 0, _dirty: true,
+      camera: { yaw: opts.yaw === undefined ? -0.62 : opts.yaw, pitch: opts.pitch === undefined ? 0.56 : opts.pitch, zoom: 1, fitScale: 70, tx: 0, ty: 0, tz: 0.08 }
+    };
+    const cam = scene.camera;
+
+    scene.resize = function () {
+      const r = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.round(r.width || canvas.clientWidth || 1));
+      const h = Math.max(1, Math.round(r.height || canvas.clientHeight || 1));
+      const dpr = Math.max(1, Math.min(2.5, global.devicePixelRatio || 1));
+      scene.width = w; scene.height = h; scene.dpr = dpr;
+      const pxW = Math.round(w * dpr), pxH = Math.round(h * dpr);
+      if (canvas.width !== pxW || canvas.height !== pxH) { canvas.width = pxW; canvas.height = pxH; }
+      scene._dirty = true;
+    };
+
+    scene.project = function (x, y, z) {
+      const dx = x - cam.tx, dy = y - cam.ty, dz = z - cam.tz;
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const rx = dx * cy - dy * sy;
+      const ry = dx * sy + dy * cy;
+      const pitchSin = Math.sin(cam.pitch), pitchCos = Math.cos(cam.pitch);
+      const scale = cam.fitScale * cam.zoom;
+      return {
+        x: scene.width / 2 + rx * scale,
+        y: scene.height / 2 + (ry * pitchSin - dz * pitchCos) * scale,
+        depth: ry * pitchCos + dz * pitchSin,
+        rx, ry, scale
+      };
+    };
+
+    scene.unproject = function (sx, sy, z) {
+      const scale = cam.fitScale * cam.zoom;
+      const rx = (sx - scene.width / 2) / scale;
+      const dz = (z || 0) - cam.tz;
+      const ry = ((sy - scene.height / 2) / scale + dz * Math.cos(cam.pitch)) / Math.sin(cam.pitch);
+      const cy = Math.cos(cam.yaw), syaw = Math.sin(cam.yaw);
+      return { x: cam.tx + rx * cy + ry * syaw, y: cam.ty - rx * syaw + ry * cy };
+    };
+
+    scene.fitView = function (keepZoom) {
+      if (!scene.pieces.length) {
+        cam.tx = 0.5; cam.ty = 0.5; cam.tz = 0.06; cam.fitScale = 88;
+        if (!keepZoom) cam.zoom = 1;
+        scene._dirty = true; return;
+      }
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of scene.pieces) {
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+        minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+      }
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      const yc = Math.cos(cam.yaw), ys = Math.sin(cam.yaw);
+      const ps = Math.sin(cam.pitch), pc = Math.cos(cam.pitch);
+      let sMinX = Infinity, sMaxX = -Infinity, sMinY = Infinity, sMaxY = -Infinity;
+      for (const x of [minX - 0.62, maxX + 0.62]) {
+        for (const y of [minY - 0.62, maxY + 0.62]) {
+          for (const z of [-0.16, 0.46]) {
+            const dx = x - cx, dy = y - cy;
+            const rx = dx * yc - dy * ys;
+            const ry = dx * ys + dy * yc;
+            const sx = rx;
+            const sy = ry * ps - (z - 0.06) * pc;
+            sMinX = Math.min(sMinX, sx); sMaxX = Math.max(sMaxX, sx);
+            sMinY = Math.min(sMinY, sy); sMaxY = Math.max(sMaxY, sy);
+          }
+        }
+      }
+      const sx = (scene.width - 58) / Math.max(1, sMaxX - sMinX);
+      const sy = (scene.height - 74) / Math.max(1, sMaxY - sMinY);
+      cam.fitScale = Math.max(22, Math.min(150, Math.min(sx, sy)));
+      cam.tx = cx; cam.ty = cy; cam.tz = 0.06;
+      if (!keepZoom) cam.zoom = 1;
+      scene._dirty = true;
+    };
+
+    scene.requestRender = function () {
+      if (scene._raf) return;
+      scene._raf = global.requestAnimationFrame((ts) => { scene._raf = 0; scene.draw(ts); });
+    };
+    scene.setPieces = function (pieces, laneCount) {
+      scene.pieces = pieces || [];
+      if (laneCount) scene.laneCount = normalizeLane(laneCount);
+      scene._dirty = true; scene.requestRender();
+    };
+    scene.setLaneCount = function (laneCount) { scene.laneCount = normalizeLane(laneCount); scene._dirty = true; scene.requestRender(); };
+    scene.setSelection = function (id) { scene.selectionId = id || null; scene._dirty = true; scene.requestRender(); };
+    scene.setGhost = function (ghost) { scene.ghost = ghost || null; scene._dirty = true; scene.requestRender(); };
+    scene.invalidate = function () { scene._dirty = true; scene.requestRender(); };
+    scene.pulse = function (x, y, z) {
+      scene.pulses.push({ x, y, z: z === undefined ? 0.08 : z, t: performance.now() });
+      scene.requestRender();
+    };
+
+    /* Sampled centreline in world coordinates. Ports sit at +/-0.5 and line up on shared cell edges. */
+    function sampleLocal(piece) {
+      const def = DEFS[piece.type] || DEFS.straight;
+      const kind = def.kind;
+      const n = kind === 'curve' ? 12 : kind === 'hump' ? 12 : kind === 'wave' ? 18 : kind === 'lanechange' ? 8 : 4;
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        let lx, ly, z = 0;
+        if (kind === 'curve') {
+          const a = -Math.PI / 2 + t * Math.PI / 2;
+          lx = -0.5 + 0.5 * Math.cos(a); ly = 0.5 + 0.5 * Math.sin(a);
+        } else {
+          lx = -0.5 + t; ly = 0;
+          if (kind === 'hump') z = 0.27 * Math.pow(Math.sin(Math.PI * t), 1.35);
+          else if (kind === 'wave') z = 0.072 * Math.pow(Math.sin(TAU * t), 2);
+        }
+        const [rx, ry] = rotXY(lx, ly, piece.rot);
+        pts.push({ x: piece.x + rx, y: piece.y + ry, z });
+      }
+      for (let i = 0; i <= n; i++) {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)];
+        let tx = b.x - a.x, ty = b.y - a.y;
+        const len = Math.hypot(tx, ty) || 1;
+        pts[i].nx = -ty / len; pts[i].ny = tx / len;
+      }
+      return pts;
+    }
+
+    function addFacesForPiece(piece, faces, project, now, ghost) {
+      const def = DEFS[piece.type] || DEFS.straight;
+      const samples = sampleLocal(piece);
+      const n = samples.length - 1;
+      const metrics = laneMetrics(scene.laneCount);
+      const half = metrics.half;
+      const isBanked = piece.type === 'banked';
+      let lift = 0;
+      if (piece.placedAt) {
+        const age = Math.max(0, now - piece.placedAt);
+        if (age < 320) lift = 0.48 * Math.pow(1 - age / 320, 2);
+      }
+      function wp(s, off, extra) {
+        const z = s.z + (isBanked ? TILT * (off / half) : 0) + (extra || 0) + lift;
+        return { x: s.x + s.nx * off, y: s.y + s.ny * off, z };
+      }
+      function add(points, fill) {
+        let depth = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        const proj = [];
+        for (const w of points) {
+          const p = project(w.x, w.y, w.z);
+          proj.push(p); depth += p.depth;
+          if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+        }
+        if (maxX < -30 || minX > scene.width + 30 || maxY < -30 || minY > scene.height + 30) return;
+        faces.push({ pts: proj, depth: depth / points.length, fill, ghost: !!ghost });
+      }
+
+      // Raised deck surface — full-width ribbons, lightly shaded at rises.
+      for (let i = 0; i < n; i++) {
+        const a = samples[i], b = samples[i + 1];
+        const tone = 0.9 + 0.1 * Math.min(1, ((a.z + b.z) / 2) / 0.24);
+        add([wp(a, -half, 0), wp(a, half, 0), wp(b, half, 0), wp(b, -half, 0)], shade(def.color, tone));
+      }
+      // Lane divider ridges on the deck.
+      const stripeW = 0.014;
+      for (let boundary = 1; boundary < metrics.lanes; boundary++) {
+        const off = -half + boundary * metrics.laneW;
+        for (let i = 0; i < n; i++) {
+          const a = samples[i], b = samples[i + 1];
+          add([wp(a, off - stripeW, 0.011), wp(a, off + stripeW, 0.011), wp(b, off + stripeW, 0.011), wp(b, off - stripeW, 0.011)], 'rgba(255,242,211,.9)');
+        }
+      }
+      // Side rails: inner wall, rounded rail top, outer skirt.
+      for (const sign of [-1, 1]) {
+        const offIn = sign * half;
+        const offOut = sign * (half + RAIL_W);
+        for (let i = 0; i < n; i++) {
+          const a = samples[i], b = samples[i + 1];
+          const ai0 = wp(a, offIn, 0), ai1 = wp(b, offIn, 0);
+          const at0 = wp(a, offIn, RAIL_H), at1 = wp(b, offIn, RAIL_H);
+          const ao0 = wp(a, offOut, RAIL_H), ao1 = wp(b, offOut, RAIL_H);
+          const ab0 = wp(a, offOut, -BASE_DEPTH), ab1 = wp(b, offOut, -BASE_DEPTH);
+          add([ai0, ai1, at1, at0], shade(def.side, 0.86));
+          add([at0, at1, ao1, ao0], sign > 0 ? '#ffe8bb' : '#ffe3b2');
+          add([ao0, ao1, ab1, ab0], shade(def.side, 0.72));
+        }
+      }
+      // Small cream chevrons on lane-change decks make the crossover readable in 3D.
+      if (piece.type === 'lanechange') {
+        for (const cx of [-0.2, 0.19]) {
+          const ptsLocal = [[cx - 0.105, -half + 0.065], [cx, -half * 0.15], [cx + 0.105, -half + 0.065], [cx + 0.105, -half + 0.12], [cx, -half * 0.15 + 0.052], [cx - 0.105, -half + 0.12]];
+          // Two mirrored chevrons read as a lane-change marker.
+          add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(255,246,220,.92)');
+          add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, -ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(255,246,220,.72)');
+        }
+      }
+    }
+
+    function drawGround(now) {
+      const w = scene.width, h = scene.height;
+      ctx.clearRect(0, 0, w, h);
+      // subtle floor grid; it rotates with the model so the stage reads as a 3D table
+      ctx.save();
+      ctx.lineWidth = 1;
+      const gy = -0.16;
+      for (let i = -9; i <= 13; i++) {
+        const a = scene.project(i, -8, gy), b = scene.project(i, 11, gy);
+        ctx.strokeStyle = i === 0 ? 'rgba(255,220,164,.13)' : 'rgba(255,230,190,.06)';
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const c = scene.project(-8, i, gy), d = scene.project(13, i, gy);
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // soft contact shadow under every section
+      if (scene.pieces.length || scene.ghost) {
+        ctx.save();
+        ctx.filter = 'blur(7px)';
+        ctx.fillStyle = 'rgba(0,0,0,.42)';
+        ctx.beginPath();
+        for (const p of scene.pieces.concat(scene.ghost ? [scene.ghost] : [])) {
+          const s = sampleLocal(p);
+          const m = laneMetrics(scene.laneCount);
+          const ext = m.half + RAIL_W * 0.8;
+          for (let i = 0; i < s.length; i++) {
+            const pt = scene.project(s[i].x + s[i].nx * ext, s[i].y + s[i].ny * ext, gy);
+            if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+          }
+          for (let i = s.length - 1; i >= 0; i--) {
+            const pt = scene.project(s[i].x - s[i].nx * ext, s[i].y - s[i].ny * ext, gy);
+            ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    scene.draw = function (now) {
+      now = now === undefined ? performance.now() : now;
+      scene._dirty = false;
+      const w = scene.width, h = scene.height, dpr = scene.dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawGround(now);
+
+      const faces = [];
+      for (const p of scene.pieces) addFacesForPiece(p, faces, scene.project, now, false);
+      if (scene.ghost) addFacesForPiece(scene.ghost, faces, scene.project, now, true);
+      faces.sort((a, b) => a.depth - b.depth);
+      ctx.lineJoin = 'round';
+      for (const f of faces) {
+        ctx.globalAlpha = f.ghost ? 0.6 : 1;
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].x, f.pts[0].y);
+        for (let i = 1; i < f.pts.length; i++) ctx.lineTo(f.pts[i].x, f.pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        ctx.strokeStyle = f.fill;
+        ctx.lineWidth = 0.55;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      const selected = scene.selectionId ? scene.pieces.find((p) => p.id === scene.selectionId) : null;
+      if (selected) {
+        const corners = [[-0.51, -0.51], [0.51, -0.51], [0.51, 0.51], [-0.51, 0.51]].map(([x, y]) => scene.project(selected.x + x, selected.y + y, 0.07));
+        ctx.save();
+        ctx.setLineDash([7, 5]);
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#ffe15c';
+        ctx.shadowColor = 'rgba(255,225,92,.9)'; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.moveTo(corners[0].x, corners[0].y);
+        for (let i = 1; i < corners.length; i++) ctx.lineTo(corners[i].x, corners[i].y);
+        ctx.closePath(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Snap target under a dragged ghost.
+      if (scene.ghost && scene.ghost.connectTo) {
+        const fp = scene.ghost.connectTo;
+        const pt = scene.project(fp.wx, fp.wy, 0.08);
+        ctx.save();
+        const pulse = 0.8 + 0.2 * Math.sin(now / 90);
+        ctx.strokeStyle = 'rgba(255,233,150,.94)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(pt.x, pt.y, 11 * pulse, 5.5 * pulse, 0, 0, TAU); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,233,150,.8)';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.6, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+
+      // Expanding snap rings.
+      scene.pulses = scene.pulses.filter((p) => now - p.t < 620);
+      for (const p of scene.pulses) {
+        const k = Math.max(0, (now - p.t) / 620);
+        const pt = scene.project(p.x, p.y, p.z);
+        const rx = 8 + 29 * k;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - k);
+        ctx.strokeStyle = '#ffe15c'; ctx.lineWidth = 2.6 * (1 - k) + 0.6;
+        ctx.beginPath(); ctx.ellipse(pt.x, pt.y, rx, rx * Math.max(0.35, Math.sin(cam.pitch)), 0, 0, TAU); ctx.stroke();
+        ctx.restore();
+      }
+
+      let animating = scene.pulses.length > 0;
+      for (const p of scene.pieces) if (p.placedAt && now - p.placedAt < 330) animating = true;
+      if (animating) scene.requestRender();
+    };
+
+    /** Select the section whose cell contains the screen point (if any). */
+    scene.pick = function (clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left, y = clientY - rect.top;
+      let best = null;
+      for (const p of scene.pieces) {
+        const pts = [[-0.54, -0.54], [0.54, -0.54], [0.54, 0.54], [-0.54, 0.54]].map(([dx, dy]) => scene.project(p.x + dx, p.y + dy, 0.08));
+        let inside = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+          if (((yi > y) !== (yj > y)) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+        }
+        if (!inside) continue;
+        const c = scene.project(p.x, p.y, 0.08);
+        const d = Math.hypot(c.x - x, c.y - y);
+        if (!best || d < best.d) best = { id: p.id, d };
+      }
+      return best ? best.id : null;
+    };
+
+    scene.resize();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        const oldW = scene.width, oldH = scene.height;
+        scene.resize();
+        if (oldW !== scene.width || oldH !== scene.height) scene.fitView(true);
+        scene.requestRender();
+      });
+      ro.observe(canvas);
+    }
+    global.addEventListener('resize', () => { scene.resize(); scene.fitView(true); scene.requestRender(); });
+    return scene;
+  }
+
+  global.MiniTrack3D = {
+    TAU, DIRS, TYPE_ORDER, DEFS, RAIL_W, RAIL_H, BASE_DEPTH,
+    normalizeLane, laneMetrics, portsFor, buildFromOps, freePorts, openEndCount, findPlacement, boundPoint,
+    createScene, shade
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
