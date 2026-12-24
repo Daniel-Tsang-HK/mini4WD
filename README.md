@@ -19,7 +19,7 @@
 - **Real responsive interface** — layouts are tuned for PC, tablet and phones down to 320 px: a full desktop nav, compact tablet header, the same globe language pill beside search on every screen, a two-column mobile chooser and a photo hero that reflows without horizontal scrolling.
 - **Carbon-black accents on a fresh light canvas** — the photo sits in a carbon-dark machined bezel with a moving optical scan; a slow orbital ring sits behind it, the telemetry ticker is a black band with gold type and a travelling glint, and the active ratio row turns into a dark instrument readout. The rest of the page keeps its sun-yellow, tangerine and cream workshop palette.
 - **Interactive motion** — pointer-driven parallax on the hero photo and floating readouts, a click/tap “rev” burst with speed streaks and card wobble, animated number count-up and gauge movement, a light sweep across the result card on each change, a scroll-progress hairline, staggered reveals, hover sheen, a soft result-card pulse, a crossfade when switching language (View Transitions where available) and an animated mobile menu. All motion respects `prefers-reduced-motion`.
-- **3D track planner — top-nav “Track planner” / 軌道規劃** — a new page at `track.html`. Choose **3-lane or 5-lane** first, then load one of three popular layouts for that width or start a **Free build**. The left palette (vertical scroll on desktop) becomes a sticky horizontal scroller across the top on phones, and every component has a small thumbnail and name. Drag a section onto the 3D table: near an open connector it snaps into place with a live ghost, drop-in lift and expanding pulse. Click a placed section to change its type, rotate 90° or remove it; the status chip tracks the number of open ends and warns when a circuit is complete. Drag to orbit the real-time Canvas 3D model, use the wheel/arrows or +/− buttons to zoom, and Fit/Reset to reframe. **Save offline HTML** writes one self-contained, network-free 3D viewer (orbit, zoom, auto-rotate, reset) with the current layout embedded. The six section families are illustrative track geometry, not Tamiya CAD or performance data.
+- **Track planner — a reference-style 2D track editor, finished in 3D** — the top-nav “Track planner” / 軌道規劃 page has been rebuilt around the practical editing model of **96lou.com/4wd/**: a narrow left tool rail, a large coordinate grid, radio tool selectors with keycaps, click-to-stamp assembly and a live length/piece HUD. **3 軌道** and **5 軌道** remain separate modes, with **9** and **14** named pieces respectively. Every toolbar thumbnail is an original top-down, lane-accurate drawing (three or five parallel lanes, never a single ribbon), and the 3D view is now reserved for the **Finish · 3D view** step. There the completed model can be rotated, zoomed and saved as one self-contained offline HTML file.
 - **Ratio sweep** — one click compares the current motor and tire across every gear ratio on Tamiya's official matching list.
 - **Professional search** — `Ctrl K`, `Cmd K` or `/` opens a keyboard-navigable palette covering motors, gears, tires, item numbers, characteristics and field notes. Search works in the selected language too; try `15542`, `super hard`, `PRO`, `3.5`, `sponge`, `rules`, `ギア比` or `tier`.
 - **Parts cabinet in position 02** — right after the tune bench, before the math and field notes (which move to 03 and 04). It is a filterable library with official item numbers, real Tamiya motor photos and gear illustrations, specs and a *Use* button that loads a permitted part into the bench. Non-official motors and gears that do not fit the current chassis are visibly locked.
@@ -28,18 +28,27 @@
 - **Shareable setups** — every change is written into the page URL, including the class, chassis, motor, gear and language. **Copy setup** copies a human-readable summary and a link to the exact combination. Edited or legacy URLs with illegal parts are repaired to a compliant configuration on load.
 - **Bright, warm and dependency-free** — the sun-yellow, tangerine, coral and cream design is built with plain HTML, CSS and JavaScript. No framework, no build step, no tracking and no backend. Translation catalogues are bundled as static JSON, so the site never calls a translation service at runtime.
 
-## Track lab: 3D planner and offline export
+## Track lab: 2D plan editor + finished 3D viewer
 
-- **Entry** — the main navigation gains a localised **Track planner** link. It forwards the current `?lang=` setting to `track.html`, and the planner's language selector writes the choice back to the same `localStorage` key used by the rest of the site.
-- **Visual language** — a restrained drafting-tool workspace inspired by the practical layout of 96lou.com/4wd/: light neutral surfaces, thin grey borders, small sans-serif labels, one cyan working accent and a dark slate viewport with silver/grey track materials. The earlier comic-poster typography, warm brown stage and saturated toy colours were removed. All geometry, icons and interface code are original to this project; no 96lou sprites or scripts are bundled.
-- **Lane choice first** — `3-lane` and `5-lane` each have their own popular layouts and width. Switching width loads that width's first layout (or keeps Free build as a one-section starting table).
-- **Presets** — `Sprint Oval` (3-lane, 12 sections), `Wave Rider` (3-lane, 12), `City Slalom` (3-lane, 8), `Grand Stadium` (5-lane, 16), `Wave Marathon` (5-lane, 16) and `Bridge Sprint` (5-lane, 16). Each is a closed loop built from the same exportable track model; **Free build** starts with one straight.
-- **Sections** — Straight, 90° Curve, Banked Curve, Lane Change, Hump Bridge and Wave Run. They are drawn procedurally in Canvas 2D as extruded 3D ribbons with shaded decks, lane divider ridges, cream side rails and type colours. Hump and wave sections have real z-elevation but return to the same connector height, so all six snap interchangeably.
-- **Snapping model** — pieces occupy integer cells with connector half-edges. A curve is a quarter-circle linking two adjacent sides; straights connect opposite sides. `findPlacement()` scores open connectors against the drop point, chooses a rotation whose entry port matches, then leaves the other port as a new open end. Dropping a section at a closed loop's edge places a new open section near the table without pretending it is connected. Open ends are calculated from unmatched boundary half-edges.
-- **Interaction** — HTML pointer events handle mouse, pen and touch. The palette uses `touch-action: pan-x` on phones so horizontal swiping scrolls the component bar while a vertical drag toward the table is captured for placement. Clicking/tapping a section on the canvas selects it; the inspector exposes type change, 90° rotation and removal. Keyboard: arrow keys orbit, `+`/`-` zoom, `Home` reframes. Reduced-motion preferences disable CSS transitions.
-- **Offline file** — **Save offline HTML** downloads a single `.html` file containing the current layout JSON, planner strings in the active language, the Canvas 3D engine and a compact dark viewer with drag-orbit, wheel/± zoom, Reset, Auto-rotate and keyboard controls. It contains no external scripts, stylesheets, images, fonts or network calls; opening it directly via `file://` works and the tested Chrome export was about 32 KB.
-- **Files** — `track.html`, `assets/css/track.css`, `assets/js/track.js` (planner state, drag/drop, inspector, exporter), `assets/js/track-core.js` (shared 3D renderer + topology helpers; also embedded into each export) and `assets/js/track-i18n.js` (94 strings in 12 languages).
-- **Scope** — the planner is a design toy and visual aid. It does not simulate vehicle physics, validate official Tamiya track safety/clearance rules, or reproduce every physical track piece.
+- **Reference model** — the interface and assembly workflow now follow 96lou.com/4wd/: left-hand radio list with numbered keycaps, compact utility buttons, coordinate readout, large white drafting grid, and click-to-place editing instead of the earlier drag-and-drop cards/presets/inspector. All code and tile artwork are original to this project; no third-party scripts or sprite images are bundled.
+
+- **Lane modes and tools** — choose **3-lane** (9 tools: Straight, Corner, Lane changer, Wave, Start, Hump bridge, 20° slope, Single-side jump, Rainbow / 80° lane changer) or **5-lane** (14 tools: Straight ¼, ½, ¾ and full; 45° corner, 90° corner, Digital curve and R2100 curve; Lane changer; Burning changer; Wave; Slope ½; Slope full; Bank). The toolbar and every icon switch with the lane mode. Tool buttons are grouped by the reference shortcut numbers; pressing the same number again cycles variants.
+
+- **Lane-accurate original icons** — tile artwork is drawn procedurally with Canvas 2D from lane width, port vertices and piece family. Each thumbnail has a dark drafting background so the **three** or **five** parallel lanes and curves are clearly countable even at 40 px. The lane toggle has its own three-bar and five-bar track glyphs, plus full text labels.
+
+- **Assembly method** — select a tool, move over the canvas to see a semi-transparent snapped ghost, then click/tap to stamp. A small cyan ring marks a connector aligned within 12 px of an existing endpoint. A placed piece can be edited through the reference tools: **Q / Move** picks a piece up and the next click drops it; **W / Delete** removes the clicked piece; **E / Change colour** cycles colour variants. The click/tap-to-place flow works with mouse, pen and touch.
+
+- **Keyboard workflow** — `1…9` choose or cycle track pieces, `Z` / `X` or the mouse wheel rotate the ghost in 45° steps, `Q` `W` `E` select Move/Delete/Color, `R` / `Backspace` undo the last edit, `N` / `M` / `-` / `+` shrink or enlarge the drafting area, and `Esc` cancels a move or closes dialogs. The Shortcut keys dialog documents them all.
+
+- **Drafting canvas** — blank 100 px graph-paper grid (1 grid square = 1 m²), coordinate readout, piece counters and live track length at bottom-left. Buttons provide Clear track and Auto-fit area. The editor starts blank rather than loading an old drag-and-drop preset.
+
+- **Finish · 3D view** — only after the plan is built, the teal finish button opens a dark technical 3D review. Drag to orbit, wheel/buttons to zoom, Reset view, Auto-rotate, keyboard arrows. 3D is the finished-track view, not an editing canvas. The conversion maps ordinary straights/corners into the silver cell-based 3D vocabulary; longer straight-like runs expand into consecutive cells, while specialised pieces (slopes, wave, rainbow changer etc.) are stylised solid interpretations of the 2D plan.
+
+- **Offline HTML** — **Export HTML** in the finished view downloads one self-contained `.html` with the 3D model, orbit/zoom/auto-rotate controls and reset, with no network requests. The tested Traditional Chinese file was about 32 KB.
+
+│   ├── js/track-i18n.js       82 track-editor interface strings in 12 languages
+
+- **Scope** — the tile family names and shortcut flow follow the reference editor, but the underlying art and geometry are simplified original drawings, not official Tamiya CAD or pixel-identical copies. The 3D stage is an illustrative conversion, not a physics or clearance simulator.
 
 ## How the number is calculated
 
@@ -93,15 +102,16 @@ The 12 interface catalogues live in [`assets/i18n`](assets/i18n). Headlines and 
 ```text
 .
 ├── index.html                 Main tuning bench, field guide and parts cabinet
-├── track.html                 3D track planner: lane/layout picker, palette, inspector, offline export
+├── track.html                 Reference-style 2D Mini 4WD track editor with final 3D review and offline export
 ├── assets/
 │   ├── css/styles.css         Warm editorial design, motion system and responsive layout
-│   ├── css/track.css          Track lab stage, sticky mobile palette, inspector and preset cards
+│   ├── css/track.css          Tool rail, lane tiles, drafting canvas, shortcut dialog, responsive editor and 3D finish view
 │   ├── js/data.js             Motors, gear ratios, tire sets, field-guide copy and sources
 │   ├── js/app.js              Calculator, URL state, search, library, i18n runtime and interactions
-│   ├── js/track-core.js       Dependency-free Canvas 3D renderer + track geometry and snapping
-│   ├── js/track.js            Planner state, presets, pointer/touch drag, inspector and offline exporter
-│   ├── js/track-i18n.js       Track lab interface copy in 12 languages
+│   ├── js/track-core.js       Silver Canvas 3D renderer for the finished model (also embedded in exports)
+│   ├── js/track-tiles.js      2D tile catalogue, endpoint vertices, lane-accurate procedural tile artwork and thumbnails
+│   ├── js/track.js            Plan editor state, snapping, keyboard, move/delete/colour, undo, 3D conversion, exporter
+│   ├── js/track-i18n.js       82 track-editor interface strings in 12 languages
 │   ├── js/i18n.js             Language metadata, browser detection and English UI dictionary
 │   ├── i18n/                  Twelve static locale catalogues (en, ja, zh-Hant, zh-Hans, ko, th, vi, id, ms, fil, hi, bn)
 │   ├── fonts/                 Self-hosted Barlow Condensed, Manrope and DM Mono (OFL)
@@ -128,7 +138,7 @@ Then open [http://localhost:8000](http://localhost:8000). A local web server is 
 - Light-only bright palette with high-contrast ink text; tested against WCAG AA contrast targets including worst-case gradient stops.
 - Semantic landmarks and headings, a skip link, visible `:focus-visible` rings, native radios/details/dialog, ARIA status announcements, translated ARIA labels and full `prefers-reduced-motion` support.
 - Language selection follows browser preferences, can be saved in `localStorage`, survives reloads and is encoded in share links (`?lang=...`). `zh-HK`/`zh-TW` resolve to 繁體中文; `zh-CN`/`zh-SG` to 简体中文; `tl` to Filipino.
-- Validated HTML (W3C Nu checker: 0 messages), built-in JavaScript syntax checks, automated Chromium interaction checks at 1440, 1024, 768, 390 and 320 px, plus axe-core accessibility audits. The track planner was separately checked at 1440 × 1100 and 390 × 844 (DPR 2), including real mouse drag from the vertical palette, real touch drag from the sticky horizontal palette, gap snapping, piece edit controls, five-lane layouts, and an exported single-file HTML opened from `file://` with rotation, zoom, auto-rotate and zero network requests.
+- Validated HTML (W3C Nu checker: 0 messages), built-in JavaScript syntax checks, automated Chromium interaction checks at 1440, 1024, 768, 390 and 320 px, plus axe-core accessibility audits. The rebuilt 2D editor was checked at 1440×1100, 1024×900, 768×1000, 390×844 and 320×700: real mouse stamping and connector snap, number-key tool cycling, wheel rotation, move/delete/colour/undo, 3D orbit/zoom/auto-rotate, offline file opened from `file://` with zero network requests, and axe-core audits on the blank editor, shortcut dialog, populated editor, finish view and exported file (0 violations).
 - Tested with Chromium 159 on Windows; uses modern CSS (`:has`, `color-mix` not required), native `<dialog>`, Unicode property regexes and View Transitions with graceful fallback in browsers that lack them.
 
 ## License

@@ -1,29 +1,13 @@
 import { LANGUAGES, DEFAULT_LOCALE, languageByCode, mapLanguageTag, detectBrowserLanguage } from './i18n.js';
-import { TRACK_TEXT } from './track-i18n.js';
+import { TRACK_EDITOR_TEXT } from './track-i18n.js';
 
 const M = window.MiniTrack3D;
+const T = window.MiniTrackTiles;
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-
-const PRESETS = [
-  { id: 'sprint', lane: 3, ops: 'ssssllssssll' },
-  { id: 'wave', lane: 3, ops: 'swcsbbhwhcbb' },
-  { id: 'slalom', lane: 3, ops: 'scbbwhbb' },
-  { id: 'grand', lane: 5, ops: 'ssssssbbssssssbb' },
-  { id: 'marathon', lane: 5, ops: 'swwcscllhwhchsll' },
-  { id: 'bridge', lane: 5, ops: 'shscshbbswscswbb' }
-];
-
-const PIECE_ICONS = {
-  straight: `<svg viewBox="0 0 80 56" aria-hidden="true"><path d="M5 35 51 11 75 22 29 47Z" fill="#ff9b32"/><path d="M29 47 75 22 75 29 29 53Z" fill="#8e3612"/><path d="M5 35 29 47 29 53 5 42Z" fill="#b14a18"/><path d="M22 35 57 18M31 41 66 25" fill="none" stroke="#fff1d0" stroke-width="1.8" stroke-linecap="round" opacity=".88"/></svg>`,
-  curve: `<svg viewBox="0 0 80 56" aria-hidden="true"><path d="M12 43C12 22 28 12 55 12" fill="none" stroke="#8e4d12" stroke-width="21" stroke-linecap="round"/><path d="M12 40C12 21 28 12 55 12" fill="none" stroke="#ffbe3d" stroke-width="15" stroke-linecap="round"/><path d="M12 39C13 24 29 16 55 15" fill="none" stroke="#fff1d0" stroke-width="1.7" stroke-linecap="round" opacity=".85"/><path d="M15 42C17 29 31 21 55 20" fill="none" stroke="#fff1d0" stroke-width="1.7" stroke-linecap="round" opacity=".85"/></svg>`,
-  banked: `<svg viewBox="0 0 80 56" aria-hidden="true"><path d="M11 44C11 23 28 11 56 11" fill="none" stroke="#6e1c10" stroke-width="24" stroke-linecap="round"/><path d="M13 40C14 23 29 13 55 12" fill="none" stroke="#ff7047" stroke-width="17" stroke-linecap="round"/><path d="M8 39C10 18 27 6 56 6" fill="none" stroke="#ffe4b1" stroke-width="4" stroke-linecap="round"/><path d="M20 37C23 26 34 20 50 19" fill="none" stroke="#ffedcf" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg>`,
-  lanechange: `<svg viewBox="0 0 80 56" aria-hidden="true"><path d="M5 35 51 11 75 22 29 47Z" fill="#b486ff"/><path d="M29 47 75 22 75 29 29 53Z" fill="#4b2b84"/><path d="M5 35 29 47 29 53 5 42Z" fill="#6440a5"/><path d="M18 35 34 27M25 40 43 31M41 38 58 30M47 29 64 21" fill="none" stroke="#fff4dc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="m29 26 5 2-4 3M47 20l5 2-4 3" fill="none" stroke="#fff4dc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  hump: `<svg viewBox="0 0 80 56" aria-hidden="true"><path d="M5 42C18 42 25 11 40 11S62 42 75 42" fill="none" stroke="#0e5b54" stroke-width="19" stroke-linecap="round"/><path d="M6 39C19 39 26 11 40 11S61 39 74 39" fill="none" stroke="#35b8a6" stroke-width="14" stroke-linecap="round"/><path d="M12 37C22 29 29 15 40 15S58 29 68 37" fill="none" stroke="#fff0d5" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg>`,
-  wave: `<svg viewBox="0 0 80 56" aria-hidden="true"><path d="M6 35C15 12 27 12 40 30S63 46 75 25" fill="none" stroke="#164570" stroke-width="19" stroke-linecap="round"/><path d="M6 32C15 10 27 11 40 28S63 43 75 22" fill="none" stroke="#529ef2" stroke-width="14" stroke-linecap="round"/><path d="M11 28C19 15 28 17 40 31S61 39 69 27" fill="none" stroke="#fff1d7" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg>`
-};
+const RAD = Math.PI / 180;
 
 const offlineStyle = `
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -125,115 +109,199 @@ function offlineViewerMain(config) {
   });
 }
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   Editor state
+   ───────────────────────────────────────────────────────────────────────────── */
 const state = {
   locale: DEFAULT_LOCALE,
   laneCount: 3,
+  tool: 'Str1',
+  angle: 0,
   pieces: [],
-  selectedId: null,
-  activePreset: 'sprint',
-  modified: false,
-  nextId: 1
+  history: [],
+  held: null,
+  ghost: null,
+  snapPoint: null,
+  pointer: { x: 0, y: 0, inside: false },
+  worldW: 0,
+  worldH: 0,
+  dpr: 1
 };
-
 let currentLanguage = languageByCode(DEFAULT_LOCALE);
-let messages = TRACK_TEXT.en;
-let scene = null;
+let messages = TRACK_EDITOR_TEXT.en;
+let els = {};
+let ctx = null;
+let nextPieceId = 1;
+let cache = new Map();
 let toastTimer = 0;
 let coreSourcePromise = null;
-let palettePress = null;
-let suppressPaletteClick = 0;
-
-const els = {};
+let scene = null;
+let autoActive = false;
+let autoRaf = 0;
+let autoLast = 0;
+let resizeTimer = 0;
 
 function t(key, vars) {
-  let value = messages[key] !== undefined ? messages[key] : (TRACK_TEXT.en[key] !== undefined ? TRACK_TEXT.en[key] : key);
-  if (vars) {
-    for (const k of Object.keys(vars)) value = value.split(`{${k}}`).join(String(vars[k]));
-  }
+  let value = messages[key] !== undefined ? messages[key] : (TRACK_EDITOR_TEXT.en[key] !== undefined ? TRACK_EDITOR_TEXT.en[key] : key);
+  if (vars) value = String(value).replace(/\{(\w+)\}/g, (whole, name) => (Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : whole));
   return value;
 }
-const pieceLabel = (type) => t(`piece.${type}`);
-const pieceShort = (type) => t(`piece.${type}.short`);
-const sectionCount = (n) => t(n === 1 ? 'status.pieceOne' : 'status.pieces', { 0: n });
 
-function showToast(message) {
-  if (!els.toast) return;
-  els.toastText.textContent = message;
-  els.toast.classList.add('is-visible');
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => els.toast.classList.remove('is-visible'), 3200);
+function cacheKey(piece) { return `${piece.name}:${piece.c || 0}:${piece.lanes || state.laneCount}:${state.dpr}`; }
+function tileFor(piece) {
+  const key = cacheKey(piece);
+  if (!cache.has(key)) cache.set(key, T.createTileCanvas(piece.name, piece.c || 0, piece.lanes || state.laneCount, state.dpr));
+  return cache.get(key);
 }
 
-function presetById(id) {
-  return PRESETS.find((p) => p.id === id && p.lane === state.laneCount) || null;
-}
-function planTitle(id) {
-  return id === 'free' ? t('preset.free') : t(`preset.${id}.name`);
-}
-
-function presetThumb(plan) {
-  if (!plan) {
-    return '<svg viewBox="0 0 86 70" aria-hidden="true"><rect width="86" height="70" fill="#172632"/><path d="M15 51C24 24 40 16 53 25S66 45 72 29" fill="none" stroke="#58c6e6" stroke-width="6" stroke-linecap="round"/><circle cx="15" cy="51" r="4" fill="#d9eff9"/><path d="M59 19v12M53 25h12" stroke="#d9eff9" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function trackMetrics() {
+  const counts = new Map();
+  let length = 0;
+  for (const piece of state.pieces) {
+    counts.set(piece.name, (counts.get(piece.name) || 0) + 1);
+    const def = T.defFor(piece.name);
+    if (def) length += def.length || 0;
   }
-  const pieces = M.buildFromOps(plan.ops);
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const p of pieces) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
-  const sx = 60 / Math.max(1, maxX - minX), sy = 44 / Math.max(1, maxY - minY), scale = Math.min(sx, sy);
-  const ox = 43 - ((minX + maxX) / 2) * scale, oy = 35 - ((minY + maxY) / 2) * scale;
-  let lines = '';
-  for (let i = 0; i < pieces.length; i++) {
-    const p = pieces[i], q = pieces[(i + 1) % pieces.length];
-    const x1 = ox + p.x * scale, y1 = oy + p.y * scale, x2 = ox + q.x * scale, y2 = oy + q.y * scale;
-    lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${M.DEFS[p.type].color}" stroke-width="${Math.max(4, Math.min(8, scale * 0.3)).toFixed(1)}" stroke-linecap="round"/>`;
-  }
-  return `<svg viewBox="0 0 86 70" aria-hidden="true"><rect width="86" height="70" fill="#172632"/>${lines}<circle cx="${(ox + pieces[0].x * scale).toFixed(1)}" cy="${(oy + pieces[0].y * scale).toFixed(1)}" r="2.4" fill="#eff8fd"/></svg>`;
+  return { counts, length };
 }
 
-function renderPresets() {
-  if (!els.presetGrid) return;
-  const current = PRESETS.filter((p) => p.lane === state.laneCount);
-  let html = current.map((plan) => {
-    const active = plan.id === state.activePreset;
-    return `<button type="button" class="preset-card${active ? ' is-active' : ''}" data-preset="${plan.id}" aria-pressed="${active}">
-      <span class="preset-thumb" aria-hidden="true">${presetThumb(plan)}</span>
-      <span class="preset-copy"><strong>${esc(t(`preset.${plan.id}.name`))}</strong><small>${esc(sectionCount(plan.ops.length))}</small></span>
-      <span class="preset-desc">${esc(t(`preset.${plan.id}.desc`))}</span>
-    </button>`;
-  }).join('');
-  const freeActive = state.activePreset === 'free';
-  html += `<button type="button" class="preset-card is-free${freeActive ? ' is-active' : ''}" data-preset="free" aria-pressed="${freeActive}">
-    <span class="preset-thumb" aria-hidden="true">${presetThumb(null)}</span>
-    <span class="preset-copy"><strong>${esc(t('preset.free'))}</strong><small>${esc(sectionCount(1))}</small></span>
-    <span class="preset-desc">${esc(t('preset.freeHint'))}</span>
-  </button>`;
-  els.presetGrid.innerHTML = html;
+function showToast(text) {
+  clearTimeout(toastTimer);
+  els.toastText.textContent = text;
+  els.toast.hidden = false;
+  toastTimer = window.setTimeout(() => { els.toast.hidden = true; }, 3200);
 }
 
-function updatePresetStates() {
-  for (const card of $$('#preset-grid .preset-card')) {
-    const active = card.dataset.preset === state.activePreset;
-    card.classList.toggle('is-active', active);
-    card.setAttribute('aria-pressed', String(active));
+/* ─────────────────────────────────────────────────────────────────────────────
+   Interface rendering
+   ───────────────────────────────────────────────────────────────────────────── */
+const ACTION_ICONS = {
+  Move: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>',
+  Delete: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+  Color: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/></svg>'
+};
+
+function paintToolThumb(canvas, def) {
+  const ratio = 2;
+  canvas.width = 88; canvas.height = 60;
+  const g = canvas.getContext('2d');
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  const base = T.createTileCanvas(def.id, 0, state.laneCount, ratio);
+  if (base) {
+    if (def.kind === 'curve') {
+      // A quarter bend occupies one quadrant of its snapping box. Crop that
+      // quadrant for the small tool icon so all lane arcs stay legible.
+      const size = canvas.height - 4;
+      g.drawImage(base, 0, base.height / 2, base.width / 2, base.height / 2, (canvas.width - size) / 2, 2, size, size);
+    } else {
+      g.drawImage(base, 2, 2, canvas.width - 4, canvas.height - 4);
+    }
   }
 }
 
-function renderPiecePalette() {
-  if (!els.pieceList) return;
-  els.pieceList.innerHTML = M.TYPE_ORDER.map((type) => `<button type="button" class="piece-card" data-piece="${type}">
-    <span class="piece-thumb" aria-hidden="true">${PIECE_ICONS[type]}</span>
-    <span class="piece-copy"><strong>${esc(pieceLabel(type))}</strong><small>${esc(pieceShort(type))}</small></span>
-    <span class="piece-grip" aria-hidden="true">⋮⋮</span>
-  </button>`).join('');
+function renderToolLists() {
+  const defs = T.toolsFor(state.laneCount);
+  els.trackTools.innerHTML = defs.map((def) => (
+    `<label class="tool-option" data-tool="${def.id}" title="${esc(t('tool.' + def.id))}">` +
+    `<input type="radio" name="editor-tool" value="${def.id}" aria-label="${esc(t('tool.' + def.id))}">` +
+    '<canvas class="tool-thumb" aria-hidden="true"></canvas>' +
+    `<kbd>${esc(def.key)}</kbd><span class="tool-label">${esc(t('tool.' + def.id))}</span></label>`
+  )).join('');
+  for (const canvas of $$('canvas.tool-thumb', els.trackTools)) {
+    const id = canvas.closest('.tool-option').dataset.tool;
+    paintToolThumb(canvas, T.defFor(id));
+  }
+  els.actionTools.innerHTML = T.ACTIONS.map((act) => (
+    `<label class="tool-option" data-tool="${act.id}" title="${esc(t('tool.' + act.id))}">` +
+    `<input type="radio" name="editor-tool" value="${act.id}" aria-label="${esc(t('tool.' + act.id))}">` +
+    `<span class="action-icon">${ACTION_ICONS[act.id]}</span>` +
+    `<kbd>${esc(act.key)}</kbd><span class="tool-label">${esc(t('tool.' + act.id))}</span></label>`
+  )).join('');
+  syncSelection();
 }
 
-function renderPieceTypeOptions() {
-  if (!els.pieceType) return;
-  els.pieceType.innerHTML = M.TYPE_ORDER.map((type) => `<option value="${type}">${esc(pieceLabel(type))}</option>`).join('');
+function syncSelection() {
+  for (const label of $$('.tool-option')) {
+    const active = label.dataset.tool === state.tool;
+    label.classList.toggle('is-selected', active);
+    const input = $('input', label);
+    if (input) input.checked = active;
+  }
+}
+
+function syncLaneButtons() {
+  for (const button of $$('.lane-choice')) button.setAttribute('aria-pressed', String(Number(button.dataset.lanes) === state.laneCount));
+  els.modeBadge.textContent = state.laneCount + 'L';
+}
+
+function updateHud() {
+  const n = state.pieces.length;
+  const { counts, length } = trackMetrics();
+  els.pieceCounts.innerHTML = '';
+  for (const def of T.toolsFor(state.laneCount)) {
+    if (!counts.has(def.id)) continue;
+    const span = document.createElement('span');
+    span.textContent = `${t('tool.' + def.id)} ×${counts.get(def.id)}`;
+    els.pieceCounts.appendChild(span);
+  }
+  els.lengthReadout.textContent = t('editor.length', { 0: length.toFixed(2) });
+  els.emptyHint.hidden = n > 0 || !!state.held;
+  els.finish.disabled = n === 0;
+  els.reset.disabled = n === 0 && !state.held;
+  els.fit.disabled = n === 0 && !state.held;
+  els.liveStatus.textContent = t('editor.live', { 0: n, 1: length.toFixed(2) });
+}
+
+function updateCoords() {
+  els.coordX.textContent = String(Math.round(state.pointer.x));
+  els.coordY.textContent = String(Math.round(state.pointer.y));
 }
 
 function renderLanguageOptions() {
-  if (!els.language) return;
   els.language.innerHTML = LANGUAGES.map((lang) => `<option value="${lang.code}">${esc(lang.native)}</option>`).join('');
+}
+
+function updateMainLinks() {
+  const query = `?lang=${encodeURIComponent(state.locale)}`;
+  for (const link of $$('a[data-main-link]')) {
+    const href = link.getAttribute('href') || '';
+    if (!href.startsWith('index.html')) continue;
+    const hash = href.includes('#') ? href.slice(href.indexOf('#')) : '';
+    link.setAttribute('href', `index.html${query}${hash}`);
+  }
+}
+
+function localizeInterface() {
+  document.documentElement.lang = currentLanguage.bcp47;
+  document.title = t('meta.title');
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', t('meta.description'));
+  for (const el of $$('[data-ei18n]')) el.textContent = t(el.dataset.ei18n);
+  for (const el of $$('[data-ei18n-aria]')) {
+    const value = t(el.dataset.ei18nAria);
+    el.setAttribute('aria-label', value);
+    el.setAttribute('title', value);
+  }
+  els.language.setAttribute('aria-label', t('editor.language'));
+  els.language.value = state.locale;
+  updateMainLinks();
+  renderToolLists();
+}
+
+function setLocale(code, { persist = false, updateUrl = true } = {}) {
+  const next = languageByCode(code) || languageByCode(mapLanguageTag(code)) || languageByCode(DEFAULT_LOCALE);
+  state.locale = next.code;
+  currentLanguage = next;
+  messages = TRACK_EDITOR_TEXT[next.code] || TRACK_EDITOR_TEXT.en;
+  localizeInterface();
+  updateHud();
+  render();
+  if (persist) { try { localStorage.setItem('mini4wd-lang', state.locale); } catch (err) { /* storage may be unavailable */ } }
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', state.locale);
+    try { history.replaceState(null, '', url); } catch (err) { /* sandboxed previews may block this */ }
+  }
 }
 
 function chooseLocale() {
@@ -245,412 +313,425 @@ function chooseLocale() {
   try {
     const saved = languageByCode(localStorage.getItem('mini4wd-lang'));
     if (saved) return saved.code;
-  } catch (err) { /* storage can be unavailable in private browsing */ }
+  } catch (err) { /* ignore */ }
   const tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
   return detectBrowserLanguage(tags) || DEFAULT_LOCALE;
 }
 
-function updateMainLinks() {
-  const q = `?lang=${encodeURIComponent(state.locale)}`;
-  for (const link of $$('a[data-main-link]')) {
-    const href = link.getAttribute('href') || '';
-    if (!href.startsWith('index.html')) continue;
-    const hash = href.includes('#') ? href.slice(href.indexOf('#')) : '';
-    link.setAttribute('href', `index.html${q}${hash}`);
+/* ─────────────────────────────────────────────────────────────────────────────
+   Canvas model: place, snap, move, recolour, undo
+   ───────────────────────────────────────────────────────────────────────────── */
+function pushHistory() {
+  state.history.push(state.pieces.map((piece) => ({ ...piece })));
+  if (state.history.length > 80) state.history.shift();
+}
+
+function pointerFromEvent(event) {
+  const rect = els.canvas.getBoundingClientRect();
+  return { x: (event.clientX - rect.left) * state.worldW / rect.width, y: (event.clientY - rect.top) * state.worldH / rect.height };
+}
+
+function findHit() {
+  if (!state.pointer.inside) return null;
+  for (let i = state.pieces.length - 1; i >= 0; i--) {
+    const piece = state.pieces[i];
+    if (T.hitTest(piece, state.pointer.x, state.pointer.y)) return piece;
   }
-}
-function syncMenuLabel() {
-  if (!els.menuToggle || !els.menuLabel) return;
-  const open = els.menuToggle.getAttribute('aria-expanded') === 'true';
-  els.menuLabel.textContent = t(open ? 'menu.close' : 'menu.open');
-  els.menuToggle.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
-}
-function updateViewportHint() {
-  if (!els.viewportHint) return;
-  const mobile = window.matchMedia('(max-width: 680px)').matches;
-  els.viewportHint.textContent = t(mobile ? 'stage.hintMobile' : 'stage.hint');
+  return null;
 }
 
-function localizeInterface() {
-  document.documentElement.lang = currentLanguage.bcp47;
-  document.title = t('meta.title');
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute('content', t('meta.description'));
-  for (const el of $$('[data-track-i18n]')) el.textContent = t(el.dataset.trackI18n);
-  for (const el of $$('[data-track-i18n-aria]')) {
-    const value = t(el.dataset.trackI18nAria);
-    el.setAttribute('aria-label', value);
-    el.setAttribute('title', value);
-  }
-  if (els.canvas) els.canvas.setAttribute('aria-label', t('canvas.label'));
-  if (els.language) els.language.value = state.locale;
-  updateViewportHint();
-  syncMenuLabel();
-  updateMainLinks();
-}
-
-function setLocale(code, { persist = false, updateUrl = true } = {}) {
-  const next = languageByCode(code) || languageByCode(mapLanguageTag(code)) || languageByCode(DEFAULT_LOCALE);
-  state.locale = next.code;
-  currentLanguage = next;
-  messages = TRACK_TEXT[next.code] || TRACK_TEXT.en;
-  localizeInterface();
-  renderPresets();
-  renderPiecePalette();
-  renderPieceTypeOptions();
-  updateAll();
-  if (persist) {
-    try { localStorage.setItem('mini4wd-lang', state.locale); } catch (err) { /* ignore */ }
-  }
-  if (updateUrl) {
-    const url = new URL(location.href);
-    url.searchParams.set('lang', state.locale);
-    try { history.replaceState(null, '', url); } catch (err) { /* sandboxed previews can block this */ }
-  }
-}
-
-function updateStats() {
-  if (!els.planName) return;
-  const n = state.pieces.length;
-  const open = M.openEndCount(state.pieces);
-  const current = state.activePreset === 'free' ? null : presetById(state.activePreset);
-  els.planName.textContent = state.activePreset === 'free' ? t('preset.free') : (current ? t(`preset.${current.id}.name`) : t('preset.free'));
-  els.customChip.hidden = !state.modified;
-  els.pieceCount.textContent = sectionCount(n);
-  els.trackStatus.textContent = n === 0 ? t('status.empty') : open === 0 ? t('status.closed') : t('status.open', { 0: open });
-  els.trackStatus.classList.toggle('is-open', open > 0 || n === 0);
-  els.exportBtn.disabled = n === 0;
-}
-
-function updateInspector() {
-  const piece = state.pieces.find((p) => p.id === state.selectedId) || null;
-  if (!piece) {
-    if (els.inspectorEmpty) els.inspectorEmpty.hidden = false;
-    if (els.inspectorControls) els.inspectorControls.hidden = true;
-    return;
-  }
-  if (els.inspectorEmpty) els.inspectorEmpty.hidden = true;
-  if (els.inspectorControls) els.inspectorControls.hidden = false;
-  els.selectedName.textContent = pieceLabel(piece.type);
-  els.selectedSwatch.style.background = M.DEFS[piece.type].color;
-  if (els.pieceType) els.pieceType.value = piece.type;
-}
-
-function updateAll() {
-  updateStats();
-  updateInspector();
-}
-
-function nextPieceId() {
-  let id;
-  do { id = `p${state.nextId++}`; } while (state.pieces.some((p) => p.id === id));
-  return id;
-}
-
-function selectPiece(id) {
-  state.selectedId = id || null;
-  scene.setSelection(state.selectedId);
-  updateInspector();
-}
-
-function fitView() {
-  if (!scene) return;
-  scene.fitView();
-  scene.requestRender();
-}
-function resetView() {
-  if (!scene) return;
-  scene.camera.yaw = -0.62;
-  scene.camera.pitch = 0.56;
-  scene.camera.zoom = 1;
-  scene.fitView();
-  scene.requestRender();
-}
-function zoomBy(factor) {
-  if (!scene) return;
-  scene.camera.zoom = clamp(scene.camera.zoom * factor, 0.55, 2.9);
-  scene.requestRender();
-}
-
-function loadPreset(id, { quiet = false } = {}) {
-  if (id === 'free') { startFreeBuild(quiet); return; }
-  const plan = presetById(id);
-  if (!plan) return;
-  state.activePreset = plan.id;
-  state.modified = false;
-  state.selectedId = null;
-  state.pieces = M.buildFromOps(plan.ops).map((p) => ({ ...p, placedAt: 0 }));
-  state.nextId = state.pieces.length + 1;
-  scene.setLaneCount(state.laneCount);
-  scene.setPieces(state.pieces, state.laneCount);
-  scene.setSelection(null);
-  scene.setGhost(null);
-  fitView();
-  renderPresets();
-  updateAll();
-  if (!quiet) showToast(t('toast.preset', { 0: t(`preset.${plan.id}.name`) }));
-}
-
-function startFreeBuild(quiet = false) {
-  state.activePreset = 'free';
-  state.modified = false;
-  state.selectedId = null;
-  state.pieces = [{ id: 'p1', type: 'straight', x: 0, y: 0, rot: 0, placedAt: performance.now() }];
-  state.nextId = 2;
-  scene.setLaneCount(state.laneCount);
-  scene.setPieces(state.pieces, state.laneCount);
-  scene.setSelection(null);
-  scene.setGhost(null);
-  fitView();
-  renderPresets();
-  updateAll();
-  if (!quiet) showToast(t('toast.free'));
-}
-
-function setLaneCount(lanes) {
-  const next = M.normalizeLane(lanes);
-  if (next === state.laneCount) return;
-  state.laneCount = next;
-  for (const btn of $$('.lane-btn')) btn.setAttribute('aria-pressed', String(Number(btn.dataset.lanes) === next));
-  const plan = PRESETS.find((p) => p.lane === next);
-  if (state.activePreset === 'free') {
-    startFreeBuild(true);
-  } else if (plan) {
-    loadPreset(plan.id, true);
-  }
-  showToast(t('toast.lane', { 0: next }));
-}
-
-function markModified() {
-  if (state.activePreset !== 'free') state.modified = true;
-  scene.invalidate();
-  updateAll();
-}
-
-function finishAddPiece(type, candidate) {
-  if (!candidate) { showToast(t('toast.noSpace')); return; }
-  const beforeOpen = M.openEndCount(state.pieces);
-  const piece = { id: nextPieceId(), type, x: candidate.x, y: candidate.y, rot: candidate.rot, placedAt: performance.now() };
-  state.pieces.push(piece);
-  state.selectedId = piece.id;
-  if (state.activePreset !== 'free') state.modified = true;
-  const target = candidate.connectTo ? M.boundPoint(candidate) : null;
-  scene.setPieces(state.pieces, state.laneCount);
-  scene.setGhost(null);
-  scene.setSelection(piece.id);
-  if (target) scene.pulse(target.x, target.y, target.z);
-  updatePresetStates();
-  updateAll();
-  const openAfter = M.openEndCount(state.pieces);
-  if (candidate.snap && beforeOpen > 0 && openAfter === 0) showToast(t('toast.closed'));
-  else if (candidate.snap) showToast(t('toast.snap', { 0: pieceLabel(type) }));
-  else showToast(t('toast.placed'));
-}
-
-function addPieceAtNextOpen(type) {
-  let candidate = null;
-  if (!state.pieces.length) {
-    candidate = { x: 0, y: 0, rot: 0, snap: false, connectTo: null };
-  } else {
-    const free = M.freePorts(state.pieces);
-    if (free.length) {
-      const fp = free[0];
-      let gx = fp.x + M.DIRS[fp.dir][0];
-      let gy = fp.y + M.DIRS[fp.dir][1];
-      candidate = M.findPlacement(state.pieces, type, { x: gx, y: gy }, { snapDistance: 0.7 });
-    }
-    if (!candidate) {
-      let maxX = -Infinity, sumY = 0;
-      for (const p of state.pieces) { maxX = Math.max(maxX, p.x); sumY += p.y; }
-      for (let dx = 2; dx < 10 && !candidate; dx++) {
-        const tx = maxX + dx, ty = Math.round(sumY / state.pieces.length);
-        if (!state.pieces.some((p) => p.x === tx && p.y === ty)) candidate = { x: tx, y: ty, rot: 0, snap: false, connectTo: null };
+function snapGhost(ghost) {
+  const def = T.defFor(ghost.name);
+  if (!def || def.action) return;
+  const vertices = T.verticesOf(def).map(([x, y]) => T.rotatePoint(x, y, ghost.a || 0));
+  let best = null;
+  for (const piece of state.pieces) {
+    for (const [vx, vy] of T.worldVertices(piece)) {
+      for (let i = 0; i < vertices.length; i++) {
+        const distance = Math.hypot(ghost.x + vertices[i][0] - vx, ghost.y + vertices[i][1] - vy);
+        if (distance <= 12 && (!best || distance < best.distance)) best = { distance, tx: vx - vertices[i][0], ty: vy - vertices[i][1], i };
       }
     }
   }
-  if (!candidate) { showToast(t('toast.noSpace')); return; }
-  finishAddPiece(type, candidate);
-  if (!candidate.snap) { scene.fitView(true); scene.requestRender(); }
+  ghost.snapped = !!best;
+  state.snapPoint = null;
+  if (best) {
+    ghost.x = best.tx; ghost.y = best.ty;
+    state.snapPoint = { x: ghost.x + vertices[best.i][0], y: ghost.y + vertices[best.i][1] };
+  }
 }
 
-function changeSelectedType(type) {
-  const piece = state.pieces.find((p) => p.id === state.selectedId);
-  if (!piece || !M.DEFS[type] || piece.type === type) return;
-  piece.type = type;
-  piece.placedAt = performance.now();
-  scene.setPieces(state.pieces, state.laneCount);
-  scene.pulse(piece.x, piece.y, 0.18);
-  markModified();
-  const open = M.openEndCount(state.pieces);
-  showToast(open === 0 ? t('toast.closed') : t('toast.changed', { 0: pieceLabel(type) }));
-}
-
-function rotateSelected() {
-  const piece = state.pieces.find((p) => p.id === state.selectedId);
-  if (!piece) return;
-  piece.rot = (piece.rot + 1) % 4;
-  piece.placedAt = performance.now();
-  scene.setPieces(state.pieces, state.laneCount);
-  scene.pulse(piece.x, piece.y, 0.18);
-  markModified();
-  const open = M.openEndCount(state.pieces);
-  showToast(open === 0 ? t('toast.closed') : t('toast.rotated'));
-}
-
-function removeSelected() {
-  const id = state.selectedId;
-  if (!id) return;
-  state.pieces = state.pieces.filter((p) => p.id !== id);
-  state.selectedId = null;
-  scene.setSelection(null);
-  scene.setPieces(state.pieces, state.laneCount);
-  if (state.activePreset !== 'free') state.modified = true;
-  updatePresetStates();
-  updateAll();
-  showToast(t('toast.removed'));
-}
-
-/* ───────────────────────────── palette drag & drop ───────────────────────────── */
-function removeDragGhost() {
-  if (palettePress && palettePress.ghost) palettePress.ghost.remove();
-  document.body.classList.remove('is-piece-dragging');
-  if (els.viewport) els.viewport.classList.remove('is-drop-target');
-  if (scene) scene.setGhost(null);
-}
-
-function createDragGhost(type) {
-  const ghost = document.createElement('div');
-  ghost.className = 'drag-ghost';
-  ghost.innerHTML = `${PIECE_ICONS[type]}<span>${esc(pieceLabel(type))}</span><span class="drag-tip">${esc(t('palette.dragTip'))}</span>`;
-  document.body.appendChild(ghost);
-  palettePress.ghost = ghost;
-  document.body.classList.add('is-piece-dragging');
-}
-
-function updateDragGhost() {
-  if (!palettePress || !palettePress.ghost) return;
-  const x = palettePress.x, y = palettePress.y;
-  palettePress.ghost.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-  const rect = els.canvas.getBoundingClientRect();
-  const inside = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-  if (!inside) {
-    palettePress.candidate = null;
-    scene.setGhost(null);
-    els.viewport.classList.remove('is-drop-target');
+function updateGhost() {
+  state.ghost = null;
+  state.snapPoint = null;
+  if (!state.pointer.inside) return;
+  if (state.held) {
+    const ghost = { ...state.held, x: state.pointer.x, y: state.pointer.y };
+    snapGhost(ghost);
+    state.ghost = ghost;
     return;
   }
-  const world = scene.unproject(x - rect.left, y - rect.top, 0.02);
-  const candidate = M.findPlacement(state.pieces, palettePress.type, world, { snapDistance: 2.75 });
-  palettePress.candidate = candidate;
-  if (candidate) {
-    scene.setGhost({ id: 'ghost', type: palettePress.type, x: candidate.x, y: candidate.y, rot: candidate.rot, placedAt: 0, connectTo: candidate.connectTo });
-    els.viewport.classList.add('is-drop-target');
-  } else {
-    scene.setGhost(null);
-    els.viewport.classList.remove('is-drop-target');
-  }
+  const def = T.defFor(state.tool);
+  if (!def || def.action) return;
+  const ghost = { name: state.tool, x: state.pointer.x, y: state.pointer.y, a: state.angle, c: 0, lanes: state.laneCount };
+  snapGhost(ghost);
+  state.ghost = ghost;
 }
 
-function onPalettePointerDown(e) {
-  if (palettePress) return;
-  if (e.pointerType === 'mouse' && e.button !== 0) return;
-  const card = e.target.closest('.piece-card');
-  if (!card || !els.pieceList.contains(card)) return;
-  palettePress = {
-    id: e.pointerId, type: card.dataset.piece, card,
-    startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY,
-    isTouch: e.pointerType === 'touch', drag: false, ghost: null, candidate: null
-  };
+function drawPiece(context, piece) {
+  const def = T.defFor(piece.name);
+  if (!def) return;
+  const base = tileFor(piece);
+  context.save();
+  context.translate(piece.x, piece.y);
+  context.rotate((piece.a || 0) * RAD);
+  context.drawImage(base, -def.w / 2, -def.h / 2, def.w, def.h);
+  context.restore();
 }
 
-function onPalettePointerMove(e) {
-  if (!palettePress || e.pointerId !== palettePress.id) return;
-  palettePress.x = e.clientX; palettePress.y = e.clientY;
-  const dx = e.clientX - palettePress.startX, dy = e.clientY - palettePress.startY;
-  if (!palettePress.drag) {
-    if (Math.hypot(dx, dy) < 7) return;
-    if (palettePress.isTouch && Math.abs(dx) > Math.abs(dy) * 1.05) {
-      // Let the horizontal palette scroller own this gesture.
-      suppressPaletteClick = performance.now() + 550;
-      palettePress = null;
-      return;
+function drawTargetRing(piece, color) {
+  const def = T.defFor(piece.name);
+  if (!def) return;
+  const radius = Math.max(def.w, def.h) * 0.5 + 6;
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = 1.7; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.arc(piece.x, piece.y, radius, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+function render() {
+  if (!ctx || !state.worldW) return;
+  ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+  ctx.clearRect(0, 0, state.worldW, state.worldH);
+  for (const piece of state.pieces) drawPiece(ctx, piece);
+  const isEdit = state.tool === 'Move' || state.tool === 'Delete' || state.tool === 'Color';
+  const hover = isEdit && !state.held ? findHit() : null;
+  if (hover) drawTargetRing(hover, state.tool === 'Delete' ? '#b74b42' : '#0d8faa');
+  if (state.ghost) {
+    ctx.save();
+    ctx.globalAlpha = state.held ? 0.84 : 0.74;
+    drawPiece(ctx, state.ghost);
+    ctx.restore();
+    if (state.ghost.snapped && state.snapPoint) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(state.snapPoint.x, state.snapPoint.y, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbfcfd'; ctx.fill();
+      ctx.strokeStyle = '#0b8ca8'; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.restore();
     }
-    palettePress.drag = true;
-    suppressPaletteClick = performance.now() + 900;
-    createDragGhost(palettePress.type);
   }
-  e.preventDefault();
-  updateDragGhost();
+  els.canvas.style.cursor = state.held ? 'grabbing' : (state.tool === 'Delete' ? 'not-allowed' : (isEdit ? 'pointer' : 'crosshair'));
 }
 
-function finishPalettePress(e, cancelled) {
-  if (!palettePress || e.pointerId !== palettePress.id) return;
-  const press = palettePress;
-  if (press.drag) {
-    e.preventDefault();
-    const candidate = press.candidate;
-    suppressPaletteClick = performance.now() + 650;
-    removeDragGhost();
-    palettePress = null;
-    if (!cancelled) finishAddPiece(press.type, candidate);
+function afterEdit() {
+  for (const piece of state.pieces) cache.set(cacheKey(piece), tileFor(piece));
+  updateGhost();
+  updateHud();
+  render();
+}
+
+function placeGhost() {
+  if (!state.ghost) return;
+  const ghost = state.ghost;
+  if (state.held) {
+    state.pieces.push({ ...state.held, x: ghost.x, y: ghost.y, a: state.angle });
+    state.held = null;
   } else {
-    if (press.ghost) press.ghost.remove();
-    palettePress = null;
+    pushHistory();
+    state.pieces.push({ id: nextPieceId++, name: ghost.name, x: ghost.x, y: ghost.y, a: state.angle, c: 0, lanes: state.laneCount });
   }
+  afterEdit();
 }
 
-function onPaletteClick(e) {
-  if (performance.now() < suppressPaletteClick) { e.preventDefault(); return; }
-  const card = e.target.closest('.piece-card');
-  if (!card || !els.pieceList.contains(card)) return;
-  addPieceAtNextOpen(card.dataset.piece);
+function selectTool(id) {
+  if (!T.defFor(id)) return;
+  if (state.held) cancelHeld();
+  state.tool = id;
+  syncSelection();
+  updateGhost();
+  render();
 }
 
-/* ───────────────────────────── canvas orbit / selection ───────────────────────────── */
-let orbit = null;
-function initCanvasInteractions() {
-  els.canvas.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    orbit = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
-    try { els.canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+function rotate(direction) {
+  state.angle = ((state.angle + direction * 45) % 360 + 360) % 360;
+  if (state.held) state.held.a = state.angle;
+  updateGhost();
+  render();
+}
+
+function undo() {
+  if (state.held) {
+    state.pieces = state.history.pop() || state.pieces;
+    state.held = null;
+  } else if (state.history.length) {
+    state.pieces = state.history.pop();
+  } else {
+    return;
+  }
+  if (!state.pieces.length) state.angle = 0;
+  afterEdit();
+}
+
+function cancelHeld() {
+  if (!state.held) return;
+  state.pieces = state.history.pop() || state.pieces;
+  state.held = null;
+  afterEdit();
+}
+
+function handleCanvasClick(event) {
+  const point = pointerFromEvent(event);
+  state.pointer.x = point.x; state.pointer.y = point.y; state.pointer.inside = true;
+  updateGhost();
+  updateCoords();
+  if (state.held) { placeGhost(); return; }
+  if (state.tool === 'Move') {
+    const hit = findHit();
+    if (!hit) return;
+    pushHistory();
+    state.held = { ...hit };
+    state.pieces = state.pieces.filter((piece) => piece !== hit);
+    state.angle = hit.a || 0;
+    afterEdit();
+    return;
+  }
+  if (state.tool === 'Delete') {
+    const hit = findHit();
+    if (!hit) return;
+    pushHistory();
+    state.pieces = state.pieces.filter((piece) => piece !== hit);
+    afterEdit();
+    return;
+  }
+  if (state.tool === 'Color') {
+    const hit = findHit();
+    if (!hit) return;
+    const def = T.defFor(hit.name);
+    if (!def || def.tones.length < 2) return;
+    pushHistory();
+    hit.c = (hit.c + 1) % def.tones.length;
+    afterEdit();
+    return;
+  }
+  placeGhost();
+}
+
+function updateCanvasSize(width, height) {
+  state.worldW = Math.round(clamp(width, 300, 2400));
+  state.worldH = Math.round(clamp(height, 300, 1800));
+  state.dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  els.canvas.width = Math.round(state.worldW * state.dpr);
+  els.canvas.height = Math.round(state.worldH * state.dpr);
+  els.canvas.style.width = state.worldW + 'px';
+  els.canvas.style.height = state.worldH + 'px';
+  ctx = els.canvas.getContext('2d');
+  render();
+}
+
+function defaultArea() {
+  const innerW = els.scroll.clientWidth - 24;
+  const innerH = els.scroll.clientHeight - 24;
+  return { w: Math.max(300, Math.floor(innerW)), h: Math.max(400, Math.floor(innerH)) };
+}
+
+function resetAreaToViewport() {
+  const area = defaultArea();
+  updateCanvasSize(area.w, area.h);
+}
+
+function fitArea() {
+  if (!state.pieces.length) return;
+  const pieces = state.pieces;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const piece of pieces) {
+    const def = T.defFor(piece.name);
+    if (!def) continue;
+    const ext = Math.max(def.w, def.h) / 2 + 3;
+    minX = Math.min(minX, piece.x - ext); minY = Math.min(minY, piece.y - ext);
+    maxX = Math.max(maxX, piece.x + ext); maxY = Math.max(maxY, piece.y + ext);
+  }
+  if (!Number.isFinite(minX)) return;
+  pushHistory();
+  const dx = 90 - minX, dy = 90 - minY;
+  for (const piece of pieces) { piece.x += dx; piece.y += dy; }
+  state.pointer.inside = false; state.ghost = null;
+  updateCanvasSize(Math.max(300, Math.ceil(maxX + dx + 90)), Math.max(300, Math.ceil(maxY + dy + 90)));
+  updateHud();
+  if (els.scroll) els.scroll.scrollTo({ left: 0, top: 0 });
+}
+
+function resizeArea(delta) {
+  state.pointer.inside = false; state.ghost = null;
+  updateCanvasSize(state.worldW + delta, state.worldH + delta);
+}
+
+function clearTrack() {
+  if (!state.pieces.length && !state.held) return;
+  if (!window.confirm(t('confirm.reset'))) return;
+  state.pieces = []; state.history = []; state.held = null; state.ghost = null; state.angle = 0;
+  state.pointer.inside = false;
+  resetAreaToViewport();
+  syncSelection(); updateHud();
+}
+
+function setLaneCount(next) {
+  if (next !== 3 && next !== 5) return;
+  if (next === state.laneCount) return;
+  if ((state.pieces.length || state.held) && !window.confirm(t('confirm.lane'))) return;
+  state.laneCount = next;
+  state.pieces = []; state.history = []; state.held = null; state.ghost = null; state.angle = 0;
+  state.tool = next === 5 ? 'Str6' : 'Str1';
+  state.pointer.inside = false;
+  cache = new Map();
+  syncLaneButtons();
+  renderToolLists();
+  resetAreaToViewport();
+  updateHud();
+  render();
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Final 3D review
+   ───────────────────────────────────────────────────────────────────────────── */
+const CORE_BY_NAME = {
+  Str1: 'straight', Cor1: 'curve', Lan1: 'lanechange', Chi1: 'wave', Str2: 'straight', Bri1: 'hump', Ban1: 'hump', Bri2: 'hump', Lan2: 'lanechange',
+  Str3: 'straight', Str4: 'straight', Str5: 'straight', Str6: 'straight', Cor2: 'curve', Cor3: 'curve', Cor4: 'banked', Cor5: 'curve', Lan4: 'lanechange', Lan3: 'lanechange', Chi2: 'wave', Bri3: 'hump', Bri4: 'hump', Ban2: 'hump'
+};
+
+/**
+ * The 2D editor is deliberately freeform. This translates its plan into the
+ * nearest cell-based silver 3D vocabulary from track-core: long straight-like
+ * runs expand into consecutive cells, while corners and stylised pieces use
+ * their nearest equivalent solid form.
+ */
+function piecesFor3D() {
+  if (!state.pieces.length) return [];
+  const unit = T.unitFor(state.laneCount);
+  const origin = state.pieces[0];
+  const out = [];
+  let sequence = 0;
+  for (const piece of state.pieces) {
+    const def = T.defFor(piece.name);
+    if (!def) continue;
+    const coreType = CORE_BY_NAME[piece.name] || 'straight';
+    const rot = ((Math.round((piece.a || 0) / 90) % 4) + 4) % 4;
+    const rx = (piece.x - origin.x) / unit, ry = (piece.y - origin.y) / unit;
+    const along = rot * 90;
+    const c = Math.cos(along * RAD), s = Math.sin(along * RAD);
+    const isCurve = def.kind === 'curve';
+    const count = isCurve ? 1 : Math.max(1, Math.round(def.w / unit));
+    for (let k = 0; k < count; k++) {
+      const offset = k - (count - 1) / 2;
+      out.push({
+        id: 't' + (sequence++), type: coreType,
+        x: Number((rx + offset * c).toFixed(3)),
+        y: Number((ry + offset * s).toFixed(3)),
+        rot
+      });
+    }
+  }
+  return out;
+}
+
+function stopAuto() {
+  autoActive = false;
+  if (autoRaf) cancelAnimationFrame(autoRaf);
+  autoRaf = 0; autoLast = 0;
+  if (els.auto) { els.auto.setAttribute('aria-pressed', 'false'); els.auto.textContent = t('finish.auto'); }
+}
+
+function initFinishScene() {
+  if (scene) return;
+  const canvas = els.finishCanvas;
+  scene = M.createScene(canvas, { yaw: -0.62, pitch: 0.56 });
+  let drag = null;
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    try { canvas.setPointerCapture(event.pointerId); } catch (err) { /* ignore */ }
   });
-  els.canvas.addEventListener('pointermove', (e) => {
-    if (!orbit || e.pointerId !== orbit.id) return;
-    const dx = e.clientX - orbit.x, dy = e.clientY - orbit.y;
-    orbit.x = e.clientX; orbit.y = e.clientY;
-    if (!orbit.moved && Math.hypot(dx, dy) < 3) return;
-    orbit.moved = true;
+  canvas.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    drag.x = event.clientX; drag.y = event.clientY;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 3) return;
+    drag.moved = true;
     scene.camera.yaw += dx * 0.008;
-    scene.camera.pitch = clamp(scene.camera.pitch + dy * 0.006, 0.16, 1.28);
+    scene.camera.pitch = clamp(scene.camera.pitch + dy * 0.006, 0.16, 1.3);
     scene.requestRender();
   });
-  const finishOrbit = (e) => {
-    if (!orbit || e.pointerId !== orbit.id) return;
-    const current = orbit; orbit = null;
-    try { els.canvas.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-    if (!current.moved && e.type === 'pointerup') selectPiece(scene.pick(e.clientX, e.clientY));
-  };
-  els.canvas.addEventListener('pointerup', finishOrbit);
-  els.canvas.addEventListener('pointercancel', finishOrbit);
-  els.canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    zoomBy(Math.exp(-e.deltaY * 0.001));
-  }, { passive: false });
-  els.canvas.addEventListener('keydown', (e) => {
+  const endDrag = (event) => { if (drag && event.pointerId === drag.id) { drag = null; try { canvas.releasePointerCapture(event.pointerId); } catch (err) { /* ignore */ } } };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('wheel', (event) => { event.preventDefault(); scene.camera.zoom = clamp(scene.camera.zoom * Math.exp(-event.deltaY * 0.001), 0.55, 2.9); scene.requestRender(); }, { passive: false });
+  canvas.addEventListener('keydown', (event) => {
     let used = true;
-    if (e.key === 'ArrowLeft') scene.camera.yaw -= 0.13;
-    else if (e.key === 'ArrowRight') scene.camera.yaw += 0.13;
-    else if (e.key === 'ArrowUp') scene.camera.pitch = clamp(scene.camera.pitch + 0.08, 0.16, 1.28);
-    else if (e.key === 'ArrowDown') scene.camera.pitch = clamp(scene.camera.pitch - 0.08, 0.16, 1.28);
-    else if (e.key === '+' || e.key === '=') zoomBy(1.16);
-    else if (e.key === '-') zoomBy(1 / 1.16);
-    else if (e.key === 'Home' || e.key === '0') resetView();
+    if (event.key === 'ArrowLeft') scene.camera.yaw -= 0.13;
+    else if (event.key === 'ArrowRight') scene.camera.yaw += 0.13;
+    else if (event.key === 'ArrowUp') scene.camera.pitch = clamp(scene.camera.pitch + 0.08, 0.16, 1.3);
+    else if (event.key === 'ArrowDown') scene.camera.pitch = clamp(scene.camera.pitch - 0.08, 0.16, 1.3);
+    else if (event.key === '+' || event.key === '=') scene.camera.zoom = clamp(scene.camera.zoom * 1.16, 0.55, 2.9);
+    else if (event.key === '-') scene.camera.zoom = clamp(scene.camera.zoom / 1.16, 0.55, 2.9);
+    else if (event.key === 'Home' || event.key === '0') { scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1; scene.fitView(); }
     else used = false;
-    if (used) { e.preventDefault(); scene.requestRender(); }
+    if (used) { event.preventDefault(); event.stopPropagation(); scene.requestRender(); }
   });
+  $('#viewer-reset').addEventListener('click', () => { scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1; scene.fitView(); scene.requestRender(); });
+  $('#viewer-zoom-in').addEventListener('click', () => { scene.camera.zoom = clamp(scene.camera.zoom * 1.18, 0.55, 2.9); scene.requestRender(); });
+  $('#viewer-zoom-out').addEventListener('click', () => { scene.camera.zoom = clamp(scene.camera.zoom / 1.18, 0.55, 2.9); scene.requestRender(); });
+  els.auto.addEventListener('click', () => {
+    autoActive = !autoActive;
+    els.auto.setAttribute('aria-pressed', String(autoActive));
+    els.auto.textContent = autoActive ? t('finish.pause') : t('finish.auto');
+    autoLast = 0;
+    if (autoActive && !autoRaf) autoRaf = requestAnimationFrame(spin);
+  });
+  function spin(timestamp) {
+    autoRaf = 0;
+    if (!autoActive) return;
+    if (!autoLast) autoLast = timestamp;
+    const delta = Math.min(50, timestamp - autoLast); autoLast = timestamp;
+    scene.camera.yaw += delta * 0.00028;
+    scene.requestRender();
+    autoRaf = requestAnimationFrame(spin);
+  }
 }
 
-/* ───────────────────────────── offline single-file export ───────────────────────────── */
+function openFinish() {
+  if (!state.pieces.length) return;
+  if (state.held) cancelHeld();
+  state.pointer.inside = false; state.ghost = null; state.snapPoint = null;
+  render();
+  initFinishScene();
+  els.finishView.hidden = false;
+  els.app.inert = true;
+  els.topbar.inert = true;
+  els.finishView.inert = false;
+  stopAuto();
+  const info = trackMetrics();
+  els.finishSubtitle.textContent = t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) });
+  scene.setPieces(piecesFor3D(), state.laneCount);
+  scene.camera.yaw = -0.62; scene.camera.pitch = 0.56; scene.camera.zoom = 1;
+  scene.resize();
+  scene.fitView();
+  scene.requestRender();
+  window.setTimeout(() => { try { els.finishCanvas.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }, 30);
+}
+
+function closeFinish() {
+  if (els.finishView.hidden) return;
+  stopAuto();
+  els.finishView.hidden = true;
+  els.app.inert = false;
+  els.topbar.inert = false;
+  if (state.pieces.length) { state.tool = state.tool; }
+  render();
+  try { els.finish.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Single-file HTML export (shares the final 3D vocabulary)
+   ───────────────────────────────────────────────────────────────────────────── */
 function getCoreSource() {
   if (!coreSourcePromise) {
     coreSourcePromise = fetch(new URL('./track-core.js', import.meta.url)).then((response) => {
@@ -662,48 +743,45 @@ function getCoreSource() {
 }
 
 async function buildOfflineHtml() {
+  if (!state.pieces.length) throw new Error('There is no track to export.');
   const coreSource = await getCoreSource();
-  const n = state.pieces.length;
-  const open = M.openEndCount(state.pieces);
-  const baseTitle = state.activePreset === 'free' ? t('preset.free') : (presetById(state.activePreset) ? t(`preset.${state.activePreset}.name`) : t('preset.free'));
-  const title = state.modified ? `${baseTitle} · ${t('status.modified')}` : baseTitle;
-  const statusText = n === 0 ? t('status.empty') : open === 0 ? t('status.closed') : t('status.open', { 0: open });
+  const info = trackMetrics();
   const config = {
     lang: currentLanguage.bcp47,
     laneCount: state.laneCount,
-    pieces: state.pieces.map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot })),
-    title,
-    subtitle: t('viewer.subtitle', { 0: state.laneCount, 1: n, 2: statusText }),
-    kicker: 'MINI 4WD LAB · TRACK LAB',
-    hint: t('viewer.hint'),
-    footer: t('viewer.footer'),
-    reset: t('viewer.reset'),
-    auto: t('viewer.auto'),
-    pause: t('viewer.pause')
+    pieces: piecesFor3D().map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot })),
+    title: t('finish.modelTitle'),
+    subtitle: t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) }),
+    kicker: 'MINI 4WD LAB · TRACK LAB · 3D',
+    hint: t('finish.hint'),
+    footer: t('finish.footer'),
+    reset: t('finish.reset'),
+    auto: t('finish.auto'),
+    pause: t('finish.pause'),
+    label: t('finish.stageLabel')
   };
   const safeCore = coreSource.replace(/<\/script/gi, '<\\/script');
   const runtime = `(${offlineViewerMain.toString()})(${JSON.stringify(config).replace(/</g, '\\u003c')});`;
-  const brandSvg = '<svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2b1b12"/><circle cx="24" cy="24" r="16.5" fill="#ff8a2a"/><circle cx="24" cy="24" r="7.5" fill="#fff8ea"/><circle cx="24" cy="24" r="3" fill="#2b1b12"/></svg>';
   return `<!doctype html>
 <html lang="${esc(config.lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172632">
-<title>${esc(title)} — Mini 4WD Lab</title>
+<title>${esc(config.title)} — Mini 4WD Lab</title>
 <style>${offlineStyle}</style>
 </head>
 <body>
 <main class="viewer-shell">
 <header class="viewer-head">
-  <div class="viewer-kicker" id="viewer-kicker">MINI 4WD LAB · TRACK LAB</div>
-  <h1 id="viewer-title">${esc(title)}</h1>
+  <div class="viewer-kicker" id="viewer-kicker">${esc(config.kicker)}</div>
+  <h1 id="viewer-title">${esc(config.title)}</h1>
   <p class="viewer-sub" id="viewer-subtitle">${esc(config.subtitle)}</p>
 </header>
-<div class="viewer-stage"><canvas id="track-canvas" tabindex="0" role="img" aria-label="${esc(t('canvas.label'))}"></canvas></div>
-<div class="viewer-controls" role="group" aria-label="3D view controls">
-  <button type="button" id="viewer-zoom-out" aria-label="${esc(t('stage.zoomOut'))}">−</button>
-  <button type="button" id="viewer-zoom-in" aria-label="${esc(t('stage.zoomIn'))}">+</button>
+<div class="viewer-stage"><canvas id="track-canvas" tabindex="0" role="img" aria-label="${esc(config.label)}"></canvas></div>
+<div class="viewer-controls" role="group" aria-label="${esc(t('finish.controlsLabel'))}">
+  <button type="button" id="viewer-zoom-out" aria-label="${esc(t('finish.zoomOut'))}">−</button>
+  <button type="button" id="viewer-zoom-in" aria-label="${esc(t('finish.zoomIn'))}">+</button>
   <button type="button" id="viewer-reset">${esc(config.reset)}</button>
   <button type="button" id="viewer-auto" aria-pressed="false">${esc(config.auto)}</button>
 </div>
@@ -717,126 +795,147 @@ async function buildOfflineHtml() {
 }
 
 async function downloadOffline() {
-  if (!state.pieces.length) { showToast(t('toast.noSpace')); return; }
+  if (!state.pieces.length) return;
+  els.export.disabled = true;
   try {
     const html = await buildOfflineHtml();
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `mini4wd-track-${state.laneCount}lane-${state.activePreset}${state.modified ? '-custom' : ''}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `mini4wd-${state.laneCount}lane-track-3d.html`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    showToast(t('toast.exported'));
+    showToast(t('finish.exported'));
   } catch (err) {
     console.error('Offline export failed', err);
-    showToast(t('toast.exportFailed'));
+    showToast(t('finish.exportFailed'));
+  } finally {
+    els.export.disabled = false;
   }
 }
 
-function init() {
-  els.presetGrid = $('#preset-grid');
-  els.pieceList = $('#piece-list');
-  els.canvas = $('#track-canvas');
-  els.viewport = $('.track-viewport');
-  els.viewportHint = $('#viewport-hint span');
-  els.planName = $('#plan-name');
-  els.pieceCount = $('#piece-count');
-  els.trackStatus = $('#track-status');
-  els.customChip = $('#custom-chip');
-  els.inspectorEmpty = $('#inspector-empty');
-  els.inspectorControls = $('#inspector-controls');
-  els.selectedName = $('#selected-name');
-  els.selectedSwatch = $('#selected-swatch');
-  els.pieceType = $('#piece-type-select');
-  els.exportBtn = $('#export-html');
-  els.language = $('#track-language');
-  els.toast = $('#track-toast');
-  els.toastText = $('#track-toast-text');
-  els.menuToggle = $('#track-menu-toggle');
-  els.mobileMenu = $('#track-mobile-menu');
-  els.menuLabel = $('#track-menu-label');
-  els.dropBadge = $('#drop-badge');
-
-  renderLanguageOptions();
-  renderPiecePalette();
-  renderPieceTypeOptions();
-
-  scene = M.createScene(els.canvas);
-  initCanvasInteractions();
-
-  if (els.menuToggle && els.mobileMenu) {
-    els.menuToggle.addEventListener('click', () => {
-      const open = els.mobileMenu.hidden;
-      els.mobileMenu.hidden = !open;
-      els.menuToggle.setAttribute('aria-expanded', String(open));
-      syncMenuLabel();
-    });
-    for (const link of $$('a', els.mobileMenu)) link.addEventListener('click', () => {
-      els.mobileMenu.hidden = true;
-      els.menuToggle.setAttribute('aria-expanded', 'false');
-      syncMenuLabel();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !els.mobileMenu.hidden) {
-        els.mobileMenu.hidden = true;
-        els.menuToggle.setAttribute('aria-expanded', 'false');
-        syncMenuLabel();
-        els.menuToggle.focus();
-      }
-    });
+/* ─────────────────────────────────────────────────────────────────────────────
+   Events and bootstrap
+   ───────────────────────────────────────────────────────────────────────────── */
+function handleKeydown(event) {
+  if (els.helpDialog.open) return;
+  if (!els.finishView.hidden) {
+    if (event.key === 'Escape') { event.preventDefault(); closeFinish(); }
+    return;
   }
+  const target = event.target;
+  if (target && target.closest && target.closest('select, textarea')) return;
+  if (target && target.tagName === 'INPUT' && target.type !== 'radio') return;
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); return; }
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = event.key.toLowerCase();
+  let used = true;
+  if (/^[1-9]$/.test(key)) {
+    const group = T.toolsFor(state.laneCount).filter((def) => def.key === key);
+    if (!group.length) used = false;
+    else {
+      const current = group.findIndex((def) => def.id === state.tool);
+      selectTool(group[current >= 0 ? (current + 1) % group.length : 0].id);
+    }
+  } else if (key === 'q') selectTool('Move');
+  else if (key === 'w') selectTool('Delete');
+  else if (key === 'e') selectTool('Color');
+  else if (key === 'z') rotate(-1);
+  else if (key === 'x') rotate(1);
+  else if (key === 'r' || key === 'backspace' || key === 'delete') undo();
+  else if (key === 'n' || key === '-') resizeArea(-100);
+  else if (key === 'm' || key === '+' || key === '=') resizeArea(100);
+  else if (key === 'escape') { if (state.held) cancelHeld(); else used = false; }
+  else used = false;
+  if (used) event.preventDefault();
+}
 
-  els.laneButtons = $$('.lane-btn');
-  for (const btn of els.laneButtons) btn.addEventListener('click', () => setLaneCount(Number(btn.dataset.lanes)));
-  els.presetGrid.addEventListener('click', (e) => {
-    const card = e.target.closest('.preset-card');
-    if (!card) return;
-    if (card.dataset.preset === 'free') startFreeBuild();
-    else loadPreset(card.dataset.preset);
-  });
-
-  els.pieceList.addEventListener('pointerdown', onPalettePointerDown);
-  els.pieceList.addEventListener('click', onPaletteClick);
-  window.addEventListener('pointermove', onPalettePointerMove, { passive: false });
-  window.addEventListener('pointerup', (e) => finishPalettePress(e, false));
-  window.addEventListener('pointercancel', (e) => finishPalettePress(e, true));
-
-  els.pieceType.addEventListener('change', () => changeSelectedType(els.pieceType.value));
-  $('#rotate-piece').addEventListener('click', rotateSelected);
-  $('#remove-piece').addEventListener('click', removeSelected);
-  $('#deselect-piece').addEventListener('click', () => selectPiece(null));
-  $('#zoom-in').addEventListener('click', () => zoomBy(1.18));
-  $('#zoom-out').addEventListener('click', () => zoomBy(1 / 1.18));
-  $('#fit-view').addEventListener('click', fitView);
-  $('#reset-view').addEventListener('click', resetView);
-  els.exportBtn.addEventListener('click', downloadOffline);
+function bindEvents() {
+  els.trackTools.addEventListener('change', (event) => { if (event.target.matches('input[type="radio"]')) selectTool(event.target.value); });
+  els.actionTools.addEventListener('change', (event) => { if (event.target.matches('input[type="radio"]')) selectTool(event.target.value); });
+  for (const button of $$('.lane-choice')) button.addEventListener('click', () => setLaneCount(Number(button.dataset.lanes)));
   els.language.addEventListener('change', () => setLocale(els.language.value, { persist: true }));
-  window.addEventListener('resize', () => { updateViewportHint(); });
+  els.reset.addEventListener('click', clearTrack);
+  els.fit.addEventListener('click', fitArea);
+  els.finish.addEventListener('click', openFinish);
+  els.finishBack.addEventListener('click', closeFinish);
+  els.export.addEventListener('click', downloadOffline);
+  els.helpButton.addEventListener('click', () => { els.helpDialog.showModal(); });
+  els.helpDone.addEventListener('click', () => els.helpDialog.close());
+  els.helpClose.addEventListener('click', () => els.helpDialog.close());
+  els.helpDialog.addEventListener('click', (event) => { if (event.target === els.helpDialog) els.helpDialog.close(); });
 
+  els.canvas.addEventListener('pointermove', (event) => {
+    const point = pointerFromEvent(event);
+    state.pointer.x = point.x; state.pointer.y = point.y; state.pointer.inside = true;
+    updateCoords();
+    updateGhost();
+    render();
+  });
+  els.canvas.addEventListener('pointerenter', (event) => {
+    const point = pointerFromEvent(event);
+    state.pointer.x = point.x; state.pointer.y = point.y; state.pointer.inside = true;
+    updateCoords();
+    updateGhost();
+    render();
+  });
+  els.canvas.addEventListener('pointerleave', () => {
+    state.pointer.inside = false; state.ghost = null; state.snapPoint = null;
+    render();
+  });
+  els.canvas.addEventListener('pointerdown', () => { try { els.canvas.focus({ preventScroll: true }); } catch (err) { /* ignore */ } });
+  els.canvas.addEventListener('click', handleCanvasClick);
+  els.canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    rotate(event.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  document.addEventListener('keydown', handleKeydown);
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (!state.pieces.length && !state.held && els.finishView.hidden) resetAreaToViewport();
+    }, 180);
+  });
+}
+
+function init() {
+  els = {
+    app: $('#editor-app'), topbar: $('.editor-topbar'),
+    canvas: $('#editor-canvas'), scroll: $('#canvas-scroll'),
+    coordsX: $('#coord-x'), coordsY: $('#coord-y'),
+    trackTools: $('#track-tools'), actionTools: $('#action-tools'), modeBadge: $('#tool-mode-badge'),
+    reset: $('#reset-track'), fit: $('#fit-track'), finish: $('#finish-button'),
+    language: $('#track-language'), toast: $('#editor-toast'), toastText: $('#editor-toast-text'),
+    emptyHint: $('#canvas-empty'), pieceCounts: $('#piece-counts'), lengthReadout: $('#length-readout'), liveStatus: $('#live-status'),
+    helpButton: $('#help-button'), helpDialog: $('#help-dialog'), helpDone: $('#help-done'), helpClose: $('#help-close'),
+    finishView: $('#finish-view'), finishBack: $('#finish-back'), export: $('#finish-export'), finishCanvas: $('#finish-canvas'), finishSubtitle: $('#finish-subtitle'),
+    auto: $('#viewer-auto')
+  };
+  els.coordX = els.coordsX; els.coordY = els.coordsY;
+  renderLanguageOptions();
   const initial = chooseLocale();
   state.locale = initial;
   currentLanguage = languageByCode(initial) || languageByCode(DEFAULT_LOCALE);
-  messages = TRACK_TEXT[currentLanguage.code] || TRACK_TEXT.en;
+  messages = TRACK_EDITOR_TEXT[currentLanguage.code] || TRACK_EDITOR_TEXT.en;
   localizeInterface();
-  loadPreset('sprint', true);
-  setLocale(currentLanguage.code, { persist: false, updateUrl: false });
-  scene.resize();
-  scene.fitView();
-  scene.requestRender();
-
-  window.__mini4wdTrack = {
-    state: () => ({ ...state, pieces: state.pieces.map((p) => ({ ...p })) }),
-    presets: PRESETS.map((p) => ({ ...p })),
-    scene,
-    t,
-    loadPreset,
-    startFreeBuild,
-    setLaneCount,
-    exportHtml: buildOfflineHtml,
-    screenshotDataUrl: () => els.canvas.toDataURL('image/png')
+  syncLaneButtons();
+  bindEvents();
+  resetAreaToViewport();
+  updateHud();
+  render();
+  window.__miniTrackEditor = {
+    state: () => ({ ...state, pieces: state.pieces.map((piece) => ({ ...piece })), history: state.history.length, pointer: { ...state.pointer } }),
+    add: (name, x, y, angle = 0, color = 0) => {
+      if (!T.defFor(name)) return;
+      state.pieces.push({ id: nextPieceId++, name, x, y, a: angle, c: color, lanes: state.laneCount });
+      afterEdit();
+    },
+    openFinish, closeFinish, exportHtml: buildOfflineHtml, piecesFor3D,
+    get scene() { return scene; },
+    selectTool, rotate, undo, setLaneCount, fitArea, render
   };
 }
 
