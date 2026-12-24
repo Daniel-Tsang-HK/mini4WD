@@ -27,24 +27,23 @@ const PIECE_ICONS = {
 
 const offlineStyle = `
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{font-family:"Trebuchet MS","Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans JP",system-ui,sans-serif;color:#fff3d7;background:radial-gradient(ellipse at 50% 22%,#613a24 0,#29160d 48%,#130a06 100%);overflow:hidden}
-.viewer-shell{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;position:relative}
-.viewer-head{padding:24px 28px 8px;display:grid;gap:4px;pointer-events:none}
-.viewer-kicker{font:700 .62rem/1.4 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ffb44d}
-.viewer-head h1{margin:0;font-family:Impact,"Arial Narrow","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans JP",sans-serif;font-size:clamp(2.1rem,5.2vw,4.7rem);line-height:.88;letter-spacing:.02em;text-transform:uppercase;color:#fff3d7;text-shadow:3px 3px 0 #8d2e16}
-.viewer-sub{margin:5px 0 0;font-size:.78rem;font-weight:700;color:#d9b79a}
-.viewer-stage{position:relative;min-height:0;margin:0 16px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,236,200,.15);box-shadow:0 20px 60px rgba(0,0,0,.3);background:radial-gradient(ellipse at 50% 28%,#5b3621 0,#2b170d 55%,#160c08 100%)}
-.viewer-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(rgba(255,240,210,.3) .7px,transparent .8px);background-size:13px 13px;-webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%)}
+body{font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans JP",system-ui,sans-serif;color:#e8f1f6;background:radial-gradient(ellipse at 50% 22%,#223a4c 0,#152431 55%,#0b141c 100%);overflow:hidden}
+.viewer-shell{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;position:relative}
+.viewer-head{padding:18px 24px 6px;display:grid;gap:2px;pointer-events:none}
+.viewer-kicker{font:500 .58rem/1.4 Consolas,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#79cee8}
+.viewer-head h1{margin:0;font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans JP",sans-serif;font-size:clamp(1.55rem,3vw,2.35rem);font-weight:650;line-height:1.2;letter-spacing:-.02em;color:#f1f8fc}
+.viewer-sub{margin:3px 0 0;font-size:.72rem;font-weight:500;color:#9fb8c8}
+.viewer-stage{position:relative;min-height:0;margin:0 14px;border-radius:8px;overflow:hidden;border:1px solid #355164;background:radial-gradient(ellipse at 50% 28%,#263e50 0,#172734 58%,#0f1c25 100%);box-shadow:0 14px 38px rgba(0,0,0,.26)}
 .viewer-stage canvas{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0;cursor:grab;touch-action:none;outline:none}
-.viewer-stage canvas:active{cursor:grabbing}.viewer-stage canvas:focus-visible{outline:3px solid #ffd95a;outline-offset:-5px}
-.viewer-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 16px 5px}
-.viewer-controls button{min-height:42px;padding:0 15px;border:1.5px solid rgba(255,240,210,.4);border-radius:999px;background:rgba(255,240,210,.08);color:#fff3d7;font-weight:700;font-size:.72rem;line-height:1;font-family:inherit;cursor:pointer;transition:background .15s ease,color .15s ease}
-.viewer-controls button:hover{background:#ffd95a;color:#2b1b12;border-color:#ffd95a}
-.viewer-controls button[aria-pressed="true"]{background:#ffd95a;color:#2b1b12;border-color:#ffd95a}
-.viewer-hint{text-align:center;margin:0;padding:2px 16px 5px;color:#c5a68b;font-size:.66rem;font-weight:600}
-.viewer-footer{text-align:center;margin:0;padding:0 16px 14px;color:rgba(255,243,215,.48);font:600 .58rem/1.5 Consolas,monospace}
-@media(min-width:900px){.viewer-head{position:absolute;left:34px;top:26px;z-index:4;padding:0}.viewer-shell{grid-template-rows:minmax(0,1fr) auto auto}.viewer-stage{margin:14px 20px 0}.viewer-controls{padding-top:12px}}
-@media(max-width:520px){.viewer-head{padding:16px 16px 4px}.viewer-head h1{font-size:2.35rem}.viewer-sub{font-size:.68rem}.viewer-stage{margin:0 10px;border-radius:18px}.viewer-controls{gap:5px;padding-top:10px}.viewer-controls button{min-height:38px;padding:0 11px;font-size:.62rem}.viewer-hint{font-size:.58rem;padding-top:3px}.viewer-footer{padding-bottom:9px;font-size:.52rem}}
+.viewer-stage canvas:active{cursor:grabbing}.viewer-stage canvas:focus-visible{outline:2px solid #60d5f5;outline-offset:-4px}
+.viewer-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;padding:11px 14px 4px}
+.viewer-controls button{min-height:35px;padding:0 12px;border:1px solid #46677d;border-radius:5px;background:rgba(228,241,250,.055);color:#dceaf4;font-weight:600;font-size:.66rem;line-height:1;font-family:inherit;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.viewer-controls button:hover{background:#0a7a98;color:#fff;border-color:#62c4e0}
+.viewer-controls button[aria-pressed="true"]{background:#0a7a98;color:#fff;border-color:#62c4e0}
+.viewer-hint{text-align:center;margin:0;padding:2px 14px 4px;color:#8ca8ba;font-size:.6rem;font-weight:500}
+.viewer-footer{text-align:center;margin:0;padding:0 14px 12px;color:#607b8d;font:500 .53rem/1.5 Consolas,ui-monospace,monospace}
+@media(min-width:900px){.viewer-head{position:absolute;left:26px;top:18px;z-index:4;padding:0}.viewer-shell{grid-template-rows:minmax(0,1fr) auto auto auto}.viewer-stage{margin:10px 14px 0}.viewer-controls{padding-top:10px}}
+@media(max-width:520px){.viewer-head{padding:14px 12px 3px}.viewer-head h1{font-size:1.45rem}.viewer-sub{font-size:.64rem}.viewer-stage{margin:0 8px;border-radius:6px}.viewer-controls{gap:4px;padding-top:9px}.viewer-controls button{min-height:32px;padding:0 9px;font-size:.6rem}.viewer-hint{font-size:.54rem;padding-top:2px}.viewer-footer{padding-bottom:8px;font-size:.49rem}}
 @media(prefers-reduced-motion:reduce){.viewer-controls button{transition:none}}
 `;
 
@@ -174,7 +173,7 @@ function planTitle(id) {
 
 function presetThumb(plan) {
   if (!plan) {
-    return '<svg viewBox="0 0 86 70" aria-hidden="true"><rect width="86" height="70" fill="#21120b"/><path d="M15 51C24 24 40 16 53 25S66 45 72 29" fill="none" stroke="#ff9b32" stroke-width="6" stroke-linecap="round"/><circle cx="15" cy="51" r="4" fill="#ffe6b3"/><path d="M59 19v12M53 25h12" stroke="#ffe6b3" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    return '<svg viewBox="0 0 86 70" aria-hidden="true"><rect width="86" height="70" fill="#172632"/><path d="M15 51C24 24 40 16 53 25S66 45 72 29" fill="none" stroke="#58c6e6" stroke-width="6" stroke-linecap="round"/><circle cx="15" cy="51" r="4" fill="#d9eff9"/><path d="M59 19v12M53 25h12" stroke="#d9eff9" stroke-width="2.4" stroke-linecap="round"/></svg>';
   }
   const pieces = M.buildFromOps(plan.ops);
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -187,7 +186,7 @@ function presetThumb(plan) {
     const x1 = ox + p.x * scale, y1 = oy + p.y * scale, x2 = ox + q.x * scale, y2 = oy + q.y * scale;
     lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${M.DEFS[p.type].color}" stroke-width="${Math.max(4, Math.min(8, scale * 0.3)).toFixed(1)}" stroke-linecap="round"/>`;
   }
-  return `<svg viewBox="0 0 86 70" aria-hidden="true"><rect width="86" height="70" fill="#21120b"/>${lines}<circle cx="${(ox + pieces[0].x * scale).toFixed(1)}" cy="${(oy + pieces[0].y * scale).toFixed(1)}" r="2.4" fill="#fff3d7"/></svg>`;
+  return `<svg viewBox="0 0 86 70" aria-hidden="true"><rect width="86" height="70" fill="#172632"/>${lines}<circle cx="${(ox + pieces[0].x * scale).toFixed(1)}" cy="${(oy + pieces[0].y * scale).toFixed(1)}" r="2.4" fill="#eff8fd"/></svg>`;
 }
 
 function renderPresets() {
@@ -531,7 +530,7 @@ function createDragGhost(type) {
 function updateDragGhost() {
   if (!palettePress || !palettePress.ghost) return;
   const x = palettePress.x, y = palettePress.y;
-  palettePress.ghost.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(-3deg)`;
+  palettePress.ghost.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
   const rect = els.canvas.getBoundingClientRect();
   const inside = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
   if (!inside) {
@@ -690,7 +689,7 @@ async function buildOfflineHtml() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2b1b12">
+<meta name="theme-color" content="#172632">
 <title>${esc(title)} — Mini 4WD Lab</title>
 <style>${offlineStyle}</style>
 </head>

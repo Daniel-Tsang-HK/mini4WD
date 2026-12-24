@@ -15,12 +15,12 @@
   const TILT = 0.15;
 
   const DEFS = {
-    straight: { ports: [0, 2], kind: 'straight', color: '#ff9b32', side: '#8e3612' },
-    curve: { ports: [2, 1], kind: 'curve', color: '#ffbe3d', side: '#92500e' },
-    banked: { ports: [2, 1], kind: 'curve', color: '#ff7047', side: '#8f2815' },
-    lanechange: { ports: [0, 2], kind: 'straight', color: '#b486ff', side: '#4b2b84' },
-    hump: { ports: [0, 2], kind: 'hump', color: '#35b8a6', side: '#105e56' },
-    wave: { ports: [0, 2], kind: 'wave', color: '#529ef2', side: '#174978' }
+    straight: { ports: [0, 2], kind: 'straight', color: '#e7edf1', side: '#4b6272' },
+    curve: { ports: [2, 1], kind: 'curve', color: '#d6e1e9', side: '#436274' },
+    banked: { ports: [2, 1], kind: 'curve', color: '#a8c4d8', side: '#365b71' },
+    lanechange: { ports: [0, 2], kind: 'straight', color: '#cbd3e4', side: '#4b5b7a' },
+    hump: { ports: [0, 2], kind: 'hump', color: '#acd6d0', side: '#37645e' },
+    wave: { ports: [0, 2], kind: 'wave', color: '#b6cfe7', side: '#3b5d78' }
   };
 
   function normalizeLane(laneCount) {
@@ -346,7 +346,7 @@
         const off = -half + boundary * metrics.laneW;
         for (let i = 0; i < n; i++) {
           const a = samples[i], b = samples[i + 1];
-          add([wp(a, off - stripeW, 0.011), wp(a, off + stripeW, 0.011), wp(b, off + stripeW, 0.011), wp(b, off - stripeW, 0.011)], 'rgba(255,242,211,.9)');
+          add([wp(a, off - stripeW, 0.011), wp(a, off + stripeW, 0.011), wp(b, off + stripeW, 0.011), wp(b, off - stripeW, 0.011)], 'rgba(57,82,102,.48)');
         }
       }
       // Side rails: inner wall, rounded rail top, outer skirt.
@@ -360,7 +360,7 @@
           const ao0 = wp(a, offOut, RAIL_H), ao1 = wp(b, offOut, RAIL_H);
           const ab0 = wp(a, offOut, -BASE_DEPTH), ab1 = wp(b, offOut, -BASE_DEPTH);
           add([ai0, ai1, at1, at0], shade(def.side, 0.86));
-          add([at0, at1, ao1, ao0], sign > 0 ? '#ffe8bb' : '#ffe3b2');
+          add([at0, at1, ao1, ao0], sign > 0 ? '#f7fafc' : '#edf4f8');
           add([ao0, ao1, ab1, ab0], shade(def.side, 0.72));
         }
       }
@@ -369,8 +369,8 @@
         for (const cx of [-0.2, 0.19]) {
           const ptsLocal = [[cx - 0.105, -half + 0.065], [cx, -half * 0.15], [cx + 0.105, -half + 0.065], [cx + 0.105, -half + 0.12], [cx, -half * 0.15 + 0.052], [cx - 0.105, -half + 0.12]];
           // Two mirrored chevrons read as a lane-change marker.
-          add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(255,246,220,.92)');
-          add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, -ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(255,246,220,.72)');
+          add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(38,56,78,.58)');
+          add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, -ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(38,56,78,.38)');
         }
       }
     }
@@ -384,7 +384,7 @@
       const gy = -0.16;
       for (let i = -9; i <= 13; i++) {
         const a = scene.project(i, -8, gy), b = scene.project(i, 11, gy);
-        ctx.strokeStyle = i === 0 ? 'rgba(255,220,164,.13)' : 'rgba(255,230,190,.06)';
+        ctx.strokeStyle = i === 0 ? 'rgba(130,180,211,.19)' : 'rgba(135,175,202,.075)';
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         const c = scene.project(-8, i, gy), d = scene.project(13, i, gy);
         ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
@@ -395,7 +395,7 @@
       if (scene.pieces.length || scene.ghost) {
         ctx.save();
         ctx.filter = 'blur(7px)';
-        ctx.fillStyle = 'rgba(0,0,0,.42)';
+        ctx.fillStyle = 'rgba(0,10,20,.4)';
         ctx.beginPath();
         for (const p of scene.pieces.concat(scene.ghost ? [scene.ghost] : [])) {
           const s = sampleLocal(p);
@@ -448,8 +448,8 @@
         ctx.save();
         ctx.setLineDash([7, 5]);
         ctx.lineWidth = 2.4;
-        ctx.strokeStyle = '#ffe15c';
-        ctx.shadowColor = 'rgba(255,225,92,.9)'; ctx.shadowBlur = 8;
+        ctx.strokeStyle = '#4ad3ff';
+        ctx.shadowColor = 'rgba(74,211,255,.82)'; ctx.shadowBlur = 8;
         ctx.beginPath(); ctx.moveTo(corners[0].x, corners[0].y);
         for (let i = 1; i < corners.length; i++) ctx.lineTo(corners[i].x, corners[i].y);
         ctx.closePath(); ctx.stroke();
@@ -462,10 +462,10 @@
         const pt = scene.project(fp.wx, fp.wy, 0.08);
         ctx.save();
         const pulse = 0.8 + 0.2 * Math.sin(now / 90);
-        ctx.strokeStyle = 'rgba(255,233,150,.94)';
+        ctx.strokeStyle = 'rgba(111,222,255,.96)';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(pt.x, pt.y, 11 * pulse, 5.5 * pulse, 0, 0, TAU); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,233,150,.8)';
+        ctx.fillStyle = 'rgba(111,222,255,.85)';
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.6, 0, TAU); ctx.fill();
         ctx.restore();
       }
@@ -478,7 +478,7 @@
         const rx = 8 + 29 * k;
         ctx.save();
         ctx.globalAlpha = Math.max(0, 1 - k);
-        ctx.strokeStyle = '#ffe15c'; ctx.lineWidth = 2.6 * (1 - k) + 0.6;
+        ctx.strokeStyle = '#51d5ff'; ctx.lineWidth = 2.6 * (1 - k) + 0.6;
         ctx.beginPath(); ctx.ellipse(pt.x, pt.y, rx, rx * Math.max(0.35, Math.sin(cam.pitch)), 0, 0, TAU); ctx.stroke();
         ctx.restore();
       }
