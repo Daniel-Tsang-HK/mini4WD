@@ -1,303 +1,380 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Track editor — Mini 4WD Lab</title>
-  <meta name="description" content="Build a Mini 4WD circuit on a technical 2D grid with 3-lane and 5-lane parts, then view the completed track in rotatable 3D and save it as a single offline HTML file.">
-  <meta name="theme-color" content="#f2f5f7">
-  <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/track.css">
-</head>
-<body class="editor-page">
-  <a class="skip-link" href="#editor-canvas" data-ei18n="skip">Skip to the track editor</a>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#124b60"><title>賽道規劃 — Mini 4WD Lab</title><link rel="stylesheet" href="./assets/monkee/track-editor.css"><link rel="stylesheet" href="./assets/monkee/theme.css"></head><body>
+<header class="tte-top-shell"><a class="brand" href="./index.html"><span class="mark">4WD</span><span><span class="eyebrow">MINI 4WD LAB · TRACK PLANNER</span><span class="title" id="clone-page-title">迷你四驅車賽道規劃</span></span></a><span class="spacer"></span><label>🌐 <span class="sr-only">Language</span><select id="clone-language" aria-label="Language"><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select></label><a class="home" id="clone-home" href="./index.html">← 返回迷你四驅車實驗室</a></header>
+<main class="container site-main">
+<section id="tte-root" class="tte"
+             aria-labelledby="clone-page-title" data-logged-in="false" data-login-url="/account/login?redirect=%2Ftamiya%2Ftrack-editor" data-register-url="/account/register?redirect=%2Ftamiya%2Ftrack-editor" data-three-module="./track-3d.js">
+        <nav class="tte-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html?lang=zh-Hant">Tamiya Mini 4WD</a><span>/</span><span>Track Editor</span>
+        </nav>
 
-  <header class="editor-topbar">
-    <div class="editor-topbar-inner">
-      <a class="editor-brand" href="index.html" data-main-link aria-label="Mini 4WD Lab home" data-ei18n-aria="brand.home">
-        <svg class="editor-brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="#172632"/>
-          <circle cx="24" cy="24" r="16.5" fill="#2199b8"/>
-          <circle cx="24" cy="24" r="7.5" fill="#f7fbfd"/>
-          <circle cx="24" cy="24" r="3" fill="#172632"/>
-          <path d="M24 3.5v8M44.5 24h-8M24 44.5v-8M3.5 24h8" stroke="#e3f4fa" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span class="editor-brand-copy">
-          <span class="editor-brand-overline">MINI 4WD LAB <i>·</i> TRACK LAB</span>
-          <h1 class="editor-title" id="editor-title" data-ei18n="editor.title">Mini 4WD Track Editor</h1>
-        </span>
-      </a>
-      <div class="editor-top-actions">
-        <span class="editor-mode-chip"><i aria-hidden="true"></i><span data-ei18n="editor.mode">2D plan editor</span></span>
-        <label class="editor-language">
-          <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></svg>
-          <span class="visually-hidden" data-ei18n="editor.language">Language</span>
-          <select id="track-language" aria-label="Language"></select>
-        </label>
-        <a class="editor-home" href="index.html" data-main-link>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
-          <span data-ei18n="editor.back">Back to the lab</span>
-        </a>
-      </div>
-    </div>
-  </header>
+        <header class="tte-hero">
+            <div>
+                <p class="tte-eyebrow">MONKEE MODS · MINI 4WD COURSE PLANNER</p>
+                <h1 id="tte-title">Tamiya Mini 4WD Track Editor</h1>
+                <p>Size your exact room or table first, snap 3-lane and 5-lane official course pieces together at 1:1 cm scale, count your parts, and save shareable layouts.</p>
+            </div>
+            <div class="tte-auth-pill" id="tte-auth-pill">
+                
+                
+                    <span>Guest mode</span>
+                    <a href="index.html" id="tte-header-login">Log in to save</a>
+                
+            </div>
+        </header>
 
-  <div class="editor-app" id="editor-app">
-    <aside class="editor-sidebar" aria-label="Track editing tools">
-      <div class="editor-coord-row"><span data-ei18n="editor.coords">Cursor</span><span class="editor-coord-values"><output id="coord-x">0</output><span>:</span><output id="coord-y">0</output></span></div>
-      <button class="ed-btn ed-btn-help" id="help-button" type="button" aria-haspopup="dialog" aria-controls="help-dialog" data-ei18n="editor.help">Shortcut keys</button>
-      <hr class="ed-rule">
+        <div id="tte-banner" class="tte-banner" role="status" aria-live="polite" hidden></div>
+        <noscript><p class="tte-banner">The interactive track editor requires JavaScript. <a href="index.html?lang=zh-Hant">Browse Tamiya Mini 4WD parts</a>.</p></noscript>
 
-      <div class="lane-select" role="group" aria-labelledby="lane-group-label">
-        <span class="ed-section-label" id="lane-group-label" data-ei18n="editor.laneLabel">Track width</span>
-        <div class="lane-buttons">
-          <button class="lane-choice" type="button" data-lanes="3" aria-pressed="true">
-            <span class="lane-glyph lane-glyph-3" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span data-ei18n="editor.lane3">3-lane</span>
-          </button>
-          <button class="lane-choice" type="button" data-lanes="5" aria-pressed="false">
-            <span class="lane-glyph lane-glyph-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <span data-ei18n="editor.lane5">5-lane</span>
-          </button>
+        <!-- Space-First Top Toolbar -->
+        <div class="tte-topbar" role="region" aria-label="Track space and actions">
+            <div class="tte-topbar-group">
+                <label class="tte-field tte-field--name">
+                    Track Name
+                    <input id="tte-track-name" type="text" maxlength="120" value="My Mini 4WD Track" autocomplete="off"/>
+                </label>
+
+                <label class="tte-field tte-field--dim">
+                    Room W
+                    <input id="tte-space-w" type="number" step="0.1" min="0.1" value="5.00" aria-label="Room width"/>
+                </label>
+                <span class="tte-dim-x" aria-hidden="true">×</span>
+                <label class="tte-field tte-field--dim">
+                    Room L
+                    <input id="tte-space-h" type="number" step="0.1" min="0.1" value="3.00" aria-label="Room length"/>
+                </label>
+                <label class="tte-field tte-field--unit">
+                    Unit
+                    <select id="tte-unit" aria-label="Dimension unit">
+                        <option value="m">m</option>
+                        <option value="cm">cm</option>
+                        <option value="ft">ft</option>
+                    </select>
+                </label>
+                <label class="tte-field">
+                    Space Preset
+                    <select id="tte-space-preset" aria-label="Room space preset">
+                        <option value="">Custom space…</option>
+                    </select>
+                </label>
+                <button type="button" class="tte-btn" id="tte-fit-space" title="Resize room around current track with margin">Fit to Track</button>
+                <button type="button" class="tte-btn" id="tte-center-track" title="Center track inside room boundary">Center</button>
+                <button type="button" class="tte-btn is-active" id="tte-toggle-boundary" aria-pressed="true" title="Show or hide room boundary">Boundary</button>
+            </div>
+
+            <div class="tte-topbar-group">
+                <button type="button" class="tte-btn" id="tte-undo" disabled title="Undo (Ctrl+Z)">Undo</button>
+                <button type="button" class="tte-btn" id="tte-redo" disabled title="Redo (Ctrl+Y)">Redo</button>
+                <button type="button" class="tte-btn" id="tte-open-gallery">Gallery &amp; Saved</button>
+                <button type="button" class="tte-btn" id="tte-open-export">Export / Import</button>
+                <button type="button" class="tte-btn" id="tte-print-btn">Print</button>
+                <button type="button" class="tte-btn tte-btn--primary" id="tte-save-btn">Save Track</button>
+            </div>
         </div>
-      </div>
-      <hr class="ed-rule">
 
-      <section class="tool-section" aria-labelledby="tools-heading">
-        <div class="tool-section-head">
-          <h2 class="ed-section-label" id="tools-heading" data-ei18n="editor.toolsLabel">Track pieces</h2>
-          <span class="tool-mode-badge" id="tool-mode-badge">3L</span>
+        <!-- 3-Region Interactive CAD Workspace -->
+        <div class="tte-workspace">
+            <!-- Left Pieces & Tool Palette -->
+            <aside class="tte-panel tte-palette-panel tte-sheet" id="tte-palette-panel" data-mobile-hidden="true" aria-label="Track pieces and tools">
+                <div class="tte-sheet-head">
+                    <span class="tte-sheet-grip" aria-hidden="true"></span>
+                    <h2>Pieces &amp; tools</h2>
+                    <button type="button" class="tte-btn tte-btn--sm" data-close-sheet>Close</button>
+                </div>
+                <div class="tte-seg" role="group" aria-label="Track lane mode">
+                    <button type="button" id="tte-mode-3" class="is-active">3-Lane (JCJC)</button>
+                    <button type="button" id="tte-mode-5">5-Lane</button>
+                </div>
+
+                <div class="tte-tools" role="group" aria-label="Editor tools">
+                    <button type="button" class="tte-tool-btn is-active" data-tool-mode="select" id="tte-tool-select">
+                        <span>Select</span><kbd>Q</kbd>
+                    </button>
+                    <button type="button" class="tte-tool-btn" data-tool-mode="pan" id="tte-tool-pan">
+                        <span>Pan</span><kbd>H</kbd>
+                    </button>
+                    <button type="button" class="tte-tool-btn" data-tool-mode="delete" id="tte-tool-delete">
+                        <span>Delete</span><kbd>W</kbd>
+                    </button>
+                    <button type="button" class="tte-tool-btn" data-tool-mode="color" id="tte-tool-color">
+                        <span>Color</span><kbd>E</kbd>
+                    </button>
+                </div>
+
+                <div>
+                    <div class="tte-panel-head" style="margin-bottom:5px;">
+                        <h2>Active Piece Color</h2>
+                        <span id="tte-color-label" style="font-size:0.72rem;color:#52637a;"></span>
+                    </div>
+                    <div class="tte-swatches" id="tte-swatches"></div>
+                </div>
+
+                <div class="tte-panel-head">
+                    <h2>Course Pieces</h2>
+                    <span style="font-size:0.72rem;color:#52637a;">Click to place</span>
+                </div>
+                <div class="tte-piece-grid" id="tte-piece-grid"></div>
+
+                <div class="tte-toggles">
+                    <label class="tte-toggle"><input type="checkbox" id="tte-snap-toggle" checked/> Magnetic Snap</label>
+                    <label class="tte-toggle"><input type="checkbox" id="tte-align-toggle" checked/> Auto-Align</label>
+                    <label class="tte-toggle"><input type="checkbox" id="tte-grid-snap-toggle"/> Grid Snap (10cm)</label>
+                    <label class="tte-toggle"><input type="checkbox" id="tte-open-ends-toggle" checked/> Show Open Ends</label>
+                </div>
+            </aside>
+
+            <!-- Center Interactive Canvas Stage -->
+            <div class="tte-stage" id="tte-stage">
+                <canvas id="tte-canvas" class="tte-canvas" aria-label="Interactive Mini 4WD track editor canvas"></canvas>
+                <div id="tte-3d-host" class="tte-3d-host" hidden aria-label="Interactive 3D Mini 4WD track preview">
+                    <p id="tte-3d-fallback" class="tte-3d-fallback" hidden></p>
+                </div>
+
+                <!-- 2D / 3D Stage Mode Switch -->
+                <div class="tte-view-switch" role="group" aria-label="Canvas view mode">
+                    <button type="button" id="tte-view-2d" class="is-active" aria-pressed="true">2D Plan</button>
+                    <button type="button" id="tte-view-3d" aria-pressed="false">3D View</button>
+                </div>
+
+                <!-- Floating Context Action Bar -->
+                <div class="tte-context-bar" id="tte-context-bar" hidden>
+                    <span class="tte-ctx-label" id="tte-ctx-label">Placing Straight</span>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-rot-ccw" title="Rotate -45° (Z)">↺ -45°</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-rot-cw" title="Rotate +45° (X)">↻ +45°</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-flip" title="Flip turn or direction (T)">⇄ Flip</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-color">🎨 Color</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-front" hidden>↑ Front</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-back" hidden>↓ Back</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-dup" hidden>⧉ Duplicate</button>
+                    <button type="button" class="tte-ctx-btn tte-ctx-btn--danger" id="tte-ctx-del" hidden>🗑 Delete</button>
+                    <button type="button" class="tte-ctx-btn" id="tte-ctx-done">Done (Esc)</button>
+                </div>
+
+                <!-- Bottom Stage Status & Zoom Controls -->
+                <div class="tte-stage-footer">
+                    <div class="tte-hud-left">
+                        <span class="tte-chip" id="tte-hud-cursor">Cursor: 0.00, 0.00 m</span>
+                        <span class="tte-chip" id="tte-hud-length">0.00 m · 0 pcs</span>
+                        <span class="tte-chip" id="tte-hud-footprint">Footprint: —</span>
+                        <span class="tte-chip tte-chip--ok" id="tte-hud-fit">Empty space ready</span>
+                        <button type="button" class="tte-chip" id="tte-hud-loop" title="Show track check">No pieces</button>
+                    </div>
+
+                    <div class="tte-hud-right" id="tte-hud-right">
+                        <button type="button" id="tte-zoom-out" title="Zoom out (-)">−</button>
+                        <span class="tte-zoom-pct" id="tte-zoom-pct">100%</span>
+                        <button type="button" id="tte-zoom-in" title="Zoom in (+)">+</button>
+                        <button type="button" id="tte-zoom-fit-room" title="Fit room in viewport (F)">Fit Room</button>
+                        <button type="button" id="tte-zoom-fit-track" title="Fit track in viewport">Fit Track</button>
+                        <button type="button" id="tte-open-help" title="Controls & shortcuts (?)">? Help</button>
+                    </div>
+
+                    <div class="tte-hud-right" id="tte-3d-bar" hidden>
+                        <button type="button" id="tte-3d-iso" class="is-active" title="Isometric 3D angle">Iso</button>
+                        <button type="button" id="tte-3d-top" title="Top-down 3D angle">Top</button>
+                        <button type="button" id="tte-3d-low" title="Low track-side angle">Low</button>
+                        <button type="button" id="tte-3d-fit-room" title="Frame room space in 3D">Fit Room</button>
+                        <button type="button" id="tte-3d-fit-track" title="Frame track in 3D">Fit Track</button>
+                        <button type="button" id="tte-3d-sim" title="Animate Mini 4WD cars around a closed loop">▶ Run Cars</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Space Fit & Parts List Inspector -->
+            <aside class="tte-panel tte-inspector-panel tte-sheet" id="tte-inspector-panel" data-mobile-hidden="true" aria-label="Track check and parts list">
+                <div class="tte-sheet-head">
+                    <span class="tte-sheet-grip" aria-hidden="true"></span>
+                    <h2>Check &amp; parts</h2>
+                    <button type="button" class="tte-btn tte-btn--sm" data-close-sheet>Close</button>
+                </div>
+                <div class="tte-panel-head">
+                    <h2>Space &amp; Track Stats</h2>
+                    <span id="tte-saved-badge" style="font-size:0.72rem;color:#52637a;">Unsaved</span>
+                </div>
+
+                <div class="tte-stat-grid">
+                    <div class="tte-stat-card">
+                        <small>Total Length</small>
+                        <strong id="tte-stat-length">0.00 m</strong>
+                    </div>
+                    <div class="tte-stat-card">
+                        <small>Total Pieces</small>
+                        <strong id="tte-stat-count">0</strong>
+                    </div>
+                    <div class="tte-stat-card tte-stat-card--wide">
+                        <small>Footprint</small>
+                        <strong id="tte-stat-footprint">—</strong>
+                    </div>
+                </div>
+
+                <section class="tte-issues" aria-labelledby="tte-issues-title">
+                    <div class="tte-panel-head" style="margin-bottom:4px;">
+                        <h2 id="tte-issues-title">Track Check</h2>
+                        <span id="tte-issues-count" class="tte-issues-count">—</span>
+                    </div>
+                    <ul class="tte-issue-list" id="tte-issue-list" aria-live="polite"></ul>
+                </section>
+
+                <div>
+                    <div class="tte-panel-head" style="margin-bottom:4px;">
+                        <h2>Space Clearances</h2>
+                    </div>
+                    <div class="tte-margins" id="tte-margins">
+                        <span>Left: —</span>
+                        <span>Right: —</span>
+                        <span>Top: —</span>
+                        <span>Bottom: —</span>
+                    </div>
+                </div>
+
+                <div class="tte-panel-head">
+                    <h2>Parts List (BOM)</h2>
+                    <a href="index.html?lang=zh-Hant" style="font-size:0.74rem;">Shop Tamiya ↗</a>
+                </div>
+                <ul class="tte-bom-list" id="tte-bom-list">
+                    <li style="font-size:0.8rem;color:#52637a;">Place pieces or load a preset to view part counts.</li>
+                </ul>
+                <div class="tte-bom-shop" id="tte-bom-shop" hidden>
+                    <p class="tte-bom-note" id="tte-bom-note"></p>
+                    <button type="button" class="tte-btn tte-btn--primary tte-btn--sm" id="tte-bom-add-all" hidden>Add all to cart</button>
+                </div>
+
+                <div style="margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #d6e0ec;">
+                    <button type="button" class="tte-btn tte-btn--sm" id="tte-quick-png" style="flex:1;">Download PNG</button>
+                    <button type="button" class="tte-btn tte-btn--sm tte-btn--danger" id="tte-clear-btn">Clear</button>
+                </div>
+            </aside>
         </div>
-        <p class="tool-section-hint" data-ei18n="editor.toolsHint">Select a piece, then click the canvas.</p>
-        <div class="tool-list" id="track-tools" role="radiogroup" aria-labelledby="tools-heading"></div>
-      </section>
 
-      <hr class="ed-rule">
-
-      <div class="editor-button-row">
-        <button class="ed-btn" id="reset-track" type="button" data-ei18n="editor.reset">Clear track</button>
-        <button class="ed-btn" id="fit-track" type="button" data-ei18n="editor.fit">Auto-fit area</button>
-      </div>
-      <button class="random-button" id="random-track" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.8-1.4 3.8-3.4M17 14l3 3-3 3M14.5 9.5C15.5 8 16.5 7 18 7h2"/></svg>
-        <span data-ei18n="editor.random">Random circuit</span>
-      </button>
-      <button class="finish-button" id="finish-button" type="button" disabled>
-        <span data-ei18n="editor.finish">Finish · 3D view</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-      <p class="finish-button-hint" data-ei18n="editor.finishHint">Inspect the completed model, rotate it and export HTML.</p>
-      <p class="editor-context-hint" data-ei18n="editor.contextHint">Right-click a piece to move, rotate, delete or change its colour.</p>
-      <p class="editor-footnote" data-ei18n="editor.footNote">1 grid = 1 m² · wheel rotates 45°</p>
-    </aside>
-
-    <main class="editor-main" id="editor-main">
-      <section class="office-ribbon" id="office-ribbon" aria-label="Track editor ribbon" data-ei18n-aria="ribbon.label">
-        <div class="ribbon-tabs">
-          <div class="ribbon-file-wrap">
-            <button class="ribbon-file-button" id="ribbon-file-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ribbon-file-menu">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6l2 2h8v11H4z"/></svg><span data-ei18n="ribbon.file">File</span><svg class="ribbon-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
+        <!-- Mobile: the two side panels become bottom sheets opened from this bar -->
+        <nav class="tte-mobile-tabs" aria-label="Editor panels">
+            <button type="button" class="tte-mobile-tab" id="tte-mobile-toggle-palette" aria-controls="tte-palette-panel" aria-expanded="false">Pieces</button>
+            <button type="button" class="tte-mobile-tab" id="tte-mobile-toggle-inspector" aria-controls="tte-inspector-panel" aria-expanded="false">
+                Check &amp; parts <span class="tte-tab-badge" id="tte-mobile-issue-badge" hidden>0</span>
             </button>
-            <div class="ribbon-menu" id="ribbon-file-menu" role="menu" hidden>
-              <button class="ribbon-menu-item" type="button" role="menuitem" data-ribbon-command="clear-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span data-ei18n="editor.reset">Clear track</span></button>
-              <button class="ribbon-menu-item" type="button" role="menuitem" data-ribbon-command="random-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.8-1.4 3.8-3.4M17 14l3 3-3 3M14.5 9.5C15.5 8 16.5 7 18 7h2"/></svg><span data-ei18n="editor.random">Random circuit</span></button>
-              <button class="ribbon-menu-item" type="button" role="menuitem" data-ribbon-command="fit-area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-ei18n="editor.fit">Auto-fit area</span></button>
-              <div class="ribbon-menu-sep" role="separator"></div>
-              <button class="ribbon-menu-item" type="button" role="menuitem" data-ribbon-command="finish-3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8"/></svg><span data-ei18n="editor.finish">Finish · 3D view</span></button>
-              <button class="ribbon-menu-item" type="button" role="menuitem" data-ribbon-command="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1.2.7-1.6 1.3-1.6 2.6M12 17.5v.1"/><circle cx="12" cy="12" r="9"/></svg><span data-ei18n="editor.help">Shortcut keys</span></button>
-            </div>
-          </div>
-          <div class="ribbon-tablist" role="tablist" aria-label="Ribbon tabs" data-ei18n-aria="ribbon.tabsLabel">
-            <button class="ribbon-tab is-active" id="ribbon-tab-home" type="button" role="tab" aria-selected="true" aria-controls="ribbon-home" data-ribbon-tab="home"><span data-ei18n="ribbon.home">Home</span></button>
-            <button class="ribbon-tab" id="ribbon-tab-track" type="button" role="tab" aria-selected="false" aria-controls="ribbon-track" data-ribbon-tab="track" tabindex="-1"><span data-ei18n="ribbon.track">Track</span></button>
-            <button class="ribbon-tab" id="ribbon-tab-view" type="button" role="tab" aria-selected="false" aria-controls="ribbon-view" data-ribbon-tab="view" tabindex="-1"><span data-ei18n="ribbon.view">View</span></button>
-          </div>
-          <div class="ribbon-quick-zoom" role="group" aria-label="Zoom whole map" data-ei18n-aria="ribbon.zoomGroup">
-            <button type="button" id="ribbon-zoom-out" data-ribbon-command="zoom-out" aria-label="Zoom out" data-ei18n-aria="ribbon.zoomOut">−</button>
-            <output id="ribbon-zoom-value" aria-live="polite">100%</output>
-            <button type="button" id="ribbon-zoom-in" data-ribbon-command="zoom-in" aria-label="Zoom in" data-ei18n-aria="ribbon.zoomIn">+</button>
-          </div>
-        </div>
-        <div class="ribbon-panels">
-          <div class="ribbon-panel" id="ribbon-home" role="tabpanel" aria-labelledby="ribbon-tab-home">
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn ribbon-btn-large" id="ribbon-undo" type="button" data-ribbon-command="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8L4 12l5 4M4 12h9a5 5 0 0 1 5 5v2"/></svg><span data-ei18n="ribbon.undo">Undo</span></button>
-                <button class="ribbon-btn ribbon-btn-large" id="ribbon-redo" type="button" data-ribbon-command="redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8l5 4-5 4M20 12h-9a5 5 0 0 0-5 5v2"/></svg><span data-ei18n="ribbon.redo">Redo</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.history">History</div>
-            </div>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn" type="button" data-ribbon-command="rotate-cw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 7M19 3v6h-6"/></svg><span data-ei18n="ribbon.rotate">Rotate</span></button>
-                <button class="ribbon-btn" type="button" data-ribbon-command="fit-area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-ei18n="editor.fit">Auto-fit area</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.arrange">Arrange</div>
-            </div>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn ribbon-btn-large ribbon-btn-accent" type="button" data-ribbon-command="random-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.8-1.4 3.8-3.4M17 14l3 3-3 3M14.5 9.5C15.5 8 16.5 7 18 7h2"/></svg><span data-ei18n="editor.random">Random circuit</span></button>
-                <button class="ribbon-btn ribbon-btn-large ribbon-finish" type="button" data-ribbon-command="finish-3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8"/></svg><span data-ei18n="editor.finish">Finish · 3D view</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.build">Build &amp; review</div>
-            </div>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn" type="button" data-ribbon-command="clear-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg><span data-ei18n="editor.reset">Clear track</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.edit">Edit</div>
-            </div>
-          </div>
-          <div class="ribbon-panel" id="ribbon-track" role="tabpanel" aria-labelledby="ribbon-tab-track" hidden>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn ribbon-lane-btn" type="button" data-ribbon-lanes="3"><span class="lane-glyph lane-glyph-3" aria-hidden="true"><i></i><i></i><i></i></span><span data-ei18n="editor.lane3">3-lane</span></button>
-                <button class="ribbon-btn ribbon-lane-btn" type="button" data-ribbon-lanes="5"><span class="lane-glyph lane-glyph-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-ei18n="editor.lane5">5-lane</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="editor.laneLabel">Track width</div>
-            </div>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn ribbon-btn-accent" type="button" data-ribbon-command="random-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.8-1.4 3.8-3.4M17 14l3 3-3 3M14.5 9.5C15.5 8 16.5 7 18 7h2"/></svg><span data-ei18n="editor.random">Random circuit</span></button>
-                <button class="ribbon-btn" type="button" data-ribbon-command="finish-3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8"/></svg><span data-ei18n="editor.finish">Finish · 3D view</span></button>
-                <button class="ribbon-btn" type="button" data-ribbon-command="clear-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span data-ei18n="editor.reset">Clear track</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.build">Build &amp; review</div>
-            </div>
-          </div>
-          <div class="ribbon-panel" id="ribbon-view" role="tabpanel" aria-labelledby="ribbon-tab-view" hidden>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons ribbon-zoom-pair">
-                <button class="ribbon-btn ribbon-btn-large ribbon-zoom-btn" type="button" data-ribbon-command="zoom-out" aria-label="Zoom out" data-ei18n-aria="ribbon.zoomOut">−</button>
-                <output class="ribbon-zoom-readout" data-ribbon-zoom-value>100%</output>
-                <button class="ribbon-btn ribbon-btn-large ribbon-zoom-btn" type="button" data-ribbon-command="zoom-in" aria-label="Zoom in" data-ei18n-aria="ribbon.zoomIn">+</button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.zoomGroup">Whole-map zoom</div>
-            </div>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn ribbon-btn-large" type="button" data-ribbon-command="resize-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M12 8v8M8 12h8"/></svg><span data-ei18n="ribbon.enlarge">Enlarge area</span></button>
-                <button class="ribbon-btn ribbon-btn-large" type="button" data-ribbon-command="resize-down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M8 12h8"/></svg><span data-ei18n="ribbon.shrink">Shrink area</span></button>
-                <button class="ribbon-btn ribbon-btn-large" type="button" data-ribbon-command="fit-area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-ei18n="editor.fit">Auto-fit area</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.workspace">Workspace</div>
-            </div>
-            <div class="ribbon-group">
-              <div class="ribbon-buttons">
-                <button class="ribbon-btn ribbon-btn-large" type="button" data-ribbon-command="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1.2.7-1.6 1.3-1.6 2.6M12 17.5v.1"/><circle cx="12" cy="12" r="9"/></svg><span data-ei18n="editor.help">Shortcut keys</span></button>
-              </div>
-              <div class="ribbon-group-label" data-ei18n="ribbon.helpGroup">Help</div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="canvas-wrap">
-        <div class="canvas-scroll" id="canvas-scroll">
-          <div class="canvas-sheet" id="canvas-sheet">
-            <canvas id="editor-canvas" tabindex="0" role="application" aria-label="2D track editing canvas" data-ei18n-aria="editor.canvasLabel"></canvas>
-          </div>
-        </div>
-        <p class="canvas-empty" id="canvas-empty" data-ei18n="editor.emptyHint">Pick a track piece on the left, then click here to place it.</p>
-        <div class="canvas-hud">
-          <div class="piece-counts" id="piece-counts"></div>
-          <div class="length-readout" id="length-readout">Track length 0.00 m</div>
-          <div class="hazard-readout" id="hazard-readout" hidden></div>
-          <div class="canvas-credit" data-ei18n="editor.credit">MINI 4WD LAB · TRACK EDITOR</div>
-        </div>
-        <p class="visually-hidden" id="live-status" aria-live="polite"></p>
-      </div>
-    </main>
-  </div>
+        </nav>
+        <div class="tte-sheet-backdrop" id="tte-sheet-backdrop" hidden></div>
 
-  <dialog class="editor-dialog" id="help-dialog" aria-labelledby="help-title">
-    <div class="dialog-head">
-      <div>
-        <span class="dialog-kicker">MINI 4WD TRACK EDITOR</span>
-        <h2 id="help-title" data-ei18n="help.title">Keyboard shortcuts</h2>
-      </div>
-      <button class="dialog-close" id="help-close" type="button" aria-label="Close" data-ei18n-aria="help.close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <p class="dialog-intro" data-ei18n="help.intro">Use shortcuts for faster editing:</p>
-    <ul class="shortcut-list">
-      <li><span class="shortcut-keys"><kbd>1</kbd><span>…</span><kbd>9</kbd></span><span data-ei18n="help.toolsLabel">Choose a track piece; repeat to cycle variants.</span></li>
-      <li><span class="shortcut-keys"><kbd>Z</kbd><kbd>X</kbd><kbd>↻</kbd></span><span data-ei18n="help.rotateLabel">Rotate the direction in 45° steps.</span></li>
-      <li><span class="shortcut-keys"><kbd class="kbd-wide" data-ei18n="help.contextKeys">Right-click</kbd></span><span data-ei18n="help.actionsLabel">Open the piece menu to move, rotate, delete or change its colour.</span></li>
-      <li><span class="shortcut-keys"><kbd>R</kbd><kbd>⌫</kbd></span><span data-ei18n="help.undoLabel">Undo the previous edit.</span></li>
-      <li><span class="shortcut-keys"><kbd>N</kbd><kbd>M</kbd><kbd>− / +</kbd></span><span data-ei18n="help.resizeLabel">Shrink or enlarge the editing area.</span></li>
-      <li><span class="shortcut-keys"><kbd>Esc</kbd></span><span data-ei18n="help.cancelLabel">Cancel a move or close a dialog.</span></li>
-    </ul>
-    <p class="dialog-note"><span data-ei18n="help.scaleLabel">Scale: 1 px = 1 cm · 1 grid square = 1 m².</span><br><span data-ei18n="help.note">The completed 3D view is a stylised solid interpretation of the plan.</span></p>
-    <div class="dialog-foot"><button class="ed-btn ed-btn-close" id="help-done" type="button" data-ei18n="help.close">Close</button></div>
-  </dialog>
+        <!-- Save Track Dialog (Authenticated) -->
+        <dialog id="tte-save-dialog" aria-labelledby="tte-save-title">
+            <div class="tte-dialog-head">
+                <h2 id="tte-save-title">Save Track to Account</h2>
+                <button type="button" class="tte-btn tte-btn--sm" data-close-dialog="tte-save-dialog">Close</button>
+            </div>
+            <div id="tte-save-form-pane">
+                <p style="margin-top:0;font-size:0.86rem;color:#52637a;">Save your track to get a permanent 6-character share link, printable view, and JSON timer API URL.</p>
+                <label class="tte-field" style="margin-bottom:10px;">
+                    Track Name
+                    <input id="tte-save-name" type="text" maxlength="120"/>
+                </label>
+                <label class="tte-toggle" style="margin-bottom:12px;">
+                    <input type="checkbox" id="tte-save-public"/>
+                    Publish to Community Track Gallery
+                </label>
+                <p id="tte-save-error" class="tte-banner" hidden></p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                    <button type="button" class="tte-btn" id="tte-save-copy-btn" hidden>Save as New Copy</button>
+                    <button type="button" class="tte-btn tte-btn--primary" id="tte-save-confirm-btn">Save Track</button>
+                </div>
+            </div>
+            <div id="tte-save-result-pane" hidden>
+                <p style="margin-top:0;font-size:0.9rem;color:#15803d;font-weight:700;">Track saved successfully!</p>
+                <label class="tte-field" style="margin-bottom:10px;">
+                    Shareable Track Link
+                    <input id="tte-share-url" type="text" readonly/>
+                </label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <button type="button" class="tte-btn tte-btn--primary" id="tte-copy-share-url">Copy Link</button>
+                    <a class="tte-btn" id="tte-share-view-link" href="#" target="_blank" rel="noopener">Printable View ↗</a>
+                    <a class="tte-btn" id="tte-share-api-link" href="#" target="_blank" rel="noopener">JSON API ↗</a>
+                    <a class="tte-btn" id="tte-share-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="tte-btn" id="tte-share-x" href="#" target="_blank" rel="noopener">Share on X</a>
+                </div>
+            </div>
+        </dialog>
 
-  <div class="piece-menu-layer" role="region" aria-label="Piece actions" data-ei18n-aria="menu.title">
-  <div class="piece-menu" id="piece-menu" role="menu" aria-labelledby="piece-menu-label" hidden>
-    <div class="piece-menu-head"><span class="piece-menu-swatch" id="piece-menu-swatch" aria-hidden="true"></span><span class="piece-menu-label" id="piece-menu-label"></span></div>
-    <div class="piece-menu-sep" role="separator"></div>
-    <button class="piece-menu-item" type="button" role="menuitem" data-piece-action="move" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span data-ei18n="tool.Move">Move</span>
-    </button>
-    <button class="piece-menu-item" type="button" role="menuitem" data-piece-action="rotate" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6"/></svg><span data-ei18n="tool.Rotate">Rotate 45° clockwise</span>
-    </button>
-    <button class="piece-menu-item" type="button" role="menuitem" data-piece-action="color" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/></svg><span data-ei18n="tool.Color">Change colour</span>
-    </button>
-    <button class="piece-menu-item piece-menu-danger" type="button" role="menuitem" data-piece-action="delete" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span data-ei18n="tool.Delete">Delete</span>
-    </button>
-  </div>
-  </div>
+        <!-- Login Required Dialog (Guest) -->
+        <dialog id="tte-login-dialog" aria-labelledby="tte-login-title">
+            <div class="tte-dialog-head">
+                <h2 id="tte-login-title">Log in to Save Your Track</h2>
+                <button type="button" class="tte-btn tte-btn--sm" data-close-dialog="tte-login-dialog">Close</button>
+            </div>
+            <p style="margin-top:0;font-size:0.9rem;">Saving tracks to the cloud, generating 6-character share links, and managing your saved library requires a free Monkee Mods account.</p>
+            <p style="font-size:0.84rem;color:#15803d;background:#dcfce7;padding:8px 10px;border-radius:8px;">
+                Your current track layout is automatically saved in this browser and will be restored right after you sign in.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px;">
+                <a class="tte-btn" href="index.html" id="tte-dialog-register">Create Account</a>
+                <a class="tte-btn tte-btn--primary" href="index.html" id="tte-dialog-login">Log in to Save</a>
+            </div>
+        </dialog>
 
-  <section class="finish-view" id="finish-view" role="dialog" aria-modal="true" aria-labelledby="finish-heading" hidden>
-    <div class="finish-shell">
-      <header class="finish-head">
-        <div class="finish-head-copy">
-          <span class="finish-kicker">MINI 4WD LAB <i>·</i> TRACK LAB <i>·</i> 3D</span>
-          <h2 id="finish-heading" data-ei18n="finish.title">3D track review</h2>
-          <p class="finish-subtitle" id="finish-subtitle"></p>
-        </div>
-        <div class="finish-actions">
-          <button class="finish-back" id="finish-back" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-            <span data-ei18n="finish.back">Back to editor</span>
-          </button>
-          <button class="finish-export" id="finish-export" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg>
-            <span data-ei18n="finish.export">Export HTML</span>
-          </button>
-        </div>
-      </header>
-      <div class="finish-stage">
-        <canvas id="finish-canvas" tabindex="0" role="img" aria-label="Rotatable 3D view of the completed track" data-ei18n-aria="finish.stageLabel"></canvas>
-        <p class="finish-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c3-5 5-5 8 0s5 5 8 0"/><path d="M4 7c3-5 5-5 8 0s5 5 8 0"/></svg><span data-ei18n="finish.hint">Drag to rotate · scroll or use + / − to zoom</span></p>
-      </div>
-      <div class="finish-controls" role="group" aria-label="3D view controls" data-ei18n-aria="finish.controlsLabel">
-        <button type="button" id="viewer-zoom-out" aria-label="Zoom out" data-ei18n-aria="finish.zoomOut">−</button>
-        <button type="button" id="viewer-zoom-in" aria-label="Zoom in" data-ei18n-aria="finish.zoomIn">+</button>
-        <button type="button" id="viewer-reset" data-ei18n="finish.reset">Reset view</button>
-        <button type="button" id="viewer-auto" aria-pressed="false" data-ei18n="finish.auto">Auto-rotate</button>
-      </div>
-      <p class="finish-approx" data-ei18n="finish.approx">3D position is a stylised solid preview of the 2D plan.</p>
-      <p class="finish-footer" data-ei18n="finish.footer">Single-file offline 3D viewer · no network needed</p>
-    </div>
-  </section>
+        <!-- Gallery, Presets & My Saved Tracks Dialog -->
+        <dialog id="tte-gallery-dialog" aria-labelledby="tte-gallery-title">
+            <div class="tte-dialog-head">
+                <h2 id="tte-gallery-title">Track Library &amp; Presets</h2>
+                <button type="button" class="tte-btn tte-btn--sm" data-close-dialog="tte-gallery-dialog">Close</button>
+            </div>
+            <div class="tte-dialog-tabs" role="tablist">
+                <button type="button" class="tte-btn tte-btn--sm is-active" data-gallery-tab="presets">Curated Presets</button>
+                <button type="button" class="tte-btn tte-btn--sm" data-gallery-tab="community">Community Gallery</button>
+                <button type="button" class="tte-btn tte-btn--sm" data-gallery-tab="mine">My Saved Tracks</button>
+            </div>
+            <div id="tte-gallery-body"></div>
+        </dialog>
 
-  <div class="editor-toast" id="editor-toast" role="status" aria-live="polite" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 6.8"/></svg>
-    <span id="editor-toast-text"></span>
-  </div>
+        <!-- Export / Import Dialog -->
+        <dialog id="tte-export-dialog" aria-labelledby="tte-export-title">
+            <div class="tte-dialog-head">
+                <h2 id="tte-export-title">Export &amp; Import Track</h2>
+                <button type="button" class="tte-btn tte-btn--sm" data-close-dialog="tte-export-dialog">Close</button>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:0.95rem;">Export PNG Image</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+                <select id="tte-png-bg" style="height:32px;border:1px solid #b8c6d8;border-radius:8px;padding:0 8px;">
+                    <option value="grid">1m Grid Background</option>
+                    <option value="white">Solid White</option>
+                    <option value="transparent">Transparent</option>
+                </select>
+                <label class="tte-toggle"><input type="checkbox" id="tte-png-room" checked/> Include Room Boundary</label>
+                <label class="tte-toggle"><input type="checkbox" id="tte-png-legend" checked/> Include Parts Legend</label>
+                <button type="button" class="tte-btn tte-btn--primary tte-btn--sm" id="tte-download-png-btn">Download PNG</button>
+            </div>
 
-  <script src="assets/js/track-core.js"></script>
-  <script src="assets/js/track-tiles.js"></script>
-  <script type="module" src="assets/js/track.js"></script>
-</body>
-</html>
+            <h3 style="margin:0 0 6px;font-size:0.95rem;">Pimentoso Track Code (Compatible Import / Export)</h3>
+            <textarea id="tte-pimentoso-code" class="tte-code-box" rows="4" placeholder="Str1;100.000;100.000;0;0#..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;">
+                <button type="button" class="tte-btn tte-btn--sm" id="tte-copy-pimentoso">Copy Code</button>
+                <button type="button" class="tte-btn tte-btn--sm tte-btn--primary" id="tte-import-pimentoso">Import Pimentoso Code</button>
+            </div>
+
+            <h3 style="margin:0 0 6px;font-size:0.95rem;">JSON Layout</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="tte-btn tte-btn--sm" id="tte-download-json">Download JSON</button>
+                <label class="tte-btn tte-btn--sm" style="cursor:pointer;">
+                    Import JSON File
+                    <input type="file" id="tte-import-json-file" accept=".json,application/json" hidden/>
+                </label>
+            </div>
+        </dialog>
+
+        <!-- Help & Shortcuts Dialog -->
+        <dialog id="tte-help-dialog" aria-labelledby="tte-help-title">
+            <div class="tte-dialog-head">
+                <h2 id="tte-help-title">Controls &amp; Keyboard Shortcuts</h2>
+                <button type="button" class="tte-btn tte-btn--sm" data-close-dialog="tte-help-dialog">Close</button>
+            </div>
+            <ul style="line-height:1.65;font-size:0.88rem;padding-left:20px;margin:0;">
+                <li><strong>Room Space Sizing:</strong> Enter Width × Length at the top, pick a preset, or drag the right / bottom / corner handles directly on the canvas.</li>
+                <li><strong>Zoom &amp; Pan:</strong> Scroll mouse wheel to zoom toward your cursor. Drag with middle-mouse, right-mouse, <kbd>Space</kbd>+drag, or use the <strong>Pan (H)</strong> tool. Pinch with two fingers on touch devices.</li>
+                <li><strong>Place &amp; Snap:</strong> Pick a piece (<kbd>1</kbd>–<kbd>9</kbd>) and click to place. Magnetic Snap + Auto-Align smoothly joins and curves pieces toward your cursor.</li>
+                <li><strong>Rotate &amp; Flip:</strong> Press <kbd>Z</kbd> (−45°), <kbd>X</kbd> (+45°), <kbd>Shift</kbd>+Scroll, or <kbd>T</kbd> to flip turn direction.</li>
+                <li><strong>Edit Placed Pieces:</strong> Switch to <strong>Select (Q)</strong> (or press <kbd>Esc</kbd> from placement) to click or drag-box select pieces, drag-move with snap, recolor, duplicate (<kbd>Ctrl+D</kbd>), or delete (<kbd>Del</kbd> / <kbd>Backspace</kbd>).</li>
+                <li><strong>Undo / Redo:</strong> <kbd>Ctrl+Z</kbd> (or <kbd>R</kbd> to undo), <kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd> to redo.</li>
+                <li><strong>Quick Views:</strong> <kbd>F</kbd> Fit Room, <kbd>+</kbd>/<kbd>-</kbd> Zoom, <kbd>W</kbd> Delete brush, <kbd>E</kbd> Color paint brush.</li>
+            </ul>
+        </dialog>
+    </section>
+</main>
+<script src="./assets/monkee/track-editor.js" defer></script>
+<script>(function(){const T={"en":"Mini 4WD Track Planner","ja":"Mini 4WD コースプランナー","zh-Hant":"迷你四驅車賽道規劃","zh-Hans":"迷你四驱车赛道规划","ko":"미니 4WD 코스 플래너","th":"วางแผนสนาม Mini 4WD","vi":"Trình lập kế hoạch đường đua Mini 4WD","id":"Perencana Sirkuit Mini 4WD","ms":"Perancang Litar Mini 4WD","fil":"Planner ng Track ng Mini 4WD","hi":"मिनी 4WD ट्रैक प्लानर","bn":"মিনি 4WD ট্র্যাক প্ল্যানার"},B={"en":"← Back to the lab","zh-Hant":"← 返回迷你四驅車實驗室","zh-Hans":"← 返回实验室","ja":"← ラボに戻る","ko":"← 랩으로 돌아가기","th":"← กลับไปยังแล็บ","vi":"← Quay lại phòng thí nghiệm","id":"← Kembali ke lab","ms":"← Kembali ke makmal","fil":"← Bumalik sa lab","hi":"← लैब में वापस जाएं","bn":"← ল্যাবে ফিরে যান"};const valid=["en","zh-Hant","zh-Hans","ja","ko","th","vi","id","ms","fil","hi","bn"];const sel=document.getElementById('clone-language'),title=document.getElementById('clone-page-title'),home=document.getElementById('clone-home');function choose(){try{const saved=localStorage.getItem('mini4wd-lang');if(saved&&valid.includes(saved))return saved}catch(e){}const q=new URLSearchParams(location.search).get('lang');if(q&&valid.includes(q))return q;const n=(navigator.language||'en').toLowerCase();if(n.startsWith('zh'))return n.includes('hans')||n.includes('cn')||n.includes('sg')?'zh-Hans':'zh-Hant';for(const v of valid){if(n.startsWith(v))return v}return'en'}function apply(code,push){if(!T[code])code='en';sel.value=code;document.documentElement.lang=code;document.title=T[code]+' — Mini 4WD Lab';title.textContent=T[code];home.textContent=B[code];home.href='./index.html?lang='+encodeURIComponent(code);if(push){const u=new URL(location.href);u.searchParams.set('lang',code);history.replaceState(null,'',u);try{localStorage.setItem('mini4wd-lang',code)}catch(e){}}}sel.addEventListener('change',()=>apply(sel.value,true));apply(choose(),false)})();</script></body></html>
