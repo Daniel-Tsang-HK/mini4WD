@@ -30,6 +30,24 @@
     start: { a: '#f1f4f6', b: '#dbe2e7', line: '#586d7b', rail: '#ffffff', accent: '#bf3d34' }
   };
 
+  // Tamiya-inspired red / white / blue colourways for the 3-lane family.
+  const TAMIYA_NAMES = ['red', 'white', 'blue'];
+  const TAMIYA_TINTS = {
+    red: { a: '#ffe4dd', b: '#ea7870', line: '#8c2926', rail: '#fff7f5', accent: '#bd2a25' },
+    white: { a: '#ffffff', b: '#dce8f0', line: '#496b80', rail: '#ffffff', accent: '#126b8b' },
+    blue: { a: '#dcefff', b: '#72b3e7', line: '#174f7c', rail: '#eff9ff', accent: '#075e91' }
+  };
+  const TAMIYA_ORDER = {
+    Str1: ['white', 'blue', 'red'], Cor1: ['blue', 'white', 'red'], Lan1: ['red', 'blue', 'white'], Chi1: ['blue', 'white', 'red'],
+    Str2: ['red', 'white', 'blue'], Bri1: ['blue', 'white', 'red'], Ban1: ['red', 'blue', 'white'], Bri2: ['white', 'red', 'blue'], Lan2: ['blue', 'red', 'white']
+  };
+  function isThreeLaneName(name) { return Object.prototype.hasOwnProperty.call(TAMIYA_ORDER, name); }
+  function paletteFor(name, colorIndex) {
+    if (!isThreeLaneName(name)) return null;
+    const list = TAMIYA_ORDER[name];
+    return list[((Math.round(Number(colorIndex) || 0) % 3) + 3) % 3];
+  }
+
   const NEUTRAL = ['silver', 'blue', 'sage', 'sand', 'rose', 'lilac'];
   const GREEN = ['sage', 'aqua', 'blue', 'sand', 'rose', 'silver'];
   const GOLD = ['sand', 'silver', 'sage', 'blue', 'rose', 'lilac'];
@@ -71,6 +89,7 @@
   function toolsFor(lanes) { return lanes === 5 ? TOOLS5 : TOOLS3; }
   function unitFor(lanes) { return lanes === 5 ? U5 : U3; }
   function toneFor(def, colorIndex) {
+    if (def && isThreeLaneName(def.id)) return TAMIYA_TINTS[paletteFor(def.id, colorIndex)];
     const list = def.tones || NEUTRAL;
     return TINTS[list[Math.abs(Number(colorIndex) || 0) % list.length]];
   }
@@ -302,10 +321,11 @@
   let spriteLoadPromise = null;
   function colorCount(defOrId) {
     const id = typeof defOrId === 'string' ? defOrId : defOrId && defOrId.id;
+    if (isThreeLaneName(id)) return 3;
     return SPRITE_COUNTS[id] || 1;
   }
   function spriteImage(name, colorIndex) {
-    const count = colorCount(name);
+    const count = SPRITE_COUNTS[name] || 1;
     const c = ((Math.round(Number(colorIndex) || 0) % count) + count) % count;
     return SPRITE_IMAGES.get(name + '.' + c) || null;
   }
@@ -325,8 +345,42 @@
     spriteLoadPromise = Promise.all(jobs).then(() => true);
     return spriteLoadPromise;
   }
+  const TAMIYA_TINTS_RGB = { red: [235, 78, 71], white: [248, 251, 254], blue: [92, 157, 229] };
+  const TAMIYA_CACHE = new Map();
+  /** Recut a 3-lane 96lou sprite into its red / white / blue colourway at runtime. */
+  function tamiyaSprite(name, colorIndex) {
+    if (!isThreeLaneName(name)) return spriteImage(name, colorIndex);
+    const palette = paletteFor(name, colorIndex);
+    const key = name + '|' + palette;
+    if (TAMIYA_CACHE.has(key)) return TAMIYA_CACHE.get(key);
+    const src = spriteImage(name, 0);
+    if (!src) return null;
+    const iw = src.naturalWidth || src.width, ih = src.naturalHeight || src.height;
+    const c = document.createElement('canvas'); c.width = iw; c.height = ih;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(src, 0, 0);
+    const data = g.getImageData(0, 0, iw, ih), px = data.data;
+    const tint = TAMIYA_TINTS_RGB[palette];
+    let maxLum = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 80) continue;
+      maxLum = Math.max(maxLum, (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255);
+    }
+    maxLum = Math.max(.5, maxLum);
+    for (let i = 0; i < px.length; i += 4) {
+      if (!px[i + 3]) continue;
+      const lum = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
+      const ratio = Math.pow(Math.max(0, Math.min(1, lum / maxLum)), .7);
+      px[i] = Math.min(255, Math.round(tint[0] * ratio));
+      px[i + 1] = Math.min(255, Math.round(tint[1] * ratio));
+      px[i + 2] = Math.min(255, Math.round(tint[2] * ratio));
+    }
+    g.putImageData(data, 0, 0);
+    TAMIYA_CACHE.set(key, c);
+    return c;
+  }
   function createIconCanvas(name, colorIndex, width = 60, height = 36, dpr = 2) {
-    const img = spriteImage(name, colorIndex);
+    const img = tamiyaSprite(name, colorIndex);
     if (!img) return null;
     const ratio = dpr || 2;
     const c = document.createElement('canvas');
@@ -339,6 +393,14 @@
     ctx.drawImage(img, (width - dw) / 2 * ratio, (height - dh) / 2 * ratio, dw * ratio, dh * ratio);
     return c;
   }
+  function artworkDataUrl(name, colorIndex) {
+    const img = tamiyaSprite(name, colorIndex);
+    if (!img) return null;
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+    c.getContext('2d').drawImage(img, 0, 0);
+    return c.toDataURL('image/png');
+  }
 
   function createTileCanvas(name, colorIndex, lanes, dpr) {
     const def = defFor(name);
@@ -350,7 +412,7 @@
     // Every plan tile is now the untouched 96lou bitmap, not only the sidebar
     // icon. Ports are mapped exactly onto our connector footprint so seams
     // stay closed even where the original art is asymmetric.
-    const img = spriteImage(name, colorIndex);
+    const img = tamiyaSprite(name, colorIndex);
     if (!img) return null;
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -375,7 +437,7 @@
 
   window.MiniTrackTiles = {
     TINTS, TOOLS3, TOOLS5, U3, U5, LANE_WIDTH,
-    defFor, toolsFor, unitFor, toneFor, rotatePoint, verticesOf, worldVertices, hitTest,
-    drawTile, createTileCanvas, createIconCanvas, loadTileSprites, colorCount, ASSET_ROOT, SPRITE_COUNTS
+    defFor, toolsFor, unitFor, toneFor, paletteFor, rotatePoint, verticesOf, worldVertices, hitTest,
+    drawTile, createTileCanvas, createIconCanvas, artworkDataUrl, loadTileSprites, colorCount, ASSET_ROOT, SPRITE_COUNTS
   };
 })();

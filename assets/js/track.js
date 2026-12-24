@@ -47,7 +47,8 @@ function offlineViewerMain(config) {
   document.getElementById('viewer-reset').textContent = config.reset;
   var autoBtn = document.getElementById('viewer-auto');
   autoBtn.textContent = config.auto;
-  var pieces = config.pieces.map(function (p, i) { return { id: 'v' + i, type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror, span: p.span }; });
+  var pieces = config.pieces.map(function (p, i) { return { id: 'v' + i, type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror, span: p.span, paint: p.paint, art: p.art, artW: p.artW, artH: p.artH, incline: p.incline }; });
+  if (config.artLibrary) scene.setArtLibrary(config.artLibrary);
   scene.setPieces(pieces, config.laneCount);
   scene.resize();
   scene.fitView();
@@ -117,6 +118,7 @@ const state = {
   laneCount: 3,
   tool: 'Str1',
   angle: 0,
+  zoom: 1,
   pieces: [],
   history: [],
   future: [],
@@ -574,10 +576,25 @@ function updateCanvasSize(width, height) {
   state.dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
   els.canvas.width = Math.round(state.worldW * state.dpr);
   els.canvas.height = Math.round(state.worldH * state.dpr);
-  els.canvas.style.width = state.worldW + 'px';
-  els.canvas.style.height = state.worldH + 'px';
+  els.canvas.style.width = Math.round(state.worldW * state.zoom) + 'px';
+  els.canvas.style.height = Math.round(state.worldH * state.zoom) + 'px';
   ctx = els.canvas.getContext('2d');
   render();
+  syncZoomUi();
+}
+
+function syncZoomUi() {
+  const label = Math.round(state.zoom * 100) + '%';
+  if (els.ribbonZoomValue) els.ribbonZoomValue.textContent = label;
+  for (const output of $$('[data-ribbon-zoom-value]')) output.textContent = label;
+}
+
+function setPlanZoom(value) {
+  state.zoom = Math.round(clamp(value, .5, 2) * 10) / 10;
+  if (!els.canvas) return;
+  els.canvas.style.width = Math.round(state.worldW * state.zoom) + 'px';
+  els.canvas.style.height = Math.round(state.worldH * state.zoom) + 'px';
+  syncZoomUi();
 }
 
 function defaultArea() {
@@ -866,9 +883,17 @@ function generateRandomTrack() {
    Final 3D review
    ───────────────────────────────────────────────────────────────────────────── */
 const CORE_BY_NAME = {
-  Str1: 'straight', Cor1: 'curve', Lan1: 'lanechange', Chi1: 'wave', Str2: 'start', Bri1: 'hump', Ban1: 'hump', Bri2: 'hump', Lan2: 'lanechange', Start5: 'start',
+  Str1: 'straight', Cor1: 'curve', Lan1: 'lanechange', Chi1: 'wave', Str2: 'start', Bri1: 'hump', Ban1: 'slope', Bri2: 'hump', Lan2: 'lanechange', Start5: 'start',
   Str3: 'straight', Str4: 'straight', Str5: 'straight', Str6: 'straight', Cor2: 'curve', Cor3: 'curve', Cor4: 'curve', Cor5: 'curve', Lan4: 'lanechange', Lan3: 'lanechange', Chi2: 'wave', Bri3: 'hump', Bri4: 'hump', Ban2: 'bankstraight'
 };
+const TAMIYA_MODEL_PAINT = {
+  red: { color: '#ee8178', side: '#872d2b', top: '#fff0ec' },
+  white: { color: '#edf3f8', side: '#52697b', top: '#ffffff' },
+  blue: { color: '#7fb8ec', side: '#1a4c77', top: '#e8f5ff' }
+};
+// Interwoven lane-changers keep their original 96lou artwork as an extruded
+// perspective top texture so their actual crossover geometry matches the plan.
+const ARTWORK_PIECES = new Set(['Lan1', 'Lan2', 'Lan3', 'Lan4']);
 
 /**
  * The 2D editor is deliberately freeform. This translates its plan into the
@@ -891,10 +916,18 @@ function piecesFor3D() {
     const along = rot * 90;
     const c = Math.cos(along * RAD), s = Math.sin(along * RAD);
     const span = def.kind === 'curve' ? 1 : Math.max(0.15, def.w / unit);
+    const colorway = T.paletteFor(piece.name, piece.c || 0);
+    const hasArt = ARTWORK_PIECES.has(piece.name);
     out.push({
       id: 't' + (sequence++), type: coreType,
       x: Number(rx.toFixed(3)), y: Number(ry.toFixed(3)), rot, mirror: !!piece.mirror,
-      span: Number(span.toFixed(4))
+      span: Number(span.toFixed(4)),
+      paint: colorway ? TAMIYA_MODEL_PAINT[colorway] : undefined,
+      art: hasArt ? piece.name + '.' + (piece.c || 0) : undefined,
+      artName: hasArt ? piece.name : undefined, artColor: hasArt ? (piece.c || 0) : undefined,
+      artW: hasArt ? Number((def.w / unit).toFixed(4)) : undefined,
+      artH: hasArt ? Number((def.h / unit).toFixed(4)) : undefined,
+      incline: piece.name === 'Ban1' ? 20 : undefined
     });
   }
   return out;
@@ -980,7 +1013,11 @@ function openFinish() {
   stopAuto();
   const info = trackMetrics();
   els.finishSubtitle.textContent = t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) });
-  scene.setPieces(piecesFor3D(), state.laneCount);
+  const modelPieces = piecesFor3D();
+  const artLibrary = {};
+  for (const p of modelPieces) if (p.art && !artLibrary[p.art]) artLibrary[p.art] = T.artworkDataUrl(p.artName, p.artColor);
+  scene.setArtLibrary(artLibrary);
+  scene.setPieces(modelPieces, state.laneCount);
   scene.camera.yaw = -0.62; scene.camera.pitch = 0.64; scene.camera.zoom = 1;
   scene.resize();
   scene.fitView();
@@ -1016,10 +1053,14 @@ async function buildOfflineHtml() {
   if (!state.pieces.length) throw new Error('There is no track to export.');
   const coreSource = await getCoreSource();
   const info = trackMetrics();
+  const modelPieces = piecesFor3D();
+  const artLibrary = {};
+  for (const p of modelPieces) if (p.art && !artLibrary[p.art]) artLibrary[p.art] = T.artworkDataUrl(p.artName, p.artColor);
   const config = {
     lang: currentLanguage.bcp47,
     laneCount: state.laneCount,
-    pieces: piecesFor3D().map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror, span: p.span })),
+    pieces: modelPieces.map((p) => ({ type: p.type, x: p.x, y: p.y, rot: p.rot, mirror: !!p.mirror, span: p.span, paint: p.paint, art: p.art, artW: p.artW, artH: p.artH, incline: p.incline })),
+    artLibrary,
     title: t('finish.modelTitle'),
     subtitle: t('finish.subtitle', { 0: state.laneCount, 1: state.pieces.length, 2: info.length.toFixed(2) }),
     kicker: 'MINI 4WD LAB · TRACK LAB · 3D',
@@ -1162,6 +1203,8 @@ function runRibbonCommand(command) {
   else if (command === 'fit-area') { if (state.pieces.length || state.held) fitArea(); }
   else if (command === 'resize-up') resizeArea(100);
   else if (command === 'resize-down') resizeArea(-100);
+  else if (command === 'zoom-in') setPlanZoom(state.zoom + .1);
+  else if (command === 'zoom-out') setPlanZoom(state.zoom - .1);
   else if (command === 'clear-track') clearTrack();
   else if (command === 'random-track') generateRandomTrack();
   else if (command === 'finish-3d') { if (state.pieces.length) openFinish(); }
@@ -1291,7 +1334,7 @@ function bindEvents() {
 async function init() {
   els = {
     app: $('#editor-app'), topbar: $('.editor-topbar'),
-    ribbon: $('#office-ribbon'), ribbonFileButton: $('#ribbon-file-button'), ribbonFileMenu: $('#ribbon-file-menu'), ribbonUndo: $('#ribbon-undo'), ribbonRedo: $('#ribbon-redo'),
+    ribbon: $('#office-ribbon'), ribbonFileButton: $('#ribbon-file-button'), ribbonFileMenu: $('#ribbon-file-menu'), ribbonUndo: $('#ribbon-undo'), ribbonRedo: $('#ribbon-redo'), ribbonZoomValue: $('#ribbon-zoom-value'),
     canvas: $('#editor-canvas'), scroll: $('#canvas-scroll'),
     coordsX: $('#coord-x'), coordsY: $('#coord-y'),
     trackTools: $('#track-tools'), modeBadge: $('#tool-mode-badge'),

@@ -28,6 +28,7 @@
     banked: { ports: [2, 1], kind: 'curve', color: '#a8c4d8', side: '#365b71' },
     bankstraight: { ports: [0, 2], kind: 'straight', color: '#d7c9a5', side: '#6f654d' },
     start: { ports: [0, 2], kind: 'straight', color: '#e9e5d7', side: '#66717a' },
+    slope: { ports: [0, 2], kind: 'slope', color: '#d5c08b', side: '#6f5e39' },
     lanechange: { ports: [0, 2], kind: 'straight', color: '#cbd3e4', side: '#4b5b7a' },
     hump: { ports: [0, 2], kind: 'hump', color: '#acd6d0', side: '#37645e' },
     wave: { ports: [0, 2], kind: 'wave', color: '#b6cfe7', side: '#3b5d78' }
@@ -190,6 +191,7 @@
   function createScene(canvas, options) {
     const opts = options || {};
     const ctx = canvas.getContext('2d');
+    const artTextures = {};
     const scene = {
       canvas, ctx, pieces: [], laneCount: 3, selectionId: null, ghost: null, pulses: [],
       width: 1, height: 1, dpr: 1, _raf: 0, _dirty: true,
@@ -282,6 +284,14 @@
       if (laneCount) scene.laneCount = normalizeLane(laneCount);
       scene._dirty = true; scene.requestRender();
     };
+    scene.setArtLibrary = function (library) {
+      for (const [key, src] of Object.entries(library || {})) {
+        if (!src || artTextures[key]) continue;
+        const img = new Image();
+        img.onload = () => { artTextures[key] = img; scene.requestRender(); };
+        img.src = src;
+      }
+    };
     scene.setLaneCount = function (laneCount) { scene.laneCount = normalizeLane(laneCount); scene._dirty = true; scene.requestRender(); };
     scene.setSelection = function (id) { scene.selectionId = id || null; scene._dirty = true; scene.requestRender(); };
     scene.setGhost = function (ghost) { scene.ghost = ghost || null; scene._dirty = true; scene.requestRender(); };
@@ -295,7 +305,7 @@
     function sampleLocal(piece) {
       const def = DEFS[piece.type] || DEFS.straight;
       const kind = def.kind;
-      const n = kind === 'curve' ? 12 : kind === 'hump' ? 12 : kind === 'wave' ? 18 : kind === 'lanechange' ? 8 : 4;
+      const n = kind === 'curve' || kind === 'hump' || kind === 'slope' ? 12 : kind === 'wave' ? 18 : kind === 'lanechange' ? 8 : 4;
       const pts = [];
       for (let i = 0; i <= n; i++) {
         const t = i / n;
@@ -308,6 +318,10 @@
           lx = (-0.5 + t) * span; ly = 0;
           if (kind === 'hump') z = 0.27 * Math.pow(Math.sin(Math.PI * t), 1.35);
           else if (kind === 'wave') z = 0.072 * Math.pow(Math.sin(TAU * t), 2);
+          else if (kind === 'slope') {
+            const incline = Math.max(8, Math.min(40, Number(piece.incline) || 20));
+            z = t * span * Math.tan(incline * Math.PI / 180);
+          }
         }
         // Mirrored curves are the opposite-hand bend (left instead of right).
         const [rx, ry] = rotXY(lx, piece.mirror ? -ly : ly, piece.rot);
@@ -324,6 +338,9 @@
 
     function addFacesForPiece(piece, faces, project, now, ghost) {
       const def = DEFS[piece.type] || DEFS.straight;
+      const modelColor = (piece.paint && piece.paint.color) || def.color;
+      const modelSide = (piece.paint && piece.paint.side) || def.side;
+      const railTop = piece.paint && piece.paint.top;
       const samples = sampleLocal(piece);
       const n = samples.length - 1;
       const metrics = laneMetrics(scene.laneCount);
@@ -356,7 +373,7 @@
       for (let i = 0; i < n; i++) {
         const a = samples[i], b = samples[i + 1];
         const tone = 0.9 + 0.1 * Math.min(1, ((a.z + b.z) / 2) / 0.24);
-        add([wp(a, -half, 0), wp(a, half, 0), wp(b, half, 0), wp(b, -half, 0)], shade(def.color, tone));
+        add([wp(a, -half, 0), wp(a, half, 0), wp(b, half, 0), wp(b, -half, 0)], shade(modelColor, tone));
       }
       // Checkered start band on start-line pieces, visible in the 3D model.
       if (piece.type === 'start') {
@@ -399,7 +416,7 @@
               wp(b, off + p[0] * LANE_WALL_HALF, p[1] * LANE_WALL_H),
               wp(b, off + q[0] * LANE_WALL_HALF, q[1] * LANE_WALL_H),
               wp(a, off + q[0] * LANE_WALL_HALF, q[1] * LANE_WALL_H)
-            ], shade(def.color, (p[2] + q[2]) / 2), 0, groupDepth, k, true);
+            ], shade(modelColor, (p[2] + q[2]) / 2), 0, groupDepth, k, true);
           }
         }
       }
@@ -413,9 +430,9 @@
           const at0 = wp(a, offIn, RAIL_H), at1 = wp(b, offIn, RAIL_H);
           const ao0 = wp(a, offOut, RAIL_H), ao1 = wp(b, offOut, RAIL_H);
           const ab0 = wp(a, offOut, -BASE_DEPTH), ab1 = wp(b, offOut, -BASE_DEPTH);
-          add([ai0, ai1, at1, at0], shade(def.side, 0.86));
-          add([at0, at1, ao1, ao0], sign > 0 ? '#f7fafc' : '#edf4f8');
-          add([ao0, ao1, ab1, ab0], shade(def.side, 0.72));
+          add([ai0, ai1, at1, at0], shade(modelSide, 0.86));
+          add([at0, at1, ao1, ao0], sign > 0 ? (railTop || '#f7fafc') : (railTop ? shade(railTop, 0.94) : '#edf4f8'));
+          add([ao0, ao1, ab1, ab0], shade(modelSide, 0.72));
         }
       }
       // Small cream chevrons on lane-change decks make the crossover readable in 3D.
@@ -429,6 +446,93 @@
           add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(38,56,78,.58)');
           add(ptsLocal.map(([lx, ly]) => { const a = rotXY(lx, -ly, piece.rot); return { x: piece.x + a[0], y: piece.y + a[1], z: 0.018 + lift }; }), 'rgba(38,56,78,.38)');
         }
+      }
+    }
+
+    /**
+     * The reference lane-changers have interwoven plan shapes (a raised
+     * overpass, the rainbow bend, the portrait burning changer and the wide
+     * five-lane weave). Rendering their original artwork as thickened textured
+     * slabs keeps those real outlines in the 3D view instead of replacing them
+     * with a generic rectangular lane-change cell.
+     */
+    function drawArtworkPieces(now) {
+      const project = scene.project;
+      const items = scene.pieces.filter((p) => p.art && artTextures[p.art]);
+      items.sort((a, b) => project(a.x, a.y, 0).depth - project(b.x, b.y, 0).depth);
+      for (const piece of items) {
+        const img = artTextures[piece.art];
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        const hw = (piece.artW || 1) / 2, hh = (piece.artH || 1) / 2;
+        const corner = (lx, ly, z) => {
+          const q = rotXY(lx, piece.mirror ? -ly : ly, piece.rot);
+          return project(piece.x + q[0], piece.y + q[1], z);
+        };
+        const layer = (z, dark) => {
+          const p0 = corner(-hw, -hh, z), p1 = corner(hw, -hh, z), p3 = corner(-hw, hh, z);
+          ctx.save();
+          if (dark) ctx.filter = 'brightness(.4) saturate(.65)';
+          ctx.transform((p1.x - p0.x) / iw, (p1.y - p0.y) / iw, (p3.x - p0.x) / ih, (p3.y - p0.y) / ih, p0.x, p0.y);
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0);
+          ctx.restore();
+        };
+        // Extruded side wall (stacked dark slices), then the coloured top.
+        for (let z = -0.03; z < 0.048; z += 0.016) layer(z, true);
+        layer(0.058, false);
+      }
+    }
+
+    /** Painted START lettering and directional arrows on the 3D start decks. */
+    function drawStartMarkings(now) {
+      const project = scene.project;
+      const metrics = laneMetrics(scene.laneCount);
+      for (const piece of scene.pieces) {
+        if (piece.type !== 'start') continue;
+        const o = project(piece.x, piece.y, 0.032);
+        const uv = (lx, ly) => { const q = rotXY(lx, piece.mirror ? -ly : ly, piece.rot); return [q[0], q[1]]; };
+        const ux = uv(1, 0), uy = uv(0, 1);
+        const px = project(piece.x + ux[0], piece.y + ux[1], 0.032);
+        const py = project(piece.x + uy[0], piece.y + uy[1], 0.032);
+        const span = Math.max(.15, Number(piece.span) || 1);
+        ctx.save();
+        ctx.transform(px.x - o.x, px.y - o.y, py.x - o.x, py.y - o.y, o.x, o.y);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        ctx.font = `italic 900 ${Math.min(.32, .16 + span * .075)}px Arial,Helvetica,sans-serif`;
+        ctx.lineWidth = .038; ctx.strokeStyle = 'rgba(255,255,255,.86)';
+        ctx.strokeText('START', span * .08, .005);
+        ctx.fillStyle = '#334b5e';
+        ctx.fillText('START', span * .08, .005);
+        const red = !(piece.paint && piece.paint.color === '#ee8178');
+        ctx.strokeStyle = ctx.fillStyle = red ? '#d92d27' : '#fff5ee';
+        const x0 = -span * .4, x1 = -span * .1;
+        for (const cy of [-metrics.half + metrics.laneW / 2, metrics.half - metrics.laneW / 2]) {
+          ctx.lineWidth = .038; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x1 + .07, cy); ctx.lineTo(x1, cy - .07); ctx.lineTo(x1, cy + .07); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+      // Inclined slopes show their real incline and print the angle on the ramp.
+      for (const piece of scene.pieces) {
+        if (piece.type !== 'slope') continue;
+        const incline = Math.max(8, Math.min(40, Number(piece.incline) || 20));
+        const span = Math.max(.15, Number(piece.span) || 1);
+        const midZ = .5 * span * Math.tan(incline * Math.PI / 180) + .028;
+        const o = project(piece.x, piece.y, midZ);
+        const uv = (lx, ly) => { const q = rotXY(lx, piece.mirror ? -ly : ly, piece.rot); return [q[0], q[1]]; };
+        const ux = uv(1, 0), uy = uv(0, 1);
+        const px = project(piece.x + ux[0], piece.y + ux[1], midZ);
+        const py = project(piece.x + uy[0], piece.y + uy[1], midZ);
+        ctx.save();
+        ctx.transform(px.x - o.x, px.y - o.y, py.x - o.x, py.y - o.y, o.x, o.y);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        ctx.font = `800 ${Math.min(.3, .13 + span * .28)}px Arial,Helvetica,sans-serif`;
+        ctx.lineWidth = .034; ctx.strokeStyle = 'rgba(255,250,240,.9)';
+        ctx.strokeText(incline + '°', 0, 0);
+        ctx.fillStyle = '#4d331e';
+        ctx.fillText(incline + '°', 0, 0);
+        ctx.restore();
       }
     }
 
@@ -481,7 +585,7 @@
       drawGround(now);
 
       const faces = [];
-      for (const p of scene.pieces) addFacesForPiece(p, faces, scene.project, now, false);
+      for (const p of scene.pieces) if (!p.art) addFacesForPiece(p, faces, scene.project, now, false);
       if (scene.ghost) addFacesForPiece(scene.ghost, faces, scene.project, now, true);
       faces.sort((a, b) => (a.sortDepth - b.sortDepth) || (a.order - b.order) || (a.depth - b.depth));
       const wallAssemblies = faces.filter((f) => f.wallLayer).sort((a, b) => (a.sortDepth - b.sortDepth) || (a.order - b.order));
@@ -500,6 +604,8 @@
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      drawArtworkPieces(now);
+      drawStartMarkings(now);
 
       const selected = scene.selectionId ? scene.pieces.find((p) => p.id === scene.selectionId) : null;
       if (selected) {

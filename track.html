@@ -118,6 +118,11 @@
             <button class="ribbon-tab" id="ribbon-tab-track" type="button" role="tab" aria-selected="false" aria-controls="ribbon-track" data-ribbon-tab="track" tabindex="-1"><span data-ei18n="ribbon.track">Track</span></button>
             <button class="ribbon-tab" id="ribbon-tab-view" type="button" role="tab" aria-selected="false" aria-controls="ribbon-view" data-ribbon-tab="view" tabindex="-1"><span data-ei18n="ribbon.view">View</span></button>
           </div>
+          <div class="ribbon-quick-zoom" role="group" aria-label="Zoom whole map" data-ei18n-aria="ribbon.zoomGroup">
+            <button type="button" id="ribbon-zoom-out" data-ribbon-command="zoom-out" aria-label="Zoom out" data-ei18n-aria="ribbon.zoomOut">−</button>
+            <output id="ribbon-zoom-value" aria-live="polite">100%</output>
+            <button type="button" id="ribbon-zoom-in" data-ribbon-command="zoom-in" aria-label="Zoom in" data-ei18n-aria="ribbon.zoomIn">+</button>
+          </div>
         </div>
         <div class="ribbon-panels">
           <div class="ribbon-panel" id="ribbon-home" role="tabpanel" aria-labelledby="ribbon-tab-home">
@@ -167,6 +172,14 @@
             </div>
           </div>
           <div class="ribbon-panel" id="ribbon-view" role="tabpanel" aria-labelledby="ribbon-tab-view" hidden>
+            <div class="ribbon-group">
+              <div class="ribbon-buttons ribbon-zoom-pair">
+                <button class="ribbon-btn ribbon-btn-large ribbon-zoom-btn" type="button" data-ribbon-command="zoom-out" aria-label="Zoom out" data-ei18n-aria="ribbon.zoomOut">−</button>
+                <output class="ribbon-zoom-readout" data-ribbon-zoom-value>100%</output>
+                <button class="ribbon-btn ribbon-btn-large ribbon-zoom-btn" type="button" data-ribbon-command="zoom-in" aria-label="Zoom in" data-ei18n-aria="ribbon.zoomIn">+</button>
+              </div>
+              <div class="ribbon-group-label" data-ei18n="ribbon.zoomGroup">Whole-map zoom</div>
+            </div>
             <div class="ribbon-group">
               <div class="ribbon-buttons">
                 <button class="ribbon-btn ribbon-btn-large" type="button" data-ribbon-command="resize-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M12 8v8M8 12h8"/></svg><span data-ei18n="ribbon.enlarge">Enlarge area</span></button>

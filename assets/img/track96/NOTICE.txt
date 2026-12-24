@@ -21,6 +21,10 @@ jump, bank, lane changers and rainbow). Our own code provides the snapping
 geometry, the vector redraws of the curved plan tiles, the editor UI,
 random circuit generator, 3D renderer and offline export.
 
+For the 3-lane mode those original bitmaps are recoloured in memory into a
+Tamiya-inspired red / white / blue palette; the PNG files in this directory
+are never modified. The 5-lane mode keeps the original colours.
+
 Start5.0.png is an additional 120×60 five-lane start-line composite created
 for this project on 2026-12-24 from the original Str6.0.png five-lane straight
 artwork, with our own red start bars/arrows and START lettering added. It is

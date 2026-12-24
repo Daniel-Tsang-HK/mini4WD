@@ -1146,3 +1146,9 @@ Object.assign(TRACK_EDITOR_TEXT.en, RIBBON_EN);
 Object.assign(TRACK_EDITOR_TEXT["zh-Hant"], RIBBON_ZH_HANT);
 Object.assign(TRACK_EDITOR_TEXT["zh-Hans"], RIBBON_ZH_HANS);
 for (const strings of Object.values(TRACK_EDITOR_TEXT)) for (const [key, value] of Object.entries(RIBBON_EN)) if (!strings[key]) strings[key] = value;
+
+const RIBBON_ZOOM_EN = { "ribbon.zoomGroup": "Zoom whole map", "ribbon.zoomOut": "Zoom out", "ribbon.zoomIn": "Zoom in" };
+Object.assign(TRACK_EDITOR_TEXT.en, RIBBON_ZOOM_EN);
+Object.assign(TRACK_EDITOR_TEXT["zh-Hant"], { "ribbon.zoomGroup": "全圖縮放", "ribbon.zoomOut": "縮小全圖", "ribbon.zoomIn": "放大全圖" });
+Object.assign(TRACK_EDITOR_TEXT["zh-Hans"], { "ribbon.zoomGroup": "全图缩放", "ribbon.zoomOut": "缩小全图", "ribbon.zoomIn": "放大全图" });
+for (const strings of Object.values(TRACK_EDITOR_TEXT)) for (const [key, value] of Object.entries(RIBBON_ZOOM_EN)) if (!strings[key]) strings[key] = value;

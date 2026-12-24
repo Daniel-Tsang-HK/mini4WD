@@ -421,3 +421,16 @@ body.editor-page {
   .ribbon-file-wrap { position: static; }
   .ribbon-menu { left: 7px; top: 32px; }
 }
+
+/* Whole-map zoom: persistent − / % / + control in the ribbon title row. */
+.ribbon-quick-zoom { display: flex; align-items: center; gap: 1px; flex: none; margin-left: auto; padding: 0 1px 4px 12px; color: #e9f5fa; }
+.ribbon-quick-zoom button { width: 25px; height: 25px; padding: 0; border: 1px solid rgba(255, 255, 255, .34); border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; font: 800 1.05rem/1 Arial, sans-serif; cursor: pointer; }
+.ribbon-quick-zoom button:hover { background: rgba(255, 255, 255, .23); }
+.ribbon-quick-zoom button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.ribbon-quick-zoom output { min-width: 43px; text-align: center; font: 600 .58rem/1 var(--font-mono, monospace); font-variant-numeric: tabular-nums; }
+.ribbon-zoom-pair { align-items: center; gap: 3px; }
+.ribbon-btn.ribbon-zoom-btn { min-width: 43px; max-width: 48px; font: 800 1.35rem/1 Arial, sans-serif; color: #135b75; }
+.ribbon-zoom-readout { min-width: 43px; text-align: center; color: #21465a; font: 700 .67rem/1 var(--font-mono, monospace); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .ribbon-quick-zoom { display: none; }
+}
