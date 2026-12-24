@@ -458,6 +458,56 @@
      */
     function drawArtworkPieces(now) {
       const project = scene.project;
+      function drawLan1Flyover(piece) {
+        // Real 3-lane grade-separated interchange: one lane rises from the
+        // lower-left lane, crosses over the other two and lands in the upper-
+        // right lane. The path follows the gray ribbon in the 96lou artwork.
+        const halfW = .083, H = .235, N = 36, pts = [];
+        const world = (lx, ly, z) => {
+          const q = rotXY(lx, piece.mirror ? -ly : ly, piece.rot);
+          return project(piece.x + q[0], piece.y + q[1], z);
+        };
+        for (let i = 0; i <= N; i++) {
+          const t = i / N, px = t * 162;
+          const py = 6 + 24 / (1 + Math.exp((px - 78) / 10));
+          const lx = px / 81 - 1, ly = (py - 18) / 72;
+          const z = H * Math.pow(Math.sin(Math.PI * t), 1.22);
+          pts.push({ z, l: world(lx, ly - halfW, z), r: world(lx, ly + halfW, z), c: world(lx, ly, z) });
+        }
+        const paint = piece.paint || { color: '#e7edf1', side: '#4b6272', top: '#ffffff' };
+        const sideNear = shade(paint.side, .68), sideFar = shade(paint.side, .9);
+        ctx.save();
+        ctx.lineJoin = 'round';
+        // Thickness of the elevated lane down to deck level.
+        for (let i = 0; i < N; i++) {
+          const a = pts[i], b = pts[i + 1];
+          // Use projected x/y at z=0 for the base corners.
+          const aL = world((i / N * 162) / 81 - 1, (6 + 24 / (1 + Math.exp((i / N * 162 - 78) / 10)) - 18) / 72 - halfW, 0);
+          const bL = world(((i + 1) / N * 162) / 81 - 1, (6 + 24 / (1 + Math.exp(((i + 1) / N * 162 - 78) / 10)) - 18) / 72 - halfW, 0);
+          const aR = world((i / N * 162) / 81 - 1, (6 + 24 / (1 + Math.exp((i / N * 162 - 78) / 10)) - 18) / 72 + halfW, 0);
+          const bR = world(((i + 1) / N * 162) / 81 - 1, (6 + 24 / (1 + Math.exp(((i + 1) / N * 162 - 78) / 10)) - 18) / 72 + halfW, 0);
+          ctx.fillStyle = sideNear;
+          ctx.beginPath(); ctx.moveTo(a.r.x, a.r.y); ctx.lineTo(b.r.x, b.r.y); ctx.lineTo(bR.x, bR.y); ctx.lineTo(aR.x, aR.y); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = sideFar;
+          ctx.beginPath(); ctx.moveTo(a.l.x, a.l.y); ctx.lineTo(b.l.x, b.l.y); ctx.lineTo(bL.x, bL.y); ctx.lineTo(aL.x, aL.y); ctx.closePath(); ctx.fill();
+        }
+        for (let i = 0; i < N; i++) {
+          const a = pts[i], b = pts[i + 1], t = (i + .5) / N;
+          ctx.fillStyle = shade(paint.color, .9 + .16 * Math.sin(Math.PI * t));
+          ctx.beginPath(); ctx.moveTo(a.l.x, a.l.y); ctx.lineTo(a.r.x, a.r.y); ctx.lineTo(b.r.x, b.r.y); ctx.lineTo(b.l.x, b.l.y); ctx.closePath(); ctx.fill();
+        }
+        // Bright moulded side-rails tracing both edges of the overpass.
+        for (const side of ['l', 'r']) {
+          ctx.strokeStyle = shade(paint.side, .78); ctx.lineWidth = 2.6;
+          ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[side].x, q[side].y) : ctx.moveTo(q[side].x, q[side].y)); ctx.stroke();
+          ctx.strokeStyle = paint.top || '#ffffff'; ctx.lineWidth = 1.25;
+          ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[side].x, q[side].y) : ctx.moveTo(q[side].x, q[side].y)); ctx.stroke();
+        }
+        // A soft crown highlight runs down the bridge's centre.
+        ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q.c.x, q.c.y - 1) : ctx.moveTo(q.c.x, q.c.y - 1)); ctx.stroke();
+        ctx.restore();
+      }
       const items = scene.pieces.filter((p) => p.art && artTextures[p.art]);
       items.sort((a, b) => project(a.x, a.y, 0).depth - project(b.x, b.y, 0).depth);
       for (const piece of items) {
@@ -480,6 +530,7 @@
         // Extruded side wall (stacked dark slices), then the coloured top.
         for (let z = -0.03; z < 0.048; z += 0.016) layer(z, true);
         layer(0.058, false);
+        if (piece.art.indexOf('Lan1.') === 0) drawLan1Flyover(piece);
       }
     }
 
