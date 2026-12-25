@@ -74,6 +74,12 @@
     for(const d of [...Object.values(details),mobile]){
       d.addEventListener('toggle',()=>{if(d.open)closeMenus(d);});
     }
+    // Mouse-only: when the pointer leaves an open dropdown, hide it after a short grace period so crossing the summary→panel gap keeps it open.
+    const leaveTimers=new WeakMap();
+    for(const d of [...Object.values(details),mobile]){
+      d.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;let t=leaveTimers.get(d);if(t){clearTimeout(t);leaveTimers.delete(d);}});
+      d.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;let t=leaveTimers.get(d);if(t)clearTimeout(t);leaveTimers.set(d,setTimeout(()=>{leaveTimers.delete(d);if(d.open)d.open=false;},180));});
+    }
     document.addEventListener('pointerdown',e=>{if(!e.target.closest('#office-ribbon'))closeMenus();},true);
     mClose.addEventListener('click',()=>{mobile.open=false;});
     quick.addEventListener('click',e=>{if(e.target.closest('button'))closeMenus();});

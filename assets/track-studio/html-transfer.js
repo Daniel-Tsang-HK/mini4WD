@@ -1,6 +1,6 @@
 ﻿/* Mini 4WD Lab — portable single-file HTML track export and lossless re-import. */
 (function(){
-  const KEY='mm_tamiya_track_draft_v1',V='94';
+  const KEY='mm_tamiya_track_draft_v1',V='96';
   const EN={'HTML Track File':'HTML Track File','Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.':'Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.','Export HTML':'Export HTML','Import HTML':'Import HTML','Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.':'Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.','Track imported. Reloading the editor…':'Track imported. Reloading the editor…','Could not import this file: it is not a valid Mini 4WD Lab HTML track export.':'Could not import this file: it is not a valid Mini 4WD Lab HTML track export.','Close':'Close'};
   const tr=k=>{let lang=window.TRACK_LOCALE||'en';let d=window.MINI4WD_TRACK_I18N?.[lang];return d?.[k]||EN[k]||k};
   const dialog=document.createElement('dialog');dialog.id='mini4wd-transfer-dialog';dialog.className='mini-transfer-dialog';
@@ -8,7 +8,7 @@
   document.body.appendChild(dialog);
   function localize(){const q=id=>dialog.querySelector('#'+id);q('mini-transfer-title').textContent=tr('HTML Track File');q('mini-transfer-close').textContent=tr('Close');dialog.querySelector('.mini-transfer-lede').textContent=tr('Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.');q('mini-transfer-export').textContent=tr('Export HTML');dialog.querySelector('.mini-transfer-import span').textContent=tr('Import HTML');dialog.querySelector('.mini-transfer-hint').textContent=tr('Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.');}
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  function cleanState(d){return {name:String(d.name||'My Mini 4WD Track').slice(0,120),laneMode:d.laneMode===5?5:3,spaceWidthCm:Number.isFinite(+d.spaceWidthCm)?+d.spaceWidthCm:500,spaceHeightCm:Number.isFinite(+d.spaceHeightCm)?+d.spaceHeightCm:300,unit:['m','cm','ft'].includes(d.unit)?d.unit:'m',showBoundary:d.showBoundary!==!1,pieces:Array.isArray(d.pieces)?d.pieces.filter(p=>p&&typeof p.type==='string'&&Number.isFinite(+p.x)&&Number.isFinite(+p.y)).map(p=>({type:p.type,x:+p.x,y:+p.y,a:+p.a||0,c:+p.c||0})):[]};}
+  function cleanState(d){return {name:String(d.name||'My Mini 4WD Track').slice(0,120),laneMode:d.laneMode===5?5:3,spaceWidthCm:Number.isFinite(+d.spaceWidthCm)?+d.spaceWidthCm:500,spaceHeightCm:Number.isFinite(+d.spaceHeightCm)?+d.spaceHeightCm:300,unit:['m','cm','ft'].includes(d.unit)?d.unit:'m',showBoundary:d.showBoundary!==!1,pieces:Array.isArray(d.pieces)?d.pieces.filter(p=>p&&typeof p.type==='string'&&Number.isFinite(+p.x)&&Number.isFinite(+p.y)).map(p=>({type:p.type,x:+p.x,y:+p.y,a:+p.a||0,c:+p.c||0,...(p.overlay===true?{overlay:true}:{})})):[]};}
   async function makeHTML(){
     let d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d||!Array.isArray(d.pieces))throw Error('No track layout is available.');
     d=cleanState(d);const lang=window.TRACK_LOCALE||'en';
@@ -30,7 +30,7 @@
   document.addEventListener('mini4wd-locale',localize);
   document.addEventListener('click',e=>{const b=e.target.closest?.('#tte-open-export');if(!b)return;e.preventDefault();e.stopImmediatePropagation();localize();status().textContent='';status().className='';if(!dialog.open)dialog.showModal()},true);
   dialog.querySelector('#mini-transfer-export').addEventListener('click',async()=>{
-    status().textContent='';status().className='';try{const html=await makeHTML(),d=JSON.parse(localStorage.getItem(KEY)||'{}');download(html,(d.name||'mini4wd-track').trim().replace(/[^a-zA-Z0-9_-]+/g,'-').toLowerCase()+'-track.html');status().textContent='✓ '+tr('Export HTML')+' · '+(html.length/1024).toFixed(0)+' KB';status().classList.add('is-ok')}catch(e){status().textContent=String(e);status().classList.add('is-error')}
+    status().textContent='';status().className='';try{const html=await makeHTML(),d=JSON.parse(localStorage.getItem(KEY)||'{}');download(html,(Number(d.laneMode)===5?'5-lane-track.html':'3-lane-track.html'));status().textContent='✓ '+tr('Export HTML')+' · '+(html.length/1024).toFixed(0)+' KB';status().classList.add('is-ok')}catch(e){status().textContent=String(e);status().classList.add('is-error')}
   });
   dialog.querySelector('#mini-transfer-file').addEventListener('change',async e=>{
     const file=e.target.files&&e.target.files[0];if(!file)return;status().textContent='';status().className='';
