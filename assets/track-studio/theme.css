@@ -421,3 +421,6 @@
 
 /* Empty inspector footer after Clear moved into the File menu. */
 .tte.office-ready #tte-inspector-panel>div:last-child:empty{display:none!important}
+
+/* Final specificity for the shared Check panel: hidden state must win over the desktop overlay display rule. */
+.tte.office-ready #tte-inspector-panel[data-mobile-hidden="true"]{display:none!important}
