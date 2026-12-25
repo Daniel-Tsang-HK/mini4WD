@@ -1800,8 +1800,8 @@ function renderLanguageOptions() {
   const host = $('#language-options');
   if (!host) return;
   host.innerHTML = LANGUAGES.map((lang) => `<button class="language-option" type="button" data-lang="${lang.code}" lang="${lang.bcp47}" aria-pressed="false">
-    <span class="lang-code" aria-hidden="true">${esc(lang.short)}</span>
-    <span class="lang-name">${esc(lang.native)}</span>
+    <span class="lang-code" aria-hidden="true" data-i18n-skip>${esc(lang.short)}</span>
+    <span class="lang-name" data-i18n-skip>${esc(lang.native)}</span>
     <span class="lang-check" aria-hidden="true">✓</span>
   </button>`).join('');
 }
