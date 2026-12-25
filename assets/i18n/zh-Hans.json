@@ -20,7 +20,7 @@
     "A": "一个",
     "A 3.5:1 gear turns the wheel once for every 3.5 motor turns, so it spins the wheel faster than 5:1.": "电机每转 3.5 圈，3.5:1 齿轮就会转动轮子一次，因此它的轮子旋转速度比 5:1 快。",
     "A DC motor's speed rises with the voltage across it. Tamiya publishes a 2.4–3.0 V range for each motor, at recommended load. For preset motors, this calculator linearly interpolates between the published 2.4 V and 3.0 V RPM figures. That is a simple approximation across a small voltage window. A custom motor is scaled proportionally from its 3.0 V figure.": "直流电机的速度随着其两端电压的升高而升高。 Tamiya 公布了每个电机在推荐负载下的 2.4–3.0 V 电压范围。对于预设电机，该计算器在已发布的 2.4 V 和 3.0 V RPM 数字之间进行线性插值。这是小电压窗口内的简单近似。自定义电机根据其 3.0 V 电压按比例缩放。",
-    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "一个比较工具，而不是单圈时间预测器。它将轮胎视为无打滑滚动的刚性圆，并在建议负载下使用电机公布的转速。真实的汽车会因摩擦、热量、电池下垂、轮胎变形和赛道而失去速度。",
+    "A comparison tool, not a lap-time predictor. It treats the tire as a rigid circle rolling without slip and uses the motor's published RPM at recommended load. Real cars lose speed to friction, heat, battery sag, tire deformation and the track.": "一个比较工具，而不是单圈时间预测器。它将轮胎视为无打滑滚动的刚性圆，并在建议负载下使用电机公布的转速。真实的汽车会因摩擦、热量、电池下垂、轮胎变形和轨道而失去速度。",
     "A larger outer diameter travels farther in one revolution, so — all else equal — it raises top speed and lowers wheel RPM. It also loads the motor more. A smaller tire spins up more easily, which is why Tamiya recommends small-diameter tires for some high-rev motors.": "较大的外径在一转中行驶得更远，因此在其他条件相同的情况下，它会提高最高速度并降低车轮转速。它还会增加电机的负载。较小的轮胎更容易旋转，这就是为什么Tamiya建议一些高转速电机使用小直径轮胎。",
     "A note on figures.": "关于数据的说明。",
     "A warm little workshop for Tamiya Mini 4WD tuning. Made for comparing setups, not for chasing guarantees.": "一个温馨的TamiyaMini 4WD调校小工作坊。旨在比较设置，而不是追求保证。",
@@ -65,7 +65,7 @@
     "Language": "语言",
     "Legacy & early chassis": "传统和早期底盘",
     "Live from your bench": "你的调校台实时结果",
-    "Match the motor to the chassis first. Then match it to the course.": "首先将电机与底盘匹配。然后将其与赛道相匹配。",
+    "Match the motor to the chassis first. Then match it to the course.": "首先将电机与底盘匹配。然后将其与轨道相匹配。",
     "Measured or nominal outer diameter. Official Tamiya races allow 22–35 mm.": "测量或标称外径。Tamiya官方比赛允许 22-35 毫米。",
     "Mini 4WD Lab is an independent fan-made project and is not affiliated with or endorsed by Tamiya. Product names and trademarks belong to their respective owners. Figures were compiled in December 2026 from the official Tamiya material below; specifications and race rules can change.": "Mini 4WD Lab 是一个独立的粉丝制作项目，不隶属于Tamiya，也不受其认可。产品名称和商标属于其各自所有者。数据于 2026 年 12 月根据Tamiya官方材料编制而成；规格和比赛规则可能会发生变化。",
     "Mini 4WD Lab switches its labels, guides, motor cards and results together. We'll remember your choice on this device.": "Mini 4WD Lab 会同步切换标签、指南、电机卡片和计算结果，并在这台设备上记住你的选择。",
@@ -85,9 +85,9 @@
     "No magic constants and no hidden fudge factors. Three physical ideas take the motor's rotation to the road: gear reduction, a rolling circumference and a unit conversion.": "没有神奇常数，也没有隐藏的修正系数。三个物理概念，把电机的旋转带到路面：齿轮减速、滚动周长与单位换算。",
     "No preference yet? We follow your browser language automatically, with English as the fallback.": "还没有偏好吗？我们会自动遵循您的浏览器语言，并以英语作为备用语言。",
     "No-slip, rigid tire": "防滑、刚性轮胎",
-    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "不。这是稳态、无滑移滚动的估计。它将电机公布的转速乘以传动装置和轮胎周长。真正的汽车也会因传动系统摩擦、轴承阻力、轮胎打滑和变形、负载下电压变化、电机发热和赛道条件而失去速度。用它来比较同等条件下的设置，而不是作为单圈时间保证。",
+    "No. It is a steady-state, no-slip rolling estimate. It multiplies the motor's published RPM by the gearing and tire circumference. A real car also loses speed to drivetrain friction, bearing drag, tire slip and deformation, changing voltage under load, motor heat and track conditions. Use it to compare setups on equal terms, not as a lap-time guarantee.": "不。这是稳态、无滑移滚动的估计。它将电机公布的转速乘以传动装置和轮胎周长。真正的汽车也会因传动系统摩擦、轴承阻力、轮胎打滑和变形、负载下电压变化、电机发热和轨道条件而失去速度。用它来比较同等条件下的设置，而不是作为单圈时间保证。",
     "No. Mini 4WD PRO motors are double-shaft motors made for MS, MA and ME chassis, which drive the front and rear wheels directly. Standard Mini 4WD motors are single-shaft and drive through the propeller shaft. Tamiya's product pages state that the two motor families are not interchangeable. Use the layout badge beside each motor to check.": "不会。Mini 4WD PRO 电机是专为 MS、MA 和 ME 底盘打造的双轴电机，直接驱动前轮和后轮。标准 Mini 4WD 电机为单轴，通过传动轴驱动。Tamiya的产品页面指出，这两个电机系列不可互换。使用每个电机旁边的布局标志进行检查。",
-    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "不一定。在相同的电机转速和齿轮比下，直径越大，计算出的速度越高，因为车轮一转覆盖的地面越多。在实际运行中，较大的轮胎也会给电机带来更多负载，提高重心并改变加速度。在电机可以拉动的长直道上，它可能会有所帮助；在技​​术赛道上可能反而不利。Tamiya的设置指南很简单：较小的直径有利于加速，较大的直径可以提高最高速度。",
+    "Not necessarily. At the same motor RPM and gear ratio, a larger diameter gives a higher calculated speed because one wheel turn covers more ground. In a real run, the bigger tire also loads the motor more, raises the center of gravity and changes acceleration. It may help on a long straight where the motor can pull it; it may hurt on a technical course. Tamiya's setup guide puts it simply: smaller diameters favor acceleration, larger ones boost top speed.": "不一定。在相同的电机转速和齿轮比下，直径越大，计算出的速度越高，因为车轮一转覆盖的地面越多。在实际运行中，较大的轮胎也会给电机带来更多负载，提高重心并改变加速度。在电机可以拉动的长直道上，它可能会有所帮助；在技​​术轨道上可能反而不利。Tamiya的设置指南很简单：较小的直径有利于加速，较大的直径可以提高最高速度。",
     "Official Tamiya pages": "Tamiya官方页面",
     "One balance.": "一种平衡。",
     "One click away.": "一按即用。",
@@ -118,7 +118,7 @@
     "See all sources": "查看所有来源",
     "See the full method": "查看完整方法",
     "Setup copied": "设置已复制",
-    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "用几个简短答案，判断调校台上的数字在赛道上是否真正有意义。",
+    "Short answers to the questions that decide whether the number on the bench means anything on the track.": "用几个简短答案，判断调校台上的数字在轨道上是否真正有意义。",
     "Short gears pull. Tall gears fly — if the motor can pull them.": "短齿轮拉动。高大的齿轮会飞——如果电机可以拉动它们的话。",
     "Single-shaft and double-shaft motors, grouped by family.": "单轴和双轴电机，按系列分组。",
     "Skip to content": "跳至内容",
@@ -136,7 +136,7 @@
     "Tamiya's official Hyper-Dash 3 range is 17,200–21,200 rpm at 2.4–3.0 V (recommended load). We use the 3.0 V end for this example.": "Tamiya 的官方 Hyper-Dash 3 范围为 17,200–21,200 rpm，电压为 2.4–3.0 V（建议负载）。本例中我们使用 3.0 V 端。",
     "Tap to rev": "点击轰油",
     "The calculator gives you a number. These notes help you choose a setup worth calculating — and remind you what the number cannot tell you about a lap.": "计算器会给你一个数字。这些笔记可帮助您选择值得计算的设置，并提醒您数字无法告诉您关于一圈的信息。",
-    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "问题在于赛道。如果赛道都是拐角且高低起伏，则具有高传动装置的高转速电机可能永远无法达到其最高速度。扭矩比可以更快地出弯或上坡。理论上最快的组合并不一定是整圈最快的汽车。",
+    "The catch is the course. A high-RPM motor with tall gearing may never reach its top speed if the track is all corners and elevation changes. A torquier ratio can get out of the turn or up the slope sooner. The fastest theoretical combination is not automatically the fastest car over a whole lap.": "问题在于轨道。如果轨道都是拐角且高低起伏，则具有高传动装置的高转速电机可能永远无法达到其最高速度。扭矩比可以更快地出弯或上坡。理论上最快的组合并不一定是整圈最快的汽车。",
     "The math": "计算原理",
     "The motor gets its rated voltage under load and every gear, shaft, bearing and roller is assumed lossless. Battery sag, heat, grease drag and track friction all reduce real speed.": "电机在负载下获得额定电压，并且每个齿轮、轴、轴承和滚子均假设无损耗。电池下垂、热量、油脂阻力和履带摩擦都会降低实际速度。",
     "The motor or tire isn't listed. What can I do?": "电机或轮胎未列出。我能做些什么？",
@@ -410,11 +410,11 @@
     "gear.performance.chartAlias": "参考图表中此列为 {0}:1——应用于本页的 4.0:1 齿轮组。",
     "gear.advice.title": "齿轮建议",
     "gear.advice.ratingGroup": "{0} 的性能评分",
-    "gear.advice.topSpeed": "极速型齿轮比。最适合长直道及平坦开阔的赛道；加速力与爬坡力最弱。",
-    "gear.advice.speedBiased": "偏向高速的齿轮比。适合弯道不多、节奏流畅的赛道；加速力及爬坡力低于均衡齿轮。",
-    "gear.advice.balanced": "均衡型齿轮比。混合赛道的理想起点：加速、极速及爬坡三项评分相同。",
+    "gear.advice.topSpeed": "极速型齿轮比。最适合长直道及平坦开阔的轨道；加速力与爬坡力最弱。",
+    "gear.advice.speedBiased": "偏向高速的齿轮比。适合弯道不多、节奏流畅的轨道；加速力及爬坡力低于均衡齿轮。",
+    "gear.advice.balanced": "均衡型齿轮比。混合轨道的理想起点：加速、极速及爬坡三项评分相同。",
     "gear.advice.accelBiased": "偏向加速的齿轮比。出弯较快，上坡表现优于均衡齿轮；短直道上仍有实用速度。",
-    "gear.advice.accelClimb": "加速及爬坡型齿轮比。最适合技术性、多弯或上坡的赛道；极速最弱。",
+    "gear.advice.accelClimb": "加速及爬坡型齿轮比。最适合技术性、多弯或上坡的轨道；极速最弱。",
     "gear.advice.picks": "{0} 的图表推荐",
     "gear.advice.bestAllRound": "最佳全能",
     "gear.advice.topSpeedPick": "极速之选",
@@ -445,7 +445,7 @@
         "summary": "扭矩引导输送，适用于曲折的路线、斜坡和大量转弯。"
       },
       "atomic-tuned-2": {
-        "summary": "适合混合赛道和调校新手的平衡调校电机。"
+        "summary": "适合混合轨道和调校新手的平衡调校电机。"
       },
       "rev-tuned-2": {
         "summary": "转速快乐的调校发动机，适合长直道的快速路线。Tamiya推荐的小直径轮胎。"
@@ -457,7 +457,7 @@
         "summary": "Tamiya表示，他是一位高性能的全能选手，擅长各种球场。"
       },
       "power-dash": {
-        "summary": "高扭矩，适用于具有足够坡度的技术赛道和赛道路段。"
+        "summary": "高扭矩，适用于具有足够坡度的技术轨道和轨道路段。"
       },
       "sprint-dash": {
         "summary": "专为长直道和最高速度而设计的高转速电机。Tamiya推荐的小直径轮胎。"
@@ -469,19 +469,19 @@
         "summary": "高转速和强扭矩，带有散热器端罩。Tamiya将其标记为高级赛车手。"
       },
       "torque-tuned-2-pro": {
-        "summary": "用于 PRO 底盘的双轴力矩电机，用于转弯和斜坡技术型赛道。"
+        "summary": "用于 PRO 底盘的双轴力矩电机，用于转弯和斜坡技术型轨道。"
       },
       "atomic-tuned-2-pro": {
         "summary": "PRO 底盘中混合路线的速度和扭矩双轴平衡。"
       },
       "rev-tuned-2-pro": {
-        "summary": "双轴转速电机，适用于具有大量直道的高速 PRO 赛道。Tamiya推荐的小直径轮胎。"
+        "summary": "双轴转速电机，适用于具有大量直道的高速 PRO 轨道。Tamiya推荐的小直径轮胎。"
       },
       "light-dash-pro": {
         "summary": "Torque-Tuned 2 PRO 和 Hyper-Dash PRO 之间的中点；充分利用碱性电池。"
       },
       "hyper-dash-pro": {
-        "summary": "平衡的高性能 PRO 电机，适用于一系列赛道的高级设置。"
+        "summary": "平衡的高性能 PRO 电机，适用于一系列轨道的高级设置。"
       },
       "mach-dash-pro": {
         "summary": "高转速、高性能 PRO 电机，适合快速行驶。需要高级设置知识；Tamiya推荐的小直径轮胎。"
@@ -510,7 +510,7 @@
       },
       "4.2": {
         "tag": "平衡",
-        "summary": "一个普通的起点和一个有用的中间齿轮，用于混合赛道布局。",
+        "summary": "一个普通的起点和一个有用的中间齿轮，用于混合轨道布局。",
         "gears": "计数器 G9 · 支线 G11"
       },
       "6.4": {
@@ -546,7 +546,7 @@
     "quickSetups": {
       "balanced": {
         "name": "平衡的俱乐部",
-        "hint": "混合赛道"
+        "hint": "混合轨道"
       },
       "technical": {
         "name": "技术",
@@ -565,7 +565,7 @@
       "guide-ratios": {
         "title": "齿轮比和速度",
         "subtitle": "实战指南·传动装置",
-        "blurb": "为什么 3.5:1 的车轮旋转速度比 5:1 快 - 以及为什么最短的比率并不总是在赛道上最快的方式。"
+        "blurb": "为什么 3.5:1 的车轮旋转速度比 5:1 快 - 以及为什么最短的比率并不总是在轨道上最快的方式。"
       },
       "guide-motors": {
         "title": "选择电机",
@@ -618,7 +618,7 @@
     ],
     "chassis": {
       "fm-a": {
-        "summary": "前置电机底盘，采用空气动力学下层底板、低摩擦前滑条及四个标准导轮；重心偏前，适合起伏赛道。"
+        "summary": "前置电机底盘，采用空气动力学下层底板、低摩擦前滑条及四个标准导轮；重心偏前，适合起伏轨道。"
       },
       "ar": {
         "summary": "后置电机底盘，坚固耐用，电池位置低，配六个导轮及 82 mm 轴距；是加装升级零件的多功能平台。"
@@ -669,7 +669,7 @@
         "summary": "早期越野风格底盘，离地距高，支持速比最大的齿轮设定。"
       },
       "fm": {
-        "summary": "经典前置电机底盘，重心偏前，适合起伏赛道。"
+        "summary": "经典前置电机底盘，重心偏前，适合起伏轨道。"
       },
       "ms": {
         "summary": "三件式直驱双轴 PRO 底盘，80 mm 轴距，有利过弯。"

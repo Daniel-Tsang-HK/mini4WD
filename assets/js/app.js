@@ -1773,7 +1773,7 @@ function applyStaticLocalization() {
 
 async function fetchLocaleData(code) {
   if (localeCache.has(code)) return localeCache.get(code);
-  const url = new URL(`../i18n/${code}.json`, import.meta.url);
+  const url = new URL(`../i18n/${code}.json?v=102`, import.meta.url);
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Locale ${code} unavailable (${response.status})`);
   const data = await response.json();
