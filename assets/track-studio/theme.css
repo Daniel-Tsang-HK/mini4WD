@@ -443,3 +443,10 @@
  .tte.office-ready .office-quick-btn{padding:0 6px!important;font-size:.69rem!important}
  .tte.office-ready .office-quick-view button{padding:0 5px!important;font-size:.67rem!important}
 }
+
+/* COMPACT HISTORY ICONS: curved arrows with localized mouse-hover descriptions. */
+.tte.office-ready .office-quick-history{position:relative!important;width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important;gap:0!important;flex:0 0 36px!important}
+.tte.office-ready .office-quick-history svg{display:block!important;width:21px!important;height:21px!important;fill:currentColor!important;pointer-events:none!important}
+@media(min-width:821px){
+ .tte.office-ready .office-quick-history:hover::after,.tte.office-ready .office-quick-history:focus-visible::after{content:attr(data-tip)!important;position:absolute!important;top:calc(100% + 8px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:200!important;padding:5px 9px!important;border-radius:7px!important;background:#123d4f!important;color:#fffdf6!important;box-shadow:0 5px 14px rgba(0,20,30,.32)!important;font:700 .72rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;pointer-events:none!important;opacity:1!important;visibility:visible!important}
+}

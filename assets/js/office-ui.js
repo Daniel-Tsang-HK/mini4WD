@@ -7,9 +7,9 @@
     if(!tte||tte.classList.contains('office-ready'))return;
     const $=id=>document.getElementById(id);
     const tr=key=>{const all=window.MINI4WD_TRACK_I18N||{},l=window.TRACK_LOCALE||document.documentElement.lang||'en';return (all[l]&&all[l][key])||(all.en&&all.en[key])||key;};
-    const textTable=[];
+    const textTable=[],iconTips=[];
     function labelText(node,key){textTable.push([node,key]);return node;}
-    function syncLabels(){for(const [node,key] of textTable)node.textContent=tr(key);}
+    function syncLabels(){for(const [node,key] of textTable)node.textContent=tr(key);for(const [node,key] of iconTips){const tip=tr(key);node.title=tip;node.setAttribute('aria-label',tip);node.setAttribute('data-tip',tip);}}
     const ribbon=el('div','office-ribbon');ribbon.id='office-ribbon';
     const left=el('div','office-menus');
     const desktop=el('div','office-desktop-menus');
@@ -32,6 +32,8 @@
     if(viewSwitch){viewSwitch.classList.add('office-quick-view');quick.appendChild(viewSwitch);}
     const undoBtn=$('tte-undo'),redoBtn=$('tte-redo');
     for(const [histBtn,histCls] of [[undoBtn,'office-quick-undo'],[redoBtn,'office-quick-redo']]){if(histBtn){histBtn.classList.remove('tte-btn');histBtn.classList.add('office-quick-btn','office-quick-history',histCls);quick.appendChild(histBtn);}}
+    if(undoBtn){undoBtn.innerHTML='<svg class="office-undo-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"></path></svg>';iconTips.push([undoBtn,'Undo']);}
+    if(redoBtn){redoBtn.innerHTML='<svg class="office-redo-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"></path></svg>';iconTips.push([redoBtn,'Redo']);}
     const checkBtn=$('tte-mobile-toggle-inspector');
     if(checkBtn){checkBtn.classList.remove('tte-mobile-tab');checkBtn.classList.add('office-quick-btn','office-quick-check');quick.appendChild(checkBtn);}
     const exportBtn=$('tte-open-export');
@@ -66,7 +68,7 @@
     function closeMenus(except){for(const d of Object.values(details))if(d!==except)d.open=false;if(mobile!==except)mobile.open=false;}
     function arrange(){
       closeMenus();
-      if(mq.matches){for(const [key] of defs)mSections.appendChild(sections[key]);if(helpBtn)quick.appendChild(helpBtn);}
+      if(mq.matches){for(const [key] of defs)mSections.appendChild(sections[key]);if(helpBtn)quick.insertBefore(helpBtn,checkBtn||null);}
       else{for(const [key] of defs)pops[key].appendChild(sections[key]);if(helpBtn)zoomRow.appendChild(helpBtn);}
     }
     for(const d of [...Object.values(details),mobile]){
