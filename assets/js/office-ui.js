@@ -1,0 +1,106 @@
+﻿/* Mobile + desktop Office-style command menus. All original controls keep their listeners; only their presentation is regrouped. */
+(function(){
+  'use strict';
+  function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+  function start(){
+    const tte=document.querySelector('.tte'),dlg=document.getElementById('tte-root')||document;
+    if(!tte||tte.classList.contains('office-ready'))return;
+    const $=id=>document.getElementById(id);
+    const tr=key=>{const all=window.MINI4WD_TRACK_I18N||{},l=window.TRACK_LOCALE||document.documentElement.lang||'en';return (all[l]&&all[l][key])||(all.en&&all.en[key])||key;};
+    const textTable=[];
+    function labelText(node,key){textTable.push([node,key]);return node;}
+    function syncLabels(){for(const [node,key] of textTable)node.textContent=tr(key);}
+    const ribbon=el('div','office-ribbon');ribbon.id='office-ribbon';
+    const left=el('div','office-menus');
+    const desktop=el('div','office-desktop-menus');
+    const mobile=el('details','office-mobile-menu');mobile.id='office-mobile-menu';
+    const mSummary=labelText(el('summary','office-mobile-summary'),'Menu');mobile.appendChild(mSummary);
+    const mPanel=el('div','office-mobile-panel');
+    const mHead=el('div','office-mobile-head');const mTitle=labelText(el('strong','office-mobile-title'),'Menu');
+    const mClose=labelText(el('button','office-mobile-close','×'),'Close');mClose.type='button';mClose.setAttribute('aria-label',tr('Close'));mHead.append(mTitle,mClose);mPanel.appendChild(mHead);
+    const mSections=el('div','office-mobile-sections');mPanel.appendChild(mSections);mobile.appendChild(mPanel);
+    const defs=[['file','File'],['settings','Settings'],['edit','Edit'],['components','Components'],['view','View']];
+    const details={},pops={},sections={};
+    for(const [key,en] of defs){
+      const d=el('details','office-menu');d.dataset.group=key;
+      const sm=labelText(el('summary','office-menu-tab'),en);d.appendChild(sm);desktop.appendChild(d);details[key]=d;
+      const pop=el('div','office-pop');pop.dataset.group=key;pops[key]=pop;d.appendChild(pop);
+      const sec=el('section','office-section');sec.dataset.group=key;const h=labelText(el('h3','office-section-title'),en);sec.appendChild(h);sections[key]=sec;
+    }
+    const quick=el('div','office-quick');quick.id='office-quick';
+    const viewSwitch=tte.querySelector('.tte-view-switch');
+    if(viewSwitch){viewSwitch.classList.add('office-quick-view');quick.appendChild(viewSwitch);}
+    const checkBtn=$('tte-mobile-toggle-inspector');
+    if(checkBtn){checkBtn.classList.remove('tte-mobile-tab');checkBtn.classList.add('office-quick-btn','office-quick-check');quick.appendChild(checkBtn);}
+    const exportBtn=$('tte-open-export');
+    if(exportBtn){exportBtn.classList.remove('tte-btn');exportBtn.classList.add('office-quick-btn','office-quick-export');quick.appendChild(exportBtn);}
+    left.append(desktop,mobile);ribbon.append(left,quick);
+    const topbar=tte.querySelector('.tte-topbar'),palette=$('tte-palette-panel'),stage=tte.querySelector('.tte-stage');
+
+    // FILE: printing and clearing only. Login / account / cloud save / saved-library / gallery are intentionally omitted.
+    sections.file.append($('tte-print-btn'),$('tte-clear-btn'));
+
+    // SETTINGS: the original track-space fields and their action buttons.
+    const settingsGroup=topbar.querySelector('.tte-topbar-group:first-child');if(settingsGroup)sections.settings.appendChild(settingsGroup);
+
+    // EDIT: history, drawing tools and the selected-component commands previously floating on the canvas.
+    const hist=el('div','office-inline office-history');hist.append($('tte-undo'),$('tte-redo'));sections.edit.append(hist,palette.querySelector('.tte-tools'),$('tte-context-bar'));
+
+    // COMPONENTS: lane mode, palette colors, the adaptive component picker and snapping options.
+    const swatches=$('tte-swatches');
+    sections.components.append(palette.querySelector('.tte-seg'),swatches?swatches.parentElement:el('div'),$('tte-piece-picker'),palette.querySelector('.tte-toggles'));
+
+    // VIEW: zoom/framing controls and the 3D camera/car controls. Original JS toggles these rows in 2D/3D just as before.
+    sections.view.append($('tte-hud-right'),$('tte-3d-bar'));
+
+    // Remove obsolete save/account/library dialogs and buttons after the editor has initialized.
+    ['tte-save-btn','tte-open-gallery'].forEach(id=>{const n=$(id);if(n)n.remove();});
+    ['tte-save-dialog','tte-login-dialog','tte-gallery-dialog'].forEach(id=>{const n=$(id);if(n&&n.parentNode)n.parentNode.removeChild(n);});
+    tte.insertBefore(ribbon,tte.firstElementChild);
+    tte.classList.add('office-ready');
+
+    const mq=window.matchMedia('(max-width: 820px)');
+    function closeMenus(except){for(const d of Object.values(details))if(d!==except)d.open=false;if(mobile!==except)mobile.open=false;}
+    function arrange(){
+      closeMenus();
+      if(mq.matches){for(const [key] of defs)mSections.appendChild(sections[key]);}
+      else{for(const [key] of defs)pops[key].appendChild(sections[key]);}
+    }
+    for(const d of [...Object.values(details),mobile]){
+      d.addEventListener('toggle',()=>{if(d.open)closeMenus(d);});
+    }
+    document.addEventListener('pointerdown',e=>{if(!e.target.closest('#office-ribbon'))closeMenus();},true);
+    mClose.addEventListener('click',()=>{mobile.open=false;});
+    quick.addEventListener('click',e=>{if(e.target.closest('button'))closeMenus();});
+    if(mq.addEventListener)mq.addEventListener('change',arrange);else mq.addListener(arrange);
+    arrange();
+
+    // Check is the original inspector toggle. On desktop force the shared backdrop visible while it is open.
+    if(checkBtn){checkBtn.addEventListener('click',()=>{setTimeout(()=>{const insp=$('tte-inspector-panel'),backdrop=$('tte-sheet-backdrop');if(insp&&backdrop)backdrop.hidden=insp.dataset.mobileHidden==='true';},0);});}
+    document.addEventListener('mini4wd-locale',()=>{setTimeout(()=>{syncLabels();mClose.setAttribute('aria-label',tr('Close'));if(window.officeContextLabels)window.officeContextLabels();},0);});
+    syncLabels();
+
+    // Custom right-click / context menu built from live callback data supplied by the editor.
+    const cm=el('div','office-context-menu');cm.id='office-context-menu';cm.hidden=true;cm.setAttribute('role','menu');
+    const colorRow=el('div','office-context-color');const colorLabel=el('span','office-context-label');const colorDots=el('div','office-context-swatches');colorRow.append(colorLabel,colorDots);
+    const del=el('button','office-context-delete');del.type='button';del.dataset.action='delete';cm.append(colorRow,del);document.body.appendChild(cm);
+    let data=null;
+    function hideContext(){cm.hidden=true;data=null;}
+    function drawLabels(){colorLabel.textContent=tr('Color');del.textContent=tr('Delete');}
+    window.officeContextLabels=drawLabels;drawLabels();
+    window.officeHideContextMenu=hideContext;
+    window.officeContextMenu=function(x,y,target){
+      if(!target){hideContext();return;}
+      data=target;drawLabels();colorDots.replaceChildren();
+      (target.colors||[]).forEach((color,i)=>{const fill=typeof color==='string'?color:(color&&color.fill)||'#d1d5db',cname=typeof color==='object'&&color?color.name||fill:fill;const b=el('button','office-context-swatch');b.type='button';b.style.backgroundColor=fill;b.title=cname;b.setAttribute('aria-label',tr('Color')+' '+(i+1));b.setAttribute('aria-pressed',String(i===Number(target.current||0)));if(i===Number(target.current||0))b.classList.add('is-active');b.addEventListener('click',()=>{try{target.setColor(i);}finally{hideContext();}});colorDots.appendChild(b);});
+      cm.hidden=false;const r=cm.getBoundingClientRect();cm.style.left=Math.max(6,Math.min(x,window.innerWidth-r.width-6))+'px';cm.style.top=Math.max(6,Math.min(y,window.innerHeight-r.height-6))+'px';
+    };
+    del.addEventListener('click',()=>{if(!data)return;const run=data.remove;hideContext();try{run();}catch(e){console.error(e);}});
+    document.addEventListener('pointerdown',e=>{if(!cm.hidden&&!e.target.closest('#office-context-menu'))hideContext();},true);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cm.hidden)hideContext();});
+    window.addEventListener('blur',hideContext);window.addEventListener('resize',()=>{hideContext();arrange();});
+    window.officeHideAll=()=>{hideContext();closeMenus();};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cm.hidden)hideContext();});
+  }
+  if(document.readyState==='complete')setTimeout(start,0);else window.addEventListener('load',start,{once:true});
+})();
