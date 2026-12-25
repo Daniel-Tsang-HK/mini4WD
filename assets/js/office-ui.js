@@ -30,10 +30,13 @@
     const quick=el('div','office-quick');quick.id='office-quick';
     const viewSwitch=tte.querySelector('.tte-view-switch');
     if(viewSwitch){viewSwitch.classList.add('office-quick-view');quick.appendChild(viewSwitch);}
+    const undoBtn=$('tte-undo'),redoBtn=$('tte-redo');
+    for(const [histBtn,histCls] of [[undoBtn,'office-quick-undo'],[redoBtn,'office-quick-redo']]){if(histBtn){histBtn.classList.remove('tte-btn');histBtn.classList.add('office-quick-btn','office-quick-history',histCls);quick.appendChild(histBtn);}}
     const checkBtn=$('tte-mobile-toggle-inspector');
     if(checkBtn){checkBtn.classList.remove('tte-mobile-tab');checkBtn.classList.add('office-quick-btn','office-quick-check');quick.appendChild(checkBtn);}
     const exportBtn=$('tte-open-export');
     if(exportBtn){exportBtn.classList.remove('tte-btn');exportBtn.classList.add('office-quick-btn','office-quick-export');quick.appendChild(exportBtn);}
+    const helpBtn=$('tte-open-help');if(helpBtn)helpBtn.classList.add('office-quick-btn','office-quick-help');
     left.append(desktop,mobile);ribbon.append(left,quick);
     const topbar=tte.querySelector('.tte-topbar'),palette=$('tte-palette-panel'),stage=tte.querySelector('.tte-stage');
 
@@ -44,14 +47,14 @@
     const settingsGroup=topbar.querySelector('.tte-topbar-group:first-child');if(settingsGroup)sections.settings.appendChild(settingsGroup);
 
     // EDIT: history, drawing tools and the selected-component commands previously floating on the canvas.
-    const hist=el('div','office-inline office-history');hist.append($('tte-undo'),$('tte-redo'));sections.edit.append(hist,palette.querySelector('.tte-tools'),$('tte-context-bar'));
+    sections.edit.append(palette.querySelector('.tte-tools'),$('tte-context-bar'));
 
     // COMPONENTS: lane mode, palette colors, the adaptive component picker and snapping options.
     const swatches=$('tte-swatches');
     sections.components.append(palette.querySelector('.tte-seg'),swatches?swatches.parentElement:el('div'),$('tte-piece-picker'),palette.querySelector('.tte-toggles'));
 
     // VIEW: zoom/framing controls and the 3D camera/car controls. Original JS toggles these rows in 2D/3D just as before.
-    sections.view.append($('tte-hud-right'),$('tte-3d-bar'));
+    const zoomRow=$('tte-hud-right');sections.view.append(zoomRow,$('tte-3d-bar'));
 
     // Remove obsolete save/account/library dialogs and buttons after the editor has initialized.
     ['tte-save-btn','tte-open-gallery'].forEach(id=>{const n=$(id);if(n)n.remove();});
@@ -63,8 +66,8 @@
     function closeMenus(except){for(const d of Object.values(details))if(d!==except)d.open=false;if(mobile!==except)mobile.open=false;}
     function arrange(){
       closeMenus();
-      if(mq.matches){for(const [key] of defs)mSections.appendChild(sections[key]);}
-      else{for(const [key] of defs)pops[key].appendChild(sections[key]);}
+      if(mq.matches){for(const [key] of defs)mSections.appendChild(sections[key]);if(helpBtn)quick.appendChild(helpBtn);}
+      else{for(const [key] of defs)pops[key].appendChild(sections[key]);if(helpBtn)zoomRow.appendChild(helpBtn);}
     }
     for(const d of [...Object.values(details),mobile]){
       d.addEventListener('toggle',()=>{if(d.open)closeMenus(d);});

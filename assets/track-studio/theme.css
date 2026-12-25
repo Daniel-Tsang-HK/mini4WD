@@ -424,3 +424,22 @@
 
 /* Final specificity for the shared Check panel: hidden state must win over the desktop overlay display rule. */
 .tte.office-ready #tte-inspector-panel[data-mobile-hidden="true"]{display:none!important}
+
+/* QUICK HISTORY + MOBILE HELP RELOCATION */
+.tte.office-ready .office-quick-history{border-color:#c9b87c!important;background:#fffaf0!important;color:#164b5c!important}
+.tte.office-ready .office-quick-btn:disabled{opacity:.42!important;cursor:default!important;filter:grayscale(.25)}
+.tte.office-ready .office-quick-help{border-color:#2b8396!important;background:#f0faf7!important;color:#0b5264!important}
+@media(max-width:820px){
+ .tte.office-ready .office-ribbon{min-height:auto!important;align-items:center!important;padding:6px 7px!important;gap:4px!important;flex-wrap:nowrap!important}
+ .tte.office-ready .office-menus{flex:none!important;align-self:center!important}
+ .tte.office-ready .office-quick{display:flex!important;flex:1 1 0!important;flex-wrap:wrap!important;align-content:center!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;margin-left:0!important;min-width:0!important}
+ .tte.office-ready .office-quick-view{height:36px!important}
+ .tte.office-ready .office-quick-btn{height:36px!important;min-height:36px!important;padding:0 8px!important;font-size:.71rem!important}
+ /* View controls line up flush-left; removing the old right-alignment slack keeps Help on the same row inside the mobile View menu. */
+ .office-mobile-panel .office-section[data-group="view"] .tte-hud-right{justify-content:flex-start!important;gap:3px!important;flex-wrap:nowrap!important}
+ .office-mobile-panel .office-section[data-group="view"] .tte-hud-right button{padding:0 7px!important}
+}
+@media(max-width:370px){
+ .tte.office-ready .office-quick-btn{padding:0 6px!important;font-size:.69rem!important}
+ .tte.office-ready .office-quick-view button{padding:0 5px!important;font-size:.67rem!important}
+}
