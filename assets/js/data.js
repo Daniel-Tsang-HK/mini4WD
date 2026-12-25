@@ -633,5 +633,143 @@ export const SOURCES = [
   },
 ];
 
+// Vibration-damping parts cabinet entries. Official Tamiya product information.
+export const DAMPERS = [
+  {
+    "id": "slimline-mass-damper",
+    "item": "15501",
+    "name": "Slimline Mass Damper Set",
+    "form": "Slim barrel weights",
+    "weight": "1.5 g × 2 / 3 g × 2",
+    "material": "Brass weights; metal hardware",
+    "summary": "Slim 7 mm barrels for tight zones where regular round weights will not fit.",
+    "role": "Two barrel lengths let you tune damping and balance in clearance-critical areas without adding bulk: φ7×5.5 mm at 1.5 g and φ7×11.5 mm at 3 g.",
+    "contents": "Two weights of each length, six fixing screws, four ball caps, nuts, washers, O-rings and a rubber damper tube.",
+    "aliases": [
+      "slimline",
+      "slim",
+      "barrel",
+      "narrow",
+      "compact",
+      "clearance",
+      "15501"
+    ]
+  },
+  {
+    "id": "heavy-mass-damper",
+    "item": "15401",
+    "name": "Mass Damper Set (Heavy)",
+    "form": "Heavy ball weights",
+    "weight": "8.8 g × 2",
+    "material": "Brass weights; metal hardware; rubber tube",
+    "summary": "Each weight is 8.8 g to calm excessive bounce after jumps and lane-change airtime.",
+    "role": "Damps rebound after landing and steadies vertical movement at high speed, reducing the chance of leaving the track. Weight travel can be adjusted with the hex nuts and spacers, or locked in place.",
+    "contents": "Two 8.8 g weights, long fixing screws, hex nuts, spacers, washers, a rubber tube and ball caps.",
+    "aliases": [
+      "heavy",
+      "8.8g",
+      "ball weight",
+      "15401"
+    ]
+  },
+  {
+    "id": "standard-mass-damper",
+    "item": "15392",
+    "name": "Mass Damper Set",
+    "form": "Round brass weights",
+    "weight": "4.7 g × 2",
+    "material": "Brass weights; stainless-steel screws; metal and rubber hardware",
+    "summary": "The classic two-weight round set for front or rear bumper mounting.",
+    "role": "Reduces vertical bounce when the car lands on climbs and dips, helping keep the tyres planted. The moderate 4.7 g weights suit general layouts and can be fitted at the front or rear to suit the setup.",
+    "contents": "Two 4.7 g weights plus three each of 25 mm and 30 mm stainless-steel screws, with mounting hardware and rubber tube.",
+    "aliases": [
+      "standard",
+      "normal",
+      "round",
+      "4.7g",
+      "15392"
+    ]
+  },
+  {
+    "id": "adjustable-mass-damper",
+    "item": "95324",
+    "name": "Adjustable Mass Dampers (2.5 g Weights × 6)",
+    "form": "Stackable disc weights",
+    "weight": "2.5 g × 6 (15 g total)",
+    "material": "Brass weights; aluminium spacers; metal hardware",
+    "summary": "Six identical brass discs let you build the total damping mass your layout calls for.",
+    "role": "A practical choice for courses with numerous elevation changes. Mix and match the number of discs to tune the mass at each mounting point; the set also includes 25 mm and 30 mm screws, 3 mm aluminium spacers and stabilizer balls.",
+    "contents": "Six 2.5 g brass weights, two lengths of fixing screw, 3 mm aluminium spacers, stabilizer balls, nuts, washers and a rubber tube.",
+    "aliases": [
+      "adjustable",
+      "2.5g",
+      "disc",
+      "discs",
+      "limited",
+      "95324"
+    ]
+  },
+  {
+    "id": "short-square-mass-damper",
+    "item": "15517",
+    "name": "Mass Damper Square Short (8 × 8 × 14 mm, 2 pcs.)",
+    "form": "Compact square weights",
+    "weight": "6.6 g each",
+    "material": "Brass weights; metal hardware",
+    "summary": "Short square brass weights that deliver a lot of mass in a very small footprint.",
+    "role": "Each 6.6 g block adds concentrated damping where mounting length is limited. The compact shape is intended for MA, FM-A and AR chassis; some bodies may require modification.",
+    "contents": "Two 8 × 8 × 14 mm brass weights, fixing screws, nuts, spring washers and a wrench.",
+    "aliases": [
+      "square",
+      "short",
+      "block",
+      "compact",
+      "6.6g",
+      "15517"
+    ],
+    "url": "https://www.tamiya.com/japan/products/15517/index.html"
+  },
+  {
+    "id": "ball-link-mass-damper",
+    "item": "15478",
+    "name": "Mass Damper Set w/Ball Connectors (Block Weight)",
+    "form": "Pendulum block weight",
+    "weight": "8.3 g",
+    "material": "Brass block weight; FRP plate; glass-fibre-reinforced resin adjusters",
+    "summary": "A ball-link pendulum damper built around a low-slung 6 × 6 × 32 mm block.",
+    "role": "Uses ball links as pivots to move with and absorb landing shock on undulating tracks. Mounting the long block low helps lower the centre of gravity; the included FRP plate offers multiple mounting positions, and the glass-fibre-reinforced resin adjusters resist popping off on landing.",
+    "contents": "One 8.3 g block weight, FRP mounting plate, ball connectors, glass-fibre-reinforced resin adjusters, rubber rings, screws, nuts and a wrench.",
+    "aliases": [
+      "ball link",
+      "ball connector",
+      "pendulum",
+      "block weight",
+      "low cg",
+      "8.3g",
+      "15478"
+    ]
+  },
+  {
+    "id": "side-mass-damper",
+    "item": "15459",
+    "name": "Side Mass Damper Set (for AR Chassis)",
+    "form": "Bowl and cylinder weights",
+    "weight": "Bowl 3.4 g × 2 / Cylinder 4.2 g × 2",
+    "material": "Brass weights; FRP side plates; metal hardware",
+    "summary": "A side-mounted balance kit with four compact weights and two FRP plates.",
+    "role": "Improves landing stability with a split design that offers two bowl-shaped and two cylindrical dampers. Official compatible chassis include AR, FM-A, MA and Super XX; some chassis or bodies may require modification.",
+    "contents": "Two FRP side plates, four mass dampers (two bowls and two cylinders), four stabilizer balls and mounting hardware.",
+    "aliases": [
+      "side",
+      "bowl",
+      "cylinder",
+      "AR chassis",
+      "3.4g",
+      "4.2g",
+      "15459"
+    ]
+  }
+];
+
 export const TIRE_ITEMS = ['15541', '15542', '15534', '15544', '15546'];
 export const MOTOR_ITEMS = MOTORS.map((motor) => motor.item);

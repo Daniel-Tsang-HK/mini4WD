@@ -1933,3 +1933,25 @@ html:lang(vi) .hero-facts span { white-space: normal; line-height: 1.35; }
   .hero-art::after { display: none !important; }
   .ticker-track { transform: none; }
 }
+
+/* Parts cabinet · vibration-damping category */
+.lib-card-damper { min-width: 0; }
+.lib-card-damper .lib-badges { min-width: 0; }
+.lib-card-damper .badge { white-space: normal; line-height: 1.35; }
+.lib-damper-photo { margin: 0 0 10px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid rgba(43, 27, 18, .16); border-radius: 12px; background: #fff; }
+.lib-damper-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lib-card-damper .lib-summary { margin-bottom: 9px; }
+.lib-damper-specs { margin-bottom: 9px; }
+.lib-damper-specs div { min-width: 0; }
+.lib-damper-specs dd { overflow-wrap: anywhere; }
+.lib-damper-function { margin: 0 0 9px; padding: 8px 10px 9px; border: 1px solid rgba(43, 27, 18, .13); border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; background: rgba(255, 248, 225, .72); }
+.lib-damper-function > span { display: block; margin-bottom: 2px; color: var(--ink-soft); font-family: var(--font-mono); font-size: .47rem; font-weight: 500; line-height: 1.4; letter-spacing: .045em; text-transform: uppercase; }
+.lib-damper-function p { margin: 0; color: var(--ink); font-size: .69rem; font-weight: 600; line-height: 1.58; }
+.lib-damper-contents { margin: 0 0 11px; color: var(--ink-soft); font-size: .62rem; font-weight: 500; line-height: 1.55; }
+.lib-damper-contents strong { color: var(--ink); font-family: var(--font-mono); font-size: .53rem; font-weight: 600; letter-spacing: .035em; text-transform: uppercase; }
+.lib-damper-foot { flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; }
+.lib-damper-link { text-decoration: none; }
+.lib-damper-foot .lib-load-note { flex: 1 1 120px; color: var(--ink-soft); font-size: .56rem; font-weight: 600; line-height: 1.45; text-align: right; }
+@media (max-width: 720px) {
+  .lib-damper-foot .lib-load-note { text-align: left; }
+}

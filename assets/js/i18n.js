@@ -299,6 +299,15 @@ export const EN_UI = {
   'gear.advice.accelClimbPick': 'Accel + climbing',
   'motor.photoAlt': 'Official Tamiya product photo of {0}',
 
+  "library.hints.dampers": "Seven Tamiya mass dampers for tuning landing bounce and stability. Product weights, materials and functions are based on official Tamiya product information.",
+  "library.damperWeight": "Weight",
+  "library.damperMaterial": "Material",
+  "library.damperFunction": "Function",
+  "library.damperContents": "In the set",
+  "library.viewProduct": "Official product page",
+  "library.damperNote": "Reference part · not used in the speed calculation",
+  "search.group.damper": "Dampers",
+  "search.meta.viewDamper": "View part",
   'sources.officialTamiya': 'Official Tamiya source ↗',
 
 };

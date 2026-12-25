@@ -211,7 +211,8 @@
     "Battery voltage": "Tegangan baterai",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Defaultnya adalah titik tengah resmi dari motor preset yang dipilih. Untuk motor yang tidak terdaftar, dimodifikasi, atau rusak, masukkan RPM terukurnya pada 3,0 V (1.000–60.000 rpm) — ini mungkin melebihi maksimum Tamiya yang dipublikasikan. Mengetik nilai akan mengalihkan pemilih Motor ke Motor kustom; RPM berskala dengan voltase baterai.",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "RPM Motor pada medan 3,0 V merupakan acuan perhitungan 3,0 V untuk setiap motor. Ini default ke titik tengah resmi motor preset yang dipilih, dan skala RPM sebanding dengan tegangan baterai dari 2,4 V hingga 3,2 V. Di atas 3,0 V adalah ekstrapolasi teoretis, bukan peringkat resmi Tamiya.",
-    "Track planner": "Perencana lintasan"
+    "Track planner": "Perencana lintasan",
+    "Dampers": "Peredam"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Kalkulator penyetelan Tamiya & panduan lapangan",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "Rasio yang disetujui",
     "result.markerNote": "Penanda = tegangan yang Anda pilih: {0} V",
     "worked.noteScaled": "Skala RPM dengan voltase baterai dari nilai medan 3,0 V: {2} rpm × {0} V 3,0 V = {1} rpm. Edit bidang RPM Motor pada 3,0 V untuk mengubah referensi.",
-    "worked.noteScaledOver": "Nilai medan diskalakan di atas 3,0 V sebagai perbandingan: {2} rpm × {0} V 3,0 V = {1} rpm. Ini adalah ekstrapolasi teoritis, bukan rating resmi Tamiya."
+    "worked.noteScaledOver": "Nilai medan diskalakan di atas 3,0 V sebagai perbandingan: {2} rpm × {0} V 3,0 V = {1} rpm. Ini adalah ekstrapolasi teoritis, bukan rating resmi Tamiya.",
+    "library.damperWeight": "Berat",
+    "library.damperMaterial": "Bahan",
+    "library.damperFunction": "Fungsi",
+    "library.damperContents": "Isi set",
+    "library.viewProduct": "Halaman produk resmi",
+    "library.damperNote": "Part referensi · tidak digunakan dalam perhitungan kecepatan",
+    "search.group.damper": "Peredam",
+    "search.meta.viewDamper": "Lihat part"
   },
   "data": {
     "motors": {

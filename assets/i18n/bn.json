@@ -211,7 +211,8 @@
     "Battery voltage": "ব্যাটারি ভোল্টেজ",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "নির্বাচিত প্রিসেট মোটরের অফিসিয়াল মিডপয়েন্টে ডিফল্ট। একটি তালিকাবিহীন, পরিবর্তিত বা ভাঙা-ইন মোটরের জন্য, 3.0 V (1,000–60,000 rpm) এ এর ​​পরিমাপ করা RPM লিখুন — এটি তামিয়ার প্রকাশিত সর্বাধিককে অতিক্রম করতে পারে। একটি মান টাইপ করা মোটর নির্বাচককে কাস্টম মোটরে স্যুইচ করে; ব্যাটারি ভোল্টেজ সহ RPM স্কেল।",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "3.0 V ক্ষেত্রের মোটর RPM হল প্রতিটি মোটরের জন্য গণনার 3.0 V রেফারেন্স। এটি নির্বাচিত প্রিসেট মোটরের অফিসিয়াল মিডপয়েন্টে ডিফল্ট, এবং ব্যাটারি ভোল্টেজের অনুপাতে RPM স্কেল 2.4 V থেকে 3.2 V পর্যন্ত। 3.0 V এর উপরে একটি তাত্ত্বিক এক্সট্রাপোলেশন, কোনও অফিসিয়াল তামিয়া রেটিং নয়।",
-    "Track planner": "ট্র্যাক প্ল্যানার"
+    "Track planner": "ট্র্যাক প্ল্যানার",
+    "Dampers": "ড্যাম্পার"
   },
   "ui": {
     "meta.title": "Mini 4WD ল্যাব — তামিয়া টিউনিং ক্যালকুলেটর এবং ফিল্ড গাইড",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "অনুমোদিত অনুপাত",
     "result.markerNote": "মার্কার = আপনার নির্বাচিত ভোল্টেজ: {0} V",
     "worked.noteScaled": "3.0 V ক্ষেত্রের মান থেকে ব্যাটারি ভোল্টেজ সহ RPM স্কেল: {2} rpm × {0} V ÷ 3.0 V = {1} rpm। রেফারেন্স পরিবর্তন করতে 3.0 V ক্ষেত্রে মোটর RPM সম্পাদনা করুন।",
-    "worked.noteScaledOver": "তুলনা করার জন্য ক্ষেত্রের মান 3.0 V এর উপরে মাপানো হয়েছে: {2} rpm × {0} V ÷ 3.0 V = {1} rpm৷ এটি একটি তাত্ত্বিক এক্সট্রাপোলেশন, অফিসিয়াল তামিয়া রেটিং নয়।"
+    "worked.noteScaledOver": "তুলনা করার জন্য ক্ষেত্রের মান 3.0 V এর উপরে মাপানো হয়েছে: {2} rpm × {0} V ÷ 3.0 V = {1} rpm৷ এটি একটি তাত্ত্বিক এক্সট্রাপোলেশন, অফিসিয়াল তামিয়া রেটিং নয়।",
+    "library.damperWeight": "ওজন",
+    "library.damperMaterial": "উপাদান",
+    "library.damperFunction": "কার্যকারিতা",
+    "library.damperContents": "সেটে",
+    "library.viewProduct": "অফিসিয়াল পণ্য পৃষ্ঠা",
+    "library.damperNote": "রেফারেন্স পার্টস · গতি গণনায় ব্যবহৃত নয়",
+    "search.group.damper": "ড্যাম্পার",
+    "search.meta.viewDamper": "পার্টস দেখুন"
   },
   "data": {
     "motors": {

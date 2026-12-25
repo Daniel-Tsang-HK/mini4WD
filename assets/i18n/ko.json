@@ -211,7 +211,8 @@
     "Battery voltage": "배터리 전압",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "기본값은 현재 선택한 프리셋 모터의 공식 중간값입니다. 목록에 없거나 개조·길들이기한 모터의 경우 3.0 V 실측 회전수(1,000~60,000 rpm)를 입력하세요. Tamiya 공표 상한을 넘는 값도 가능합니다. 숫자를 입력하면 모터 선택기가 Custom motor로 바뀌며 회전수는 배터리 전압에 비례합니다.",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Motor RPM at 3.0 V 필드는 모든 모터의 3.0 V 기준값입니다. 선택한 프리셋 모터의 공식 중간값이 기본으로 채워지며, 회전수는 2.4~3.2 V 배터리 전압에 비례해 변합니다. 3.0 V 초과는 이론적 외삽이며 Tamiya 공식 정격이 아닙니다.",
-    "Track planner": "트랙 플래너"
+    "Track planner": "트랙 플래너",
+    "Dampers": "댐퍼"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — 타미야 튜닝 계산기 및 현장 가이드",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "승인 기어비",
     "result.markerNote": "표시 = 선택한 배터리 전압: {0} V",
     "worked.noteScaled": "회전수는 3.0 V 필드 값을 기준으로 배터리 전압에 비례해 환산됩니다: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. 기준값을 바꾸려면 Motor RPM at 3.0 V 필드를 수정하세요.",
-    "worked.noteScaledOver": "3.0 V 초과 구간은 비교를 위해 같은 비율로 계산합니다: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. 이는 이론적 외삽값이며 Tamiya 공식 수치가 아닙니다."
+    "worked.noteScaledOver": "3.0 V 초과 구간은 비교를 위해 같은 비율로 계산합니다: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. 이는 이론적 외삽값이며 Tamiya 공식 수치가 아닙니다.",
+    "library.damperWeight": "무게",
+    "library.damperMaterial": "재질",
+    "library.damperFunction": "기능",
+    "library.damperContents": "세트 구성",
+    "library.viewProduct": "공식 제품 페이지",
+    "library.damperNote": "참고 부품 · 속도 계산에 사용되지 않음",
+    "search.group.damper": "댐퍼",
+    "search.meta.viewDamper": "부품 보기"
   },
   "data": {
     "motors": {

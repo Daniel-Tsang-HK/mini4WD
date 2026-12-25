@@ -1,5 +1,5 @@
 import {
-  MOTORS, GEARS, TIRES, CHASSIS, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
+  MOTORS, GEARS, TIRES, CHASSIS, DAMPERS, QUICK_SETUPS, DEFAULTS, GUIDES, SOURCES,
   RACE_CLASSES, GEAR_FIT, GEAR_COLOR_VARIANTS, GEAR_PERFORMANCE,
   DEFAULT_CHASSIS_BY_LAYOUT, DEFAULT_CHASSIS_BY_CLASS, DEFAULT_MOTOR_BY_LAYOUT,
   PRODUCT_BASE,
@@ -57,6 +57,10 @@ function localTire(tire) {
   const tr = localeData.data?.tires?.[tire.id];
   return tr ? { ...tire, ...tr } : tire;
 }
+function localDamper(damper) {
+  const tr = damper && localeData.data?.dampers?.[damper.id];
+  return tr ? { ...damper, ...tr, aliases: [...(damper.aliases || []), ...(tr.aliases || [])] } : damper;
+}
 function localQuick(setup) {
   const tr = setup && localeData.data?.quickSetups?.[setup.id];
   return tr ? { ...setup, ...tr } : setup;
@@ -97,6 +101,7 @@ function localGuide(guide) {
 const localizedMotors = () => MOTORS.map(localMotor);
 const localizedGears = () => GEARS.map(localGear);
 const localizedTires = () => TIRES.map(localTire);
+const localizedDampers = () => DAMPERS.map(localDamper);
 const localizedChassis = () => CHASSIS.map(localChassis);
 const localizedQuickSetups = () => QUICK_SETUPS.map(localQuick);
 const localizedGuides = () => GUIDES.map(localGuide);
@@ -1262,6 +1267,29 @@ function chassisCardHtml(chassis) {
   </article>`;
 }
 
+﻿function damperCardHtml(damper) {
+  const officialUrl = damper.url || productUrl(damper.item);
+  return `<article class="lib-card lib-card-damper">
+    <div class="lib-card-head">
+      <div class="lib-badges"><span class="badge badge-tuned">${esc(damper.form)}</span></div>
+      <a class="lib-item" href="${officialUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('library.ariaItem', { 0: damper.item }))}">${esc(t('value.itemArrow', { 0: damper.item }))}</a>
+    </div>
+    <figure class="lib-damper-photo"><img src="${new URL(`../img/dampers/${damper.item}.webp`, import.meta.url).href}" width="640" height="480" loading="lazy" decoding="async" alt="${esc(t('motor.photoAlt', { 0: damper.name }))}"></figure>
+    <h3>${esc(damper.name)}</h3>
+    <p class="lib-summary">${esc(damper.summary)}</p>
+    <dl class="lib-specs lib-damper-specs">
+      <div><dt>${esc(t('library.damperWeight'))}</dt><dd>${esc(damper.weight)}</dd></div>
+      <div><dt>${esc(t('library.damperMaterial'))}</dt><dd>${esc(damper.material)}</dd></div>
+    </dl>
+    <div class="lib-damper-function"><span>${esc(t('library.damperFunction'))}</span><p>${esc(damper.role)}</p></div>
+    <p class="lib-damper-contents"><strong>${esc(t('library.damperContents'))}</strong> ${esc(damper.contents)}</p>
+    <div class="lib-card-foot lib-damper-foot">
+      <a class="lib-use lib-damper-link" href="${officialUrl}" target="_blank" rel="noopener noreferrer">${esc(t('library.viewProduct'))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <span class="lib-load-note">${esc(t('library.damperNote'))}</span>
+    </div>
+  </article>`;
+}
+
 function renderLibrary(tab = activeLibraryTab) {
   activeLibraryTab = tab;
   for (const button of $$('.lib-tab')) {
@@ -1275,11 +1303,12 @@ function renderLibrary(tab = activeLibraryTab) {
   if (tab === 'chassis') libraryGrid.innerHTML = localizedChassis().map(chassisCardHtml).join('');
   if (tab === 'gears') libraryGrid.innerHTML = localizedGears().map(gearCardHtml).join('');
   if (tab === 'tires') libraryGrid.innerHTML = localizedTires().map(tireCardHtml).join('');
+  if (tab === 'dampers') libraryGrid.innerHTML = localizedDampers().map(damperCardHtml).join('');
   libraryGrid.scrollTop = 0;
 }
 
 function selectLibraryTab(tab, { focus = false } = {}) {
-  if (!['motors', 'chassis', 'gears', 'tires'].includes(tab)) return;
+  if (!['motors', 'chassis', 'gears', 'tires', 'dampers'].includes(tab)) return;
   renderLibrary(tab);
   if (focus) $(`#tab-${tab}`).focus();
 }
@@ -1311,6 +1340,7 @@ $('#tab-motors .tab-count').textContent = String(MOTORS.length);
 $('#tab-chassis .tab-count').textContent = String(CHASSIS.length);
 $('#tab-gears .tab-count').textContent = String(GEARS.length);
 $('#tab-tires .tab-count').textContent = String(TIRES.length);
+$('#tab-dampers .tab-count').textContent = String(DAMPERS.length);
 
 /* ────────────────────────────── sources & FAQ helpers ────────────────────────────── */
 function renderSources() {
@@ -1468,6 +1498,17 @@ function buildSearchIndex() {
       meta: `${tire.diameter} mm`, icon: String(tire.diameter), haystack,
     });
   }
+  for (const damper of localizedDampers()) {
+    const haystack = normalized([
+      damper.name, damper.item, damper.form, damper.weight, damper.material, damper.summary, damper.role, damper.contents,
+      ...(damper.aliases || []), 'damper mass damper damping vibration anti-vibration weight brass',
+    ].join(' '));
+    index.push({
+      kind: 'damper', id: damper.id, title: damper.name,
+      subtitle: [damper.weight, damper.form, t('value.item', { 0: damper.item })].join(' · '),
+      meta: t('search.meta.viewDamper'), icon: 'D', haystack,
+    });
+  }
   for (const guide of localizedGuides()) {
     const haystack = normalized([
       guide.title, guide.subtitle, guide.blurb, ...(guide.aliases || []),
@@ -1523,7 +1564,7 @@ function searchGroup(kind) {
   return t(`search.group.${kind}`);
 }
 function searchMeta(kind) {
-  return t({ motor: 'search.meta.loadMotor', gear: 'search.meta.loadRatio', tire: 'search.meta.loadTire', guide: 'search.meta.openGuide' }[kind]);
+  return t({ motor: 'search.meta.loadMotor', gear: 'search.meta.loadRatio', tire: 'search.meta.loadTire', damper: 'search.meta.viewDamper', guide: 'search.meta.openGuide' }[kind]);
 }
 
 function renderSearchEmpty() {
@@ -1602,8 +1643,8 @@ function runSearch() {
       if (item.id === 'guide-custom' && state.raceClass !== 'open') return false;
       return true;
     });
-  const limits = { motor: 6, gear: 5, tire: 5, guide: 4 };
-  const order = ['motor', 'gear', 'tire', 'guide'];
+  const limits = { motor: 6, gear: 5, tire: 5, damper: 7, guide: 4 };
+  const order = ['motor', 'gear', 'tire', 'damper', 'guide'];
   const chosen = [];
   for (const kind of order) {
     chosen.push(...scored.filter((entry) => entry.item.kind === kind).sort(compareSearchEntries).slice(0, limits[kind]));
@@ -1649,11 +1690,17 @@ function activateSearchItem(index) {
   const item = searchMatches[index];
   if (!item) return;
   const wasGuide = item.kind === 'guide';
+  const wasDamper = item.kind === 'damper';
   const guide = item.guide || GUIDES.find((g) => g.id === item.id);
   const capturedTitle = item.title;
   searchDialog.close();
   if (wasGuide) {
     openGuide(guide);
+  } else if (wasDamper) {
+    activeLibraryTab = 'dampers';
+    renderLibrary('dampers');
+    $('#library').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => $('#tab-dampers')?.focus({ preventScroll: true }), RM.matches ? 0 : 420);
   } else {
     applyPreset(item.kind, item.id, { scroll: true });
   }
@@ -1773,7 +1820,7 @@ function applyStaticLocalization() {
 
 async function fetchLocaleData(code) {
   if (localeCache.has(code)) return localeCache.get(code);
-  const url = new URL(`../i18n/${code}.json?v=102`, import.meta.url);
+  const url = new URL(`../i18n/${code}.json?v=103`, import.meta.url);
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Locale ${code} unavailable (${response.status})`);
   const data = await response.json();

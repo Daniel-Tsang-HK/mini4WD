@@ -1,6 +1,6 @@
 ﻿/* Mini 4WD Lab — portable single-file HTML track export and lossless re-import. */
 (function(){
-  const KEY='mm_tamiya_track_draft_v1',V='102';
+  const KEY='mm_tamiya_track_draft_v1',V='103';
   const EN={'HTML Track File':'HTML Track File','Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.':'Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.','Export HTML':'Export HTML','Import HTML':'Import HTML','Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.':'Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.','Track imported. Reloading the editor…':'Track imported. Reloading the editor…','Could not import this file: it is not a valid Mini 4WD Lab HTML track export.':'Could not import this file: it is not a valid Mini 4WD Lab HTML track export.','Close':'Close'};
   const tr=k=>{let lang=window.TRACK_LOCALE||'en';let d=window.MINI4WD_TRACK_I18N?.[lang];return d?.[k]||EN[k]||k};
   const dialog=document.createElement('dialog');dialog.id='mini4wd-transfer-dialog';dialog.className='mini-transfer-dialog';

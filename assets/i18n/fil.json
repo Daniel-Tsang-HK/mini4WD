@@ -211,7 +211,8 @@
     "Battery voltage": "Boltahe ng baterya",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Default sa opisyal na midpoint ng napiling preset na motor. Para sa isang hindi nakalista, binago o sirang-in na motor, ilagay ang sinusukat na RPM nito sa 3.0 V (1,000–60,000 rpm) — maaari itong lumampas sa na-publish na maximum ng Tamiya. Ang pag-type ng halaga ay inililipat ang tagapili ng Motor sa Custom na motor; Mga kaliskis ng RPM na may boltahe ng baterya.",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Ang Motor RPM sa 3.0 V na field ay ang 3.0 V reference ng pagkalkula para sa bawat motor. Nagde-default ito sa opisyal na midpoint ng napiling preset na motor, at RPM scales sa proporsyon sa boltahe ng baterya mula 2.4 V hanggang 3.2 V. Sa itaas ng 3.0 V ay isang theoretical extrapolation, hindi isang opisyal na rating ng Tamiya.",
-    "Track planner": "Tagapagplano ng track"
+    "Track planner": "Tagapagplano ng track",
+    "Dampers": "Mga Damper"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya tuning calculator at field guide",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "Mga naaprubahang ratio",
     "result.markerNote": "Marker = ang iyong napiling boltahe: {0} V",
     "worked.noteScaled": "Mga scale ng RPM na may boltahe ng baterya mula sa 3.0 V field value: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. I-edit ang Motor RPM sa 3.0 V na field para baguhin ang reference.",
-    "worked.noteScaledOver": "Ang value ng field ay naka-scale sa itaas ng 3.0 V para sa paghahambing: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Ito ay isang theoretical extrapolation, hindi isang opisyal na rating ng Tamiya."
+    "worked.noteScaledOver": "Ang value ng field ay naka-scale sa itaas ng 3.0 V para sa paghahambing: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Ito ay isang theoretical extrapolation, hindi isang opisyal na rating ng Tamiya.",
+    "library.damperWeight": "Timbang",
+    "library.damperMaterial": "Materyal",
+    "library.damperFunction": "Tungkulin",
+    "library.damperContents": "Nasa set",
+    "library.viewProduct": "Opisyal na pahina ng produkto",
+    "library.damperNote": "Sangguniang part · hindi ginagamit sa pagkukuwenta ng bilis",
+    "search.group.damper": "Mga Damper",
+    "search.meta.viewDamper": "Tingnan ang part"
   },
   "data": {
     "motors": {

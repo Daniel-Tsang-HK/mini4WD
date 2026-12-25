@@ -211,7 +211,8 @@
     "Battery voltage": "電池電壓",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "預設為所選預設馬達的官方中值轉速。如為未列出、改裝或磨合後的馬達，可輸入其在 3.0 V 下的實測轉速（1,000–60,000 rpm）——可高於 Tamiya 公佈的上限。輸入數值會將 Motor 選擇器切換為 Custom motor；轉速按電池電壓比例變動。",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "「Motor RPM at 3.0 V」欄位是每款馬達在 3.0 V 下的計算基準。它預設為所選預設馬達的官方中值；轉速會按電池電壓（2.4–3.2 V）比例換算。3.0 V 以上屬理論外推，並非 Tamiya 官方數值。",
-    "Track planner": "軌道規劃"
+    "Track planner": "軌道規劃",
+    "Dampers": "制震"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — Tamiya 迷你四驅車調校計算機與實戰指南",
@@ -249,8 +250,8 @@
     "label.torque": "扭力",
     "label.currentDraw": "電流消耗",
     "label.torqueAtLoad": "負載扭矩",
-    "value.item": "專案{0}",
-    "value.itemArrow": "專案 {0} ↗",
+    "value.item": "產品編號 {0}",
+    "value.itemArrow": "產品編號 {0} ↗",
     "motor.proDetailed": "雙軸 PRO 馬達：僅適用於 MS、MA 和 ME 底盤，不適用於標準單軸底盤。",
     "note.raceRestricted": "不適用於日本Tamiya官方比賽。比賽前檢查您的賽事規則。",
     "warning.pro": "PRO 馬達：雙軸設計僅適用於 Mini 4WD PRO（MS、MA、ME）底盤。請勿將其安裝到標準單軸底盤上。",
@@ -437,7 +438,16 @@
     "chassis.spec.gears": "核准齒輪比",
     "result.markerNote": "標記 = 你選擇的電壓：{0} V",
     "worked.noteScaled": "轉速由 3.0 V 欄位值按電池電壓比例換算：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。修改「Motor RPM at 3.0 V」欄位即可改變基準值。",
-    "worked.noteScaledOver": "已超出 3.0 V 額定上限，按同一比例作比較：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。此為理論外推，並非 Tamiya 官方數值。"
+    "worked.noteScaledOver": "已超出 3.0 V 額定上限，按同一比例作比較：{2} rpm × {0} V ÷ 3.0 V = {1} rpm。此為理論外推，並非 Tamiya 官方數值。",
+    "library.hints.dampers": "七款 Tamiya 制震配重，用於調整著地彈跳與行車穩定性。重量、材質及功能根據 Tamiya 官方產品資料整理。",
+    "library.damperWeight": "重量",
+    "library.damperMaterial": "材質",
+    "library.damperFunction": "功能",
+    "library.damperContents": "包裝內容",
+    "library.viewProduct": "官方產品頁面",
+    "library.damperNote": "參考零件 · 不計入車速計算",
+    "search.group.damper": "制震",
+    "search.meta.viewDamper": "查看零件"
   },
   "data": {
     "motors": {
@@ -679,6 +689,160 @@
       },
       "me": {
         "summary": "較新的雙軸 PRO 底盤，兼具剛性與韌性，標配六個導輪及獨立前後保險槓零件。"
+      }
+    },
+    "dampers": {
+      "slimline-mass-damper": {
+        "id": "slimline-mass-damper",
+        "item": "15501",
+        "name": "纖薄型制震配重組",
+        "form": "纖薄桶形砝碼",
+        "weight": "1.5 g × 2／3 g × 2",
+        "material": "黃銅砝碼；金屬配件",
+        "summary": "直徑僅 7 mm 的纖薄桶形配重，適合狹窄、空間受限的安裝位置。",
+        "role": "提供 5.5 mm／1.5 g 與 11.5 mm／3 g 兩種長度，可依安裝空間與配重需要選擇；纖薄外型能在擁擠位置加入制震重量，擴充調校組合。",
+        "contents": "兩種尺寸砝碼各 2 個、固定螺絲、球頭、螺母、墊圈、O 形圈及橡膠避震管。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "纖薄",
+          "桶形",
+          "窄位",
+          "15501"
+        ]
+      },
+      "heavy-mass-damper": {
+        "id": "heavy-mass-damper",
+        "item": "15401",
+        "name": "制震配重組（重型）",
+        "form": "重型球狀砝碼",
+        "weight": "8.8 g × 2",
+        "material": "黃銅砝碼；金屬配件；橡膠避震管",
+        "summary": "每個重達 8.8 g，專門抑制跳躍與換道後騰空落地的多餘彈跳。",
+        "role": "減少軌道高低落差與換道後著地時的上下彈跳，穩定高速行駛時的垂直動作，降低跳離軌道的風險；可用六角螺母及墊片調整砝碼擺動行程，甚至完全鎖固。",
+        "contents": "2 個 8.8 g 重型砝碼、固定長螺絲、六角螺母、墊片、橡膠避震管及球頭。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "重型",
+          "8.8g",
+          "15401"
+        ]
+      },
+      "standard-mass-damper": {
+        "id": "standard-mass-damper",
+        "item": "15392",
+        "name": "制震配重組（標準型）",
+        "form": "圓形黃銅砝碼",
+        "weight": "4.7 g × 2",
+        "material": "黃銅砝碼；不鏽鋼螺絲；金屬及橡膠配件",
+        "summary": "經典的雙砝碼圓形制震組，可安裝於前或後保險桿。",
+        "role": "抑制車輛經過高低起伏後著地時的上下彈跳，協助輪胎保持貼地；4.7 g 屬較溫和的配重，可按前後配置安裝，適合一般軌道佈局。",
+        "contents": "2 個 4.7 g 砝碼、25 mm 與 30 mm 不鏽鋼固定螺絲、安裝配件及橡膠避震管。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "標準",
+          "圓形",
+          "4.7g",
+          "15392"
+        ]
+      },
+      "adjustable-mass-damper": {
+        "id": "adjustable-mass-damper",
+        "item": "95324",
+        "name": "可調式制震配重（2.5 g × 6）",
+        "form": "疊片式圓餅砝碼",
+        "weight": "2.5 g × 6（共 15 g）",
+        "material": "黃銅砝碼；鋁墊片；金屬配件",
+        "summary": "六片相同重量的黃銅圓餅，可自由加減片數調出所需的制震重量。",
+        "role": "特別適合連續高低落差的軌道。可按安裝位置自由組合圓餅片數，調整各點的配重與制震效果；套裝另附 25 mm／30 mm 螺絲、3 mm 鋁墊片及穩定球等安裝零件。",
+        "contents": "6 片 2.5 g 黃銅砝碼、兩種長度固定螺絲、3 mm 鋁墊片、穩定球、螺母、墊圈及橡膠避震管。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "可調",
+          "2.5g",
+          "圓餅",
+          "限量",
+          "95324"
+        ]
+      },
+      "short-square-mass-damper": {
+        "id": "short-square-mass-damper",
+        "item": "15517",
+        "name": "方形短制震配重（8 × 8 × 14 mm，2 個）",
+        "form": "方形短砝碼",
+        "weight": "6.6 g／個",
+        "material": "黃銅砝碼；金屬配件",
+        "summary": "短小方形黃銅砝碼，以非常精簡的尺寸提供集中配重。",
+        "role": "每個 6.6 g 的方柱形砝碼可在安裝長度受限的位置集中制震；適用於 MA、FM-A 及 AR 底盤，部分車殼或底盤可能需要加工。",
+        "contents": "2 個 8 × 8 × 14 mm 黃銅砝碼、固定螺絲、螺母、彈簧墊圈及扳手。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "方形",
+          "短",
+          "6.6g",
+          "15517"
+        ],
+        "url": "https://www.tamiya.com/japan/products/15517/index.html"
+      },
+      "ball-link-mass-damper": {
+        "id": "ball-link-mass-damper",
+        "item": "15478",
+        "name": "球頭連桿制震配重（方塊型）",
+        "form": "擺動式方塊砝碼",
+        "weight": "8.3 g",
+        "material": "黃銅方塊砝碼；FRP 底板；玻璃纖維強化樹脂調節器",
+        "summary": "以球頭連桿為支點擺動、貼近底盤低位安裝的 6 × 6 × 32 mm 方塊制震配重。",
+        "role": "球頭連桿作為活動支點，在起伏頻繁的軌道上跟隨車身動作吸收著地衝擊；細長方塊可安裝在較低位置，有助降低重心。隨附 FRP 底板提供多個固定位置，玻璃纖維強化樹脂調節器在著地衝擊下亦不易鬆脫。",
+        "contents": "1 個 8.3 g 方塊砝碼、FRP 固定底板、球頭連桿、玻璃纖維強化樹脂調節器、橡膠圈、螺絲、螺母及扳手。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "球頭",
+          "連桿",
+          "方塊",
+          "低重心",
+          "8.3g",
+          "15478"
+        ]
+      },
+      "side-mass-damper": {
+        "id": "side-mass-damper",
+        "item": "15459",
+        "name": "側置制震配重組（AR 底盤用）",
+        "form": "碗形及圓筒形砝碼",
+        "weight": "碗形 3.4 g × 2／圓筒形 4.2 g × 2",
+        "material": "黃銅砝碼；FRP 側板；金屬配件",
+        "summary": "以兩片 FRP 側板安裝四顆小型砝碼的車側制震套裝。",
+        "role": "採用可拆分的碗形與圓筒形兩種制震器，提升著地時的穩定性。官方相容底盤包括 AR、FM-A、MA 及 Super XX，部分底盤或車殼可能需要加工。",
+        "contents": "2 片 FRP 側板、4 個制震器（碗形 2 個、圓筒形 2 個）、4 個穩定球及固定配件。",
+        "aliases": [
+          "制震",
+          "減震",
+          "砝碼",
+          "配重",
+          "側置",
+          "碗形",
+          "圓筒",
+          "3.4g",
+          "4.2g",
+          "15459"
+        ]
       }
     }
   }

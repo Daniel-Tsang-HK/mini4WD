@@ -211,7 +211,8 @@
     "Battery voltage": "बैटरी वोल्टेज",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "चयनित प्रीसेट मोटर के आधिकारिक मध्यबिंदु पर डिफ़ॉल्ट। एक असूचीबद्ध, संशोधित या टूटी-फूटी मोटर के लिए, इसकी मापी गई RPM को 3.0 V (1,000-60,000 rpm) पर दर्ज करें - यह तामिया की प्रकाशित अधिकतम से अधिक हो सकती है। मान टाइप करने से मोटर चयनकर्ता कस्टम मोटर पर स्विच हो जाता है; बैटरी वोल्टेज के साथ आरपीएम स्केल।",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "3.0 V फ़ील्ड पर मोटर RPM प्रत्येक मोटर के लिए गणना का 3.0 V संदर्भ है। यह चयनित प्रीसेट मोटर के आधिकारिक मध्यबिंदु पर डिफॉल्ट करता है, और RPM स्केल बैटरी वोल्टेज के अनुपात में 2.4 V से 3.2 V तक होता है। 3.0 V से ऊपर एक सैद्धांतिक एक्सट्रपलेशन है, आधिकारिक तामिया रेटिंग नहीं।",
-    "Track planner": "ट्रैक प्लानर"
+    "Track planner": "ट्रैक प्लानर",
+    "Dampers": "डैम्पर"
   },
   "ui": {
     "meta.title": "Mini 4WD लैब - तामिया ट्यूनिंग कैलकुलेटर और फील्ड गाइड",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "स्वीकृत अनुपात",
     "result.markerNote": "मार्कर = आपका चयनित वोल्टेज: {0} V",
     "worked.noteScaled": "3.0 V फ़ील्ड मान से बैटरी वोल्टेज के साथ RPM स्केल: {2} rpm × {0} V ÷ 3.0 V = {1} rpm। संदर्भ बदलने के लिए मोटर RPM को 3.0 V फ़ील्ड पर संपादित करें।",
-    "worked.noteScaledOver": "तुलना के लिए फ़ील्ड मान को 3.0 V से ऊपर स्केल किया गया है: {2} rpm × {0} V ÷ 3.0 V = {1} rpm। यह एक सैद्धांतिक एक्सट्रपलेशन है, आधिकारिक तामिया रेटिंग नहीं।"
+    "worked.noteScaledOver": "तुलना के लिए फ़ील्ड मान को 3.0 V से ऊपर स्केल किया गया है: {2} rpm × {0} V ÷ 3.0 V = {1} rpm। यह एक सैद्धांतिक एक्सट्रपलेशन है, आधिकारिक तामिया रेटिंग नहीं।",
+    "library.damperWeight": "वज़न",
+    "library.damperMaterial": "सामग्री",
+    "library.damperFunction": "कार्य",
+    "library.damperContents": "सेट में",
+    "library.viewProduct": "आधिकारिक उत्पाद पृष्ठ",
+    "library.damperNote": "संदर्भ भाग · गति गणना में उपयोग नहीं",
+    "search.group.damper": "डैम्पर",
+    "search.meta.viewDamper": "भाग देखें"
   },
   "data": {
     "motors": {

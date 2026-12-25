@@ -211,7 +211,8 @@
     "Battery voltage": "Điện áp pin",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Mặc định là điểm giữa chính thức của động cơ đặt trước đã chọn. Đối với động cơ không được liệt kê, đã được sửa đổi hoặc bị hỏng, hãy nhập RPM đo được ở 3,0 V (1.000–60.000 vòng/phút) — nó có thể vượt quá mức tối đa đã công bố của Tamiya. Nhập một giá trị sẽ chuyển bộ chọn Động cơ sang Động cơ tùy chỉnh; Tỷ lệ RPM theo điện áp pin.",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Trường RPM của động cơ ở trường 3,0 V là tham chiếu 3,0 V của phép tính cho mọi động cơ. Nó mặc định là điểm giữa chính thức của động cơ đặt trước đã chọn và tỷ lệ RPM tỷ lệ với điện áp pin từ 2,4 V đến 3,2 V. Trên 3,0 V là phép ngoại suy lý thuyết, không phải là xếp hạng chính thức của Tamiya.",
-    "Track planner": "Thiết kế đường đua"
+    "Track planner": "Thiết kế đường đua",
+    "Dampers": "Bộ giảm chấn"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab - Máy tính điều chỉnh Tamiya & hướng dẫn thực địa",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "Tỷ lệ được phê duyệt",
     "result.markerNote": "Điểm đánh dấu = điện áp bạn đã chọn: {0} V",
     "worked.noteScaled": "RPM thay đổi theo điện áp pin từ giá trị trường 3,0 V: {2} vòng/phút × {0} V ÷ 3,0 V = {1} vòng/phút. Chỉnh sửa trường RPM của động cơ ở trường 3.0 V để thay đổi tham chiếu.",
-    "worked.noteScaledOver": "Giá trị trường được chia tỷ lệ trên 3,0 V để so sánh: {2} vòng/phút × {0} V ÷ 3,0 V = {1} vòng/phút. Đây là phép ngoại suy lý thuyết, không phải đánh giá chính thức của Tamiya."
+    "worked.noteScaledOver": "Giá trị trường được chia tỷ lệ trên 3,0 V để so sánh: {2} vòng/phút × {0} V ÷ 3,0 V = {1} vòng/phút. Đây là phép ngoại suy lý thuyết, không phải đánh giá chính thức của Tamiya.",
+    "library.damperWeight": "Khối lượng",
+    "library.damperMaterial": "Vật liệu",
+    "library.damperFunction": "Chức năng",
+    "library.damperContents": "Trong bộ",
+    "library.viewProduct": "Trang sản phẩm chính thức",
+    "library.damperNote": "Bộ phận tham khảo · không dùng trong tính tốc độ",
+    "search.group.damper": "Bộ giảm chấn",
+    "search.meta.viewDamper": "Xem bộ phận"
   },
   "data": {
     "motors": {

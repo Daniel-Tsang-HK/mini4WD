@@ -211,7 +211,8 @@
     "Battery voltage": "Voltan bateri",
     "Defaults to the official midpoint of the selected preset motor. For an unlisted, modified or broken-in motor, enter its measured RPM at 3.0 V (1,000–60,000 rpm) — it may exceed Tamiya's published maximum. Typing a value switches the Motor selector to Custom motor; RPM scales with battery voltage.": "Lalai kepada titik tengah rasmi motor pratetap yang dipilih. Untuk motor yang tidak tersenarai, diubah suai atau rosak, masukkan RPM yang diukur pada 3.0 V (1,000–60,000 rpm) — ia mungkin melebihi maksimum yang diterbitkan oleh Tamiya. Menaip nilai menukar pemilih Motor kepada Motor tersuai; Skala RPM dengan voltan bateri.",
     "The Motor RPM at 3.0 V field is the calculation's 3.0 V reference for every motor. It defaults to the selected preset motor's official midpoint, and RPM scales in proportion to battery voltage from 2.4 V to 3.2 V. Above 3.0 V is a theoretical extrapolation, not an official Tamiya rating.": "Medan Motor RPM pada 3.0 V ialah rujukan 3.0 V pengiraan untuk setiap motor. Ia lalai kepada titik tengah rasmi motor pratetap yang dipilih, dan skala RPM berkadaran dengan voltan bateri daripada 2.4 V kepada 3.2 V. Di atas 3.0 V ialah ekstrapolasi teori, bukan penarafan Tamiya rasmi.",
-    "Track planner": "Perancang trek"
+    "Track planner": "Perancang trek",
+    "Dampers": "Peredam"
   },
   "ui": {
     "meta.title": "Mini 4WD Lab — kalkulator penalaan Tamiya & panduan medan",
@@ -437,7 +438,15 @@
     "chassis.spec.gears": "Nisbah yang diluluskan",
     "result.markerNote": "Penanda = voltan pilihan anda: {0} V",
     "worked.noteScaled": "Skala RPM dengan voltan bateri daripada nilai medan 3.0 V: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Edit medan Motor RPM pada 3.0 V untuk menukar rujukan.",
-    "worked.noteScaledOver": "Nilai medan berskala di atas 3.0 V untuk perbandingan: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Ini adalah ekstrapolasi teori, bukan penarafan Tamiya rasmi."
+    "worked.noteScaledOver": "Nilai medan berskala di atas 3.0 V untuk perbandingan: {2} rpm × {0} V ÷ 3.0 V = {1} rpm. Ini adalah ekstrapolasi teori, bukan penarafan Tamiya rasmi.",
+    "library.damperWeight": "Berat",
+    "library.damperMaterial": "Bahan",
+    "library.damperFunction": "Fungsi",
+    "library.damperContents": "Kandungan set",
+    "library.viewProduct": "Halaman produk rasmi",
+    "library.damperNote": "Bahagian rujukan · tidak digunakan dalam pengiraan kelajuan",
+    "search.group.damper": "Peredam",
+    "search.meta.viewDamper": "Lihat bahagian"
   },
   "data": {
     "motors": {
