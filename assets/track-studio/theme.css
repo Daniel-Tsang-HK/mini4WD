@@ -2,7 +2,7 @@
 .tte-top-shell{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:18px;min-height:66px;padding:8px clamp(14px,3vw,32px);background:linear-gradient(105deg,#071e2b,#0f3d50 58%,#0d6171);color:#effbfc;box-shadow:0 3px 18px rgba(0,0,0,.3);border-bottom:1px solid rgba(232,184,79,.48);box-sizing:border-box}
 .tte-top-shell a.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;min-width:0}.tte-top-shell .mark{width:38px;height:38px;border-radius:50% 50% 45% 45%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe08a,#eab03c);color:#0b3140;font-weight:900;font-size:1rem;flex:none;box-shadow:0 4px 12px #0004}.tte-top-shell .title{font-weight:800;font-size:clamp(1rem,2vw,1.32rem);letter-spacing:.01em;white-space:nowrap}.tte-top-shell .eyebrow{display:block;font-size:.54rem;letter-spacing:.13em;opacity:.76;margin-bottom:1px;font-weight:700}
 .tte-top-shell .spacer{flex:1}.tte-top-shell label{display:flex;align-items:center;gap:7px;font-size:.7rem;font-weight:700}.tte-top-shell select{min-height:34px;border:1px solid rgba(255,255,255,.42);border-radius:7px;background:#fff;color:#123b4c;padding:4px 28px 4px 9px;font:inherit;font-size:.7rem;font-weight:650}.tte-top-shell a.home{color:#e9fbff;text-decoration:none;font-size:.68rem;font-weight:650;white-space:nowrap}.tte-top-shell a.home:hover{text-decoration:underline}
-.container.site-main{max-width:none!important;margin:0!important;padding:12px clamp(6px,1vw,16px) 24px!important}.tte{--tte-bg:#edf5f8;--tte-surface:#fffdf7;--tte-panel:#f8fbfc;--tte-ink:#173744;--tte-muted:#526d7d;--tte-line:#c9dbe4;--tte-dark:#173744;--tte-accent:#d05b3d;--tte-blue:#147b95;--tte-green:#167c88;--tte-green-bg:#dff4f3;--tte-red:#b34738;--tte-red-bg:#fde8e0;--tte-amber:#b25e16;--tte-amber-bg:#fff0d4;border:1px solid #bfd3dd;box-shadow:0 4px 18px rgba(15,59,78,.09);font-family:inherit}.tte-breadcrumb,.tte-hero{display:none!important}.tte button,.tte input,.tte select{font-family:inherit}.tte-topbar{background:#fffaf1!important}.tte-sidebar{background:#f6fafb!important}.tte :focus-visible{outline-color:#0c829e!important}
+.container.site-main{max-width:none!important;width:auto!important;margin:0!important;padding:12px clamp(6px,1vw,16px) 24px!important}.tte{--tte-bg:#edf5f8;--tte-surface:#fffdf7;--tte-panel:#f8fbfc;--tte-ink:#173744;--tte-muted:#526d7d;--tte-line:#c9dbe4;--tte-dark:#173744;--tte-accent:#d05b3d;--tte-blue:#147b95;--tte-green:#167c88;--tte-green-bg:#dff4f3;--tte-red:#b34738;--tte-red-bg:#fde8e0;--tte-amber:#b25e16;--tte-amber-bg:#fff0d4;border:1px solid #bfd3dd;box-shadow:0 4px 18px rgba(15,59,78,.09);font-family:inherit}.tte-breadcrumb,.tte-hero{display:none!important}.tte button,.tte input,.tte select{font-family:inherit}.tte-topbar{background:#fffaf1!important}.tte-sidebar{background:#f6fafb!important}.tte :focus-visible{outline-color:#0c829e!important}
 /* ==========================================================================
    CREAM & TEAL "COMMAND DECK" — deliberately different arrangement from the
    original left-palette / centre-canvas / right-inspector three-column layout.
@@ -12,7 +12,7 @@
 @media (min-width:1100px){
   body{background:radial-gradient(ellipse at 18% 10%,#15506a 0,#0a2a39 42%,#061a24 100%) fixed;min-height:100vh}
   .container.site-main{padding:0 clamp(8px,1.3vw,20px) 15px!important}
-  .tte{display:grid!important;grid-template-columns:clamp(276px,22vw,304px) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) 196px!important;gap:12px!important;box-sizing:border-box!important;height:calc(100dvh - 82px)!important;min-height:730px;width:auto!important;margin:0!important;padding:12px 0 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse at 65% 20%,#14516c 0,#0b2d3b 48%,#071d29 100%)!important;color:#edf8fb}
+  .tte{display:grid!important;grid-template-columns:clamp(276px,22vw,304px) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) 196px!important;gap:12px!important;box-sizing:border-box!important;height:calc(100dvh - 94px)!important;min-height:730px;width:auto!important;margin:0!important;padding:12px 0 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse at 65% 20%,#14516c 0,#0b2d3b 48%,#071d29 100%)!important;color:#edf8fb}
   .tte-workspace{display:contents!important}
   /* The old top toolbar becomes a vertical command tower. */
   .tte-topbar{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;margin:0!important;padding:11px!important;background:linear-gradient(155deg,#18485b 0%,#0c2d3c 100%)!important;border:1px solid rgba(153,222,234,.25)!important;border-radius:22px!important;box-shadow:0 14px 30px rgba(0,12,20,.32),inset 0 1px 0 rgba(255,255,255,.08)!important;color:#dff4f7!important;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#386b7c transparent}
@@ -95,3 +95,63 @@
 .tte .tte-piece-picker:hover{border-color:#117d94!important;background:#fff!important}
 .tte .tte-piece-picker:focus-visible{outline:3px solid #efb347!important;outline-offset:2px}
 @media(max-width:820px){.tte .tte-piece-picker{height:50px!important;font-size:1rem!important}.tte-palette-panel .tte-piece-picker{margin:2px 0 4px}}
+
+/* Portable HTML transfer dialog */
+.mini-transfer-dialog{border:0;border-radius:22px;padding:0;width:min(550px,calc(100vw - 24px));max-height:calc(100dvh - 30px);overflow:auto;background:linear-gradient(150deg,#fffdf7,#fff5df);color:#173744;box-shadow:0 24px 65px rgba(0,0,0,.45);font-family:Inter,"Segoe UI","Noto Sans TC",Arial,sans-serif}
+.mini-transfer-dialog::backdrop{background:rgba(5,27,38,.7);backdrop-filter:blur(5px)}
+.mini-transfer-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px 8px}.mini-transfer-head h2{margin:0;font-size:1.25rem;color:#13485c}.mini-transfer-lede{margin:0;padding:0 22px 16px;line-height:1.6;font-size:.9rem;color:#3b6473}.mini-transfer-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 15px}.mini-transfer-dialog .tte-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;height:auto;padding:10px 18px;border-radius:12px;border:1px solid #c7d1c7;background:#eff5f3;color:#174657;font:700 .9rem/1.2 inherit;cursor:pointer}.mini-transfer-dialog .tte-btn--primary{background:linear-gradient(145deg,#16849b,#0c6279)!important;color:#fff!important;border-color:#0e7188!important;box-shadow:0 5px 14px #0c627940}.mini-transfer-import{background:linear-gradient(145deg,#f4ca6b,#dea23e)!important;color:#153642!important;border-color:#fae1a1!important;flex:1}.mini-transfer-import:focus-within{outline:3px solid #117d94;outline-offset:2px}.mini-transfer-actions #mini-transfer-export{flex:1}.mini-transfer-hint{margin:0 22px 10px;padding:10px 12px;border-radius:10px;background:#eaf5f4;color:#315f6c;font-size:.78rem;line-height:1.55}#mini-transfer-status{margin:0 22px 20px;font-size:.82rem;font-weight:700;min-height:1.2em}#mini-transfer-status:empty{display:none}#mini-transfer-status.is-ok{color:#147784}#mini-transfer-status.is-error{color:#b34738}
+@media(max-width:760px){.mini-transfer-head{padding:16px 16px 6px}.mini-transfer-lede{padding:0 16px 14px;font-size:.86rem}.mini-transfer-actions{padding:0 16px 13px;flex-direction:column}.mini-transfer-actions .tte-btn{width:100%!important;min-height:50px;flex:none!important}.mini-transfer-hint{margin:0 16px 10px}#mini-transfer-status{margin:0 16px 16px}}
+
+/* MOBILE COMMAND DECK: full-height app; controls and bottom tabs are in normal flow so nothing covers the plan or buttons. */
+@media(max-width:820px){
+ body{background:#071d29!important;overflow-x:hidden}
+ .container.site-main{padding:8px 8px 0!important}
+ .tte{display:flex!important;flex-direction:column!important;gap:8px!important;box-sizing:border-box!important;height:calc(100dvh - 78px)!important;min-height:565px!important;max-height:none!important;padding:8px 8px 0!important;margin:0!important;overflow:hidden!important;border:1px solid #1e4b5b!important;border-radius:18px 18px 0 0!important;background:radial-gradient(ellipse at 70% 10%,#12465a,#0a2938 60%,#071d29)!important;box-shadow:none!important;color:#eaf7fa}
+ .tte-topbar{order:0!important;flex:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0!important;padding:9px 10px!important;background:linear-gradient(150deg,#174759,#0b2c3c)!important;border:1px solid #336678!important;border-radius:15px!important;box-shadow:0 6px 16px #00121d55!important;color:#e4f5f8!important;overflow:visible!important}
+ .tte-topbar-group{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:5px 6px!important;width:100%!important;overflow:visible!important}
+ .tte-topbar-group:last-child{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ .tte-topbar .tte-field{color:#b4dae1!important;font-size:.54rem!important;line-height:1.1!important;letter-spacing:.04em!important;gap:2px!important;flex:1 1 28%!important;min-width:0!important;font-weight:700!important}
+ .tte-topbar .tte-field--name{flex:1 1 100%!important;font-size:0!important}
+ .tte-topbar .tte-field--dim{flex:1 1 34%!important}
+ .tte-topbar .tte-dim-x{display:none!important}
+ .tte-topbar .tte-field--unit{flex:0 1 24%!important}
+ .tte-topbar .tte-field:has(#tte-space-preset){flex:1 1 65%!important}
+ .tte-topbar .tte-field input,.tte-topbar .tte-field select{height:29px!important;width:100%!important;min-width:0!important;background:#fffdf5!important;color:#123d4e!important;border:1px solid #457688!important;border-radius:7px!important;padding:3px 6px!important;font-size:.75rem!important;font-weight:600!important;box-sizing:border-box!important}
+ .tte-topbar .tte-btn{height:28px!important;min-height:28px!important;padding:2px 4px!important;border-radius:7px!important;background:#1b5368!important;color:#edfafd!important;border:1px solid #4d8798!important;font-size:.61rem!important;font-weight:700!important;line-height:1.1!important;white-space:normal!important;width:auto!important;box-sizing:border-box!important}
+ .tte-topbar .tte-btn:disabled{opacity:.36!important}
+ .tte-topbar .tte-btn.is-active{background:linear-gradient(145deg,#ffe095,#eab347)!important;color:#143646!important;border-color:#ffe7a9!important}
+ .tte-topbar .tte-btn--primary{background:linear-gradient(145deg,#f4ca6b,#dfa53f)!important;color:#153642!important;border-color:#ffe3a0!important}
+ .tte-workspace{display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;width:100%!important;gap:0!important}
+ .tte-stage{order:1!important;flex:1 1 0!important;height:auto!important;min-height:260px!important;max-height:none!important;width:100%!important;border:1px solid rgba(240,191,84,.65)!important;border-radius:16px!important;box-shadow:0 10px 24px #00121d66!important;background:#f8f2e7!important}
+ .tte-stage-footer{left:8px!important;right:8px!important;bottom:7px!important;gap:5px!important;align-items:flex-end!important}
+ .tte-hud-left{gap:4px!important;flex:1 1 180px!important}
+ .tte-chip{font-size:.63rem!important;padding:3px 8px!important}
+ .tte-hud-right{gap:3px!important;flex-wrap:wrap!important;justify-content:flex-end!important;max-width:58%!important}
+ .tte-hud-right .tte-btn{font-size:.64rem!important;height:29px!important;padding:0 6px!important;border-radius:8px!important}
+ .tte-view-switch{top:12px!important;right:10px!important;padding:3px!important;gap:2px!important;box-shadow:0 4px 12px #17374433!important}
+ .tte-view-switch button{font-size:.7rem!important;padding:5px 9px!important}
+ .tte-stage::after{display:none!important}
+ .tte-mobile-tabs{display:grid!important;order:2!important;flex:none!important;grid-template-columns:1fr 1fr!important;gap:8px!important;position:static!important;inset:auto!important;width:auto!important;margin:0 -8px!important;padding:8px 10px calc(9px + env(safe-area-inset-bottom))!important;background:#0c3040!important;border-top:1px solid #3e6c7c!important;box-shadow:0 -5px 15px #00101855!important;z-index:50!important}
+ .tte-mobile-tab{font:800 .86rem/1.2 inherit!important;min-height:46px!important;border-radius:11px!important;border:1px solid #e0cb96!important;background:linear-gradient(145deg,#fffdf5,#fff4db)!important;color:#143e50!important;box-shadow:0 3px 8px #00131e44!important;cursor:pointer!important}
+ .tte-mobile-tab.is-active{background:linear-gradient(145deg,#f4c967,#e6a637)!important;border-color:#ffe4a2!important;color:#133647!important}
+ .tte-sheet[data-mobile-hidden="false"]{bottom:calc(72px + env(safe-area-inset-bottom))!important;left:8px!important;right:8px!important;border-radius:18px 18px 0 0!important;box-shadow:0 -12px 32px #00121db3!important;max-height:min(68dvh,600px)!important}
+ .tte-sheet-backdrop:not([hidden]){z-index:58!important}
+ .tte-palette-panel .tte-piece-picker{height:52px!important;font-size:1rem!important}
+}
+
+@media(max-width:820px){
+ .tte-topbar .tte-field--name{font-size:.54rem!important;line-height:1.1!important}
+ .tte-stage-footer .tte-chip{color:#285665!important;background:#fffdf6!important;border-color:#d5d2c0!important;box-shadow:0 2px 7px #17374418!important}
+ .tte-stage-footer .tte-chip--ok{color:#116577!important;background:#dff5ef!important;border-color:#83cdd0!important}
+ .tte-stage-footer .tte-chip--warn{color:#9a5a10!important;background:#fff0d1!important;border-color:#e7c37d!important}
+ .tte-stage-footer .tte-hud-right button{min-height:31px!important;background:#fffdf5!important;color:#174b5e!important;border:1px solid #d8ca9c!important;border-radius:8px!important;font-weight:700!important;padding:0 8px!important}
+ .tte-stage-footer .tte-zoom-pct{color:#1b5265!important;font-weight:700!important}
+}
+
+/* MOBILE SHEETS PAPER CONTRAST */
+@media(max-width:820px){
+ .tte-sheet[data-mobile-hidden="false"]{color:#173744!important;background:linear-gradient(160deg,#fffdf7,#fff3dc)!important;border:1px solid #e4cc98!important}
+ .tte-sheet[data-mobile-hidden="false"] .tte-panel-head h2, .tte-sheet[data-mobile-hidden="false"] .tte-sheet-head h2{color:#195267!important}
+ .tte-sheet[data-mobile-hidden="false"] .tte-stat-card{background:#f2f8f5!important;border-color:#d4e3dd!important}
+ .tte-sheet[data-mobile-hidden="false"] .tte-savings, .tte-sheet[data-mobile-hidden="false"] small{color:#526d7d!important}
+}

@@ -1,4 +1,4 @@
-/* Monkee Mods Tamiya Mini 4WD Track Editor & Printable View. Hand-written CSS (no Tailwind dependency). */
+/* Mini 4WD Lab Tamiya Mini 4WD Track Editor & Printable View. Hand-written CSS (no Tailwind dependency). */
 .container.site-main:has(#tte-root) {
     max-width: none;
     padding-inline: 8px;

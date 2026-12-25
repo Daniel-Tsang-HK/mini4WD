@@ -1,6 +1,6 @@
-/* Live localization for the cloned Monkee Mods editor. Every supported site locale has its own dictionary; dynamic checker/status sentences are composed from translated fragments. */
+/* Live localization for the cloned Mini 4WD Lab editor. Every supported site locale has its own dictionary; dynamic checker/status sentences are composed from translated fragments. */
 (function(){
-  const all=window.MONKEE_I18N||{},root=document.getElementById('tte-root');if(!root)return;
+  const all=window.MINI4WD_TRACK_I18N||{},root=document.getElementById('tte-root');if(!root)return;
   const origText=new WeakMap(),origAttr=new WeakMap();let active=false,busy=false,lang='en',dict={},values=new Set();
   const norm=s=>s.replace(/\s+/g,' ').trim();
   function setLang(code){lang=code||'en';dict=all[lang]||all.en||{};values=new Set(Object.values(dict));active=lang!=='en'&&Object.keys(dict).length>0;}
@@ -44,11 +44,11 @@
   function walk(node){if(node.nodeType===3)trNode(node);else if(node.nodeType===1){for(const n of ['placeholder','title','aria-label'])if(node.hasAttribute(n))trAttr(node,n);for(const c of node.childNodes)walk(c);}}
   function restore(node){if(node.nodeType===3){if(origText.has(node)){busy=true;node.nodeValue=origText.get(node);busy=false;}}else if(node.nodeType===1){let store=origAttr.get(node);if(store){busy=true;for(const [n,v] of Object.entries(store))node.setAttribute(n,v);busy=false;}}for(const c of node.childNodes||[])restore(c);}
   new MutationObserver(muts=>{if(busy)return;for(const m of muts){if(m.type==='characterData')trNode(m.target);else for(const n of m.addedNodes)walk(n);if(m.type==='attributes'&&m.target.nodeType===1){for(const n of ['placeholder','title','aria-label'])if(m.target.hasAttribute(n))trAttr(m.target,n)}}}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
-  window.setMonkeeLocale=function(code){
+  window.setTrackLocale=function(code){
     if(code===lang){if(active)walk(root);return;}
     if(active){active=false;restore(root);}
     lang=code;setLang(code);if(active)walk(root);
   };
-  const sel=document.getElementById('clone-language');if(sel)sel.addEventListener('change',()=>window.setMonkeeLocale(sel.value));
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(sel)window.setMonkeeLocale(sel.value)});else if(sel)window.setMonkeeLocale(sel.value);
+  document.addEventListener('mini4wd-locale',e=>window.setTrackLocale(e.detail));
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(window.TRACK_LOCALE)window.setTrackLocale(window.TRACK_LOCALE)});else if(window.TRACK_LOCALE)window.setTrackLocale(window.TRACK_LOCALE);
 })();
