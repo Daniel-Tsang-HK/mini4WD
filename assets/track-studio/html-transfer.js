@@ -1,6 +1,6 @@
 ﻿/* Mini 4WD Lab — portable single-file HTML track export and lossless re-import. */
 (function(){
-  const KEY='mm_tamiya_track_draft_v1',V='100';
+  const KEY='mm_tamiya_track_draft_v1',V='101';
   const EN={'HTML Track File':'HTML Track File','Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.':'Export a complete single-file HTML track that opens in 2D or 3D. Import the same HTML to continue editing here.','Export HTML':'Export HTML','Import HTML':'Import HTML','Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.':'Choose an HTML file exported from Mini 4WD Lab. Import it to restore the layout and continue editing.','Track imported. Reloading the editor…':'Track imported. Reloading the editor…','Could not import this file: it is not a valid Mini 4WD Lab HTML track export.':'Could not import this file: it is not a valid Mini 4WD Lab HTML track export.','Close':'Close'};
   const tr=k=>{let lang=window.TRACK_LOCALE||'en';let d=window.MINI4WD_TRACK_I18N?.[lang];return d?.[k]||EN[k]||k};
   const dialog=document.createElement('dialog');dialog.id='mini4wd-transfer-dialog';dialog.className='mini-transfer-dialog';
@@ -11,7 +11,7 @@
   function cleanState(d){return {name:String(d.name||'My Mini 4WD Track').slice(0,120),laneMode:d.laneMode===5?5:3,spaceWidthCm:Number.isFinite(+d.spaceWidthCm)?+d.spaceWidthCm:500,spaceHeightCm:Number.isFinite(+d.spaceHeightCm)?+d.spaceHeightCm:300,unit:['m','cm','ft'].includes(d.unit)?d.unit:'m',showBoundary:d.showBoundary!==!1,pieces:Array.isArray(d.pieces)?d.pieces.filter(p=>p&&typeof p.type==='string'&&Number.isFinite(+p.x)&&Number.isFinite(+p.y)).map(p=>({type:p.type,x:+p.x,y:+p.y,a:+p.a||0,c:+p.c||0,...(p.overlay===true?{overlay:true}:{})})):[]};}
   async function makeHTML(){
     let d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d||!Array.isArray(d.pieces))throw Error('No track layout is available.');
-    d=cleanState(d);const lang=window.TRACK_LOCALE||'en';
+    d=cleanState(d);d.name=d.laneMode===5?'5-Lane Speed Circuit (5-Lane)':'3-Lane Speed Circuit (3-Lane)';const lang=window.TRACK_LOCALE||'en';
     const was3d=document.getElementById('tte-view-3d')?.classList.contains('is-active');if(was3d){document.getElementById('tte-view-2d')?.click();await wait(240)}
     let png='';try{png=document.getElementById('tte-canvas').toDataURL('image/png')}catch{}
     if(was3d)document.getElementById('tte-view-3d')?.click();
