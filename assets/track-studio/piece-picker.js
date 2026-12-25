@@ -11,7 +11,7 @@
       select=document.createElement('select');select.id='tte-piece-picker';select.className='tte-piece-picker';
       select.setAttribute('aria-label',heading?.querySelector('h2')?.textContent||'Course Pieces');
       (heading||grid).insertAdjacentElement('afterend',select);
-      select.addEventListener('change',()=>{let card=cards.find(x=>x.dataset.pieceType===select.value);if(card)card.click();});
+      select.addEventListener('change',()=>{let card=Array.from(grid.querySelectorAll('.tte-piece-card')).find(x=>x.dataset.pieceType===select.value);if(card)card.click();});
     }
     let key=cards.map(c=>c.dataset.pieceType+'|'+c.textContent).join('~');
     if(key!==last){
