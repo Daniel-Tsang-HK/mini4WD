@@ -155,3 +155,12 @@
  .tte-sheet[data-mobile-hidden="false"] .tte-stat-card{background:#f2f8f5!important;border-color:#d4e3dd!important}
  .tte-sheet[data-mobile-hidden="false"] .tte-savings, .tte-sheet[data-mobile-hidden="false"] small{color:#526d7d!important}
 }
+
+/* HUD READABILITY: dark ink on warm-white chips in both desktop and mobile layouts. */
+.tte-stage-footer .tte-chip{color:#234f5e!important;background:#fffdf6!important;border-color:#cfdacd!important;text-shadow:none!important;box-shadow:0 2px 7px #1737441c!important}
+.tte-stage-footer .tte-chip--ok{color:#0e6373!important;background:#e0f6f1!important;border-color:#7cc9cc!important}
+.tte-stage-footer .tte-chip--warn{color:#87520d!important;background:#fff1d5!important;border-color:#e3bf78!important}
+.tte-stage-footer .tte-chip--bad{color:#96392c!important;background:#ffe5dd!important;border-color:#e6a89c!important}
+.tte-stage-footer .tte-hud-right button{color:#16495c!important;background:#fffdf5!important;border-color:#d7c992!important;font-weight:700!important}
+.tte-stage-footer .tte-hud-right button.is-active{color:#0d5268!important;background:#d9f1f3!important;border-color:#4a9daf!important}
+.tte-stage-footer .tte-zoom-pct{color:#174b5e!important;font-weight:800!important;text-shadow:none!important}

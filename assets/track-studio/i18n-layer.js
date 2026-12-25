@@ -15,6 +15,7 @@
     else if(m=key.match(/^(\d+) (piece is|pieces are) outside the space$/))out=m[1]+' '+trw(m[2]);
     else if(m=key.match(/^(\d+) unconnected ends\. Add a piece here or close the loop\.$/))out=m[1]+' '+trw('unconnected ends. Add a piece here or close the loop.');
     else if(m=key.match(/^The track exceeds the space by (.+)\. Use Fit to Track or move the pieces in\.$/))out=trw('The track exceeds the space by')+' '+m[1]+'. '+trw('Use Fit to Track or move the pieces in.');
+    else if(m=key.match(/^(\d+) open ends?$/))out=m[1]+' '+trw('open ends');
     else if(m=key.match(/^(\d+) (issue|issues)$/))out=m[1]+' '+trw('issues');
     else if(m=key.match(/^(\d+) more\. Fix these first, then check again\.$/))out=m[1]+' '+trw('more. Fix these first, then check again.');
     else if((m=key.match(/^(.+)\. Show on the plan\.$/)))out=(dict[m[1]]||m[1])+'. '+trw('Show on the plan.');
