@@ -1,20 +1,26 @@
-﻿/* Keep selection/placement actions outside the drawing surface on small screens. */
+﻿/* Mobile-only: place view switch, status/zoom HUD, bottom tabs and selection actions ABOVE the drawing surface. */
 (function(){
   const mq=window.matchMedia('(max-width: 820px)');
-  let bar=null,slot=null,originalParent=null,originalNext=null;
-  function apply(){
-    if(!bar||!slot)return;
-    if(mq.matches){if(bar.parentElement!==slot)slot.appendChild(bar);}
-    else if(bar.parentElement!==originalParent){originalParent.insertBefore(bar,originalNext);}
+  let dock=null,parts=null;
+  function enter(){
+    if(dock)return;
+    const stage=document.querySelector('.tte-stage');if(!stage||!stage.parentElement)return;
+    const view=document.querySelector('.tte-view-switch'),footer=document.querySelector('.tte-stage-footer'),ctx=document.getElementById('tte-context-bar'),tabs=document.querySelector('.tte-mobile-tabs');
+    if(!view||!footer||!ctx||!tabs)return;
+    const work=stage.parentElement;parts={stage,view,footer,ctx,tabs};
+    dock=document.createElement('div');dock.id='mini4wd-mobile-dock';dock.className='mini4wd-mobile-dock';
+    const mode=document.createElement('div');mode.className='mini4wd-mobile-modebar';mode.append(tabs,view);
+    dock.append(mode,footer,ctx);work.insertBefore(dock,stage);
   }
-  function setup(){
-    bar=document.getElementById('tte-context-bar');
-    const work=document.querySelector('.tte-workspace');
-    if(!bar||!work||!work.parentElement)return;
-    originalParent=bar.parentElement;originalNext=bar.nextSibling;
-    slot=document.createElement('div');slot.id='mini4wd-mobile-actions';slot.className='mini4wd-mobile-actions';
-    work.parentElement.insertBefore(slot,work.nextSibling);
-    apply();if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
+  function leave(){
+    if(!dock||!parts)return;
+    const {stage,view,footer,ctx,tabs}=parts;
+    // Desktop: restore the original in-stage overlay controls and the outside tab bar.
+    stage.append(view,ctx,footer);
+    const root=document.querySelector('.tte');if(root)root.append(tabs);
+    dock.remove();dock=null;parts=null;
   }
+  function apply(){if(mq.matches)enter();else leave();}
+  function setup(){apply();if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
