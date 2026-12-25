@@ -164,3 +164,21 @@
 .tte-stage-footer .tte-hud-right button{color:#16495c!important;background:#fffdf5!important;border-color:#d7c992!important;font-weight:700!important}
 .tte-stage-footer .tte-hud-right button.is-active{color:#0d5268!important;background:#d9f1f3!important;border-color:#4a9daf!important}
 .tte-stage-footer .tte-zoom-pct{color:#174b5e!important;font-weight:800!important;text-shadow:none!important}
+
+/* MOBILE ACTION DOCK: selection / placement actions live below the plan, never on top of it. */
+@media(max-width:820px){
+ .mini4wd-mobile-actions{display:block;flex:none!important;order:2!important;width:100%!important;min-width:0!important}
+ .mini4wd-mobile-actions:not(:has(.tte-context-bar:not([hidden]))){display:none!important}
+ .tte-context-bar[hidden]{display:none!important}
+ #mini4wd-mobile-actions .tte-context-bar{position:static!important;transform:none!important;inset:auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;padding:7px 8px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#f1c760 #123e50;border:1px solid #458193!important;border-radius:15px!important;background:linear-gradient(135deg,#164b5e,#0b2d3e)!important;color:#f3fcff!important;box-shadow:0 6px 16px #00121d66!important}
+ #mini4wd-mobile-actions .tte-ctx-label{flex:none!important;color:#ffe3a0!important;font-size:.8rem!important;font-weight:800!important;padding:0 4px!important;white-space:nowrap!important}
+ #mini4wd-mobile-actions .tte-ctx-btn{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:6px 12px!important;border-radius:10px!important;border:1px solid #4b8a9b!important;background:#1b566b!important;color:#f0fbff!important;font:700 .8rem/1.2 inherit!important;white-space:nowrap!important}
+ #mini4wd-mobile-actions .tte-ctx-btn:active{background:#28718a!important}
+ #mini4wd-mobile-actions .tte-ctx-btn--danger{border-color:#cc7b6d!important;background:#4a2c37!important;color:#ffd9d0!important}
+ #mini4wd-mobile-actions .tte-ctx-btn[hidden]{display:none!important}
+ .tte-mobile-tabs{order:3!important}
+}
+
+/* MOBILE ACTION SLOT VISIBILITY: does not participate in the desktop grid. */
+.mini4wd-mobile-actions{display:none!important}
+@media(max-width:820px){.mini4wd-mobile-actions{display:block!important}.mini4wd-mobile-actions:not(:has(.tte-context-bar:not([hidden]))){display:none!important}}
